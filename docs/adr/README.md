@@ -16,3 +16,4 @@
 | [0012](0012-layered-architecture.md) | Layered architecture, headless core | Accepted |
 | [0013](0013-testing-strategy.md) | Synthetic fixtures, property and golden tests | Accepted |
 | [0014](0014-android-secondary-target.md) | Android phones (Termux) as a secondary target | Accepted |
+| [0015](0015-ai-friendly-contributions.md) | AI-friendly contributions, issue-first, human-accountable | Accepted |

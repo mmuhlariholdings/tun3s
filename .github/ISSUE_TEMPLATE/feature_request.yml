@@ -1,0 +1,51 @@
+name: Feature or change
+description: Propose a feature, improvement or change. Required before any non-trivial PR.
+labels: ["enhancement", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every PR needs an issue labelled `status: accepted` first (AI_POLICY.md). Please don't start coding until a maintainer accepts this.
+        Check the spec (docs/SPEC.md) and ADRs (docs/adr/) first: some things are out of scope on purpose (flashing, ECU-specific checksums, network access).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that tun3s doesn't help with today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should tun3s do? Key bindings, commands or CLI flags if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it's done? Clear, testable criteria let a maintainer mark the issue `agent-ready`.
+      placeholder: |
+        - [ ] ...
+        - [ ] Golden snapshots at 48x20, 80x24, 120x40
+  - type: input
+    id: refs
+    attributes:
+      label: Related spec, milestone or ADR
+      placeholder: e.g. FR-UI-5, M3, ADR-0008
+  - type: dropdown
+    id: adr
+    attributes:
+      label: Does this conflict with an accepted ADR?
+      options:
+        - "No"
+        - "Yes, or not sure (it may need a new ADR first)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: work
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to implement this myself once it's accepted.

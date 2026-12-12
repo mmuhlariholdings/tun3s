@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tun3s: your tunes, in your terminal</title>
+  <meta name="description" content="tun3s is a keyboard-driven, k9s-style terminal editor for ECU calibration files. Open TunerPro XDF and .bin files, edit tables as heatmaps, diff against stock, overlay datalogs, then flash with the tool you already use. An AI-friendly open project.">
+  <meta property="og:title" content="tun3s: your tunes, in your terminal">
+  <meta property="og:description" content="A k9s-style terminal editor for TunerPro XDF + .bin calibrations. Heatmaps, diffs, datalog overlay. AI-built, human-owned.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0c0e12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#" aria-label="tun3s home">tun<span>3</span>s</a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#loop">Workflow</a>
+        <a href="#ai">AI-friendly</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="btn btn-small" href="https://github.com/mmuhlariholdings/tun3s">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pills">
+            <span class="pill pill-warn">pre-alpha · in development</span>
+            <span class="pill pill-ai">🤖 AI-built · human-owned</span>
+          </p>
+          <h1>Your tunes,<br>in your terminal.</h1>
+          <p class="lede">
+            <strong>tun3s</strong> (say “tunes”) is a keyboard-driven editor for ECU calibration files.
+            Open your <strong>TunerPro XDF + .bin</strong> files, edit maps as colour heatmaps, diff against stock and overlay last night’s datalog.
+            Then flash with the tool you already trust.
+          </p>
+          <p class="tagline"><code>k9s</code> is to Kubernetes what <code>tun3s</code> is to your tunes.</p>
+          <div class="cta">
+            <a class="btn" href="https://github.com/mmuhlariholdings/tun3s">Star on GitHub</a>
+            <a class="btn btn-ghost" href="#ai">Contribute, with or without AI</a>
+          </div>
+        </div>
+
+        <figure class="term" aria-label="Mock-up of the tun3s table editor showing a boost target heatmap with datalog hits">
+          <div class="term-bar"><i></i><i></i><i></i><span>tun3s — m140i</span></div>
+          <div class="term-body">
+            <div class="t-head">
+              <span class="t-brand">tun3s</span>
+              <span>ws:<b>m140i</b></span>
+              <span>def:<b>b58.xdf</b></span>
+              <span>img:<b>working.bin</b> <em class="dirty">●</em></span>
+              <span class="t-chk">chk: delegated (MHD)</span>
+            </div>
+            <div class="t-crumb">tables › <b>Boost target</b> <span class="t-mode">[value]  overlay: hits</span></div>
+            <div class="t-grid" id="grid" role="img" aria-label="8 by 8 boost target table coloured from blue (low) to red (high), with outlined cells where the log hit"></div>
+            <div class="t-hints"><b>=</b>set <b>+</b>add <b>%</b>pct <b>i</b>interp <b>S</b>smooth <b>o</b>overlay <b>Tab</b>mode <b>u</b>undo</div>
+            <div class="t-prompt"><span id="prompt">:tables</span><span class="caret">▌</span></div>
+          </div>
+          <figcaption>Illustrative mock-up of the planned UI, not a screenshot.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="thermal" aria-hidden="true"></div>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <h2>Built for people who tune</h2>
+        <p class="section-lede">Everything you do in a GUI calibration editor, at the speed of your keyboard. Works over SSH, in tmux, and on a phone.</p>
+        <div class="cards">
+          <article class="card">
+            <h3><kbd>:</kbd> Navigate like k9s</h3>
+            <p><code>:tables</code>, <code>/boost</code>, <kbd>Enter</kbd>, <kbd>Esc</kbd>. Every parameter is two or three keystrokes away. Filter by category, unit, modified or log-hit. Every key can be remapped.</p>
+          </article>
+          <article class="card">
+            <h3>📄 Opens your XDF + .bin</h3>
+            <p>Uses TunerPro definitions as they are: scalars, flags, 1D/2D/3D tables, embedded and linked axes, <code>MATH</code> equations, 8/16/32-bit, either endianness, any stride.</p>
+          </article>
+          <article class="card">
+            <h3>🌡️ Heatmaps, not guesswork</h3>
+            <p>Each table is a colour grid scaled to its own range, so you see the shape of a map at a glance. Truecolor, 256-colour or mono, plus a colour-blind-safe palette.</p>
+          </article>
+          <article class="card">
+            <h3>📈 Datalog overlay</h3>
+            <p>Load a CSV log and see it on the table you’re editing: which cells were hit, for how long, mean values, and actual-vs-target deviation. Filter by gear, throttle or steady state.</p>
+          </article>
+          <article class="card">
+            <h3>✏️ Edit with intent</h3>
+            <p>Set, add, percent, interpolate, smooth, copy, paste and revert to stock on any selection. If a value can’t be stored exactly, it tells you: <code>you typed 1.03 → stored 1.0312</code>.</p>
+          </article>
+          <article class="card">
+            <h3>🛡️ Safe by default</h3>
+            <p>Your original bin is never written. Every action can be undone, every save is a git revision, and export shows the diff and checksum status. It refuses a size mismatch.</p>
+          </article>
+          <article class="card">
+            <h3>⌨️ Scriptable</h3>
+            <p><code>tun3s get</code>, <code>set</code>, <code>diff</code> and <code>export</code> run headless on the same core. Put your tune in a script or a Makefile, or diff two revisions as JSON.</p>
+          </article>
+          <article class="card">
+            <h3>📱 Runs where you are</h3>
+            <p>A single static binary for macOS and Linux. On Android it runs in Termux, next to your MHD or DS1 app, with a compact layout down to 48×20.</p>
+          </article>
+          <article class="card">
+            <h3>🔒 Private, offline</h3>
+            <p>No network, no telemetry, no accounts. Files go in and a file comes out. Any car with an XDF works; nothing is tied to one make or ECU.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop" class="section section-alt">
+      <div class="wrap">
+        <h2>Fits the loop you already run</h2>
+        <p class="section-lede">tun3s replaces the editing step, not your flash tool.</p>
+        <ol class="loop">
+          <li><span>1</span><b>Open</b><small><code>tun3s -w m140i</code></small></li>
+          <li><span>2</span><b>Edit</b><small><code>/boost</code> → <kbd>Enter</kbd> → <kbd>%</kbd> 3</small></li>
+          <li><span>3</span><b>Review</b><small><code>:diff</code> vs stock</small></li>
+          <li><span>4</span><b>Save &amp; export</b><small><kbd>w</kbd> then <kbd>X</kbd> → <code>stage1_v8.bin</code></small></li>
+          <li><span>5</span><b>Flash</b><small>with MHD, DS1 or your usual tool</small></li>
+          <li><span>6</span><b>Log &amp; overlay</b><small><code>:logs</code> → <kbd>o</kbd>, then repeat</small></li>
+        </ol>
+
+        <div class="isnt">
+          <h3>What tun3s is not</h3>
+          <ul>
+            <li><b>Not a flasher.</b> It never talks to an ECU or car. Your flash tool stays the trusted last step.</li>
+            <li><b>Not a checksum tool.</b> Checksum correction is left to the flash tool, and export tells you so.</li>
+            <li><b>Not a safety net.</b> It doesn’t judge whether a tune is safe for your engine. That’s on you.</li>
+            <li><b>Not for defeating emissions equipment.</b> Follow the law where you drive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="section ai">
+      <div class="wrap ai-grid">
+        <div>
+          <p class="pills"><span class="pill pill-ai">🤖 AI-friendly project</span></p>
+          <h2>Vibe-coded. Human-owned.</h2>
+          <p>
+            tun3s is built with AI, and we say so openly. Coding agents write most of the code from a public
+            <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/docs/SPEC.md">spec</a>,
+            <a href="https://github.com/mmuhlariholdings/tun3s/tree/main/docs/adr">architecture decisions</a>
+            and an <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/AGENTS.md">instruction file</a> that every session reads.
+            Humans set direction, review every change and own what ships.
+          </p>
+          <p><strong>Bring your own agent.</strong> Claude Code, Copilot, Cursor, Codex, Aider, or just your editor: all welcome, under a few strict rules so that reviewing scales:</p>
+          <ol class="rules">
+            <li><b>Issue first.</b> Every PR closes an issue labelled <code>status: accepted</code>.</li>
+            <li><b>Disclose.</b> Say whether AI helped, and add an <code>Assisted-by:</code> trailer.</li>
+            <li><b>Own it.</b> You’ve read every line, run the tests and signed off. You answer reviews yourself.</li>
+            <li><b>No unattended agents.</b> A human reviews before anything is posted.</li>
+            <li><b>Keep it small</b>, and keep to the ADRs and the safety rules.</li>
+          </ol>
+          <div class="cta">
+            <a class="btn" href="https://github.com/mmuhlariholdings/tun3s/blob/main/AI_POLICY.md">Read the AI policy</a>
+            <a class="btn btn-ghost" href="https://github.com/mmuhlariholdings/tun3s/labels/agent-ready">Browse agent-ready issues</a>
+          </div>
+        </div>
+        <pre class="commit" aria-label="Example commit message"><span class="c-dim">$ git log -1</span>
+<span class="c-y">commit 3f9a1c2</span>
+feat(core/codec): decode s16 LE with 16-bit stride
+
+Adds minor-stride support for signed 16-bit
+tables, with fixture and property tests.
+
+<span class="c-g">Closes #42</span>
+<span class="c-b">Assisted-by: Claude Code</span>
+<span class="c-b">Signed-off-by: A. Human &lt;you@example.com&gt;</span></pre>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section section-alt">
+      <div class="wrap">
+        <h2>Roadmap</h2>
+        <p class="section-lede">Built one milestone at a time, each with acceptance criteria. The specification is done; code starts at M0.</p>
+        <ol class="milestones">
+          <li class="next"><b>M0</b><span>Skeleton: module, CI, builds for Linux, macOS, Windows and Android</span><em>next</em></li>
+          <li><b>M1</b><span>Core read path: XDF parser, codecs, expressions; <code>ls</code>, <code>get</code>, <code>defcheck</code></span></li>
+          <li><b>M2</b><span>TUI browse: list views, fuzzy filter, describe, hex, read-only heatmaps</span></li>
+          <li><b>M3</b><span>Editing: inverse scaling, undo and redo, every edit operation, locking</span></li>
+          <li><b>M4</b><span>Workspaces, git revisions, diff and safe export</span></li>
+          <li><b>M5</b><span>Datalog overlay: CSV import, mapping profiles, hits, dwell, deviation</span></li>
+          <li><b>M6</b><span>Polish: split view, braille plots, themes, CSV table import and export</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="wrap">
+        <h2>Help build the editor you want to tune with.</h2>
+        <div class="cta center">
+          <a class="btn" href="https://github.com/mmuhlariholdings/tun3s">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/mmuhlariholdings/tun3s/blob/main/CONTRIBUTING.md">How to contribute</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><b>Disclaimer.</b> tun3s doesn’t check whether a tune is safe for your engine. Changing ECU calibrations can damage engines, void warranties and break the law on public roads. You are responsible for what you flash.</p>
+      <p>tun3s is an independent project, not affiliated with or endorsed by TunerPro, MHD, DS1, k9s or any vehicle maker. Names are used only to describe compatibility.</p>
+      <p>This site uses no cookies, analytics or third-party requests.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in tun3s doesn't work as documented.
+labels: ["bug", "status: needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Use **synthetic files only**: never attach real XDFs, bins or logs.
+        Please write this yourself, or edit any AI draft until it's short and accurate (see AI_POLICY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Commands or key sequences, and how to make the input files (e.g. a fixturegen fixture name).
+      placeholder: |
+        1. tun3s open --xdf testdata/fixtures/... --bin ...
+        2. :tables, /boost, Enter
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: output of `tun3s version`, or a commit SHA
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, terminal and size
+      placeholder: e.g. macOS 15, iTerm2, 120x40 / Termux on Android, 48x20
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI involvement in this report
+      options:
+        - None
+        - AI helped me write or analyse it, and I reproduced the bug myself
+    validations:
+      required: true

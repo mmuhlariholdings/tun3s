@@ -1,0 +1,102 @@
+// PR policy check for AI_POLICY.md. Runs from the base branch (pull_request_target),
+// so a PR can't change the rules it is checked against. It only reads; it never runs PR code.
+
+const ACCEPTED = 'status: accepted';
+const EXEMPT = 'policy: exempt';
+const TRIVIAL_MAX_LINES = 20;
+
+const DISCLOSURE = [/^\s*[-*]\s*\[[xX]\]\s*No AI used/m, /^\s*[-*]\s*\[[xX]\]\s*AI-assisted/m, /^\s*[-*]\s*\[[xX]\]\s*AI-generated/m];
+const CHECKLIST = [
+  /read and understood every changed line/,
+  /`?make test`? and `?make lint`? pass locally/,
+  /stays within the linked issue's scope/,
+  /No real XDFs, bins, logs or personal data/,
+  /Every commit is signed off/,
+];
+
+function linkedIssues(body) {
+  const re = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)\b/gi;
+  return [...body.matchAll(re)].map((m) => Number(m[1]));
+}
+
+function checkedLine(body, pattern) {
+  return body.split('\n').some((l) => /^\s*[-*]\s*\[[xX]\]/.test(l) && pattern.test(l));
+}
+
+function isTrivial(files) {
+  const lines = files.reduce((n, f) => n + f.additions + f.deletions, 0);
+  return (
+    files.length > 0 &&
+    lines <= TRIVIAL_MAX_LINES &&
+    files.every((f) => f.filename.toLowerCase().endsWith('.md') && !f.filename.startsWith('docs/adr/'))
+  );
+}
+
+// evaluate is pure so it can be tested without GitHub.
+function evaluate({ body, labels, files, issues, commits }) {
+  const problems = [];
+  body = body || '';
+  if (labels.includes(EXEMPT)) return problems;
+
+  if (!isTrivial(files)) {
+    const nums = linkedIssues(body);
+    if (nums.length === 0) {
+      problems.push('Link an issue labelled `status: accepted` with `Closes #N` in the PR body.');
+    } else {
+      const ok = nums.some((n) => {
+        const i = issues[n];
+        return i && !i.pull_request && i.state === 'open' && i.labels.includes(ACCEPTED);
+      });
+      if (!ok) problems.push(`None of the linked issues (${nums.map((n) => '#' + n).join(', ')}) is an open issue labelled \`${ACCEPTED}\`.`);
+    }
+  }
+
+  const ticked = DISCLOSURE.filter((re) => re.test(body)).length;
+  if (ticked !== 1) problems.push(`Tick exactly one box under "AI disclosure" (found ${ticked}).`);
+
+  const missing = CHECKLIST.filter((p) => !checkedLine(body, p));
+  if (missing.length) problems.push(`Tick every box in the "Checklist" section (${missing.length} unticked or missing).`);
+
+  const unsigned = commits.filter((c) => !c.author_bot && !/^Signed-off-by: .+ <.+>$/m.test(c.message));
+  if (unsigned.length) {
+    problems.push(`Sign off every commit (\`git rebase --signoff\`). Missing on: ${unsigned.map((c) => c.sha.slice(0, 7)).join(', ')}.`);
+  }
+  return problems;
+}
+
+async function run({ github, context, core }) {
+  const pr = context.payload.pull_request;
+  const { owner, repo } = context.repo;
+  const labels = pr.labels.map((l) => l.name);
+
+  const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+  const rawCommits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: pr.number, per_page: 100 });
+  const commits = rawCommits.map((c) => ({
+    sha: c.sha,
+    message: c.commit.message,
+    author_bot: (c.author && c.author.type === 'Bot') || false,
+  }));
+
+  const issues = {};
+  for (const n of linkedIssues(pr.body || '')) {
+    try {
+      const { data } = await github.rest.issues.get({ owner, repo, issue_number: n });
+      issues[n] = { state: data.state, pull_request: !!data.pull_request, labels: data.labels.map((l) => (typeof l === 'string' ? l : l.name)) };
+    } catch (e) {
+      core.info(`Could not read #${n}: ${e.message}`);
+    }
+  }
+
+  const problems = evaluate({ body: pr.body, labels, files, issues, commits });
+  if (problems.length) {
+    core.setFailed(
+      'This PR does not meet the AI contribution policy (AI_POLICY.md):\n- ' +
+        problems.join('\n- ') +
+        '\nFix these and edit the PR description or push again; the check re-runs.',
+    );
+  } else {
+    core.info('PR policy check passed.');
+  }
+}
+
+module.exports = { run, evaluate, linkedIssues, isTrivial };
