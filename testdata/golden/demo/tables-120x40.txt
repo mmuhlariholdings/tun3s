@@ -1,0 +1,40 @@
+ Workspace:  demo-car  (demo)             <enter> open       <esc> back/clear               _               _____
+ Definition: demo.xdf · 28 params         <d> describe       <?> help                      | |_ _   _ _ __ |___ / ___
+ Image:      working.bin ● 7 modified     </> filter         <:q> quit                     | __| | | | '_ \  |_ \/ __|
+ Baseline:   stock.bin                    <:> command                                      | |_| |_| | | | |___) \__ \
+ Checksum:   delegated (demo)             <j/k> up/down                                     \__|\__,_|_| |_|____/|___/
+
+┌─────────────────────────────────────────────────── tables(all)[13] ──────────────────────────────────────────────────┐
+│NAME                                                CATEGORY                      DIMS UNIT                  MOD      │
+│Boost target                                        Boost                          8×8 hPa                    ●       │
+│Boost limit by gear                                 Boost                          1×8 hPa                            │
+│Wastegate duty base                                 Boost                        16×12 %                              │
+│Wastegate P gain                                    Boost                          1×8 -                              │
+│Lambda target                                       Fuel                         16×12 λ                      ●       │
+│Injector dead time                                  Fuel                           1×8 ms                             │
+│Fuel pressure target                                Fuel                           8×8 bar                            │
+│Ignition timing main                                Ignition                     16×12 °                      ●       │
+│Ignition timing cold                                Ignition                      1×10 °                              │
+│Knock retard limit                                  Ignition                       1×8 °                              │
+│Torque limit (driver)                               Torque                         8×8 Nm                             │
+│Torque request map                                  Torque                        8×12 %                              │
+│Idle speed target                                   Idle                          1×10 rpm                            │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ tables
+ Demo with synthetic data. Try :scalars, /boost, Enter on a table, Tab, or ? for help.

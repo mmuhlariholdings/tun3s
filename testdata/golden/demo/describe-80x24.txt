@@ -1,0 +1,24 @@
+ Workspace:  demo-car  (demo)             <j/k> scroll
+ Definition: demo.xdf · 28 params         <esc> back
+ Image:      working.bin ● 7 modified     <:> command
+ Baseline:   stock.bin                    <?> help
+ Checksum:   delegated (demo)
+
+┌──────────────────────────── describe: Rev limiter ───────────────────────────┐
+│ Name:        Rev limiter                                                     │
+│ Kind:        scalar                                                          │
+│ Category:    Limits                                                          │
+│ Address:     0x041BA0                                                        │
+│ Layout:      u16 BE                                                          │
+│ Equation:    X                                                               │
+│ Unit:        rpm                                                             │
+│ Value:       7000 rpm                                                        │
+│ Stock:       6800 rpm                                                        │
+│ Range:       0 … 14000                                                       │
+│                                                                              │
+│ Description                                                                  │
+│ Fuel cut engine speed.                                                       │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+ scalars   describe: Rev limiter
+

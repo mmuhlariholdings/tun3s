@@ -1,0 +1,24 @@
+ Workspace:  demo-car  (demo)             <enter> open       <esc> back/clear
+ Definition: demo.xdf · 28 params         <d> describe       <?> help
+ Image:      working.bin ● 7 modified     </> filter         <:q> quit
+ Baseline:   stock.bin                    <:> command
+ Checksum:   delegated (demo)             <j/k> up/down
+
+┌──────────────────────────────── flags(all)[5] ───────────────────────────────┐
+│NAME                             CATEGORY   STATE    STOCK        MASK   MOD  │
+│Launch control                   Limits     ● on     off          0x01    ●   │
+│Flat-foot shifting               Limits     ○ off    off          0x80        │
+│Rev-matching on downshift        Torque     ● on     on          0x100        │
+│Knock adaptation                 Ignition   ● on     on           0x01        │
+│Cold-start idle raise            Idle       ● on     on           0x80        │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+ flags
+

@@ -1,0 +1,24 @@
+ Workspace:  demo-car  (demo)             <enter> show params
+ Definition: demo.xdf · 28 params         <:> command
+ Image:      working.bin ● 7 modified     <j/k> up/down
+ Baseline:   stock.bin                    <esc> back
+ Checksum:   delegated (demo)             <?> help
+
+┌──────────────────────────────── categories[6] ───────────────────────────────┐
+│CATEGORY                      TABLES       SCALARS       FLAGS       MODIFIED │
+│Boost                              4             0           0              1 │
+│Fuel                               3             1           0              1 │
+│Idle                               1             1           1              0 │
+│Ignition                           3             1           1              1 │
+│Limits                             0             6           2              3 │
+│Torque                             2             1           1              1 │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+ categories
+
