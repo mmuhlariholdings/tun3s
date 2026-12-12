@@ -4,11 +4,35 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**, specification complete and implementation starting at M0.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place.
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It takes its navigation model (`:` commands, `/` filters, drill-down with Enter, Esc to go back, single-key actions) from k9s.
 
 It works with any vehicle that has an XDF definition: nothing in it is tied to a make, ECU or flash tool. It is an **editor and analyser, not a flasher**. You still flash with your usual tool, such as MHD (BMW) or DS1 (VAG).
+
+## Usage
+
+tun3s runs in macOS and Linux terminals (ADR-0016). It needs Go 1.24 or later to build.
+
+```bash
+make build
+```
+
+Print the version and build details:
+
+```bash
+./bin/tun3s version
+```
+
+Try the terminal UI with built-in synthetic data. The demo is a read-only prototype of the navigation; nothing is read from or written to disk:
+
+```bash
+./bin/tun3s demo
+```
+
+In the demo, try `:scalars`, `:flags`, `:cat` and `:diff` to switch views, `/boost` to filter, Enter to open a table, `hjkl` to move, Tab to cycle value/Δ/Δ%/stock, `d` to describe, Esc to go back, `?` for help and `:q` to quit. The terminal must be at least 80×24; 120×40 or larger looks best.
+
+Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
 
 ## This pack
 
@@ -19,7 +43,7 @@ It works with any vehicle that has an XDF definition: nothing in it is tied to a
 | `docs/ARCHITECTURE.md` | Architecture overview with Mermaid diagrams (context, containers, components, data model, flows) |
 | `docs/XDF_NOTES.md` | Working notes on the XDF format, with what still needs verifying |
 | `docs/KEYMAP.md` | Default key bindings and command reference |
-| `docs/adr/` | Architecture decision records 0001–0015 |
+| `docs/adr/` | Architecture decision records 0001–0016 |
 | `AGENTS.md` | Instructions for any AI coding agent (points to `CLAUDE.md`) |
 | `AI_POLICY.md` | AI contribution policy: issue first, disclosure, human accountability |
 | `CONTRIBUTING.md`, `SECURITY.md` | How to contribute; how to report vulnerabilities |

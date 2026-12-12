@@ -218,3 +218,5 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 2. Which XDF MATH functions appear in the user's actual XDFs? Run `defcheck` on them in M1 and widen the evaluator as needed.
 3. Should revisions store full bins (simple, ~4 MB each) or binary patches? The default is full bins with git LFS off. Revisit if workspaces grow too large.
 4. Is a "compare two cars" view useful, or only within a workspace?
+5. *(M0)* `tun3s demo` is a read-only prototype of the M2 shell. It runs on built-in synthetic data in `internal/tui/demo`, so the navigation can be tried before the core exists. It is not an ADR-0012 component, and it is replaced by the real views in M2. When M2 lands, delete the package, or keep it only if it is rebuilt on top of `app`.
+6. *(M0)* go.mod declares Go 1.24, because the pinned tview/tcell/cobra versions need it. CLAUDE.md says ≥ 1.23, and 1.24 meets that.
