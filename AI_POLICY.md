@@ -57,24 +57,42 @@ By opening a PR you confirm that:
 - Aim for **under 400 changed lines**, not counting generated fixtures and golden snapshots. Split anything bigger; ask on the issue how.
 - Don't mix drive-by refactors, reformatting or dependency bumps into a feature PR. Adding a dependency needs a maintainer's yes on the issue first.
 
-### 6. Tests and docs ship with the change
+### 6. PR titles follow one format
+
+Every PR title uses the [Conventional Commits](https://www.conventionalcommits.org/) format, the same as our commit messages:
+
+```
+<type>(<scope>): <summary>
+```
+
+- **type** is one of `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`. Add `!` after the type or scope for a breaking change (`feat(cli)!: …`).
+- **scope** is optional, lowercase, and names the area touched, usually a package path from [ARCHITECTURE §4](docs/ARCHITECTURE.md#4-repository-layout): `core/codec`, `core/expr`, `infra/xdf`, `tui/tableeditor`, `cli`, `fixturegen`, `adr`, `website`, `deps`.
+- **summary** is in the imperative mood ("add", not "added" or "adds"). It starts with a lowercase letter, has no full stop at the end, and contains no issue number (`Closes #N` goes in the body).
+- The whole title is **72 characters or fewer**.
+
+Good: `feat(core/codec): decode s16 LE tables with 16-bit stride`, `fix(tui): keep filter when returning from describe`, `docs(adr): propose ADR-0016 binary patch revisions`.
+
+PRs are squash-merged, so the title becomes the commit on `main`. The PR list then reads like a changelog, and reviewers can filter by type or scope (for example, search `is:pr in:title core/expr`).
+
+### 7. Tests and docs ship with the change
 
 - New behaviour comes with tests. Core coverage stays at 80% or above.
 - If behaviour differs from the docs (KEYMAP.md in particular), update the docs in the same PR.
 - Golden snapshot changes must be intentional and called out in the PR description.
 
-### 7. Provenance and sign-off
+### 8. Provenance and sign-off
 
+- tun3s is [MIT-licensed](LICENSE). Contributions are accepted under the same licence, and you keep the copyright in your work.
 - Every commit is signed off under the [Developer Certificate of Origin](https://developercertificate.org/): `git commit -s` adds `Signed-off-by: Your Name <you@example.com>`. An agent can't sign off for you. The sign-off is your statement that you have the right to submit the change.
 - Don't submit code that a model has reproduced from somewhere else, or code copied from projects with incompatible licences.
 - Don't put real calibration data, VINs, logs from real cars or other personal data in code, tests, issues or screenshots.
 
-### 8. Communicate like a human
+### 9. Communicate like a human
 
 - Write issues and PR descriptions yourself, or edit AI drafts until they are short and accurate. Say what changed and why, how you tested it, and what you're unsure about.
 - Don't post AI-generated review comments on other people's PRs, and don't paste walls of model output into threads.
 
-### 9. Security reports
+### 10. Security reports
 
 Report vulnerabilities privately, as described in [`SECURITY.md`](SECURITY.md). **A human must have reproduced every report.** Unverified, AI-generated vulnerability reports are closed without discussion.
 
@@ -87,7 +105,7 @@ Report vulnerabilities privately, as described in [`SECURITY.md`](SECURITY.md). 
 
 ## Enforcement
 
-- The **PR policy check** (`.github/workflows/pr-policy.yml`) fails a PR that lacks an accepted linked issue, an AI disclosure, the confirmation checklist, or DCO sign-offs. Maintainers can apply `policy: exempt` where it makes sense.
+- The **PR policy check** (`.github/workflows/pr-policy.yml`) fails a PR with a badly formatted title, or one that lacks an accepted linked issue, an AI disclosure, the confirmation checklist or DCO sign-offs. Maintainers can apply `policy: exempt` to skip everything except the title rule. Its rules are tested in `.github/scripts/pr-policy.test.js`.
 - Maintainers may close any PR that breaks these rules without review, and may label it `policy: violation`.
 - Repeated low-effort or unattended-agent submissions lead to a temporary, then permanent, block from the repository.
 

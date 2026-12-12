@@ -50,6 +50,7 @@ h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.2rem; }
 .pill { font: 600 .78rem var(--mono); padding: .3em .75em; border-radius: 999px; border: 1px solid; }
 .pill-warn { color: var(--accent); border-color: rgba(255, 176, 32, .45); background: rgba(255, 176, 32, .08); }
+.pill-ok { color: var(--ok); border-color: rgba(95, 211, 141, .45); background: rgba(95, 211, 141, .08); }
 .pill-ai { color: var(--ai); border-color: rgba(143, 184, 255, .45); background: rgba(143, 184, 255, .08); }
 
 /* Hero */
