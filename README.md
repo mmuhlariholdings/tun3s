@@ -2,6 +2,10 @@
 
 > *k9s is to Kubernetes what tun3s is to your tunes.*
 
+**🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
+
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**, specification complete and implementation starting at M0.
+
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It takes its navigation model (`:` commands, `/` filters, drill-down with Enter, Esc to go back, single-key actions) from k9s.
 
 It works with any vehicle that has an XDF definition: nothing in it is tied to a make, ECU or flash tool. It is an **editor and analyser, not a flasher**. You still flash with your usual tool, such as MHD (BMW) or DS1 (VAG).
@@ -15,7 +19,11 @@ It works with any vehicle that has an XDF definition: nothing in it is tied to a
 | `docs/ARCHITECTURE.md` | Architecture overview with Mermaid diagrams (context, containers, components, data model, flows) |
 | `docs/XDF_NOTES.md` | Working notes on the XDF format, with what still needs verifying |
 | `docs/KEYMAP.md` | Default key bindings and command reference |
-| `docs/adr/` | Architecture decision records 0001–0014 |
+| `docs/adr/` | Architecture decision records 0001–0015 |
+| `AGENTS.md` | Instructions for any AI coding agent (points to `CLAUDE.md`) |
+| `AI_POLICY.md` | AI contribution policy: issue first, disclosure, human accountability |
+| `CONTRIBUTING.md`, `SECURITY.md` | How to contribute; how to report vulnerabilities |
+| `website/` | Project home page, deployed to GitHub Pages by `.github/workflows/pages.yml` |
 
 ## Getting started with Claude Code
 
@@ -23,6 +31,21 @@ It works with any vehicle that has an XDF definition: nothing in it is tied to a
 2. Start Claude Code in the repo root. It reads `CLAUDE.md` automatically.
 3. Ask it: *"Read CLAUDE.md and docs/, then implement milestone M0."*
 4. Work milestone by milestone (`docs/SPEC.md` §10). Each one has acceptance criteria to check against.
+
+## Contributing
+
+Contributions with or without AI are welcome. In short:
+
+1. Open an issue with a template and wait for `status: accepted`. Issues labelled `agent-ready` can be handed straight to an AI agent.
+2. Build it following `CLAUDE.md` / `AGENTS.md` and the ADRs. Keep it small.
+3. Commit with `git commit -s`, plus an `Assisted-by:` trailer if AI helped.
+4. Open a PR that says `Closes #N`, and fill in the AI disclosure. An automated check enforces this.
+
+Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
+
+## Website
+
+The home page is plain HTML and CSS in `website/`, with no build step, trackers or third-party requests. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
 
 ## Name
 
