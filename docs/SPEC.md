@@ -23,7 +23,7 @@ The output is a modified .bin, which you flash with your existing tool (MHD for 
 - **Writing checksums for specific ECUs.** The flash tool corrects them. There is a plugin seam for later (ADR-0007).
 - **Writing XDFs.** Read-only at first; a small editor for user-defined parameters may come later.
 - **3D surface rendering.** Heatmaps and braille line plots replace it (ADR-0009).
-- **Windows-first support.** Target macOS and Linux; Windows (Windows Terminal) is best-effort. Android phones running Termux are a secondary target (ADR-0014).
+- **Windows-first support.** Target macOS and Linux terminals; Windows (Windows Terminal) is best-effort. Android/Termux is not a target (ADR-0016).
 - **Defeating emissions equipment.** Out of scope. The user is responsible for complying with local law.
 
 ## 4. Users and context
@@ -65,7 +65,7 @@ IDs: `FR-<area>-<n>`. Priority: **M** = must (v1), **S** = should, **C** = could
 - **FR-WS-3 (M)** Import a bin (`tun3s import bin <path> [--as stock]`). The source file is copied, its SHA-256 is recorded, and it is never modified.
 - **FR-WS-4 (M)** Import a definition (`tun3s import xdf <path>`). Validate that its declared size and base offset fit the bin, and warn on mismatch.
 - **FR-WS-5 (S)** Open ad hoc without a workspace: `tun3s open --xdf a.xdf --bin b.bin`. Workspace-only features are then disabled with a clear message.
-- **FR-WS-6 (S)** On Android, import and export work with Termux shared storage (`~/storage/shared/...`), where the MHD and DS1 apps can reach the files. No special code; documented in the README.
+- ~~**FR-WS-6**~~ Dropped: Android/Termux is not a target (ADR-0016).
 
 ### 6.2 Definitions
 - **FR-DEF-1 (M)** Parse XDF: header, categories, constants (scalars), flags and tables, including axes, embedded data, MATH equations, units, decimal places, min/max and descriptions (see XDF_NOTES.md).
@@ -108,8 +108,8 @@ All views share a header with workspace, definition, image name, dirty state and
 - **FR-UI-8 (S)** Split view (`Ctrl+w s`) to show two tables at once, e.g. boost target and WGDC base.
 - **FR-UI-9 (M)** The terminal can be resized at any time, and views adapt. Tables larger than the viewport scroll, with axis headers frozen.
 - **FR-UI-10 (M)** Mouse support is optional (click to select, wheel to scroll); everything must also work from the keyboard alone.
-- **FR-UI-11 (S)** Compact layout below 80 columns: one-line header, list views drop low-priority columns, hint bar reduced to `?` (ADR-0014).
-- **FR-UI-12 (M)** Every action can be reached without Esc or Ctrl, through a plain-key alternative (KEYMAP.md).
+- ~~**FR-UI-11**~~ Dropped: no compact phone layout (ADR-0016). 80×24 is the minimum supported size.
+- ~~**FR-UI-12**~~ Dropped: plain-key alternatives to Ctrl and Esc are conveniences, not a requirement (ADR-0016).
 
 ### 6.5 Editing, undo & revisions
 - **FR-ED-1 (M)** All edits go through a command layer that records undo and redo (`u` / `Ctrl+r`), grouped per user action.
@@ -150,7 +150,7 @@ All views share a header with workspace, definition, image name, dirty state and
 | NFR-5 | Writes are atomic: write to a temp file, fsync, then rename |
 | NFR-6 | No network access at runtime; no telemetry |
 | NFR-7 | Unit test coverage ≥ 80% for `core/*` packages; golden tests for every view |
-| NFR-8 | Works in 80×24; best at 120×40 or larger; usable down to 48×20 in the compact layout (phones) |
+| NFR-8 | Works in 80×24; best at 120×40 or larger |
 | NFR-9 | Accessible colour: the heatmap has a colour-blind-safe palette option and a numbers-only mode |
 
 ## 8. Configuration
@@ -186,7 +186,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 
 ### M0 — Skeleton (½ day)
 - Go module, folder layout (ARCHITECTURE §4), Makefile, CI (lint, test), `tun3s version`.
-- **AC:** `make test` and `make lint` pass in CI; the binary builds for linux/amd64, darwin/arm64, windows/amd64 and android/arm64 (ADR-0014); `tun3s version` runs in Termux on a phone (manual check).
+- **AC:** `make test` and `make lint` pass in CI; the binary builds for linux/amd64, linux/arm64, darwin/amd64 and darwin/arm64 (ADR-0016); `tun3s version` runs.
 
 ### M1 — Core read path
 - XDF parser, bin image, value codec, expression evaluator (forward only).
@@ -195,7 +195,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 
 ### M2 — TUI browse
 - App shell (header, hints, breadcrumbs, command bar), tables/scalars/flags/all/cat views, fuzzy filter, describe and hex views, read-only table heatmap.
-- **AC:** Each command in KEYMAP.md that is marked M2 works, including its plain-key alternative. Golden snapshot tests pass for each view at 48×20, 80×24 and 120×40.
+- **AC:** Each command in KEYMAP.md that is marked M2 works. Golden snapshot tests pass for each view at 80×24 and 120×40.
 
 ### M3 — Editing
 - Inverse scaling, command layer with undo and redo, every edit operation in FR-UI-5, min/max enforcement, locking, save to working.bin.

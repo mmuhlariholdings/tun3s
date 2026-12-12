@@ -47,7 +47,7 @@
     </tr>
     <tr>
       <td class="icon">■</td>
-      <td><a href="#install"><b>Download and install</b></a><br><span class="desc">macOS, Linux, Android (Termux) and building from source.</span></td>
+      <td><a href="#install"><b>Download and install</b></a><br><span class="desc">macOS, Linux and building from source.</span></td>
       <td class="hide-sm">Tuners</td>
     </tr>
     <tr>
@@ -110,7 +110,7 @@
         </div>
 
         <p class="buttons"><a class="button" href="#install">» Download tun3s</a> <a class="button" href="https://github.com/mmuhlariholdings/tun3s">» View on GitHub</a></p>
-        <div class="sig">Free &amp; open source (MIT) · macOS · Linux · Android · no account, no cloud</div>
+        <div class="sig">Free &amp; open source (MIT) · macOS · Linux · no account, no cloud</div>
       </td>
     </tr>
   </table>
@@ -132,7 +132,7 @@
           <tr><td><b>Diff before you flash</b></td><td><code>:diff</code> lists every changed table against stock, with its largest change. Compare any two saved revisions.</td></tr>
           <tr><td><b>Your XDFs as they are</b></td><td>Scalars, flags, 1D to 3D tables, linked axes and <code>MATH</code> scaling, in 8, 16 or 32 bits, either endianness, any stride. Nothing to convert.</td></tr>
           <tr><td><b>Scriptable</b></td><td><code>tun3s get</code>, <code>set</code>, <code>diff</code> and <code>export</code> work from the command line on the same core.</td></tr>
-          <tr><td><b>Runs anywhere</b></td><td>A single binary for macOS and Linux. It works over SSH and in tmux, and on an Android phone in Termux, next to your flash app.</td></tr>
+          <tr><td><b>Runs anywhere</b></td><td>A single binary for macOS and Linux. It works in any terminal, over SSH and in tmux.</td></tr>
         </table>
       </td>
     </tr>
@@ -204,10 +204,6 @@ v … % 3  S             <span class="c">select a block, add 3%, smooth the edge
         <p>Download the binary for your platform from <a href="https://github.com/mmuhlariholdings/tun3s/releases">GitHub Releases</a>, then:</p>
         <div class="codebox"><div class="codebox-label">Code:</div><pre>chmod +x tun3s &amp;&amp; mv tun3s ~/.local/bin/
 tun3s init m140i</pre></div>
-        <p class="h">Android (Termux)</p>
-        <p>Use the <code>android/arm64</code> build, and give Termux access to shared storage so it can swap files with your flash app:</p>
-        <div class="codebox"><div class="codebox-label">Code:</div><pre>termux-setup-storage
-tun3s import bin ~/storage/shared/stock.bin --as stock</pre></div>
         <p class="h">From source</p>
         <p>With Go 1.23 or later:</p>
         <div class="codebox"><div class="codebox-label">Code:</div><pre>go install github.com/mmuhlariholdings/tun3s/cmd/tun3s@latest</pre></div>
@@ -228,7 +224,7 @@ tun3s import bin ~/storage/shared/stock.bin --as stock</pre></div>
         <p><b>Q: Do I still need TunerPro?</b><br>A: No. tun3s reads the same XDF and .bin files directly and converts nothing, so you can keep using both.</p>
         <p><b>Q: Does it flash my ECU or fix checksums?</b><br>A: No. Export a .bin and flash it with your usual tool, which also corrects the checksums. Every export shows the checksum status.</p>
         <p><b>Q: Does anything leave my machine?</b><br>A: No. tun3s makes no network connections at all: no telemetry, no update checks, no cloud.</p>
-        <p><b>Q: What about Windows?</b><br>A: macOS and Linux come first. Windows Terminal is best-effort, and Android via Termux is a supported secondary target.</p>
+        <p><b>Q: What about Windows?</b><br>A: tun3s is built for macOS and Linux terminals. Windows Terminal may work, but it's best-effort.</p>
       </td>
     </tr>
   </table>
@@ -288,7 +284,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre></div>
         <p>Built one milestone at a time. Each milestone has acceptance criteria in the spec.</p>
         <table class="list">
           <tr><th>#</th><th>Milestone</th><th>Status</th></tr>
-          <tr><td><b>M0</b></td><td>Skeleton: module, CI, builds for Linux, macOS, Windows and Android</td><td class="warn">next</td></tr>
+          <tr><td><b>M0</b></td><td>Skeleton: module, CI, builds for macOS and Linux</td><td class="warn">next</td></tr>
           <tr><td><b>M1</b></td><td>Core read path: XDF parser, codecs, expressions; <code>ls</code>, <code>get</code>, <code>defcheck</code></td><td class="dim">planned</td></tr>
           <tr><td><b>M2</b></td><td>Browsing: list views, fuzzy filter, describe, hex, read-only heatmaps</td><td class="dim">planned</td></tr>
           <tr><td><b>M3</b></td><td>Editing: inverse scaling, undo and redo, every edit operation, locking</td><td class="dim">planned</td></tr>

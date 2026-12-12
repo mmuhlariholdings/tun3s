@@ -20,9 +20,9 @@ Following k9s: `:` for commands, `/` to filter, Enter to drill in, Esc to go bac
 | `X` | Export bin | M4 |
 | `Ctrl+w s` | Split view | M6 |
 
-## Phone-friendly alternatives
+## Alternative keys
 
-Phone keyboards often lack Esc or make Ctrl awkward, so every such binding has a plain-key alternative that works everywhere (ADR-0014).
+Some Ctrl and Esc bindings also have a plain-key alternative, for convenience (for example, inside tmux). They aren't required for new bindings (ADR-0016).
 
 | Binding | Plain-key alternative |
 |---|---|

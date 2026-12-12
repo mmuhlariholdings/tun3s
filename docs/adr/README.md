@@ -15,5 +15,6 @@
 | [0011](0011-workspace-layout-and-config.md) | Workspace layout and config locations | Accepted |
 | [0012](0012-layered-architecture.md) | Layered architecture, headless core | Accepted |
 | [0013](0013-testing-strategy.md) | Synthetic fixtures, property and golden tests | Accepted |
-| [0014](0014-android-secondary-target.md) | Android phones (Termux) as a secondary target | Accepted |
+| [0014](0014-android-secondary-target.md) | Android phones (Termux) as a secondary target | Superseded by 0016 |
 | [0015](0015-ai-friendly-contributions.md) | AI-friendly contributions, issue-first, human-accountable | Accepted |
+| [0016](0016-macos-and-linux-terminals-only.md) | Target macOS and Linux terminals only; drop Android | Accepted |

@@ -23,7 +23,7 @@ You are building **tun3s**, a k9s-style terminal editor for ECU calibration file
 - Errors: wrap with `%w`; domain errors are typed in `core`.
 - Layer rules (ADR-0012) are enforced by `internal/archtest`; keep that test passing.
 - Make targets: `build`, `test`, `lint`, `golden-update`, `fixtures`, `run`.
-- Android phones (Termux) are a secondary target (ADR-0014): keep `android/arm64` building, give every Ctrl or Esc binding a plain-key alternative, and snapshot views at 48×20 too.
+- Targets are macOS and Linux terminals (ADR-0016): keep `linux/{amd64,arm64}` and `darwin/{amd64,arm64}` building. Windows is best-effort and not built in CI; Android is not a target.
 
 ## Safety rules (non-negotiable)
 - Never open an imported original (`bins/stock.bin`, `defs/*`) for writing. Write only through `fsx.AtomicWrite`.
@@ -35,7 +35,7 @@ You are building **tun3s**, a k9s-style terminal editor for ECU calibration file
 ## Testing
 - `go test ./...` must pass, and `make lint` must be clean, before any milestone is reported done.
 - Coverage of `internal/core/...` ≥ 80%.
-- TUI views get golden snapshots at 48×20, 80×24 and 120×40 (ADR-0013, ADR-0014).
+- TUI views get golden snapshots at 80×24 and 120×40 (ADR-0013, ADR-0016).
 - Fixtures to generate in M1, with at least these synthetic parameters:
   - scalars: u8, s8, u16 BE, u16 LE, s16 LE, u32 LE, float32 LE; equations `X`, `X*0.1`, `(X-32768)/327.68`, `X/2.55`
   - flags: masks 0x01, 0x80, 0x0100 (16-bit)

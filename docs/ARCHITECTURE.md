@@ -311,7 +311,7 @@ type View interface {
 
 - **Keymap:** keys map to named actions, which views handle. Default bindings are in KEYMAP.md and can be overridden in `config.yaml` (ADR-0010).
 - **Rendering:** the TableEditor uses a custom `widgets.HeatGrid` primitive that draws cells directly with `tcell.Screen.SetContent` for speed, with frozen axis headers and virtual scrolling.
-- **Compact layout:** below 80 columns the shell switches to a one-line header, and `ResourceSpec` columns with low priority are hidden (ADR-0014).
+- **Minimum size:** 80×24 (ADR-0016). Below that, the shell shows a "terminal too small" notice instead of a broken layout.
 - **Testing:** views render into `tcell.SimulationScreen`; golden snapshots compare the text plus a compact encoding of the styles (ADR-0013).
 
 ## 9. Error handling & logging
