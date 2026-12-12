@@ -47,7 +47,7 @@ You are building **tun3s**, a k9s-style terminal editor for ECU calibration file
 - This file is the agent instructions for every tool; `AGENTS.md` points here. Keep them consistent.
 - Work toward a PR only for an issue labelled `status: accepted` (except Markdown-only typo fixes of 20 lines or fewer outside `docs/adr/`). Stay in the issue's scope; aim for under 400 changed lines, excluding generated fixtures and goldens.
 - Keep the `Co-Authored-By:` trailer, or add `Assisted-by: <tool>`. Never add `Signed-off-by` for the human: they sign off after reviewing.
-- Don't open issues or PRs, or post on GitHub, unless the human has reviewed that action. Draft the PR description following `.github/pull_request_template.md`.
+- Don't open issues or PRs, or post on GitHub, unless the human has reviewed that action. Draft the PR description following `.github/pull_request_template.md`, with a title in the form `<type>(<scope>): <summary>` (AI_POLICY.md §6).
 
 ## Done means
 For each milestone: acceptance criteria pass, the docs are updated, `README.md` has a short usage section for new commands, and there's a short summary to the user of what changed and what to try manually.
