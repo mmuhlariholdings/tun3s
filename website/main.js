@@ -61,13 +61,13 @@
     grid.appendChild(frag);
   }
 
-  var prompt = document.getElementById('prompt');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var prompt = document.getElementById('prompt');
   if (prompt && !reduce) {
     var cmds = [':tables', '/c:boost m:', ':logs', ':diff', '/h: target', ':rev'];
     var ci = 0, pos = cmds[0].length, deleting = true;
     setInterval(function () {
-      var cmd = cmds[ci];
       if (deleting) {
         pos--;
         if (pos <= 0) { deleting = false; ci = (ci + 1) % cmds.length; }
@@ -75,8 +75,56 @@
         pos++;
         if (pos >= cmds[ci].length) { deleting = true; pos = cmds[ci].length + 18; }
       }
-      cmd = cmds[ci];
+      var cmd = cmds[ci];
       prompt.textContent = cmd.slice(0, Math.max(0, Math.min(pos, cmd.length)));
     }, 90);
+  }
+
+  // Boost gauge: -1..2 bar over 270 degrees, starting at 135 degrees.
+  // Idles at vacuum, and builds boost as you scroll through the hero.
+  var needle = document.getElementById('needle');
+  function needleAt(bar) {
+    if (needle) needle.style.transform = 'rotate(' + (135 + ((bar + 1) / 3) * 270) + 'deg)';
+  }
+
+  // Parallax: elements with data-speed drift relative to the viewport centre.
+  var layers = [].slice.call(document.querySelectorAll('[data-speed]'));
+  var ticking = false;
+  function frame() {
+    ticking = false;
+    var vh = window.innerHeight, y = window.scrollY;
+    layers.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed);
+      el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+    });
+    needleAt(-0.6 + Math.min(1, y / (vh * 0.8)) * 2.2);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  }
+
+  if (reduce) {
+    needleAt(0.8);
+  } else {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    // Sweep the needle once on load, like a gauge self-test.
+    setTimeout(function () { needleAt(2); }, 250);
+    setTimeout(frame, 1250);
+
+    // Reveal content as it scrolls into view.
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.section h2, .section-lede, .features li, .node, .session, .checks, .isnt, .inst, .faq, .rules, .commit, .milestones, .mega').forEach(function (el) {
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+    }
   }
 })();
