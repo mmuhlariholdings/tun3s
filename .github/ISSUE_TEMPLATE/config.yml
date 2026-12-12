@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/mmuhlariholdings/tun3s/security/advisories/new
+    about: Report vulnerabilities privately. See SECURITY.md.
+  - name: AI contribution policy
+    url: https://github.com/mmuhlariholdings/tun3s/blob/main/AI_POLICY.md
+    about: Read this before opening an issue or PR.
