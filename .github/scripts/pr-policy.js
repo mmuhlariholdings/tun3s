@@ -4,6 +4,10 @@
 const ACCEPTED = 'status: accepted';
 const EXEMPT = 'policy: exempt';
 const TRIVIAL_MAX_LINES = 20;
+const TITLE_MAX = 72;
+const TITLE_TYPES = ['feat', 'fix', 'docs', 'test', 'refactor', 'perf', 'build', 'ci', 'chore', 'revert'];
+// <type>(<scope>)!: <summary> (Conventional Commits). Scope and ! are optional.
+const TITLE_RE = new RegExp('^(' + TITLE_TYPES.join('|') + ')(\\([a-z0-9][a-z0-9/._-]*\\))?!?: (\\S.*)$');
 
 const DISCLOSURE = [/^\s*[-*]\s*\[[xX]\]\s*No AI used/m, /^\s*[-*]\s*\[[xX]\]\s*AI-assisted/m, /^\s*[-*]\s*\[[xX]\]\s*AI-generated/m];
 const CHECKLIST = [
@@ -32,9 +36,30 @@ function isTrivial(files) {
   );
 }
 
+// titleProblems returns what is wrong with a PR title, or [] if it is fine.
+function titleProblems(title) {
+  title = title || '';
+  if (/^Revert ".+"$/.test(title)) return []; // GitHub's own revert PRs
+  const m = TITLE_RE.exec(title);
+  if (!m) {
+    return [
+      `PR title must be \`<type>(<scope>): <summary>\`, e.g. \`feat(core/codec): decode s16 LE tables\`. ` +
+        `Types: ${TITLE_TYPES.join(', ')}. Scope is optional, lowercase.`,
+    ];
+  }
+  const out = [];
+  const summary = m[3];
+  if (!/^[a-z0-9`:/.]/.test(summary)) out.push('Start the PR title summary with a lowercase letter (imperative mood: "add", not "Added").');
+  if (/[.!?]$/.test(summary)) out.push('Drop the full stop at the end of the PR title.');
+  if (title.length > TITLE_MAX) out.push(`Keep the PR title to ${TITLE_MAX} characters or fewer (it is ${title.length}).`);
+  if (/\(#\d+\)|#\d+/.test(summary)) out.push('Leave issue numbers out of the PR title; put `Closes #N` in the body.');
+  return out;
+}
+
 // evaluate is pure so it can be tested without GitHub.
-function evaluate({ body, labels, files, issues, commits }) {
-  const problems = [];
+// The title rule applies even with `policy: exempt`; nothing else does.
+function evaluate({ title, body, labels, files, issues, commits }) {
+  const problems = titleProblems(title);
   body = body || '';
   if (labels.includes(EXEMPT)) return problems;
 
@@ -87,16 +112,16 @@ async function run({ github, context, core }) {
     }
   }
 
-  const problems = evaluate({ body: pr.body, labels, files, issues, commits });
+  const problems = evaluate({ title: pr.title, body: pr.body, labels, files, issues, commits });
   if (problems.length) {
     core.setFailed(
       'This PR does not meet the AI contribution policy (AI_POLICY.md):\n- ' +
         problems.join('\n- ') +
-        '\nFix these and edit the PR description or push again; the check re-runs.',
+        '\nFix these and edit the PR title or description, or push again; the check re-runs.',
     );
   } else {
     core.info('PR policy check passed.');
   }
 }
 
-module.exports = { run, evaluate, linkedIssues, isTrivial };
+module.exports = { run, evaluate, titleProblems, linkedIssues, isTrivial };

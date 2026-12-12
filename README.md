@@ -39,13 +39,17 @@ Contributions with or without AI are welcome. In short:
 1. Open an issue with a template and wait for `status: accepted`. Issues labelled `agent-ready` can be handed straight to an AI agent.
 2. Build it following `CLAUDE.md` / `AGENTS.md` and the ADRs. Keep it small.
 3. Commit with `git commit -s`, plus an `Assisted-by:` trailer if AI helped.
-4. Open a PR that says `Closes #N`, and fill in the AI disclosure. An automated check enforces this.
+4. Open a PR titled `<type>(<scope>): <summary>` that says `Closes #N`, and fill in the AI disclosure. An automated check enforces this.
 
 Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
 
 ## Website
 
 The home page is plain HTML and CSS in `website/`, with no build step, trackers or third-party requests. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
+
+## Licence
+
+[MIT](LICENSE).
 
 ## Name
 

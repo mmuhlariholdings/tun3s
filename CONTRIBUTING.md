@@ -9,9 +9,9 @@ Thanks for helping. tun3s is built in the open, mostly by AI coding sessions ste
 3. **Branch and build**, following [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the [ADRs](docs/adr/).
 4. **Test**: `make test` and `make lint` must pass locally.
 5. **Commit** with conventional messages, an `Assisted-by:` trailer if AI helped, and a DCO sign-off (`git commit -s`).
-6. **Open a PR** that says `Closes #N`, and fill in the template, including the AI disclosure.
+6. **Open a PR** titled `<type>(<scope>): <summary>` (e.g. `feat(core/expr): add hex literals`) that says `Closes #N`, and fill in the template, including the AI disclosure.
 
-The PR policy check enforces steps 1, 5 and 6. A PR without an accepted issue is closed without review. The only exception is Markdown-only fixes of 20 lines or fewer outside `docs/adr/`.
+The PR policy check enforces steps 1, 5 and 6. Title rules are in [AI_POLICY.md §6](AI_POLICY.md#6-pr-titles-follow-one-format). A PR without an accepted issue is closed without review. The only exception is Markdown-only fixes of 20 lines or fewer outside `docs/adr/`.
 
 ## Where to start
 
@@ -29,6 +29,10 @@ Architecture decisions live in [`docs/adr/`](docs/adr/). To change one, open an 
 - Real XDFs, bins, datalogs or other calibration data, in any form.
 - Features whose purpose is defeating emissions equipment.
 - Large unrequested rewrites, reformatting or dependency changes.
+
+## Licence
+
+tun3s is MIT-licensed ([`LICENSE`](LICENSE)). By contributing, you agree that your contribution is released under the same licence.
 
 ## Security
 

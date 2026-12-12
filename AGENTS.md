@@ -17,13 +17,14 @@ You are welcome here. These rules come from [`AI_POLICY.md`](AI_POLICY.md) and a
 5. **Test before you hand over.** Run `go test ./...` and `make lint`, and report the real results. Don't say tests pass unless you ran them.
 6. **Mark your commits.** Add an `Assisted-by: <tool name>` trailer, or keep the `Co-Authored-By:` trailer your tool adds. Use conventional commit messages. Never add `Signed-off-by` for your human: they sign off with `git commit -s` after reviewing.
 7. **Don't act unattended on GitHub.** Don't open issues or PRs, post comments, or push to someone else's branch unless your human has reviewed that action. Draft the PR description for your human, with the `Closes #N` line, the AI disclosure box ticked, and a short note on what to check by hand.
-8. **Be brief in writing.** PR descriptions and issue comments should be short, specific and accurate: what changed, why, how it was tested, open doubts.
+8. **Title the PR** `<type>(<scope>): <summary>`: Conventional Commits types, a lowercase scope that names the package path, an imperative lowercase summary, no full stop or issue number, 72 characters at most. See AI_POLICY.md §6.
+9. **Be brief in writing.** PR descriptions and issue comments should be short, specific and accurate: what changed, why, how it was tested, open doubts.
 
 ## Hand-over checklist
 
 When you finish, tell your human:
 
-- which issue this closes;
+- which issue this closes, and the proposed PR title;
 - what changed, file by file in one line each;
 - test and lint results, as run;
 - anything you were unsure about or didn't do;

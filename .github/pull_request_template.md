@@ -1,5 +1,8 @@
 <!--
 Read AI_POLICY.md first. The PR policy check reads this template, so keep the headings and box labels as they are.
+Title: <type>(<scope>): <summary>, e.g. feat(core/codec): decode s16 LE tables
+  types: feat fix docs test refactor perf build ci chore revert; lowercase imperative summary,
+  no full stop, no issue number, 72 characters at most.
 PRs without an issue labelled `status: accepted` are closed without review
 (except Markdown-only fixes of 20 lines or fewer outside docs/adr/).
 -->
