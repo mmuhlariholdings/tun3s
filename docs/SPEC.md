@@ -1,0 +1,220 @@
+# tun3s — Product & Functional Specification
+
+Status: Draft v0.1 · Owner: project author · Last updated: 2026-12-12
+
+## 1. Summary
+
+`tun3s` is a terminal-first calibration editor for ECU binaries. It loads a **definition** (TunerPro XDF) and a **binary** (.bin), shows every parameter as a browsable, filterable resource list in the style of k9s, and lets you view and edit scalars, flags and 1D/2D/3D tables. It shows tables as colour heatmaps, diffs against a stock baseline, and overlays datalogs onto tables so you can see which cells the engine actually used.
+
+The output is a modified .bin, which you flash with your existing tool (MHD for BMW, DS1 for VAG).
+
+## 2. Goals
+
+1. **k9s-grade navigation.** Every parameter is two or three keystrokes away. `:` switches resource views, `/` fuzzy-filters, Enter drills in, Esc goes back.
+2. **TunerPro-compatible.** Open real XDF and .bin pairs used with MHD and DS1 exports without conversion.
+3. **Safe by default.** Never overwrite the source bin. Every change can be undone and is versioned. Show diffs before export.
+4. **Data-driven tuning.** Overlay datalogs (CSV) on tables to show cell hits, actual-vs-target and deviation.
+5. **Vehicle-agnostic.** Nothing in the core assumes a make, ECU or flash tool. Everything vehicle-specific lives in the definition, the workspace config or a log mapping profile. The BMW and Audi in §4 are the first test cars, not limits.
+6. **Scriptable.** A headless CLI (`tun3s diff`, `tun3s get`, `tun3s set`, `tun3s export`) shares the same core as the TUI.
+
+## 3. Non-goals (v1)
+
+- **Flashing, reading or communicating with an ECU** (see ADR-0003).
+- **Writing checksums for specific ECUs.** The flash tool corrects them. There is a plugin seam for later (ADR-0007).
+- **Writing XDFs.** Read-only at first; a small editor for user-defined parameters may come later.
+- **3D surface rendering.** Heatmaps and braille line plots replace it (ADR-0009).
+- **Windows-first support.** Target macOS and Linux; Windows (Windows Terminal) is best-effort. Android phones running Termux are a secondary target (ADR-0014).
+- **Defeating emissions equipment.** Out of scope. The user is responsible for complying with local law.
+
+## 4. Users and context
+
+**Primary persona: enthusiast tuner.** Owns a BMW M140i (B58, flashed with MHD) and an Audi TTRS (2.5 TFSI, flashed with DS1). Is comfortable in a terminal and already uses TunerPro with XDFs. Iterates on the same car: edit, flash, log, compare, adjust.
+
+**Typical session:**
+
+1. Open the `m140i` workspace. The last bin and XDF load.
+2. `:tables`, then `/boost` to filter to boost tables, then Enter to open *Boost target*.
+3. Load last night's MHD log. Cells hit in 3rd gear are outlined, with actual vs target shown.
+4. Select a block of cells and apply +3%. Smooth the edges with interpolation.
+5. `:diff` to review all changes vs stock, then `w` to save a revision and `X` to export `stage1_v8.bin`.
+6. Flash with MHD.
+
+## 5. Core concepts (domain glossary)
+
+| Term | Meaning | k9s analogue |
+|---|---|---|
+| **Workspace** | A car: its definitions, baseline bin, revisions, logs and settings | Context / cluster |
+| **Definition** | A parsed XDF describing parameters, addresses and scaling | CRD / API schema |
+| **Image** | An in-memory byte buffer of a .bin plus edit history | Cluster state |
+| **Baseline** | The image to compare against (usually stock) | — |
+| **Parameter** | A scalar, flag, or table (1D/2D/3D) defined by the definition | Resource kind |
+| **Category** | Grouping from the XDF (e.g. Boost, Fuel, Ignition) | Namespace |
+| **Axis** | Row or column breakpoints of a table; fixed labels or read from the bin | — |
+| **Scaling** | Raw ↔ engineering-unit conversion (XDF `MATH` equation) | — |
+| **Revision** | An immutable snapshot of an image, stored in the workspace's git repo | Rollout history |
+| **Log** | A datalog CSV plus a column mapping profile | Logs view |
+| **Overlay** | Log samples projected onto a table's axes | — |
+
+## 6. Functional requirements
+
+IDs: `FR-<area>-<n>`. Priority: **M** = must (v1), **S** = should, **C** = could.
+
+### 6.1 Workspace & files
+- **FR-WS-1 (M)** `tun3s init <name>` creates a workspace directory (ADR-0011) with `workspace.yaml`, `defs/`, `bins/`, `logs/` and a git repo.
+- **FR-WS-2 (M)** `tun3s` with no args opens the last-used workspace; `tun3s -w <name>` opens a specific one; `:ws` lists and switches workspaces.
+- **FR-WS-3 (M)** Import a bin (`tun3s import bin <path> [--as stock]`). The source file is copied, its SHA-256 is recorded, and it is never modified.
+- **FR-WS-4 (M)** Import a definition (`tun3s import xdf <path>`). Validate that its declared size and base offset fit the bin, and warn on mismatch.
+- **FR-WS-5 (S)** Open ad hoc without a workspace: `tun3s open --xdf a.xdf --bin b.bin`. Workspace-only features are then disabled with a clear message.
+- **FR-WS-6 (S)** On Android, import and export work with Termux shared storage (`~/storage/shared/...`), where the MHD and DS1 apps can reach the files. No special code; documented in the README.
+
+### 6.2 Definitions
+- **FR-DEF-1 (M)** Parse XDF: header, categories, constants (scalars), flags and tables, including axes, embedded data, MATH equations, units, decimal places, min/max and descriptions (see XDF_NOTES.md).
+- **FR-DEF-2 (M)** Support element sizes of 8, 16 and 32 bits, signed and unsigned, both endiannesses, row- or column-major order, and custom strides.
+- **FR-DEF-3 (M)** Support axes that are fixed label lists, axes embedded in the bin, and axes linked to another table.
+- **FR-DEF-4 (M)** Tolerate unknown elements and attributes: keep them, log at debug level, and never crash.
+- **FR-DEF-5 (S)** Show a definition's diagnostics view (`:defcheck`): overlapping addresses, out-of-range addresses, unparsable equations, duplicate IDs.
+- **FR-DEF-6 (C)** Allow multiple definitions per workspace, with a user overlay definition (YAML) for personal notes, favourites and extra parameters.
+
+### 6.3 Expressions & scaling
+- **FR-EXP-1 (M)** Evaluate XDF MATH equations with a safe, sandboxed evaluator: `+ - * / ^ ( )`, unary minus, numeric literals including hex, variable `X`, and common functions as discovered in real files (ADR-0008).
+- **FR-EXP-2 (M)** Inverse conversion for writing: solve analytically for linear forms. Otherwise search the raw integer domain (exhaustively for ≤16-bit, by bisection on monotonic 32-bit). Report non-monotonic equations as read-only.
+- **FR-EXP-3 (M)** Quantisation feedback: when an entered value cannot be represented exactly, show the value actually stored (e.g. `you typed 1.03 → stored 1.0312`).
+
+### 6.4 Views (TUI)
+All views share a header with workspace, definition, image name, dirty state and checksum status, a hint bar for context keys, a breadcrumb trail, and a flash/status line.
+
+| View | Command | Purpose |
+|---|---|---|
+| Tables | `:tables` / `:t` | List all tables: name, category, dimensions, unit, modified marker, log-hit marker |
+| Scalars | `:scalars` / `:s` | List constants with current value, stock value and unit; edit inline |
+| Flags | `:flags` / `:f` | Boolean flags with an on/off toggle |
+| All | `:all` / `:a` | Every parameter, filterable by kind |
+| Categories | `:cat` | Category tree; Enter filters other views to that category |
+| Table editor | Enter on a table | Heatmap grid, axis headers, selection, edit operations, overlay |
+| Diff | `:diff` / `:d` | Changed parameters vs baseline, with cell count and max Δ; Enter for cell-level diff |
+| Revisions | `:rev` | Git-backed history: message, time, changed-parameter count; diff any two |
+| Logs | `:logs` / `:l` | Imported logs, with duration and channels; select the active overlay log |
+| Hex | `x` on any parameter | Raw bytes at the parameter's address range, with neighbouring bytes |
+| Describe | `d` on any parameter | All metadata: address, size, endianness, equation, axes, description |
+| Help | `?` | Key bindings for the current view |
+
+- **FR-UI-1 (M)** `/` opens a fuzzy filter over name, category and description; `Esc` clears. Filter state is kept for each view.
+- **FR-UI-2 (M)** Filter prefixes: `/c:boost` for category, `/m:` for modified only, `/h:` for log-hit only, `/u:hPa` for unit.
+- **FR-UI-3 (M)** Table editor heatmap: per-table colour scale (min→max), truecolor with 256-colour fallback, and a monochrome mode (ADR-0009).
+- **FR-UI-4 (M)** Table editor selection: arrow keys and hjkl move; Shift+arrows or `v` select a range; `V` selects a row; `Ctrl+v` selects a column; `ga` selects all.
+- **FR-UI-5 (M)** Edit operations on a cell or selection: set (`=`), add (`+`), multiply/percent (`*`, `%`), increment and decrement by step (`]`/`[`), linear interpolate across rows, columns or both (`i`), smooth (`S`), copy and paste (`y`/`p`), and revert to baseline (`r`).
+- **FR-UI-6 (M)** Toggle between showing engineering values, raw values, Δ vs baseline (absolute and %), and baseline values (`Tab` cycles).
+- **FR-UI-7 (S)** For 1D/2D tables (one data row), show a braille line plot of the current value vs baseline below the grid.
+- **FR-UI-8 (S)** Split view (`Ctrl+w s`) to show two tables at once, e.g. boost target and WGDC base.
+- **FR-UI-9 (M)** The terminal can be resized at any time, and views adapt. Tables larger than the viewport scroll, with axis headers frozen.
+- **FR-UI-10 (M)** Mouse support is optional (click to select, wheel to scroll); everything must also work from the keyboard alone.
+- **FR-UI-11 (S)** Compact layout below 80 columns: one-line header, list views drop low-priority columns, hint bar reduced to `?` (ADR-0014).
+- **FR-UI-12 (M)** Every action can be reached without Esc or Ctrl, through a plain-key alternative (KEYMAP.md).
+
+### 6.5 Editing, undo & revisions
+- **FR-ED-1 (M)** All edits go through a command layer that records undo and redo (`u` / `Ctrl+r`), grouped per user action.
+- **FR-ED-2 (M)** Enforce XDF min/max. An edit that goes out of range is rejected with a message, or clamped if the user confirms with `!`.
+- **FR-ED-3 (M)** `w` saves a revision: it writes the image to `bins/working.bin` and makes a git commit with an auto-generated message listing the changed parameters, which the user can edit.
+- **FR-ED-4 (M)** `X` exports the image to a user-chosen path for flashing, after showing a diff summary and the checksum status.
+- **FR-ED-5 (M)** Locked parameters: the user can lock a table (`L`) to prevent accidental edits; the lock is stored in workspace config.
+- **FR-ED-6 (S)** Partial revert: revert selected parameters or cells to any earlier revision.
+
+### 6.6 Datalogs & overlay
+- **FR-LOG-1 (M)** Import CSV logs. Detect the delimiter, header row, time column and units row, if present.
+- **FR-LOG-2 (M)** Column mapping profiles (YAML) map log channels to the semantic channels `rpm`, `load`, `boost_actual`, `boost_target`, `iat`, `afr`, `timing_cyl[n]`, `knock_cyl[n]` and so on. Ship starter profiles for MHD and DS1 marked *unverified*. The user confirms or edits the mapping on first import.
+- **FR-LOG-3 (M)** Tables declare which channels their axes use through the workspace axis map (e.g. *Boost target*: x=`load`, y=`rpm`). Prompt for the mapping the first time a log is overlaid on an unmapped table.
+- **FR-LOG-4 (M)** Overlay modes (`o` cycles): **hits** (outline cells by sample count), **dwell** (time spent), **value** (mean of a chosen channel per cell, e.g. actual boost), **deviation** (actual − target).
+- **FR-LOG-5 (S)** Filters: time range, gear, minimum throttle, and steady-state-only (low d(rpm)/dt).
+- **FR-LOG-6 (C)** Suggest corrections: propose a cell adjustment from deviation (e.g. boost target or fuel trims), shown as a preview diff that is never applied automatically.
+
+### 6.7 CLI (headless)
+- **FR-CLI-1 (M)** `tun3s get <param> [--raw|--json]` prints a parameter.
+- **FR-CLI-2 (M)** `tun3s set <param> <value|@file.csv>` writes to the working image and creates a revision.
+- **FR-CLI-3 (M)** `tun3s diff [<revA>] [<revB>] [--json]`.
+- **FR-CLI-4 (M)** `tun3s export <path>`.
+- **FR-CLI-5 (S)** `tun3s defcheck`, `tun3s ls [--kind table] [--filter boost]`.
+- **FR-CLI-6 (C)** `tun3s table <param> --csv` exports a table, and `tun3s table <param> --from-csv` imports one.
+
+### 6.8 Checksums
+- **FR-CHK-1 (M)** Show checksum status in the header: `delegated (MHD)`, `delegated (DS1)`, `verified`, `invalid` or `unknown`. The default for both target platforms is *delegated*, configured per workspace.
+- **FR-CHK-2 (C)** Checksum plugin interface (ADR-0007). No ECU-specific algorithms ship in v1.
+
+## 7. Non-functional requirements
+
+| ID | Requirement |
+|---|---|
+| NFR-1 | Cold start to an interactive list in under 300 ms for a 4 MB bin and an XDF with 5,000 parameters, on a 2020-era laptop |
+| NFR-2 | Keystroke-to-render under 16 ms in table editor for tables up to 32×32 |
+| NFR-3 | Ships as a single static binary with no runtime dependencies |
+| NFR-4 | Byte-exact round trip: load and export with no edits produces an identical SHA-256 |
+| NFR-5 | Writes are atomic: write to a temp file, fsync, then rename |
+| NFR-6 | No network access at runtime; no telemetry |
+| NFR-7 | Unit test coverage ≥ 80% for `core/*` packages; golden tests for every view |
+| NFR-8 | Works in 80×24; best at 120×40 or larger; usable down to 48×20 in the compact layout (phones) |
+| NFR-9 | Accessible colour: the heatmap has a colour-blind-safe palette option and a numbers-only mode |
+
+## 8. Configuration
+
+- Global: `$XDG_CONFIG_HOME/tun3s/config.yaml` (theme, keymap overrides, default palette, workspace root).
+- Per-workspace: `<ws>/workspace.yaml`. Example:
+
+```yaml
+name: m140i
+vehicle: "BMW M140i (B58)"
+flash_tool: mhd            # mhd | ds1 | other
+checksum: delegated
+definition: defs/b58.xdf
+baseline: bins/stock.bin
+working: bins/working.bin
+log_profile: profiles/mhd.yaml
+axis_map:
+  "Boost target (WGDC)": { x: load, y: rpm }
+locked: ["Torque limit (driver)"]
+favourites: ["Boost target (WGDC)", "Ignition timing main"]
+```
+
+## 9. Safety requirements
+
+1. Imported originals are made read-only on disk and are never opened for writing.
+2. Export always shows a diff summary and the checksum status, and asks for confirmation.
+3. If the export bin's size differs from the baseline's, refuse to export.
+4. If the image's SHA-256 doesn't match any revision, warn about edits made outside tun3s.
+5. Out-of-range or non-monotonic-inverse writes are rejected unless the user explicitly overrides.
+6. The UI says plainly, on export and in `--help`, that tun3s doesn't validate whether a tune is safe for the engine.
+
+## 10. Milestones & acceptance criteria
+
+### M0 — Skeleton (½ day)
+- Go module, folder layout (ARCHITECTURE §4), Makefile, CI (lint, test), `tun3s version`.
+- **AC:** `make test` and `make lint` pass in CI; the binary builds for linux/amd64, darwin/arm64, windows/amd64 and android/arm64 (ADR-0014); `tun3s version` runs in Termux on a phone (manual check).
+
+### M1 — Core read path
+- XDF parser, bin image, value codec, expression evaluator (forward only).
+- `tun3s ls`, `tun3s get`, `tun3s defcheck`.
+- **AC:** Synthetic fixtures (see `CLAUDE.md` → testing) parse with zero errors; `get` returns the expected values for every fixture parameter; round trip is byte-exact (NFR-4).
+
+### M2 — TUI browse
+- App shell (header, hints, breadcrumbs, command bar), tables/scalars/flags/all/cat views, fuzzy filter, describe and hex views, read-only table heatmap.
+- **AC:** Each command in KEYMAP.md that is marked M2 works, including its plain-key alternative. Golden snapshot tests pass for each view at 48×20, 80×24 and 120×40.
+
+### M3 — Editing
+- Inverse scaling, command layer with undo and redo, every edit operation in FR-UI-5, min/max enforcement, locking, save to working.bin.
+- **AC:** Property test: for random edits, the raw value written decodes back to the displayed value. 1,000 random undo/redo sequences return to the original SHA-256.
+
+### M4 — Workspaces, revisions, diff, export
+- `init` and `import`, git-backed revisions, diff view and cell diff, export flow with its safety checks.
+- **AC:** A full scenario script (init → import → edit → save → diff → export) passes as an integration test. The exported file differs from the baseline only at the edited addresses.
+
+### M5 — Datalog overlay
+- CSV import, mapping profiles, axis map, overlay modes, log filters.
+- **AC:** With a synthetic log of known samples, hit counts and mean values per cell match hand-calculated expectations, including the cell-boundary rules in ARCHITECTURE §7.
+
+### M6 — Polish
+- Split view, braille plots, themes, keymap overrides, CLI table CSV import and export, docs and a demo GIF (vhs).
+
+## 11. Open questions
+
+1. Exact MHD and DS1 log column names and units. Collect sample logs from the user's own cars to finalise the profiles.
+2. Which XDF MATH functions appear in the user's actual XDFs? Run `defcheck` on them in M1 and widen the evaluator as needed.
+3. Should revisions store full bins (simple, ~4 MB each) or binary patches? The default is full bins with git LFS off. Revisit if workspaces grow too large.
+4. Is a "compare two cars" view useful, or only within a workspace?
