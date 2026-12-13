@@ -110,6 +110,7 @@ tun3s/
     core/
       definition/   # domain types, validation
       image/        # Image, Patch, History (undo/redo)
+      values/       # decode scalars, flags, tables and axes from an image
       codec/        # ElementLayout → read/write uint/int/float
       expr/         # lexer, parser, AST eval, inverse solver
       diff/
@@ -122,7 +123,7 @@ tun3s/
       xdf/          # XDF → definition
       logcsv/
       gitstore/
-      fsx/
+      fsx/          # read-only file loads, AtomicWrite
       config/
     tui/
       workbench/ keymap/ theme/

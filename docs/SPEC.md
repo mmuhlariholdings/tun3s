@@ -232,3 +232,8 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
    - The importer needs no profile: it detects the delimiter, decimal comma, preamble, header and units rows, and finds the time column by name (seconds, milliseconds, microseconds or `hh:mm:ss`). With no time unit and a median step of 5 or more it assumes milliseconds and says so. Mapping profiles (FR-LOG-2) remain M5. Check these rules against real MHD and DS1 logs (question 1).
    - Until the M2 workbench exists, `tun3s log` opens the viewer in the demo shell (`internal/tui/demo`) with no ROM loaded, and the demo has a synthetic sample log under *Logs*.
    - Overlaying a log on a table stays M5.
+9. *(M1)* Choices made while building the read path, simplest first:
+   - Until workspaces exist (M4), `ls`, `get` and `defcheck` take the files as `--xdf FILE` and `--bin FILE`.
+   - The XDF interpretations in XDF_NOTES "What M1 implements" are unverified (1-based `CATEGORYMEM`, stride bits as extra bits, the type-flag bits, linked-axis values). Confirm them with `defcheck` and `get` on the user's real XDFs against TunerPro (`TUN3S_REAL_FIXTURES`).
+   - Decoded values live in `core/values`, which reads a definition against a `core/image` image. The element layout type is `codec.Layout`, and `definition.Layout` is an alias for it, so codec doesn't depend on definition.
+   - `get` matches PARAM by ID, then exact title, then a part of a title that matches only one parameter; anything else is an error that lists the matches.
