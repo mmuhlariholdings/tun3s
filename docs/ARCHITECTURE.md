@@ -82,9 +82,9 @@ flowchart LR
     fsx[fsx<br/>atomic writes, locks]
   end
   subgraph tui
-    shell[AppShell<br/>header, hints, crumbs, prompt]
-    router[Router / view stack]
-    views[Views<br/>ResourceList, TableEditor, Diff, Hex, Describe, Logs, Rev]
+    shell[Workbench<br/>top bar, panes, status, key bar]
+    router[Focus and tabs]
+    views[Panes and tabs<br/>Navigator, TableEditor, ParamCard, Inspector, Hex, Logs, Rev]
     km[Keymap]
     theme[Theme / palette]
   end
@@ -124,10 +124,11 @@ tun3s/
       fsx/
       config/
     tui/
-      shell/ router/ keymap/ theme/
-      views/
-        resourcelist/ tableeditor/ diff/ hex/ describe/ logs/ revisions/ help/
-      widgets/      # heatmap grid, braille plot, prompt, breadcrumbs
+      workbench/ keymap/ theme/
+      panes/
+        navigator/ tableeditor/ card/ inspector/ hex/ logs/ revisions/
+      overlays/     # palette, space menu, help, confirm, toasts
+      widgets/      # heatmap grid, braille plot, segmented control, range bar
     cli/            # cobra commands
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)
@@ -293,23 +294,26 @@ sequenceDiagram
 
 ## 8. TUI architecture
 
-- **Framework:** `rivo/tview` on `gdamore/tcell/v2`, the same stack as k9s (ADR-0002).
-- **AppShell:** a fixed layout: header (6 rows: session info and aligned hints), a tab bar of top-level views, the prompt, the main page stack, a breadcrumb/status line and a flash line. Help and the command palette draw as overlays.
-- **Router:** a stack of `View`s. `Push` on drill-down, `Pop` on Esc. A `:command` replaces the stack root. Breadcrumbs come from the stack.
-- **View interface:**
+- **Framework:** `rivo/tview` on `gdamore/tcell/v2` (ADR-0002). The workbench is one tview primitive that draws on tcell directly, so layout and interaction aren't limited by tview's widgets.
+- **Workbench** (ADR-0017): a top bar (vehicle, ROM, changes, stock, revision, checksum), three panes (navigator, main, inspector), a status line with a mode pill, and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
+- **Focus and tabs:** focus is either the navigator or the main pane; `Tab` switches and `Esc` steps back towards the list. The main pane holds the start screen or a list of open tabs, each with its own pane state (cursor, display mode, scroll). There is no view stack and no breadcrumb trail: the status line shows the location instead.
+- **Overlays:** the palette, Space menu, help, confirmations and toasts draw over the panes and capture input until closed. An `inputMode` decides who gets keys: overlay first, then the global keys, then the focused pane.
+- **Pane interface:**
 
 ```go
-type View interface {
-    Name() string                 // breadcrumb label
-    Primitive() tview.Primitive
-    Hints() []keymap.Hint         // shown in header / hint bar
-    HandleAction(a keymap.Action) bool
-    Refresh(ctx context.Context)  // re-query app layer
-    SetFilter(f filter.Query)
+type Pane interface {
+    Title() string                       // tab or pane title
+    Draw(s tcell.Screen, r Rect, focused bool)
+    HandleAction(a keymap.Action) bool   // false: not handled here
+    Click(x, y int) bool
+    Hints() []keymap.Hint                // key bar for this context
+    Inspect() []inspector.Section        // what the inspector shows
+    Refresh(ctx context.Context)         // re-query app layer
 }
 ```
 
-- **Keymap:** keys map to named actions, which views handle. Default bindings are in KEYMAP.md and can be overridden in `config.yaml` (ADR-0010).
+- **Keymap:** keys map to named actions; the Space menu and palette are generated from the same action registry, so every action has a name, a key and, until it is built, a milestone. Defaults are in KEYMAP.md and can be overridden in `config.yaml` (ADR-0017).
+- **Mouse:** click and wheel events are routed by pane geometry from the last draw.
 - **Rendering:** the TableEditor uses a custom `widgets.HeatGrid` primitive that draws cells directly with `tcell.Screen.SetContent` for speed, with frozen axis headers and virtual scrolling.
 - **Minimum size:** 80×24 (ADR-0016). Below that, the shell shows a "terminal too small" notice instead of a broken layout.
 - **Testing:** views render into `tcell.SimulationScreen`; golden snapshots compare the text plus a compact encoding of the styles (ADR-0013).

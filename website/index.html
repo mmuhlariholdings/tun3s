@@ -86,7 +86,7 @@
           tun3s opens your <b>TunerPro XDF + .bin</b> files and shows every table as a colour heatmap. You can edit maps, diff them against stock and
           lay last night’s datalog over the table you’re working on. Then export a .bin and flash it with the tool you already use (MHD, DS1 or whatever you trust).
         </p>
-        <p>Everything is a few keystrokes away. <code>:tables</code>, then <code>/boost</code>, then <code>Enter</code>, and you’re editing the boost target.</p>
+        <p>Everything is a few keystrokes away. <code>Ctrl+P</code>, type <code>boost</code>, press <code>Enter</code>, and you’re editing the boost target. <code>Space</code> shows every action; <code>?</code> shows every key.</p>
 
         <div class="shot">
           <div class="shot-title">tun3s — m140i <span>illustrative mock-up of the planned UI</span></div>
@@ -126,7 +126,7 @@
         <table class="list">
           <tr><th>Feature</th><th>Details</th></tr>
           <tr><td><b>Heatmap tables</b></td><td>Each table is coloured by its own range, so a step in a boost map or a hole in a timing table stands out before you read a number. There's a colour-blind-safe palette too.</td></tr>
-          <tr><td><b>Jump anywhere</b></td><td>k9s-style commands and filters: by name, category, unit, modified-only or log-hit cells. Every key can be remapped.</td></tr>
+          <tr><td><b>Jump anywhere</b></td><td>A command palette and filters: by name, category, unit, modified-only or log-hit cells. Open tables as tabs, with an inspector beside them. Every key can be remapped.</td></tr>
           <tr><td><b>Edit with intent</b></td><td>Set, add, percent, interpolate, smooth, copy and paste on any selection, or revert it to stock. If a value can't be stored exactly, you're told: <code>1.03 → stored 1.0312</code>.</td></tr>
           <tr><td><b>Datalog overlay</b></td><td>Load a CSV log and see which cells the engine used, how long it stayed there, mean values and actual-vs-target deviation, filtered by gear, throttle or steady state.</td></tr>
           <tr><td><b>Diff before you flash</b></td><td><code>:diff</code> lists every changed table against stock, with its largest change. Compare any two saved revisions.</td></tr>
@@ -148,10 +148,10 @@
       <td class="post-body">
         <p>tun3s replaces the editing step and nothing else. Your files come in, a .bin goes out, and your flash tool does what it always has:</p>
         <div class="codebox"><div class="codebox-label">Code:</div><pre>tun3s -w m140i         <span class="c">open your car's workspace (last bin + XDF load)</span>
-:tables  /boost  ⏎     <span class="c">filter to boost tables, open "Boost target"</span>
-:logs  o               <span class="c">overlay last night's log; cells hit in 3rd are outlined</span>
+/boost  ⏎             <span class="c">filter to boost tables, open "Boost target" in a tab</span>
+␣ l  o                 <span class="c">overlay last night's log; cells hit in 3rd are outlined</span>
 v … % 3  S             <span class="c">select a block, add 3%, smooth the edges</span>
-:diff  w  X            <span class="c">review vs stock, save a revision, export stage1_v8.bin</span></pre></div>
+␣ c  ␣ w  ␣ e          <span class="c">review changes, save a revision, export stage1_v8.bin</span></pre></div>
         <p>Then flash <code>stage1_v8.bin</code> with MHD, DS1 or your usual tool, log a drive, and come back.</p>
       </td>
     </tr>
@@ -303,7 +303,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre></div>
 
   <div class="footer">
     <p><b>Disclaimer:</b> tun3s doesn't check whether a tune is safe for your engine. Changing ECU calibrations can damage engines, void warranties and break the law on public roads. You are responsible for what you flash.</p>
-    <p>tun3s is an independent project, not affiliated with or endorsed by TunerPro, MHD, DS1, k9s or any vehicle maker. Names are used only to describe compatibility.</p>
+    <p>tun3s is an independent project, not affiliated with or endorsed by TunerPro, MHD, DS1 or any vehicle maker. Names are used only to describe compatibility.</p>
     <p>Plain HTML and CSS. No JavaScript, cookies, analytics or third-party requests. MIT licensed.</p>
   </div>
 

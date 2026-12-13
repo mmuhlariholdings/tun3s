@@ -1,6 +1,6 @@
 # CLAUDE.md — instructions for building tun3s
 
-You are building **tun3s**, a k9s-style terminal editor for ECU calibration files (TunerPro XDF + .bin). Read this file fully before writing code.
+You are building **tun3s**, a keyboard-first terminal workbench for ECU calibration files (TunerPro XDF + .bin). Read this file fully before writing code.
 
 ## Read first
 1. `docs/SPEC.md`: what to build, with milestones (§10) and acceptance criteria.
