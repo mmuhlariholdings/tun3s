@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 0 changed  vs stock.bin                       checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / embedded                 ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock   ◆ hits                          ││ rpm       2000               │
+│ ▾ Tables                 1 ││                                                        ││ %         20                 │
+│   ▦ Embedded axes 8x8      ││        % →                                             ││ Value     20.1 hPa           │
+│                            ││ rpm ↓     10    20    30    40    50    60    70     › ││ Stock     20.1 hPa           │
+│                            ││  1000      7     ·     ·     ·     ·     ·     ·       ││ Raw       201                │
+│                            ││  1500      6     6     ·     ·     ·     ·     ·       ││ Change    unchanged          │
+│                            ││  2000      ·     7     6     ·     ·     ·     ·       ││                              │
+│                            ││  2500      ·     ·     7     5     ·     ·     ·       ││ Overlay · hits               │
+│                            ││  3000      ·     ·     ·     8     5     ·     ·       ││ Log       synthetic-log.csv  │
+│                            ││  3500      ·     ·     ·     ·     8     4     ·       ││ Hits      7                  │
+│                            ││  4000      ·     ·     ·     ·     ·     9     4       ││ Dwell     0.7 s              │
+│                            ││  4500      ·     ·     ·     ·     ·     ·     9       ││ Used      100                │
+│                            ││                                                        ││ Clamped   12 outside the ax… │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Table                        │
+│                            ││                                                        ││ Size      8×8                │
+│                            ││                                                        ││ Range     0.0 – 70.7 hPa     │
+│                            ││                                                        ││ Changed   none               │
+│                            ││                                                        ││ Limits    0.0 – 6553.5 hPa   │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ ID        xdf:0x3002         │
+│                            ││                                                        ││ Address   0x000400           │
+│                            ││                                                        ││ Layout    u16 LE, row-major  │
+│                            ││                                                        ││ Equation  X*0.1              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ TABLE  Tables › Embedded axes 8x8 › rpm 2000 · % 20   ◆ 7 hits   20.1 hPa                                        saved
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   o O overlay   z zoom   Space menu   ^P find

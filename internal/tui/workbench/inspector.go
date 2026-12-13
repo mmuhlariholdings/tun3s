@@ -73,6 +73,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
 				pn.gap()
+				if t.ed.ovCell(t.ed.row, t.ed.col) != nil {
+					inspectOverlay(pn, t.ed, s.ov.log)
+					pn.gap()
+				}
 			}
 			inspectParam(pn, t.p, false)
 			return

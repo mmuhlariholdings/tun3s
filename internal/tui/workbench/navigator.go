@@ -49,6 +49,7 @@ type navItem struct {
 type navigator struct {
 	ds     *Dataset
 	q      string
+	hits   func(*Param) bool // for h:; nil keeps nothing
 	group  groupMode
 	folded map[string]bool
 	rows   []*Param // parameters that pass the filter
@@ -90,7 +91,7 @@ func (n *navigator) refresh() {
 			}
 		}
 	}
-	n.rows = parseQuery(n.q).apply(base)
+	n.rows = parseQuery(n.q).apply(base, n.hits)
 
 	var order []string
 	members := map[string][]*Param{}

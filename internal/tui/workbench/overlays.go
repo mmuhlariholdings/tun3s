@@ -45,7 +45,8 @@ func init() {
 		{title: "Export ROM for flashing", leader: 'e', run: func(s *Shell) { s.export() }},
 		{title: "Workspaces: switch to another", keys: ":ws", run: func(s *Shell) { s.openWorkspaces() }},
 		{title: "Open a log", leader: 'l', run: func(s *Shell) { s.openLog() }},
-		{title: "Overlay a log on a table", milestone: "M5"},
+		{title: "Overlay a log on the table: settings", keys: "O", run: func(s *Shell) { s.openOverlaySettings() }},
+		{title: "Cycle the overlay: off, hits, dwell, value, deviation", keys: "o", run: func(s *Shell) { s.cycleOverlay() }},
 		{title: "Change theme", leader: 't', milestone: "M6"},
 		{title: "Keys and help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.quit() }},
@@ -273,6 +274,8 @@ var helpSections = []struct {
 		{"1 2 3 4  m", "show Value, Δ, Δ%, Stock (m cycles)"},
 		{"v  Shift+arrows", "select a range"},
 		{"V  Ctrl+V  ga", "select the row / column / all"},
+		{"o", "overlay: off, hits, dwell, value, deviation"},
+		{"O", "overlay settings: log, channels, filters"},
 	}},
 	{"Editing", [][2]string{
 		{"= + - * %", "set, add, subtract, multiply, change by %"},

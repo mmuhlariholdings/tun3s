@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+╭ ▦ Embedded axes 8x8 ─────────────────────────────────────────────────────────╮
+│                                                                              │
+│ ╭ Overlay · Embedded axes 8x8 ─────────────────────────────────────────────╮ │
+│ │ Profile mhd (unverified: check the channels)                             │ │
+│ │ Log              ‹ synthetic-log.csv ›                                   │ │
+│ │ X axis           ‹ load ›                                                │ │
+│ │ Y axis           ‹ rpm ›                                                 │ │
+│ │ Value            ‹ none ›                                                │ │
+│ │ Target           ‹ none ›                                                │ │
+│ │ From (s)         start                                                   │ │
+│ │ To (s)           end                                                     │ │
+│ │ Gear             ‹ any ›                                                 │ │
+│ │ Min throttle     off                                                     │ │
+│ │ Steady (rpm/s)   off                                                     │ │
+│ │ Cells            ‹ nearest ›                                             │ │
+│ │                                                                          │ │
+│ │ ↑↓ field · ←→ choose · type numbers · Enter apply · Esc cancel           │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa          saved
+ ↑↓ field   ←→ choose   Enter apply   Esc cancel

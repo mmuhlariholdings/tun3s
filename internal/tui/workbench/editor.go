@@ -8,6 +8,7 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
 )
 
@@ -30,6 +31,10 @@ type tableEditor struct {
 	mode           int
 	raw            bool // show the stored integers instead of engineering values
 	pendingG       bool
+
+	// The datalog overlay (overlay.go): its mode and the binned log.
+	ov    int
+	ovRes *app.OverlayResult
 
 	// A range selection runs from the anchor to the cursor.
 	selecting        bool
@@ -167,6 +172,9 @@ func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 
 // cellText returns the text shown for a cell in the current mode.
 func (e *tableEditor) cellText(r, c int) string {
+	if oc := e.ovCell(r, c); oc != nil {
+		return e.ovText(oc)
+	}
 	cur, stock := e.cur(r, c), e.stock(r, c)
 	switch e.mode {
 	case modeDelta:
@@ -222,8 +230,16 @@ func (e *tableEditor) cellStyle(r, c int, g gridLayout) tcell.Style {
 			t = (v - g.lo) / (g.hi - g.lo)
 		}
 		st = heatStyle(t)
-		if e.mode == modeValue && cur != stock {
+		if e.mode == modeValue && cur != stock && e.ov == ovOff {
 			st = st.Underline(true).Bold(true)
+		}
+	}
+	// With an overlay the underline marks cells with samples instead
+	// (ADR-0009), bold where they are dense.
+	if oc := e.ovCell(r, c); oc != nil && oc.Hits > 0 {
+		st = st.Underline(true)
+		if oc.Hits*2 >= e.ovRes.MaxHits() {
+			st = st.Bold(true)
 		}
 	}
 	return st
@@ -290,6 +306,15 @@ func (e *tableEditor) layout(w, gridH int) gridLayout {
 	if e.mode == modeDeltaPct || e.mode == modeDelta {
 		g.cellW = max(g.cellW, 8)
 	}
+	if e.ov != ovOff {
+		for r := range rows {
+			for c := range cols {
+				if oc := e.ovCell(r, c); oc != nil {
+					g.cellW = max(g.cellW, textWidth(e.ovText(oc))+2)
+				}
+			}
+		}
+	}
 	g.visRows = max(1, gridH)
 	g.visCols = max(1, (w-g.labelW)/(g.cellW+colGap))
 
@@ -341,6 +366,9 @@ func (e *tableEditor) drawToolbar(screen tcell.Screen, r rect, g gridLayout) {
 	}
 	if e.p.Locked {
 		x = text(screen, x+1, r.y, " locked ", fgbg(colTabFG, colAccent).Bold(true))
+	}
+	if e.ov != ovOff && e.ovRes != nil {
+		x = text(screen, x+1, r.y, " ◆ "+ovNames[e.ov]+" ", fgbg(colTabFG, colOK).Bold(true))
 	}
 	var loL, hiL string
 	style := heatStyle
