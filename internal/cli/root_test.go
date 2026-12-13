@@ -101,7 +101,7 @@ func TestLogCommand(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("--info exit code %d", code)
 	}
-	for _, want := range []string{"pull.csv: 2 samples, 1 channels, 0.5 s", "RPM (rpm)  2000 – 3000", "note: a guess was made"} {
+	for _, want := range []string{"pull.csv: 2 samples, 1 channels, 0.5 s", "RPM  2000 – 3000  rpm", "note: a guess was made"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("--info output %q lacks %q", out, want)
 		}

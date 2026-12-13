@@ -3,11 +3,13 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"text/tabwriter"
 
 	"github.com/spf13/cobra"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/demo"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
 )
 
 // LogLoader reads a datalog file. cmd/tun3s supplies infra/logcsv.Load, since
@@ -74,18 +76,21 @@ func printLogInfo(cmd *cobra.Command, f *datalog.Frame) {
 	if f.TimeSynthetic {
 		fmt.Fprintln(out, ", no time column")
 	} else {
-		fmt.Fprintf(out, ", %.1f s\n", f.Duration())
+		fmt.Fprintf(out, ", %.1f s", f.Duration())
+		if r := logview.New(f).Rate(); r > 0 {
+			fmt.Fprintf(out, " at %.3g Hz", r)
+		}
+		fmt.Fprintln(out)
 	}
+	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
 	for _, c := range f.Channels {
-		line := "  " + c.Name
-		if c.Unit != "" {
-			line += " (" + c.Unit + ")"
-		}
+		rng := "no values"
 		if lo, hi, ok := c.Range(); ok {
-			line += fmt.Sprintf("  %g – %g", lo, hi)
+			rng = logview.FormatValue(c, lo) + " – " + logview.FormatValue(c, hi)
 		}
-		fmt.Fprintln(out, line)
+		fmt.Fprintf(tw, "  %s\t%s\t%s\n", c.Name, rng, c.Unit)
 	}
+	_ = tw.Flush()
 	for _, w := range f.Warnings {
 		fmt.Fprintln(out, "note:", w)
 	}
