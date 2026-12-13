@@ -5,9 +5,9 @@ import "testing"
 func TestTablePlot(t *testing.T) {
 	hs := newFixtureHarness(t, 120, 40, true)
 	hs.press("/gear labels<Enter>")
-	hs.wantScreen("Plot   ━ current", "⠁")
+	hs.wantScreen("Plot · 10.0 – 80.0   ━ current", "⠁")
 	hs.press("P")
-	hs.noScreen("Plot   ━ current")
+	hs.noScreen("━ current")
 	hs.press("<Esc>/<C-u>embedded<Enter>")
 	hs.noScreen("Plot ·")
 	hs.press("jjP")
@@ -20,4 +20,13 @@ func TestTablePlot(t *testing.T) {
 	if e.plot || e.plotHeight(30) != 0 {
 		t.Error("a table with rows starts without a plot")
 	}
+}
+
+// The range sits in the label column when there is one, so a narrow pane
+// never shows it cut short.
+func TestPlotRangeLabels(t *testing.T) {
+	hs := newFixtureHarness(t, 120, 40, true)
+	hs.press("/embedded<Enter>jjP")
+	hs.wantScreen("   20.6", "   20.0")
+	hs.noScreen("2…", "Plot · 20.0")
 }
