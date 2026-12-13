@@ -4,13 +4,13 @@ Status: Draft v0.1 · Owner: project author · Last updated: 2026-12-12
 
 ## 1. Summary
 
-`tun3s` is a terminal-first calibration editor for ECU binaries. It loads a **definition** (TunerPro XDF) and a **binary** (.bin), shows every parameter as a browsable, filterable resource list in the style of k9s, and lets you view and edit scalars, flags and 1D/2D/3D tables. It shows tables as colour heatmaps, diffs against a stock baseline, and overlays datalogs onto tables so you can see which cells the engine actually used.
+`tun3s` is a terminal-first calibration editor for ECU binaries. It loads a **definition** (TunerPro XDF) and a **binary** (.bin), shows every parameter in a keyboard-first workbench (a filterable parameter tree, tabs of open parameters and a context inspector), and lets you view and edit scalars, flags and 1D/2D/3D tables. It shows tables as colour heatmaps, diffs against a stock baseline, and overlays datalogs onto tables so you can see which cells the engine actually used.
 
 The output is a modified .bin, which you flash with your existing tool (MHD for BMW, DS1 for VAG).
 
 ## 2. Goals
 
-1. **k9s-grade navigation.** Every parameter is two or three keystrokes away. `:` switches resource views, `/` fuzzy-filters, Enter drills in, Esc goes back.
+1. **Effortless navigation.** Every parameter is two or three keystrokes away, and nothing is more than one level deep. `Ctrl+P` finds anything, `/` filters the list, `Space` shows every action, `?` shows every key (ADR-0017).
 2. **TunerPro-compatible.** Open real XDF and .bin pairs used with MHD and DS1 exports without conversion.
 3. **Safe by default.** Never overwrite the source bin. Every change can be undone and is versioned. Show diffs before export.
 4. **Data-driven tuning.** Overlay datalogs (CSV) on tables to show cell hits, actual-vs-target and deviation.
@@ -23,7 +23,7 @@ The output is a modified .bin, which you flash with your existing tool (MHD for 
 - **Writing checksums for specific ECUs.** The flash tool corrects them. There is a plugin seam for later (ADR-0007).
 - **Writing XDFs.** Read-only at first; a small editor for user-defined parameters may come later.
 - **3D surface rendering.** Heatmaps and braille line plots replace it (ADR-0009).
-- **Windows-first support.** Target macOS and Linux; Windows (Windows Terminal) is best-effort. Android phones running Termux are a secondary target (ADR-0014).
+- **Windows-first support.** Target macOS and Linux terminals; Windows (Windows Terminal) is best-effort. Android/Termux is not a target (ADR-0016).
 - **Defeating emissions equipment.** Out of scope. The user is responsible for complying with local law.
 
 ## 4. Users and context
@@ -33,27 +33,29 @@ The output is a modified .bin, which you flash with your existing tool (MHD for 
 **Typical session:**
 
 1. Open the `m140i` workspace. The last bin and XDF load.
-2. `:tables`, then `/boost` to filter to boost tables, then Enter to open *Boost target*.
+2. `/boost` to filter to boost tables, then Enter to open *Boost target* in a tab. *Wastegate duty base* opens beside it.
 3. Load last night's MHD log. Cells hit in 3rd gear are outlined, with actual vs target shown.
 4. Select a block of cells and apply +3%. Smooth the edges with interpolation.
-5. `:diff` to review all changes vs stock, then `w` to save a revision and `X` to export `stage1_v8.bin`.
+5. Group by *Changed* to review all changes vs stock, then `Space w` to save a revision and `Space e` to export `stage1_v8.bin`.
 6. Flash with MHD.
 
 ## 5. Core concepts (domain glossary)
 
-| Term | Meaning | k9s analogue |
+The UI uses the words tuners already use; the code and these docs keep the domain terms. The *UI label* column gives the word on screen.
+
+| Term | UI label | Meaning |
 |---|---|---|
-| **Workspace** | A car: its definitions, baseline bin, revisions, logs and settings | Context / cluster |
-| **Definition** | A parsed XDF describing parameters, addresses and scaling | CRD / API schema |
-| **Image** | An in-memory byte buffer of a .bin plus edit history | Cluster state |
-| **Baseline** | The image to compare against (usually stock) | — |
-| **Parameter** | A scalar, flag, or table (1D/2D/3D) defined by the definition | Resource kind |
-| **Category** | Grouping from the XDF (e.g. Boost, Fuel, Ignition) | Namespace |
-| **Axis** | Row or column breakpoints of a table; fixed labels or read from the bin | — |
-| **Scaling** | Raw ↔ engineering-unit conversion (XDF `MATH` equation) | — |
-| **Revision** | An immutable snapshot of an image, stored in the workspace's git repo | Rollout history |
-| **Log** | A datalog CSV plus a column mapping profile | Logs view |
-| **Overlay** | Log samples projected onto a table's axes | — |
+| **Workspace** | Vehicle | A car: its definitions, baseline bin, revisions, logs and settings |
+| **Definition** | Definition | A parsed XDF describing parameters, addresses and scaling |
+| **Image** | ROM | An in-memory byte buffer of a .bin plus edit history |
+| **Baseline** | Stock | The image to compare against (usually stock) |
+| **Parameter** | Parameter | A scalar, flag, or table (1D/2D/3D) defined by the definition |
+| **Category** | Category | Grouping from the XDF (e.g. Boost, Fuel, Ignition) |
+| **Axis** | Axis | Row or column breakpoints of a table; fixed labels or read from the bin |
+| **Scaling** | Equation | Raw ↔ engineering-unit conversion (XDF `MATH` equation) |
+| **Revision** | Revision | An immutable snapshot of an image, stored in the workspace's git repo |
+| **Log** | Log | A datalog CSV plus a column mapping profile |
+| **Overlay** | Overlay | Log samples projected onto a table's axes |
 
 ## 6. Functional requirements
 
@@ -65,7 +67,7 @@ IDs: `FR-<area>-<n>`. Priority: **M** = must (v1), **S** = should, **C** = could
 - **FR-WS-3 (M)** Import a bin (`tun3s import bin <path> [--as stock]`). The source file is copied, its SHA-256 is recorded, and it is never modified.
 - **FR-WS-4 (M)** Import a definition (`tun3s import xdf <path>`). Validate that its declared size and base offset fit the bin, and warn on mismatch.
 - **FR-WS-5 (S)** Open ad hoc without a workspace: `tun3s open --xdf a.xdf --bin b.bin`. Workspace-only features are then disabled with a clear message.
-- **FR-WS-6 (S)** On Android, import and export work with Termux shared storage (`~/storage/shared/...`), where the MHD and DS1 apps can reach the files. No special code; documented in the README.
+- ~~**FR-WS-6**~~ Dropped: Android/Termux is not a target (ADR-0016).
 
 ### 6.2 Definitions
 - **FR-DEF-1 (M)** Parse XDF: header, categories, constants (scalars), flags and tables, including axes, embedded data, MATH equations, units, decimal places, min/max and descriptions (see XDF_NOTES.md).
@@ -80,36 +82,39 @@ IDs: `FR-<area>-<n>`. Priority: **M** = must (v1), **S** = should, **C** = could
 - **FR-EXP-2 (M)** Inverse conversion for writing: solve analytically for linear forms. Otherwise search the raw integer domain (exhaustively for ≤16-bit, by bisection on monotonic 32-bit). Report non-monotonic equations as read-only.
 - **FR-EXP-3 (M)** Quantisation feedback: when an entered value cannot be represented exactly, show the value actually stored (e.g. `you typed 1.03 → stored 1.0312`).
 
-### 6.4 Views (TUI)
-All views share a header with workspace, definition, image name, dirty state and checksum status, a hint bar for context keys, a breadcrumb trail, and a flash/status line.
+### 6.4 Workbench (TUI)
+The TUI is a workbench of persistent panes (ADR-0017). A **top bar** shows the vehicle, ROM (with its changed count), stock ROM, current revision and checksum status. Below it sit three panes: the **navigator** (parameter tree with an inline filter and grouping), the **main pane** (the start screen, or open parameters as tabs) and the **inspector**. A **status line** shows the mode (LIST, TABLE, SCALAR, FLAG, FILTER, FIND …) and the location; a **key bar** shows the keys for the current context. The palette, the Space menu, help and confirmations open as overlays, so they never add navigation levels.
 
-| View | Command | Purpose |
+| Surface | How to reach it | Purpose |
 |---|---|---|
-| Tables | `:tables` / `:t` | List all tables: name, category, dimensions, unit, modified marker, log-hit marker |
-| Scalars | `:scalars` / `:s` | List constants with current value, stock value and unit; edit inline |
-| Flags | `:flags` / `:f` | Boolean flags with an on/off toggle |
-| All | `:all` / `:a` | Every parameter, filterable by kind |
-| Categories | `:cat` | Category tree; Enter filters other views to that category |
-| Table editor | Enter on a table | Heatmap grid, axis headers, selection, edit operations, overlay |
-| Diff | `:diff` / `:d` | Changed parameters vs baseline, with cell count and max Δ; Enter for cell-level diff |
-| Revisions | `:rev` | Git-backed history: message, time, changed-parameter count; diff any two |
-| Logs | `:logs` / `:l` | Imported logs, with duration and channels; select the active overlay log |
-| Hex | `x` on any parameter | Raw bytes at the parameter's address range, with neighbouring bytes |
-| Describe | `d` on any parameter | All metadata: address, size, endianness, equation, axes, description |
-| Help | `?` | Key bindings for the current view |
+| Start screen | At launch, `Space s` | Vehicle and ROM, every change from stock (Enter opens it), first steps |
+| Navigator | `Tab`, `/`, `Esc` from the editor | Every parameter, grouped by category, type or changed; filter by name and prefixes |
+| Table tab | Enter on a table | Heatmap grid, frozen axis headers, display modes, selection, edit operations, overlay |
+| Scalar / flag tab | Enter on a scalar or flag | Value, stock, change and range bar; on/off state |
+| Inspector | Always visible from 110 columns (`Space i`) | The focused cell (value, stock, change) and the parameter: size, range, limits, address, layout, equation, description |
+| Command palette | `Ctrl+P` / `:` | Fuzzy search over actions and parameters |
+| Space menu | `Space` | Every action with its key and, if not built yet, its milestone |
+| Revisions | `Space r` | Git-backed history: message, time, changed-parameter count; diff any two |
+| Logs | `Space l` | Imported logs, with duration and channels; select the active overlay log |
+| Hex | `Space h` | Raw bytes at the parameter's address range, with neighbouring bytes |
+| Help | `?` | Every key, by context |
 
 - **FR-UI-1 (M)** `/` opens a fuzzy filter over name, category and description; `Esc` clears. Filter state is kept for each view.
 - **FR-UI-2 (M)** Filter prefixes: `/c:boost` for category, `/m:` for modified only, `/h:` for log-hit only, `/u:hPa` for unit.
 - **FR-UI-3 (M)** Table editor heatmap: per-table colour scale (min→max), truecolor with 256-colour fallback, and a monochrome mode (ADR-0009).
 - **FR-UI-4 (M)** Table editor selection: arrow keys and hjkl move; Shift+arrows or `v` select a range; `V` selects a row; `Ctrl+v` selects a column; `ga` selects all.
 - **FR-UI-5 (M)** Edit operations on a cell or selection: set (`=`), add (`+`), multiply/percent (`*`, `%`), increment and decrement by step (`]`/`[`), linear interpolate across rows, columns or both (`i`), smooth (`S`), copy and paste (`y`/`p`), and revert to baseline (`r`).
-- **FR-UI-6 (M)** Toggle between showing engineering values, raw values, Δ vs baseline (absolute and %), and baseline values (`Tab` cycles).
+- **FR-UI-6 (M)** Switch between showing engineering values, Δ vs baseline (absolute and %), baseline values (`1`–`4`, `m` cycles) and raw values (palette).
 - **FR-UI-7 (S)** For 1D/2D tables (one data row), show a braille line plot of the current value vs baseline below the grid.
-- **FR-UI-8 (S)** Split view (`Ctrl+w s`) to show two tables at once, e.g. boost target and WGDC base.
+- **FR-UI-8 (S)** Split the main pane to show two tabs at once, e.g. boost target and WGDC base.
 - **FR-UI-9 (M)** The terminal can be resized at any time, and views adapt. Tables larger than the viewport scroll, with axis headers frozen.
-- **FR-UI-10 (M)** Mouse support is optional (click to select, wheel to scroll); everything must also work from the keyboard alone.
-- **FR-UI-11 (S)** Compact layout below 80 columns: one-line header, list views drop low-priority columns, hint bar reduced to `?` (ADR-0014).
-- **FR-UI-12 (M)** Every action can be reached without Esc or Ctrl, through a plain-key alternative (KEYMAP.md).
+- **FR-UI-10 (M)** Mouse support: click to focus, open, switch tabs and modes; wheel to scroll. Everything must also work from the keyboard alone.
+- ~~**FR-UI-11**~~ Dropped: no compact phone layout (ADR-0016). 80×24 is the minimum supported size.
+- ~~**FR-UI-12**~~ Dropped: plain-key alternatives to Ctrl and Esc are conveniences, not a requirement (ADR-0016).
+- **FR-UI-13 (S)** The navigator groups parameters by category, by type or by changed-from-stock (`o`), with foldable groups, like TunerPro's parameter tree.
+- **FR-UI-14 (M)** The inspector describes whatever has focus (a cell, a parameter, a group), including a compact heatmap preview for tables. Layout is responsive: the inspector needs 110 columns, an open editor takes the full width below 100, and `z` zooms the focused pane.
+- **FR-UI-15 (M)** Open parameters are tabs with their own cursor and display mode; reopening a parameter switches to its tab. The palette (`Ctrl+P` / `:`) finds actions and parameters, and the Space menu lists every action with its key.
+- **FR-UI-16 (M)** The table editor shows the display modes as a segmented control, a colour scale with its range for the current mode, axis names with their units, and an inspector for the focused cell (position, value, stock, change, changed-cell count, limits).
 
 ### 6.5 Editing, undo & revisions
 - **FR-ED-1 (M)** All edits go through a command layer that records undo and redo (`u` / `Ctrl+r`), grouped per user action.
@@ -150,7 +155,7 @@ All views share a header with workspace, definition, image name, dirty state and
 | NFR-5 | Writes are atomic: write to a temp file, fsync, then rename |
 | NFR-6 | No network access at runtime; no telemetry |
 | NFR-7 | Unit test coverage ≥ 80% for `core/*` packages; golden tests for every view |
-| NFR-8 | Works in 80×24; best at 120×40 or larger; usable down to 48×20 in the compact layout (phones) |
+| NFR-8 | Works in 80×24; best at 120×40 or larger |
 | NFR-9 | Accessible colour: the heatmap has a colour-blind-safe palette option and a numbers-only mode |
 
 ## 8. Configuration
@@ -186,7 +191,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 
 ### M0 — Skeleton (½ day)
 - Go module, folder layout (ARCHITECTURE §4), Makefile, CI (lint, test), `tun3s version`.
-- **AC:** `make test` and `make lint` pass in CI; the binary builds for linux/amd64, darwin/arm64, windows/amd64 and android/arm64 (ADR-0014); `tun3s version` runs in Termux on a phone (manual check).
+- **AC:** `make test` and `make lint` pass in CI; the binary builds for linux/amd64, linux/arm64, darwin/amd64 and darwin/arm64 (ADR-0016); `tun3s version` runs.
 
 ### M1 — Core read path
 - XDF parser, bin image, value codec, expression evaluator (forward only).
@@ -194,8 +199,8 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - **AC:** Synthetic fixtures (see `CLAUDE.md` → testing) parse with zero errors; `get` returns the expected values for every fixture parameter; round trip is byte-exact (NFR-4).
 
 ### M2 — TUI browse
-- App shell (header, hints, breadcrumbs, command bar), tables/scalars/flags/all/cat views, fuzzy filter, describe and hex views, read-only table heatmap.
-- **AC:** Each command in KEYMAP.md that is marked M2 works, including its plain-key alternative. Golden snapshot tests pass for each view at 48×20, 80×24 and 120×40.
+- Workbench (top bar, navigator, tabs, inspector, status line, key bar), palette, Space menu, help, fuzzy filter and grouping, hex view, read-only table heatmap, mouse support.
+- **AC:** Each binding in KEYMAP.md that is marked M2 works. Golden snapshot tests pass for each workbench state at 80×24 and 120×40.
 
 ### M3 — Editing
 - Inverse scaling, command layer with undo and redo, every edit operation in FR-UI-5, min/max enforcement, locking, save to working.bin.
@@ -218,3 +223,6 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 2. Which XDF MATH functions appear in the user's actual XDFs? Run `defcheck` on them in M1 and widen the evaluator as needed.
 3. Should revisions store full bins (simple, ~4 MB each) or binary patches? The default is full bins with git LFS off. Revisit if workspaces grow too large.
 4. Is a "compare two cars" view useful, or only within a workspace?
+5. *(M0)* `tun3s demo` is a read-only prototype of the M2 workbench (ADR-0017). It runs on built-in synthetic data in `internal/tui/demo`, so the navigation can be tried before the core exists. It is not an ADR-0012 component, and it is replaced by the real views in M2. When M2 lands, delete the package, or keep it only if it is rebuilt on top of `app`.
+6. *(M0)* go.mod declares Go 1.24, because the pinned tview/tcell/cobra versions need it. CLAUDE.md says ≥ 1.23, and 1.24 meets that.
+7. *(M0 demo review)* The UI labels follow tuner vocabulary: Vehicle, Definition, ROM, Stock, Revision (§5). Is "Vehicle" the right word for a workspace, or would "Car" or "Project" read better? And should `:ws` get a matching alias such as `:car`?

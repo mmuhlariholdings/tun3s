@@ -1,0 +1,31 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - forbidigo
+    - gocritic
+    - misspell
+    - unconvert
+  settings:
+    forbidigo:
+      forbid:
+        # No panic outside main (CLAUDE.md).
+        - pattern: ^panic$
+          msg: "return an error instead of panicking"
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters: [forbidigo]
+      - path: cmd/
+        linters: [forbidigo]
+
+formatters:
+  enable:
+    - gofumpt

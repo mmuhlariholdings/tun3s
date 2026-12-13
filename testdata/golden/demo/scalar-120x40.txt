@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ───────────── 2 ╮╭ # Rev limiter ● ───────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / rev limiter              ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ Value                                                  ││ Range     0 – 14000 rpm      │
+│ ▾ Limits              ●1 2 ││ 7000 rpm                                               ││                              │
+│   # Rev limiter          ● ││                                                        ││ Definition                   │
+│   # Rev limiter (launch)   ││ Stock    6800 rpm                                      ││ Address   0x041BA0           │
+│                            ││ Change   +200 rpm  +2.9%                               ││ Layout    u16 BE             │
+│                            ││                                                        ││ Equation  X                  │
+│                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━┊●━━━━━━━━━━━━━━━━━━━━━━ 14000 ││                              │
+│                            ││                                                        ││ Fuel cut engine speed.       │
+│                            ││ Fuel cut engine speed.                                 ││                              │
+│                            ││                                                        ││                              │
+│                            ││ Editing arrives in M3.                                 ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ SCALAR  Limits › Rev limiter                                                                            read-only demo
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

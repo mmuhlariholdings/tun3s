@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ ⚑ Launch control ● ──────────────────────────────────────────────────────────╮
+│                                                                              │
+│ State                                                                        │
+│   On    Off                                                                  │
+│                                                                              │
+│ Stock    off                                                                 │
+│ Change   off → on                                                            │
+│                                                                              │
+│ Enable launch control.                                                       │
+│                                                                              │
+│ Editing arrives in M3.                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ FLAG  Limits › Launch control                                   read-only demo
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys

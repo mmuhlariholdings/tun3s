@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ───────────── 4 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / c:fuel▏                  ││                                                        ││ Lambda target                │
+│  Category   Type   Changed ││ Demo car                                               ││ table · Fuel · 16×12         │
+│ ▾ Fuel                ●1 4 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│   ▦ Lambda target        ● ││                                                        ││                              │
+│   ▦ Injector dead time     ││ 7 changes from stock                                   ││                              │
+│   ▦ Fuel pressure target   ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
+│   # Injector flow rate     ││  ▦ Lambda target         18/192 cells · max +0.020 λ   ││                              │
+│                            ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││                              │
+│                            ││  # Rev limiter           6800 → 7000 rpm               ││                              │
+│                            ││  # Boost cut threshold   2600 → 2700 hPa               ││                              │
+│                            ││  # Throttle response     0.35 → 0.25                   ││                              │
+│                            ││  ⚑ Launch control        off → on                      ││                              │
+│                            ││                                                        ││                              │
+│                            ││ Getting around                                         ││ … 6 more rows                │
+│                            ││  Enter   open the selected change                      ││                              │
+│                            ││  Ctrl+P  find any parameter or command                 ││ Table                        │
+│                            ││  Space   actions menu                                  ││ Size      16×12              │
+│                            ││  /       filter the parameter list                     ││ Range     0.800 – 1.000 λ    │
+│                            ││  Tab     switch between panes                          ││ Changed   18 of 192 cells    │
+│                            ││  ?       every key                                     ││ Max Δ     +0.020 λ           │
+│                            ││                                                        ││ Limits    0.000 – 2.000 λ    │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ Address   0x040880           │
+│                            ││                                                        ││ Layout    u16 LE, row-major  │
+│                            ││                                                        ││ Equation  X*0.1              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Target lambda by engine      │
+│                            ││                                                        ││ speed and load.              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ FILTER  Fuel › Lambda target   4 matches                                                                read-only demo
+ type to filter   ↑↓ move   Enter open   Esc clear   c: u: k: m: ! prefixes

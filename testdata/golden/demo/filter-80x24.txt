@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ─────────── 4 ╮╭ Start ───────────────────────────────────────────╮
+│ / c:fuel▏                ││                                                  │
+│ Category  Type  Changed  ││ Demo car                                         │
+│ ▾ Fuel              ●1 4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│   ▦ Lambda target      ● ││                                                  │
+│   ▦ Injector dead time   ││ 7 changes from stock                             │
+│   ▦ Fuel pressure tar…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
+│   # Injector flow rate   ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
+│                          ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│                          ││  # Rev limiter     6800 → 7000 rpm               │
+│                          ││  # Boost cut thre… 2600 → 2700 hPa               │
+│                          ││  # Throttle respo… 0.35 → 0.25                   │
+│                          ││  ⚑ Launch control  off → on                      │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ FILTER  Fuel › Lambda target   4 matches                        read-only demo
+ type to filter   ↑↓ move   Enter open   Esc clear   c: u: k: m: ! prefixes

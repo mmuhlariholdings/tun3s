@@ -1,6 +1,6 @@
 # ADR-0010: k9s interaction model with action-based, remappable keymap
 
-- Status: Accepted
+- Status: Superseded by ADR-0017
 - Date: 2026-12-12
 
 ## Context

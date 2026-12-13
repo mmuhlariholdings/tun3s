@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ───────────── 1 ╮╭ ⚑ Launch control ● ────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / launch control           ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ State                                                  ││ Mask      0x01               │
+│ ▾ Limits              ●1 1 ││   On    Off                                            ││                              │
+│   ⚑ Launch control       ● ││                                                        ││ Definition                   │
+│                            ││ Stock    off                                           ││ Address   0x0430E0           │
+│                            ││ Change   off → on                                      ││ Layout    u8 bitmask         │
+│                            ││                                                        ││ Equation  -                  │
+│                            ││ Enable launch control.                                 ││                              │
+│                            ││                                                        ││ Enable launch control.       │
+│                            ││ Editing arrives in M3.                                 ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ FLAG  Limits › Launch control                                                                           read-only demo
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

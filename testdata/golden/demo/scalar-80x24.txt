@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ # Rev limiter ● ─────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Value                                                                        │
+│ 7000 rpm                                                                     │
+│                                                                              │
+│ Stock    6800 rpm                                                            │
+│ Change   +200 rpm  +2.9%                                                     │
+│                                                                              │
+│ 0 ━━━━━━━━━━━━━━━━━━━━━━━━━┊●━━━━━━━━━━━━━━━━━━━━━━━━━ 14000                 │
+│                                                                              │
+│ Fuel cut engine speed.                                                       │
+│                                                                              │
+│ Editing arrives in M3.                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ SCALAR  Limits › Rev limiter                                    read-only demo
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys

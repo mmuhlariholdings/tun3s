@@ -11,9 +11,11 @@
 | [0007](0007-checksums-delegated.md) | Checksums delegated to flash tool | Accepted |
 | [0008](0008-expression-evaluator-and-inverse.md) | Sandboxed expression evaluator with numeric inversion | Accepted |
 | [0009](0009-heatmap-rendering.md) | Heatmap grid; no 3D | Accepted |
-| [0010](0010-k9s-interaction-model.md) | k9s interaction model, remappable actions | Accepted |
+| [0010](0010-k9s-interaction-model.md) | k9s interaction model, remappable actions | Superseded by 0017 |
 | [0011](0011-workspace-layout-and-config.md) | Workspace layout and config locations | Accepted |
 | [0012](0012-layered-architecture.md) | Layered architecture, headless core | Accepted |
 | [0013](0013-testing-strategy.md) | Synthetic fixtures, property and golden tests | Accepted |
-| [0014](0014-android-secondary-target.md) | Android phones (Termux) as a secondary target | Accepted |
+| [0014](0014-android-secondary-target.md) | Android phones (Termux) as a secondary target | Superseded by 0016 |
 | [0015](0015-ai-friendly-contributions.md) | AI-friendly contributions, issue-first, human-accountable | Accepted |
+| [0016](0016-macos-and-linux-terminals-only.md) | Target macOS and Linux terminals only; drop Android | Accepted |
+| [0017](0017-workbench-ui.md) | Workbench UI: persistent panes, tabs, palette and contextual keys | Accepted |

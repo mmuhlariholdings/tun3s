@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Boost target                 │
+│  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
+│ ▾ Tables             ●3 13 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│   ▦ Boost target         ● ││                                                        ││                              │
+│   ▦ Boost limit by gear    ││ 7 changes from stock                                   ││                              │
+│   ▦ Wastegate duty base    ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
+│   ▦ Wastegate P gain       ││  ▦ Lambda target         18/192 cells · max +0.020 λ   ││         • • • •              │
+│   ▦ Lambda target        ● ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││         • • • •              │
+│   ▦ Injector dead time     ││  # Rev limiter           6800 → 7000 rpm               ││         • • • •              │
+│   ▦ Fuel pressure target   ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
+│   ▦ Ignition timing main ● ││  # Throttle response     0.35 → 0.25                   ││                              │
+│   ▦ Ignition timing cold   ││  ⚑ Launch control        off → on                      ││                              │
+│   ▦ Knock retard limit     ││                                                        ││ Table                        │
+│   ▦ Torque limit (drive…   ││ Getting around                                         ││ Size      8×8                │
+│   ▦ Torque request map     ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
+│   ▦ Idle speed target      ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
+│ ▾ Scalars            ●3 10 ││  Space   actions menu                                  ││ Max Δ     +71 hPa            │
+│   # Rev limiter          ● ││  /       filter the parameter list                     ││ Limits    514 – 3545 hPa     │
+│   # Rev limiter (launch)   ││  Tab     switch between panes                          ││                              │
+│   # Speed limiter          ││  ?       every key                                     ││ Definition                   │
+│   # Boost cut threshold  ● ││                                                        ││ Address   0x040000           │
+│   # Max coolant temp       ││                                                        ││ Layout    u16 LE, row-major  │
+│   # Max intake air temp    ││                                                        ││ Equation  X*0.1              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   # Throttle response    ● ││                                                        ││ Requested manifold pressure  │
+│   # Knock sensitivity      ││                                                        ││ by engine speed and load.    │
+│   # Injector flow rate     ││                                                        ││                              │
+│ ▾ Flags               ●1 5 ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+│   ⚑ Flat-foot shifting     ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
+│   ⚑ Knock adaptation       ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LIST  Tables › Boost target                                                                             read-only demo
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

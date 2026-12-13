@@ -1,6 +1,6 @@
 # ADR-0014: Android phones (via Termux) are a secondary target
 
-- Status: Accepted
+- Status: Superseded by ADR-0016
 - Date: 2026-12-12
 
 ## Context

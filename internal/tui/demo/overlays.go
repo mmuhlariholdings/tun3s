@@ -1,0 +1,348 @@
+package demo
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/gdamore/tcell/v2"
+	"github.com/rivo/tview"
+	"github.com/sahilm/fuzzy"
+)
+
+// action is something the user can do. One registry feeds the Space menu, the
+// palette and help, so a feature is discoverable everywhere at once.
+type action struct {
+	title     string
+	leader    rune   // key in the Space menu, or 0
+	keys      string // direct shortcut, shown in the palette
+	milestone string // set when the feature isn't in the demo yet
+	run       func(s *Shell)
+}
+
+var actions []action
+
+func init() {
+	actions = []action{
+		{title: "Find a parameter or command", leader: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},
+		{title: "Filter the parameter list", leader: '/', keys: "/", run: func(s *Shell) { s.startFilter() }},
+		{title: "Show changed parameters only", leader: 'c', run: func(s *Shell) { s.setGroup(groupChanged) }},
+		{title: "Group by category", leader: 'g', run: func(s *Shell) { s.setGroup(groupCategory) }},
+		{title: "Group by type", leader: 'k', run: func(s *Shell) { s.setGroup(groupKind) }},
+		{title: "Start screen", leader: 's', run: func(s *Shell) { s.active, s.focus = -1, focusMain }},
+		{title: "Close tab", leader: 'x', keys: "x", run: func(s *Shell) { s.closeTab() }},
+		{title: "Next tab", keys: "}", run: func(s *Shell) { s.cycleTab(1) }},
+		{title: "Previous tab", keys: "{", run: func(s *Shell) { s.cycleTab(-1) }},
+		{title: "Toggle the parameter list", leader: 'n', run: func(s *Shell) { s.toggleNav() }},
+		{title: "Toggle the inspector", leader: 'i', run: func(s *Shell) { s.showInspector = !s.showInspector }},
+		{title: "Zoom the focused pane", leader: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
+		{title: "Hex view", leader: 'h', milestone: "M2"},
+		{title: "Save a revision", leader: 'w', milestone: "M4"},
+		{title: "Revision history", leader: 'r', milestone: "M4"},
+		{title: "Export ROM for flashing", leader: 'e', milestone: "M4"},
+		{title: "Overlay a datalog", leader: 'l', milestone: "M5"},
+		{title: "Change theme", leader: 't', milestone: "M6"},
+		{title: "Keys and help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
+		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.Quit() }},
+	}
+}
+
+func (s *Shell) runAction(a action) {
+	if a.milestone != "" {
+		s.toastWarn(fmt.Sprintf("%s arrives in %s. Not in the demo yet.", a.title, a.milestone))
+		return
+	}
+	a.run(s)
+}
+
+// --- palette ------------------------------------------------------------------
+
+// palItem is one palette result: an action or a parameter.
+type palItem struct {
+	act *action
+	p   *Param
+}
+
+const maxPalette = 10
+
+func (s *Shell) openPalette() {
+	s.input = inputPalette
+	s.palQuery, s.palSel = "", 0
+}
+
+type actionTitles []action
+
+func (a actionTitles) String(i int) string { return a[i].title }
+func (a actionTitles) Len() int            { return len(a) }
+
+// paletteItems lists matching actions first, then parameters, best match first.
+func (s *Shell) paletteItems() []palItem {
+	q := strings.TrimSpace(s.palQuery)
+	var items []palItem
+	if q == "" {
+		for i := range actions {
+			if actions[i].leader != 'f' {
+				items = append(items, palItem{act: &actions[i]})
+			}
+		}
+		return items
+	}
+	for _, m := range fuzzy.FindFrom(q, actionTitles(actions)) {
+		if actions[m.Index].leader != 'f' && m.Score > 0 {
+			items = append(items, palItem{act: &actions[m.Index]})
+		}
+	}
+	items = items[:min(len(items), 3)] // keep room for parameters
+	for _, m := range fuzzy.FindFrom(q, paramNames(s.ds.Params)) {
+		items = append(items, palItem{p: s.ds.Params[m.Index]})
+	}
+	return items[:min(len(items), maxPalette)]
+}
+
+func (s *Shell) paletteKey(ev *tcell.EventKey) {
+	items := s.paletteItems()
+	switch ev.Key() {
+	case tcell.KeyEscape:
+		s.input = inputNone
+	case tcell.KeyEnter:
+		s.input = inputNone
+		if len(items) == 0 {
+			s.toastWarn("Nothing matches " + s.palQuery + ".")
+			return
+		}
+		it := items[clamp(s.palSel, 0, len(items)-1)]
+		if it.p != nil {
+			s.open(it.p)
+		} else {
+			s.runAction(*it.act)
+		}
+	case tcell.KeyUp, tcell.KeyCtrlP, tcell.KeyBacktab:
+		s.palSel = max(0, s.palSel-1)
+	case tcell.KeyDown, tcell.KeyCtrlN, tcell.KeyTab:
+		s.palSel = min(len(items)-1, s.palSel+1)
+	case tcell.KeyBackspace, tcell.KeyBackspace2:
+		if r := []rune(s.palQuery); len(r) > 0 {
+			s.palQuery = string(r[:len(r)-1])
+		}
+		s.palSel = 0
+	case tcell.KeyCtrlU:
+		s.palQuery, s.palSel = "", 0
+	case tcell.KeyRune:
+		s.palQuery += string(ev.Rune())
+		s.palSel = 0
+	}
+}
+
+func (s *Shell) drawPalette(screen tcell.Screen, area rect) {
+	items := s.paletteItems()
+	w := min(76, area.w-6)
+	h := len(items) + 4
+	if len(items) == 0 {
+		h = 5
+	}
+	r := rect{area.x + (area.w-w)/2, area.y + 1, w, h}
+	panel(screen, r, true, colPopupBG)
+	panelTitle(screen, r.x+1, r.y, "Find anything", fgbg(colText, colPopupBG).Bold(true))
+	in := rect{r.x + 2, r.y + 1, r.w - 4, r.h - 2}
+	x := text(screen, in.x, in.y, "› ", fgbg(colAccent, colPopupBG))
+	if s.palQuery == "" {
+		text(screen, x+1, in.y, "Type a parameter name or a command", fgbg(colQuiet, colPopupBG))
+		screen.SetContent(x, in.y, '▏', nil, fgbg(colAccent, colPopupBG))
+	} else {
+		end := text(screen, x, in.y, s.palQuery, fgbg(colText, colPopupBG))
+		screen.SetContent(end, in.y, '▏', nil, fgbg(colAccent, colPopupBG))
+	}
+	for i := r.x + 1; i < r.x+r.w-1; i++ {
+		screen.SetContent(i, in.y+1, '─', nil, fgbg(colQuiet, colPopupBG))
+	}
+	if len(items) == 0 {
+		putStr(screen, in.x, in.y+2, in.w, "No matches", fgbg(colDim, colPopupBG), tview.AlignLeft)
+		return
+	}
+	s.palRect = rect{r.x + 1, in.y + 2, r.w - 2, len(items)}
+	sel := clamp(s.palSel, 0, len(items)-1)
+	for i, it := range items {
+		y := in.y + 2 + i
+		bg := colPopupBG
+		if i == sel {
+			bg = colSelectBG
+		}
+		putStr(screen, r.x+1, y, r.w-2, "", fgbg(colText, bg), tview.AlignLeft)
+		var icon, title, right string
+		titleSt, rightSt := fgbg(colText, bg), fgbg(colDim, bg)
+		if it.p != nil {
+			icon, title, right = kindIcon(it.p.Kind), it.p.Name, it.p.Kind.String()+" · "+it.p.Category
+		} else {
+			icon, title, right = "›", it.act.title, it.act.keys
+			if it.act.milestone != "" {
+				titleSt, right = fgbg(colDim, bg), it.act.milestone
+			}
+		}
+		if i == sel {
+			titleSt = titleSt.Bold(true)
+		}
+		cx := text(screen, in.x, y, icon+" ", fgbg(colInfo, bg))
+		putStr(screen, cx, y, in.w-2-textWidth(right)-2, title, titleSt, tview.AlignLeft)
+		text(screen, in.x+in.w-textWidth(right), y, right, rightSt)
+	}
+}
+
+// --- Space menu -------------------------------------------------------------
+
+func (s *Shell) leaderKey(ev *tcell.EventKey) {
+	s.input = inputNone
+	if ev.Key() != tcell.KeyRune {
+		return
+	}
+	for _, a := range actions {
+		if a.leader == ev.Rune() {
+			s.runAction(a)
+			return
+		}
+	}
+	s.toastWarn(fmt.Sprintf("Nothing on Space %c.", ev.Rune()))
+}
+
+func (s *Shell) drawLeader(screen tcell.Screen, area rect) {
+	var rows []action
+	for _, a := range actions {
+		if a.leader != 0 {
+			rows = append(rows, a)
+		}
+	}
+	w := 40
+	h := len(rows) + 2
+	// Float it inside the body, clear of the pane borders.
+	r := rect{area.x + area.w - w - 2, area.y + area.h - h - 1, w, h}
+	if r.y < area.y {
+		r.y = area.y
+	}
+	panel(screen, r, true, colPopupBG)
+	panelTitle(screen, r.x+1, r.y, "Space", fgbg(colText, colPopupBG).Bold(true))
+	for i, a := range rows {
+		y := r.y + 1 + i
+		if y >= r.y+r.h-1 {
+			break
+		}
+		x := text(screen, r.x+2, y, string(a.leader), fgbg(colAccent, colPopupBG).Bold(true))
+		st := fgbg(colText, colPopupBG)
+		if a.milestone != "" {
+			st = fgbg(colDim, colPopupBG)
+			putStr(screen, r.x+r.w-5, y, 3, a.milestone, fgbg(colQuiet, colPopupBG), tview.AlignRight)
+		}
+		putStr(screen, x+2, y, r.w-10, a.title, st, tview.AlignLeft)
+	}
+}
+
+// --- help -------------------------------------------------------------------
+
+var helpSections = []struct {
+	title string
+	keys  [][2]string
+}{
+	{"Anywhere", [][2]string{
+		{"Ctrl+P  :", "find a parameter or command"},
+		{"Space", "actions menu"},
+		{"/", "filter the parameter list"},
+		{"Tab  Shift+Tab", "next / previous pane"},
+		{"{  }", "previous / next open tab"},
+		{"x", "close the tab"},
+		{"z", "zoom the focused pane"},
+		{"Esc", "back to the list, or clear the filter"},
+		{"q  Ctrl+C", "quit"},
+	}},
+	{"Parameter list", [][2]string{
+		{"j k  ↑ ↓", "move"},
+		{"g  G", "top / bottom"},
+		{"Enter  l  →", "open, or unfold a group"},
+		{"h  ←", "fold the group"},
+		{"o", "group by category, type or changed"},
+	}},
+	{"Table", [][2]string{
+		{"h j k l  ←↓↑→", "move the cursor"},
+		{"H L  Home End", "start / end of the row"},
+		{"gg  G", "first / last row"},
+		{"1 2 3 4  m", "show Value, Δ, Δ%, Stock (m cycles)"},
+		{"= + - * % i S", "edits (arrive in M3)"},
+	}},
+	{"Mouse", [][2]string{
+		{"click", "focus a pane, pick a row, cell, tab or mode"},
+		{"wheel", "scroll the list or the table"},
+	}},
+}
+
+func helpLines() []string {
+	var lines []string
+	for i, sec := range helpSections {
+		if i > 0 {
+			lines = append(lines, "")
+		}
+		lines = append(lines, tagInfo+"[::b]"+sec.title+"[::-]")
+		for _, k := range sec.keys {
+			lines = append(lines, fmt.Sprintf("  %s%-16s%s%s", tagAccent, tview.Escape(k[0]), tagText, k[1]))
+		}
+	}
+	lines = append(lines, "", tagDim+"Changed cells are underlined, so colour is never the only cue.")
+	return lines
+}
+
+func (s *Shell) helpKey(ev *tcell.EventKey) {
+	switch {
+	case ev.Key() == tcell.KeyEscape, ev.Key() == tcell.KeyEnter,
+		ev.Key() == tcell.KeyRune && (ev.Rune() == '?' || ev.Rune() == 'q'):
+		s.input = inputNone
+	case ev.Key() == tcell.KeyDown, ev.Key() == tcell.KeyRune && ev.Rune() == 'j':
+		s.helpOff++
+	case ev.Key() == tcell.KeyUp, ev.Key() == tcell.KeyRune && ev.Rune() == 'k':
+		s.helpOff = max(0, s.helpOff-1)
+	case ev.Key() == tcell.KeyCtrlC:
+		s.Quit()
+	}
+}
+
+func (s *Shell) drawHelp(screen tcell.Screen, area rect) {
+	lines := helpLines()
+	w := min(72, area.w-4)
+	h := min(area.h-2, len(lines)+2)
+	r := rect{area.x + (area.w-w)/2, area.y + (area.h-h)/2, w, h}
+	panel(screen, r, true, colPopupBG)
+	panelTitle(screen, r.x+1, r.y, "Keys", fgbg(colText, colPopupBG).Bold(true))
+	hint := " Esc closes "
+	text(screen, r.x+r.w-1-textWidth(hint), r.y, hint, fgbg(colDim, colPopupBG))
+	s.helpOff = clamp(s.helpOff, 0, max(0, len(lines)-(h-2)))
+	for i := 0; i < h-2 && s.helpOff+i < len(lines); i++ {
+		tview.Print(screen, "[:#1b2129]"+lines[s.helpOff+i], r.x+3, r.y+1+i, w-5, tview.AlignLeft, colText)
+	}
+}
+
+// --- toasts -----------------------------------------------------------------
+
+func (s *Shell) toastInfo(msg string) { s.toast, s.toastColor = msg, colInfo }
+func (s *Shell) toastWarn(msg string) { s.toast, s.toastColor = msg, colAccent }
+
+func (s *Shell) drawToast(screen tcell.Screen, area rect) {
+	if s.toast == "" {
+		return
+	}
+	lines := wrap(s.toast, min(50, area.w-8))
+	w := 4
+	for _, l := range lines {
+		w = max(w, textWidth(l)+4)
+	}
+	r := rect{area.x + area.w - w - 1, area.y + area.h - len(lines) - 2, w, len(lines) + 2}
+	panel(screen, r, false, colPopupBG)
+	for x := r.x; x < r.x+r.w; x++ { // colour the frame by level
+		screen.SetContent(x, r.y, '─', nil, fgbg(s.toastColor, colPopupBG))
+		screen.SetContent(x, r.y+r.h-1, '─', nil, fgbg(s.toastColor, colPopupBG))
+	}
+	for y := r.y; y < r.y+r.h; y++ {
+		screen.SetContent(r.x, y, '│', nil, fgbg(s.toastColor, colPopupBG))
+		screen.SetContent(r.x+r.w-1, y, '│', nil, fgbg(s.toastColor, colPopupBG))
+	}
+	screen.SetContent(r.x, r.y, '╭', nil, fgbg(s.toastColor, colPopupBG))
+	screen.SetContent(r.x+r.w-1, r.y, '╮', nil, fgbg(s.toastColor, colPopupBG))
+	screen.SetContent(r.x, r.y+r.h-1, '╰', nil, fgbg(s.toastColor, colPopupBG))
+	screen.SetContent(r.x+r.w-1, r.y+r.h-1, '╯', nil, fgbg(s.toastColor, colPopupBG))
+	for i, l := range lines {
+		putStr(screen, r.x+2, r.y+1+i, r.w-4, l, fgbg(colText, colPopupBG), tview.AlignLeft)
+	}
+}

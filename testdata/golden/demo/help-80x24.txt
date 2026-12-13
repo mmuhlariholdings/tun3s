@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ────────── 28 ╮╭ Start ───────────────────────────────────────────╮
+│ / ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮   │
+│ Ca│  Anywhere                                                            │   │
+│ ▾ │    Ctrl+P  :       find a parameter or command                       │1… │
+│   │    Space           actions menu                                      │   │
+│   │    /               filter the parameter list                         │   │
+│   │    Tab  Shift+Tab  next / previous pane                              │   │
+│   │    {  }            previous / next open tab                          │   │
+│ ▾ │    x               close the tab                                     │   │
+│   │    z               zoom the focused pane                             │   │
+│   │    Esc             back to the list, or clear the filter             │   │
+│   │    q  Ctrl+C       quit                                              │   │
+│   │                                                                      │   │
+│ ▾ │  Parameter list                                                      │   │
+│   │    j k  ↑ ↓        move                                              │   │
+│   │    g  G            top / bottom                                      │   │
+│   │    Enter  l  →     open, or unfold a group                           │   │
+│   │    h  ←            fold the group                                    │   │
+│   │    o               group by category, type or changed                │   │
+│ ▾ ╰──────────────────────────────────────────────────────────────────────╯   │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ HELP  Boost › Boost target                                      read-only demo
+ j k scroll   Esc close
