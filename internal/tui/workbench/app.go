@@ -42,6 +42,7 @@ const (
 	inputExport     // the export path, then its confirmation
 	inputWorkspaces // the workspace list (:ws)
 	inputOverlay    // the overlay settings (O)
+	inputTheme      // the theme picker (Space t)
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -113,6 +114,13 @@ type Shell struct {
 	wsSel     int
 
 	ov ovState // the datalog overlay (overlay.go)
+
+	// Settings (settings.go).
+	st             Settings
+	keys           map[string]string // keymap overrides: pressed key → default key
+	themeWas       themeChoice       // the theme before Space t, for Esc
+	themeSel       int
+	coloursChecked bool
 
 	root tview.Primitive
 
@@ -301,6 +309,9 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputOverlay:
 		s.toast = ""
 		s.overlayKey(ev)
+		return
+	case inputTheme:
+		s.themeKey(ev)
 		return
 	case inputNone:
 	}
@@ -498,7 +509,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		return
 	case inputLeader, inputFilter, inputPrompt, inputWorkspaces:
 		s.input = inputNone
-	case inputMessage, inputExport, inputOverlay:
+	case inputMessage, inputExport, inputOverlay, inputTheme:
 		return // finish or cancel these with the keyboard
 	case inputNone:
 	}
@@ -572,6 +583,7 @@ func (f *frame) Draw(screen tcell.Screen) {
 
 func (s *Shell) draw(screen tcell.Screen, r rect) {
 	s.screen = screen
+	s.checkColours(screen)
 	fill(screen, r, fg(colText))
 	if r.w < minW || r.h < minH {
 		msg := fmt.Sprintf("tun3s needs at least %d×%d (this terminal is %d×%d)", minW, minH, r.w, r.h)
@@ -611,6 +623,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawWorkspaces(screen, body)
 	case inputOverlay:
 		s.drawOverlaySettings(screen, body)
+	case inputTheme:
+		s.drawThemes(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -786,6 +800,8 @@ func (s *Shell) statusMode() string {
 		return "WORKSPACES"
 	case inputOverlay:
 		return "OVERLAY"
+	case inputTheme:
+		return "THEME"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -907,6 +923,8 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"↑↓", "choose"}, {"Enter", "switch"}, {"Esc", "cancel"}}
 	case inputOverlay:
 		return [][2]string{{"↑↓", "field"}, {"←→", "choose"}, {"Enter", "apply"}, {"Esc", "cancel"}}
+	case inputTheme:
+		return [][2]string{{"↑↓", "preview"}, {"Enter", "keep"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {

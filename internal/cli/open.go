@@ -21,13 +21,13 @@ func withSessionView(v func(*cobra.Command, *app.Session) error) Option {
 
 func viewSession(cfg *config) func(*cobra.Command, *app.Session) error {
 	return func(cmd *cobra.Command, s *app.Session) error {
-		return workbench.RunSession(cmd.Context(), s, cfg.save)
+		return workbench.RunSession(cmd.Context(), s, cfg.save, cfg.settings(cmd))
 	}
 }
 
 func viewWorkspace(cfg *config) func(*cobra.Command, *app.Workspace, *app.Session) error {
 	return func(cmd *cobra.Command, w *app.Workspace, s *app.Session) error {
-		return workbench.RunWorkspace(cmd.Context(), w, s, cfg.save)
+		return workbench.RunWorkspace(cmd.Context(), w, s, cfg.save, cfg.settings(cmd))
 	}
 }
 

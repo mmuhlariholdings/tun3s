@@ -208,7 +208,7 @@ func trimFloat(v float64) string {
 	return fmt.Sprintf("%g", v)
 }
 
-// cellStyle colours a cell: thermal by value, or diverging by change in the Δ
+// cellStyle colours a cell: on the heatmap by value, or diverging by change in the Δ
 // modes. Changed cells are also underlined, so colour is never the only cue.
 func (e *tableEditor) cellStyle(r, c int, g gridLayout) tcell.Style {
 	cur, stock := e.cur(r, c), e.stock(r, c)
@@ -387,7 +387,8 @@ func (e *tableEditor) drawToolbar(screen tcell.Screen, r rect, g gridLayout) {
 	}
 	cx = text(screen, cx, r.y, loL+" ", fg(colText))
 	for i := range barW {
-		screen.SetContent(cx+i, r.y, ' ', nil, style(float64(i)/float64(barW-1)))
+		ch, st := scaleCell(float64(i)/float64(barW-1), style)
+		screen.SetContent(cx+i, r.y, ch, nil, st)
 	}
 	cx = text(screen, cx+barW, r.y, " "+hiL+" ", fg(colText))
 	text(screen, cx, r.y, unit, fg(colDim))
@@ -426,7 +427,7 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 				cs = cs.Background(colSelectBG).Foreground(colText)
 			}
 			if r == e.row && c == e.col {
-				cs = fgbg(tcell.ColorBlack, tcell.ColorWhite).Bold(true)
+				cs = fgbg(colCursorFG, colCursorBG).Bold(true)
 			}
 			putStr(screen, x, y, g.cellW, e.cellText(r, c)+" ", cs, tview.AlignRight)
 		}

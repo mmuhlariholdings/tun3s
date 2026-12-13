@@ -157,3 +157,70 @@ func Names(ws map[string]string) []string {
 	sort.Strings(out)
 	return out
 }
+
+// UI reads the workbench settings from config.yaml: theme, heatmap, steps
+// and keymap. Missing keys are left empty; values of the wrong type are an
+// error naming the key.
+func (r Registry) UI() (app.UI, error) {
+	m, err := load(r.configFile())
+	if err != nil {
+		return app.UI{}, err
+	}
+	var ui app.UI
+	str := func(key string) (string, error) {
+		v, ok := m[key]
+		if !ok || v == nil {
+			return "", nil
+		}
+		s, ok := v.(string)
+		if !ok {
+			return "", fmt.Errorf("%s: %s should be a word, not %v", r.configFile(), key, v)
+		}
+		return s, nil
+	}
+	if ui.Theme, err = str("theme"); err != nil {
+		return app.UI{}, err
+	}
+	if ui.Heatmap, err = str("heatmap"); err != nil {
+		return app.UI{}, err
+	}
+	if v, ok := m["steps"]; ok && v != nil {
+		sm, ok := v.(map[string]any)
+		if !ok {
+			return app.UI{}, fmt.Errorf("%s: steps should map units to numbers", r.configFile())
+		}
+		ui.Steps = map[string]float64{}
+		for unit, x := range sm {
+			switch n := x.(type) {
+			case int:
+				ui.Steps[unit] = float64(n)
+			case float64:
+				ui.Steps[unit] = n
+			default:
+				return app.UI{}, fmt.Errorf("%s: steps: %s should be a number, not %v", r.configFile(), unit, x)
+			}
+		}
+	}
+	if v, ok := m["keymap"]; ok && v != nil {
+		km, ok := v.(map[string]any)
+		if !ok {
+			return app.UI{}, fmt.Errorf("%s: keymap should map actions to keys", r.configFile())
+		}
+		ui.Keymap = map[string]string{}
+		for action, x := range km {
+			ui.Keymap[action] = fmt.Sprint(x)
+		}
+	}
+	return ui, nil
+}
+
+// SaveUI stores the theme and heatmap chosen in the workbench, keeping every
+// other key of config.yaml.
+func (r Registry) SaveUI(ui app.UI) error {
+	m, err := load(r.configFile())
+	if err != nil {
+		return err
+	}
+	m["theme"], m["heatmap"] = ui.Theme, ui.Heatmap
+	return save(r.configFile(), m)
+}

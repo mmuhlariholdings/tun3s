@@ -5,7 +5,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func newDemoCmd() *cobra.Command {
+func newDemoCmd(cfg *config) *cobra.Command {
 	return &cobra.Command{
 		Use:   "demo",
 		Short: "Try the terminal UI with built-in sample data (read-only prototype)",
@@ -17,7 +17,7 @@ list, Enter opens, Tab moves between panes, Esc steps back, ? lists every
 key and q quits. Space l opens a sample datalog in the log viewer.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return workbench.Run(cmd.Context())
+			return workbench.Run(cmd.Context(), cfg.settings(cmd))
 		},
 	}
 }

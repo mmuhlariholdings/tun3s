@@ -354,8 +354,8 @@ func TestPalette(t *testing.T) {
 
 func TestPaletteLaterMilestone(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press(":theme<Enter>")
-	hs.wantScreen("M6")
+	hs.s.runAction(action{title: "Teleport", milestone: "M9"})
+	hs.wantScreen("Teleport arrives in M9")
 	hs.press(":overlay<Enter>")
 	hs.wantScreen("needs a workspace")
 	hs.press(":export<Enter>")

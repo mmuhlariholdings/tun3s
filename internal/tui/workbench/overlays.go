@@ -47,7 +47,7 @@ func init() {
 		{title: "Open a log", leader: 'l', run: func(s *Shell) { s.openLog() }},
 		{title: "Overlay a log on the table: settings", keys: "O", run: func(s *Shell) { s.openOverlaySettings() }},
 		{title: "Cycle the overlay: off, hits, dwell, value, deviation", keys: "o", run: func(s *Shell) { s.cycleOverlay() }},
-		{title: "Change theme", leader: 't', milestone: "M6"},
+		{title: "Change theme", leader: 't', run: func(s *Shell) { s.openThemes() }},
 		{title: "Keys and help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.quit() }},
 	}
