@@ -347,14 +347,18 @@ func (n *navigator) drawItem(screen tcell.Screen, x, y, w int, it navItem, sel, 
 		}
 		cx := text(screen, x+1, y, arrow, fgbg(colDim, bg))
 		text(screen, cx, y, it.group, fgbg(colAccent, bg).Bold(true))
-		// The count is a badge: amber when the group holds changes, so its
-		// last digit lines up with the ● on changed parameter rows.
-		badge := fmt.Sprintf(" %d ", it.count)
-		badgeSt := fgbg(colDim, bg)
+		// The count; when the group holds changes, the number changed comes
+		// first in amber: "1/4".
+		total := fmt.Sprint(it.count)
 		if it.modified > 0 {
-			badgeSt = fgbg(colTabFG, colAccent).Bold(true)
+			total = "/" + total
 		}
-		text(screen, x+w-textWidth(badge), y, badge, badgeSt)
+		rx := x + w - 1 - textWidth(total)
+		text(screen, rx, y, total, fgbg(colDim, bg))
+		if it.modified > 0 {
+			m := fmt.Sprint(it.modified)
+			text(screen, rx-textWidth(m), y, m, fgbg(colAccent, bg).Bold(true))
+		}
 		return
 	}
 	cx := text(screen, x+3, y, kindIcon(it.p.Kind)+" ", fgbg(colInfo, bg))

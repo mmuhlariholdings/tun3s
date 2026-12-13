@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Mask 0x80 ● ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / mask 0x80                ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x80               │
-│ ▾ Flags                  1 ││   On    Off                                            ││                              │
+│ ▾ Flags                1/1 ││   On    Off                                            ││                              │
 │   ⚑ Mask 0x80            ● ││                                                        ││ Definition                   │
 │                            ││ Stock    off                                           ││ ID        xdf:0x2002         │
 │                            ││ Change   off → on                                      ││ Address   0x000201           │

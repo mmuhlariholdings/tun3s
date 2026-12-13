@@ -2,23 +2,23 @@
 ╭ Parameters ────────── 29 ╮╭ Start ──╭ Space ───────────────────────────────╮─╮
 │ / filter                 ││         │ f  Find a parameter or command       │ │
 │ Category  Type  Changed  ││ Demo car│ /  Filter the parameter list         │ │
-│ ▾ Boost                4 ││ tune.bin│ c  Show changed parameters only      │ │
+│ ▾ Boost              1/4 ││ tune.bin│ c  Show changed parameters only      │ │
 │   ▦ Boost target       ● ││         │ g  Group by category                 │ │
 │   ▦ Boost limit by ge…   ││ 7 change│ k  Group by type                     │ │
 │   ▦ Wastegate duty ba…   ││  ▦ Boost│ s  Start screen                      │ │
 │   ▦ Wastegate P gain     ││  ▦ Lambd│ x  Close tab                         │ │
-│ ▾ Fuel                 4 ││  ▦ Ignit│ n  Toggle the parameter list         │ │
+│ ▾ Fuel               1/4 ││  ▦ Ignit│ n  Toggle the parameter list         │ │
 │   ▦ Lambda target      ● ││  # Rev l│ i  Toggle the inspector              │ │
 │   ▦ Injector dead time   ││  # Boost│ z  Zoom the focused pane             │ │
 │   ▦ Fuel pressure tar…   ││  # Throt│ h  Hex view                          │ │
 │   # Injector flow rate   ││  ⚑ Launc│ w  Save a revision                M4 │ │
-│ ▾ Ignition             5 ││         │ r  Revision history               M4 │ │
+│ ▾ Ignition           1/5 ││         │ r  Revision history               M4 │ │
 │   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing        M4 │ │
 │   ▦ Ignition timing c…   ││         │ l  Open a log                        │ │
 │   ▦ Knock retard limit   ││         │ t  Change theme                   M6 │ │
 │   # Knock sensitivity    ││         │ ?  Keys and help                     │ │
 │   ⚑ Knock adaptation     ││         │ q  Quit                              │ │
-│ ▾ Torque               4 ││         ╰──────────────────────────────────────╯ │
+│ ▾ Torque             1/4 ││         ╰──────────────────────────────────────╯ │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  SPACE  Boost › Boost target                                     read-only demo
  key run the action   Esc cancel

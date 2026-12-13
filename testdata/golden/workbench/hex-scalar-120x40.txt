@@ -2,7 +2,7 @@
 ╭ Parameters ──────────── 17 ╮╭ ⌗ u16 BE scaled hex ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ 0x000102–0x000104 · 2 bytes · 2 changed from stock     ││ Range     0.0 – 6553.5 hPa   │
-│ ▾ Scalars                7 ││                                                        ││                              │
+│ ▾ Scalars              1/7 ││                                                        ││                              │
 │   # u8 raw                 ││ offset    00 01 02 03 04 05 06 07                      ││ Definition                   │
 │   # s8 raw                 ││ 0x0000E0  80 14 A3 20 FB F1 41 06  ... ..A.            ││ ID        xdf:0x1003         │
 │   # u16 BE scaled        ● ││ 0x0000E8  5B DD 83 38 E3 4D B4 36  [..8.M.6            ││ Address   0x000102           │
@@ -12,11 +12,11 @@
 │   # float32 LE             ││ 0x000108  00 5E D0 B2 00 00 50 40  .^....P@            ││                              │
 │ ▾ Read-only              1 ││ 0x000110  8C 8B BA 1A 7E B1 16 4C  ....~..L            ││                              │
 │   # Non-monotonic          ││ 0x000118  7B 37 E4 4E A3 06 0A 67  {7.N...g            ││                              │
-│ ▾ Flags                  3 ││ 0x000120  11 93 1D AA E0 CA 43 4C  ......CL            ││                              │
+│ ▾ Flags                1/3 ││ 0x000120  11 93 1D AA E0 CA 43 4C  ......CL            ││                              │
 │   ⚑ Mask 0x01              ││                                                        ││                              │
 │   ⚑ Mask 0x80            ● ││                                                        ││                              │
 │   ⚑ Mask 0x0100            ││                                                        ││                              │
-│ ▾ Tables                 6 ││                                                        ││                              │
+│ ▾ Tables               1/6 ││                                                        ││                              │
 │   ▦ Gear labels 1x8        ││                                                        ││                              │
 │   ▦ Embedded axes 8x8    ● ││                                                        ││                              │
 │   ▦ Column-major 16x12     ││                                                        ││                              │

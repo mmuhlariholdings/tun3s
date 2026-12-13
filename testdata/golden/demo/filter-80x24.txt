@@ -2,7 +2,7 @@
 ╭ Parameters ─────────── 4 ╮╭ Start ───────────────────────────────────────────╮
 │ / c:fuel▏                ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
-│ ▾ Fuel                 4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│ ▾ Fuel               1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
 │   ▦ Lambda target      ● ││                                                  │
 │   ▦ Injector dead time   ││ 7 changes from stock                             │
 │   ▦ Fuel pressure tar…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │

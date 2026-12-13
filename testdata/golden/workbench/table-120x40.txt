@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock     0.0                  70.7 hPa ││ rpm       3000               │
-│ ▾ Tables                 1 ││                                                        ││ %         50                 │
+│ ▾ Tables               1/1 ││                                                        ││ %         50                 │
 │   ▦ Embedded axes 8x8    ● ││        % →                                             ││ Value     41.4 hPa           │
 │                            ││ rpm ↓     10    20    30    40    50    60    70     › ││ Stock     40.4 hPa           │
 │                            ││  1000    0.0   0.1   0.2   0.3   0.4   0.5   0.6       ││ Raw       414 (stock 404)    │
