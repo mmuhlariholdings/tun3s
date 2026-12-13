@@ -35,7 +35,7 @@ workspace keeps it for every log.`,
   tun3s import log pull.csv --profile mhd --map boost_target="Boost Setpoint"`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			w, err := cfg.workspace(cmd)
+			w, err := cfg.importWorkspace(cmd)
 			if err != nil {
 				return err
 			}

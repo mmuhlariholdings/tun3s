@@ -53,6 +53,16 @@ func (c *config) workspace(cmd *cobra.Command) (*app.Workspace, error) {
 	return w, nil
 }
 
+// importWorkspace is workspace for the import commands: with no workspace
+// yet, it says to create one, since imports always copy into one.
+func (c *config) importWorkspace(cmd *cobra.Command) (*app.Workspace, error) {
+	w, err := c.workspace(cmd)
+	if errors.Is(err, app.ErrNoWorkspace) && c.wsRef == "" {
+		return nil, fmt.Errorf("%w: imports copy files into a workspace; create one first with tun3s init NAME", app.ErrNoWorkspace)
+	}
+	return w, err
+}
+
 func (c *config) session(cmd *cobra.Command) (*app.Workspace, *app.Session, error) {
 	w, err := c.workspace(cmd)
 	if err != nil {
@@ -130,7 +140,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 			if as != "" && as != "stock" && as != "working" {
 				return fmt.Errorf("--as %q: use stock or working", as)
 			}
-			w, err := cfg.workspace(cmd)
+			w, err := cfg.importWorkspace(cmd)
 			if err != nil {
 				return err
 			}
@@ -148,7 +158,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 		Short: "Import the definition (TunerPro XDF)",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			w, err := cfg.workspace(cmd)
+			w, err := cfg.importWorkspace(cmd)
 			if err != nil {
 				return err
 			}
