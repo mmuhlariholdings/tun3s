@@ -50,6 +50,38 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space t` | Theme: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
 | `Ctrl+P` *new workspace* | New workspace: see *New workspace* | M7 |
+| `Space a` | *What is this parameter?*: open the help-centre article for the selected or open parameter | M8 |
+| `Space m` | Check the running mission: see *Missions* | M8 |
+
+## Help centre (M8)
+
+`F1` (or Learn → *Help centre*) opens the help centre as a tab: the fundamentals of tuning, then *Coming from …* guides for users of other editors. Everything in it is embedded in the binary and works offline; the same Markdown is in `docs/learn/` and `docs/guides/`.
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓`, `PgUp PgDn`, `g` / `G` | Contents: choose an article | M8 |
+| `Enter` / `l` / `→` | Read it | M8 |
+| `j k`, `PgDn` / `Space`, `PgUp`, `g` / `G` | In an article: scroll, page, top, end | M8 |
+| `n` / `]`, `p` / `[` | Next / previous article | M8 |
+| `h` / `←` / `Esc` | Back to the contents; `Esc` there goes back to the list | M8 |
+
+The inspector's *What is this?* section guesses, offline, what the selected parameter controls (boost, fuelling, ignition timing, knock control, torque, pedal, limiter or idle) from its name, category, unit and axes, labels the guess as a guess with its reasons, and warns when a parameter looks like a custom or template entry (a name such as *Custom map*, an address of 0, or one laid over several other parameters). The definition's own description, when it has one, is shown above it. `Space a` opens the matching article.
+
+## Missions (M8)
+
+Learn → *Missions* (or *Missions* on the launcher) lists game-style assignments played on a synthetic **training car** that ships with tun3s. Starting a mission opens the car afresh from stock with its log; nothing you own is opened or written. Work in the parameter's own tab as usual, then press `Space m` from anywhere to check: a wrong attempt says what is off (cells outside the region changed, a cell off by how much, a step too large).
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓`, `Enter` | The list: choose and start a mission | M8 |
+| `c` / `Space m` | Check the mission | M8 |
+| `h` | Reveal the next hint | M8 |
+| `r` | Restart the mission (the car goes back to stock) | M8 |
+| `n` | After a mission: start the next one | M8 |
+| `Esc` | Back to the list; `Esc` there goes back to the parameter list | M8 |
+| `{` `}` | Switch between the mission and the tabs you work in | M2 |
+
+Progress (missions done, best times and the daily streak) is kept in `progress.yaml` in the config directory. Missions are YAML: your own in `missions/` in the config directory are listed after the shipped ones, which are in `training/missions/` in the repository.
 
 ## File picker (M7)
 
@@ -75,7 +107,7 @@ From the palette (*new workspace*), the File menu, or the launcher. A form asks 
 
 ## Menu bar (M7)
 
-The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. When the top bar needs the room for the ROM and revision, they collapse to `≡ Menu`. Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone.
+The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. When the top bar needs the room for the ROM and revision, they collapse to `≡ Menu`. Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone. The Learn menu holds the help centre, *What is this parameter?*, the missions and the guides.
 
 | Key | Action | M |
 |---|---|---|

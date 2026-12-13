@@ -20,6 +20,7 @@
   <nav class="nav" aria-label="Sections">
     <a href="#workbench">Workbench</a>
     <a href="#logs">Log viewer</a>
+    <a href="#learn">Learn</a>
     <a href="#safety">Safety</a>
     <a href="#install">Install</a>
     <a href="#contribute">Developers</a>
@@ -118,11 +119,26 @@
       </ul>
     </div>
   </div>
+
+  <div class="grid3 features">
+    <div class="pane card">
+      <span class="pane-title">Files from anywhere</span>
+      <p><code>Ctrl+O</code> browses the disk: open or switch the ROM, the stock ROM, the definition or a log without quitting. Unsaved edits are never dropped, and in a workspace every file is imported read-only first.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Menus that teach the keys</span>
+      <p>A menu bar (<code>F10</code>, <code>Alt</code>+letter, or click) lists every action with its key. Run <code>tun3s</code> with nothing open for a launcher: a new workspace, your files, recent sessions or the demo.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Any keyboard</span>
+      <p>Every key is a named action you can remap, <code>Esc</code>, <code>Tab</code>, the arrows and <code>F10</code> included, so tun3s works on compact keyboards without them.</p>
+    </div>
+  </div>
 </section>
 
 <!-- Log viewer -->
 <section id="logs" class="section">
-  <h2><span class="num">02</span> The log viewer <span class="new">new</span></h2>
+  <h2><span class="num">02</span> The log viewer</h2>
   <p class="intro">Open a CSV from whatever you log with and see the drive as charts, in the terminal, in about a second. Move a cursor through the pull and read every channel at that moment, the way you would in an online log viewer, but offline and private.</p>
 
   <figure class="pane shot wide">
@@ -165,9 +181,63 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
   </div>
 </section>
 
+<!-- Learn -->
+<section id="learn" class="section">
+  <h2><span class="num">03</span> Learn as you go <span class="new">new</span></h2>
+  <p class="intro">Never tuned before, or coming from another tool? tun3s teaches the fundamentals inside the terminal, explains the parameter in front of you, and lets you practise on a car that isn't real. All of it works offline.</p>
+
+  <div class="grid3 features">
+    <div class="pane card">
+      <span class="pane-title">Help centre</span>
+      <p><code>F1</code> opens articles from first principles: what a calibration is, reading a map, torque-based management, boost, fuelling and lambda, ignition and knock, limiters, logging, and changing things safely.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">What is this?</span>
+      <p>The inspector guesses what the selected parameter controls from its name, unit, category and axes, says it's a guess and why, and warns about custom or template entries. <code>Space a</code> opens the matching article.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Coming from …</span>
+      <p>Guides for TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 users: what carries over, the keys for the same jobs, and how to bring your files across.</p>
+    </div>
+  </div>
+
+  <div class="split">
+    <figure class="pane shot">
+      <figcaption class="pane-title active">◎ Missions</figcaption>
+<pre class="term flat"><span class="k">4th gear and up</span>
+<span class="dim">Mission 3 of 5 · 1 of 4 hints</span>
+
+The training car's Boost target is a table of rpm
+across and gear down. Low gears get less boost to
+keep traction.
+
+Add <span class="k">10 % boost in 4th gear and up, from 3000 rpm</span>,
+and leave everything else exactly as it is. Press
+<span class="pr">Space m</span> to check.
+
+<span class="c">Hints</span>
+• Open Boost target. Move with <span class="pr">h j k l</span> to 4th
+  gear at 3000 rpm.
+
+<span class="dim">Not yet: 30 cells outside the region changed, such
+as at 2000 rpm, gear 1. Select them and press r to
+revert them to stock.</span></pre>
+    </figure>
+    <div class="split-copy">
+      <h3>Practise on a training car</h3>
+      <p>Missions are short assignments on a synthetic car that ships with tun3s, so nothing real is at risk. Each has a briefing, a goal the program checks, hints, and a debrief that explains the idea behind it.</p>
+      <ul class="ticks">
+        <li>Find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table</li>
+        <li>A wrong attempt says what is off, down to the cell</li>
+        <li>Best times and a daily streak; write your own missions in YAML</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- Session -->
 <section id="session" class="section">
-  <h2><span class="num">03</span> A typical session</h2>
+  <h2><span class="num">04</span> A typical session</h2>
   <p class="intro">tun3s replaces the editing step and nothing else. Your files come in, a .bin goes out, and your flash tool does what it always has.</p>
 <pre class="term session"><span class="pr">$</span> tun3s -w m140i     <span class="c"># open your car's workspace</span>
 <span class="k">Ctrl+P</span> boost <span class="k">⏎</span>      <span class="c"># open "Boost target"</span>
@@ -179,7 +249,7 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
 
 <!-- Safety -->
 <section id="safety" class="section">
-  <h2><span class="num">04</span> Safety, and what it isn't</h2>
+  <h2><span class="num">05</span> Safety, and what it isn't</h2>
   <div class="grid2">
     <div class="pane card ok">
       <span class="pane-title">Built so you can't lose your stock file</span>
@@ -204,7 +274,7 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
 
 <!-- Install -->
 <section id="install" class="section">
-  <h2><span class="num">05</span> Install</h2>
+  <h2><span class="num">06</span> Install</h2>
   <div class="notice"><b>Release candidate.</b> v0.1.0-rc.1 is the first build for testing before v0.1.0. It reads and edits real files, so keep your stock file somewhere safe (tun3s never writes to the files you open, but backups cost nothing), and please <a href="https://github.com/mmuhlariholdings/tun3s/issues/new/choose">report anything that goes wrong</a>.</div>
 
   <div class="grid2">
@@ -244,7 +314,7 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
 
 <!-- FAQ -->
 <section id="faq" class="section">
-  <h2><span class="num">06</span> FAQ</h2>
+  <h2><span class="num">07</span> FAQ</h2>
   <div class="faq">
     <details open><summary>Is it free?</summary><p>Yes. It's MIT-licensed open source, with no accounts, subscriptions or paid tiers.</p></details>
     <details><summary>Will it work with my car?</summary><p>If there's an XDF definition for your ECU, yes. Nothing is tied to a make, ECU or flash tool. It's being developed on a B58 and a 2.5 TFSI, but those are test cars, not limits.</p></details>
@@ -259,7 +329,7 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
 
 <!-- Contribute -->
 <section id="contribute" class="section">
-  <h2><span class="num">07</span> For developers: vibe-coded, human-owned</h2>
+  <h2><span class="num">08</span> For developers: vibe-coded, human-owned</h2>
   <p class="intro">
     tun3s is built with AI, and we say so openly. Coding agents write most of the code from a public
     <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/docs/SPEC.md">spec</a>,
@@ -319,7 +389,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
 
 <!-- Roadmap -->
 <section id="roadmap" class="section">
-  <h2><span class="num">08</span> Roadmap</h2>
+  <h2><span class="num">09</span> Roadmap</h2>
   <p class="intro">Built one milestone at a time. Each milestone has acceptance criteria in the spec.</p>
   <ol class="roadmap">
     <li class="done"><span class="m">M0</span><span class="what">Skeleton: module, CI, builds for macOS and Linux, and the workbench demo</span><span class="st">done</span></li>
@@ -331,8 +401,8 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <li class="done"><span class="m">M5</span><span class="what">Log overlay on tables: mapping profiles, hits, dwell, deviation</span><span class="st">done</span></li>
     <li class="done"><span class="m">M6</span><span class="what">Polish: split view, plots, themes, remappable keys, CSV table import and export</span><span class="st">done</span></li>
     <li class="next"><span class="m">v0.1</span><span class="what">First release: archives for macOS and Linux with checksums. Release candidate 1 is out for testing</span><span class="st">rc.1 out</span></li>
-    <li class="next"><span class="m">M7</span><span class="what">Files from the workbench: open and switch ROMs, stock, definitions and logs from disk (<code>Ctrl+O</code>); a launcher and new-workspace form; a menu bar; every key remappable, for keyboards without Esc, Tab or arrows</span><span class="st">in review</span></li>
-    <li><span class="m">M8</span><span class="what">Learn: a help centre from first principles, guides for people coming from other tuning tools, and training missions on a practice car</span><span class="st">planned</span></li>
+    <li class="done"><span class="m">M7</span><span class="what">Files from the workbench: open and switch ROMs, stock, definitions and logs from disk (<code>Ctrl+O</code>); a launcher and new-workspace form; a menu bar; every key remappable, for keyboards without Esc, Tab or arrows</span><span class="st">done</span></li>
+    <li class="next"><span class="m">M8</span><span class="what">Learn: a help centre from first principles (<code>F1</code>), an offline <em>What is this?</em> for every parameter, guides for people coming from other tuning tools, and missions on a training car</span><span class="st">in review</span></li>
     <li><span class="m">M9</span><span class="what">Opt-in AI explanations of a change or a whole tune, with your own key and model</span><span class="st">planned</span></li>
   </ol>
 </section>

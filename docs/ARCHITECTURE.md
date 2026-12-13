@@ -67,6 +67,8 @@ flowchart LR
     diff[diff<br/>param- and cell-level]
     ovl[overlay<br/>binning, stats]
     chk[checksum<br/>Provider interface]
+    expl[explain<br/>offline guess, custom flag]
+    mis[mission<br/>goal checks, progress]
   end
   subgraph app
     sess[Session<br/>workspace + def + image + baseline]
@@ -118,6 +120,8 @@ tun3s/
       datalog/      # columnar log Frame, ranges, envelopes (log viewer)
       overlay/
       checksum/     # Provider interface + "delegated" no-op
+      explain/      # offline "what is this?": family guess, custom-template flag (M8)
+      mission/      # mission goals, the checker and its hints, progress (M8)
     app/
       session.go    # Session: definition + ROM + baseline, reads
       edit.go       # edit commands, undo/redo, locks, working-copy save
@@ -129,7 +133,8 @@ tun3s/
       logcsv/
       gitstore/     # app.Repo on go-git: commit, log, read, tag; never checks out
       fsx/          # read-only file loads, AtomicWrite, read-only imports
-      config/       # XDG paths, config.yaml registry, state.yaml, YAML codec
+      config/       # XDG paths, config.yaml registry, state.yaml, YAML codec;
+                    # mission YAML, progress.yaml, the training car's copy (M8)
     tui/
       workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
                     # palette, Space menu, help, toasts; Dataset view model built
@@ -137,12 +142,14 @@ tun3s/
                     # also themes, the keymap translation layer, split view, plots
       logview/      # read-only log viewer: braille charts, cursor, picker
       braille/      # braille canvas shared by the log viewer and table plots
+      markdown/     # renders help-centre Markdown into styled lines (M8)
     cli/            # cobra commands; infra comes in as options from main
+  docs/             # also package docs: embeds learn/ and guides/ for the help centre
+  training/         # package training: embeds the training car (generated) and missions
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)
     golden/         # TUI snapshots
-  tools/fixturegen/ # generates synthetic fixtures deterministically
-  docs/
+  tools/fixturegen/ # generates synthetic fixtures and the training car deterministically
 ```
 
 ## 5. Domain model
