@@ -256,7 +256,7 @@ var helpSections = []struct {
 		{"{  }", "previous / next open tab"},
 		{"x", "close the tab"},
 		{"z", "zoom the focused pane"},
-		{"Esc", "back to the list, or clear the filter"},
+		{"Esc", "back: opening tab, list, clear filter"},
 		{"q  Ctrl+C", "quit"},
 	}},
 	{"Parameter list", [][2]string{

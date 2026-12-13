@@ -9,7 +9,7 @@
 │   ▦ Wastegate P gain  │    {  }            previous / next open tab                          │  • • • •              │
 │ ▾ Fuel                │    x               close the tab                                     │  • • • •              │
 │   ▦ Lambda target     │    z               zoom the focused pane                             │  • • • •              │
-│   ▦ Injector dead time│    Esc             back to the list, or clear the filter             │  • • • •              │
+│   ▦ Injector dead time│    Esc             back: opening tab, list, clear filter             │  • • • •              │
 │   ▦ Fuel pressure targ│    q  Ctrl+C       quit                                              │                       │
 │   # Injector flow rate│                                                                      │                       │
 │ ▾ Ignition            │  Parameter list                                                      │                       │

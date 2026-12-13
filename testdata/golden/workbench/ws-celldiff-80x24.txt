@@ -21,4 +21,4 @@
 │                                │ #######.                                   ││
 ╰────────────────────────────────╰────────────────────────────────────────────╯╯
  COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10 …  saved
- hjkl move   1-4 mode   x close   z zoom   Space menu   ^P find   ? keys
+ hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find

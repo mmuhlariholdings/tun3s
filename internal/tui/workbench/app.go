@@ -53,6 +53,23 @@ type tab struct {
 	df *diffView     // what changed between two revisions
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
+	// from is the tab this one was opened from (Enter in a revisions or
+	// diff tab); Esc goes back to it while it is open. Nil for tabs opened
+	// from the list, the palette or the Space menu.
+	from *tab
+}
+
+// opener is the open tab that t was opened from, or -1.
+func (s *Shell) opener(t *tab) int {
+	if t == nil || t.from == nil {
+		return -1
+	}
+	for i, o := range s.tabs {
+		if o == t.from {
+			return i
+		}
+	}
+	return -1
 }
 
 // Shell is the whole workbench: top bar, navigator, editor tabs, inspector,
@@ -380,7 +397,8 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	}
 }
 
-// escape steps back: editor → list → clear filter.
+// escape steps back: editor → the tab it was opened from → list → clear
+// filter.
 func (s *Shell) escape() {
 	t := s.activeTab()
 	switch {
@@ -388,6 +406,8 @@ func (s *Shell) escape() {
 		t.ed.selecting = false
 	case s.zoom:
 		s.zoom = false
+	case s.focus == focusMain && s.opener(t) >= 0:
+		s.active = s.opener(t)
 	case s.focus == focusMain:
 		s.focusNavPane()
 	case s.nav.q != "":
@@ -879,9 +899,9 @@ func (s *Shell) keyHints() [][2]string {
 		case t.rv != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"m", "mark"}, {"s", "vs stock"}, {"x", "close"}}
 		case t.df != nil:
-			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"x", "close"}}
+			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:
-			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"x", "close"}}
+			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"Esc", "back"}, {"x", "close"}}
 		case t.ed != nil && s.be != nil:
 			hints = [][2]string{{"hjkl", "move"}, {"v", "select"}, {"= + - * %", "edit"}, {"u", "undo"}, {"1-4", "mode"}, {"Esc", "list"}}
 		case t.ed != nil:

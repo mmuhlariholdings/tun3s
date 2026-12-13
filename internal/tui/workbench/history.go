@@ -305,7 +305,7 @@ func (s *Shell) compare(a, b, labelA, labelB string) {
 			var res diff.Result
 			if res, err = diff.Images(s.be.s.Def, romA, romB); err == nil {
 				v := &diffView{a: a, b: b, labelA: labelA, labelB: labelB, res: res, romA: romA, romB: romB}
-				s.tabs = append(s.tabs, &tab{p: &Param{Name: labelA + " → " + labelB, Category: "Diff", Kind: kindHistory}, df: v})
+				s.tabs = append(s.tabs, &tab{p: &Param{Name: labelA + " → " + labelB, Category: "Diff", Kind: kindHistory}, df: v, from: s.activeTab()})
 				s.active, s.focus = len(s.tabs)-1, focusMain
 				return
 			}
@@ -368,7 +368,7 @@ func (s *Shell) openCellDiff(v *diffView, c diff.Change) {
 	if len(c.CellDiffs) > 0 {
 		ed.row, ed.col = c.CellDiffs[0].Row, c.CellDiffs[0].Col
 	}
-	s.tabs = append(s.tabs, &tab{p: &p, ed: ed, cmp: true})
+	s.tabs = append(s.tabs, &tab{p: &p, ed: ed, cmp: true, from: s.activeTab()})
 	s.active, s.focus = len(s.tabs)-1, focusMain
 	s.toastInfo("Δ shows " + v.labelB + " minus " + v.labelA + "; Stock shows " + v.labelA + ".")
 }

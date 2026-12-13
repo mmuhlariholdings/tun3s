@@ -283,3 +283,46 @@ func TestGoldenWorkspace(t *testing.T) {
 		}
 	}
 }
+
+// Esc steps back through the tabs a drill-down opened: cell diff → diff →
+// revisions → the list.
+func TestEscapeReturnsToOpener(t *testing.T) {
+	hs, _ := newWorkspaceHarness(t, 120, 40)
+	hs.press("/embedded<Enter>vjl+1<Enter><Space>w<Enter><Esc><Esc>")
+	hs.press("<Space>r")
+	revs := hs.s.activeTab()
+	hs.press("<Enter>")
+	diffTab := hs.s.activeTab()
+	hs.press("<Enter>")
+	cells := hs.s.activeTab()
+	if revs.rv == nil || diffTab.df == nil || !cells.cmp {
+		t.Fatalf("drill-down: %+v %+v %+v", revs, diffTab, cells)
+	}
+	hs.press("vl<Esc>") // the first Esc clears the selection
+	if hs.s.activeTab() != cells {
+		t.Fatal("Esc with a selection should only clear it")
+	}
+	for _, want := range []*tab{diffTab, revs} {
+		hs.press("<Esc>")
+		if hs.s.activeTab() != want || hs.s.focus != focusMain {
+			t.Fatalf("Esc went to %q, want %q", hs.s.activeTab().p.Name, want.p.Name)
+		}
+	}
+	hs.press("<Esc>")
+	if hs.s.focus != focusNav {
+		t.Fatal("Esc on the revisions tab should go to the list")
+	}
+	// With its opener closed, a tab's Esc goes to the list.
+	hs.press("<Tab>}") // back to the main pane, then the diff tab
+	if hs.s.activeTab() != diffTab {
+		t.Fatalf("} should reach the diff tab, got %q", hs.s.activeTab().p.Name)
+	}
+	hs.press("{x") // close the revisions tab; the diff, to its right, is active
+	if hs.s.activeTab() != diffTab {
+		t.Fatalf("after closing revisions: %q", hs.s.activeTab().p.Name)
+	}
+	hs.press("<Esc>")
+	if hs.s.focus != focusNav {
+		t.Error("Esc should go to the list once the opener is closed")
+	}
+}

@@ -19,7 +19,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `{` / `}` | Previous / next open tab | M2 |
 | `x` | Close the tab | M2 |
 | `z` | Zoom the focused pane; `Esc` or `z` again restores | M2 |
-| `Esc` | Step back: leave zoom, then editor → list, then clear the filter | M2 |
+| `Esc` | Step back: leave zoom, then back to the tab this one was opened from (a diff or cell diff), then editor → list, then clear the filter | M2, M4 |
 | `?` | Every key, as an overlay | M2 |
 | `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
@@ -57,7 +57,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `m` | Mark the revision (◆); `Enter` on another then compares the two, older → newer. `m` on the marked one clears it | M4 |
 | `s` | Compare the stock ROM with the revision | M4 |
 
-In a diff tab, `j k` move through the changed parameters and `Enter` on a table opens its cell diff: a read-only table tab in Δ mode, where Δ is the newer revision minus the older and *Stock* shows the older. On a scalar or flag, `Enter` shows its change.
+In a diff tab, `j k` (`g` / `G`) move through the changed parameters and `Enter` on a table opens its cell diff: a read-only table tab in Δ mode, where Δ is the newer revision minus the older and *Stock* shows the older. On a scalar or flag, `Enter` shows its change. `Esc` goes back the way you came: cell diff → diff → revisions → the list. Tabs opened from the list, the palette or the Space menu go straight to the list.
 
 ## Parameter list
 

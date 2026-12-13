@@ -21,4 +21,4 @@
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
  DIFF  Diff › ####### → #######                                           saved
- ↑↓ move   Enter cells   x close   z zoom   Space menu   ^P find   ? keys
+ ↑↓ move   Enter cells   Esc back   x close   z zoom   Space menu   ^P find
