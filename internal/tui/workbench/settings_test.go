@@ -59,8 +59,8 @@ func TestConfigureAndSteps(t *testing.T) {
 	if _, _, attr := heatStyle(0.9).Decompose(); themeName != "light" || !monoHeat() || attr&tcell.AttrBold == 0 {
 		t.Fatalf("configure: %s %s", themeName, heatName)
 	}
-	if _, bg, _ := heatStyle(0.5).Decompose(); bg != tcell.ColorDefault {
-		t.Error("mono draws a background")
+	if _, bg, _ := heatStyle(0.5).Decompose(); bg != colBG {
+		t.Error("mono draws a background of its own")
 	}
 	hs.press("/embedded<Enter>]")
 	p := hs.s.activeTab().p

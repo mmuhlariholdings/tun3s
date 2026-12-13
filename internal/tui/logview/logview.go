@@ -17,7 +17,8 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/tui/braille"
 )
 
-// Colours, matching the workbench theme.
+// Colours, set by the workbench theme with SetColors. The defaults are the
+// dark theme's.
 var (
 	colText     = tcell.NewRGBColor(0xd9, 0xdd, 0xe3)
 	colDim      = tcell.NewRGBColor(0x7d, 0x86, 0x93)
@@ -29,10 +30,11 @@ var (
 	colSelectBG = tcell.NewRGBColor(0x2d, 0x4a, 0x6e)
 	colPopupBG  = tcell.NewRGBColor(0x1b, 0x21, 0x29)
 	colTabFG    = tcell.NewRGBColor(0x11, 0x11, 0x11)
-	colBG       = tcell.ColorDefault
+	colBG       = tcell.NewRGBColor(0x0d, 0x11, 0x17)
 )
 
-// Palette gives each shown channel its own colour, in order.
+// Palette gives each shown channel its own colour, in order. SetColors
+// replaces it.
 var Palette = []tcell.Color{
 	tcell.NewRGBColor(0xf2, 0xa9, 0x3b), // amber
 	tcell.NewRGBColor(0x6c, 0xb6, 0xff), // blue
@@ -42,6 +44,21 @@ var Palette = []tcell.Color{
 	tcell.NewRGBColor(0xf0, 0x77, 0x6a), // red
 	tcell.NewRGBColor(0xb3, 0x92, 0xf0), // violet
 	tcell.NewRGBColor(0xe3, 0xd2, 0x6f), // yellow
+}
+
+// Colors are the viewer's colours, so it follows the workbench theme.
+type Colors struct {
+	BG, Text, Dim, Quiet, Accent, Info, Border, SelectLo, SelectBG, PopupBG, TabFG tcell.Color
+	Channels                                                                       []tcell.Color
+}
+
+// SetColors switches the viewer's colours.
+func SetColors(c Colors) {
+	colBG, colText, colDim, colQuiet, colAccent, colInfo = c.BG, c.Text, c.Dim, c.Quiet, c.Accent, c.Info
+	colBorder, colSelectLo, colSelectBG, colPopupBG, colTabFG = c.Border, c.SelectLo, c.SelectBG, c.PopupBG, c.TabFG
+	if len(c.Channels) > 0 {
+		Palette = c.Channels
+	}
 }
 
 // Mode is how the charts are laid out.

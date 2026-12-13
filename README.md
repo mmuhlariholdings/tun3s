@@ -258,7 +258,7 @@ The terminal must be at least 80×24; 140×40 or larger shows every pane at full
 
 ### Themes, keys and steps
 
-`Space t` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
+`Space t` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. Each theme paints its own background, so either works in any terminal; the heatmap colours tables only. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
 
 ```yaml
 theme: dark

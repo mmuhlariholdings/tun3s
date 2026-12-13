@@ -149,11 +149,14 @@ func (s *Shell) drawThemes(screen tcell.Screen, area rect) {
 		}
 		label := fmt.Sprintf("%s%-6s · %-8s %s", mark, c.theme, c.heat, heatNotes[c.heat])
 		putStr(screen, r.x+2, y, r.w-20, label, st, tview.AlignLeft)
-		// A sample of the heatmap.
+		// A sample of this row's heatmap.
 		for k := range 12 {
-			ch, cst := scaleCell(float64(k)/11, heatStyle)
+			ch, cst := swatchCell(c.heat, float64(k)/11, colPopupBG)
 			screen.SetContent(r.x+r.w-15+k, y, ch, nil, cst)
 		}
+	}
+	if t := s.activeTab(); t == nil || t.ed == nil {
+		putStr(screen, r.x+2, r.y+r.h-3, r.w-4, "Heatmaps colour tables: open one to see the palette change.", fgbg(colInfo, colPopupBG), tview.AlignLeft)
 	}
 	putStr(screen, r.x+2, r.y+r.h-2, r.w-4, "↑↓ preview · Enter keep · Esc cancel", fgbg(colDim, colPopupBG), tview.AlignLeft)
 }
