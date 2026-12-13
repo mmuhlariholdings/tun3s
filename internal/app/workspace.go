@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/checksum"
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 	"github.com/mmuhlariholdings/tun3s/internal/core/values"
@@ -40,16 +41,25 @@ type Config struct {
 	Working    string            `yaml:"working"`
 	Locked     []string          `yaml:"locked,omitempty"`  // parameter IDs (titles are accepted too)
 	Imports    map[string]string `yaml:"imports,omitempty"` // imported original → SHA-256 (FR-WS-3)
+
+	// Datalogs (M5).
+	Logs          []string            `yaml:"logs,omitempty"`           // file names under logs/, in import order
+	LogProfile    string              `yaml:"log_profile,omitempty"`    // mapping profile for the logs (FR-LOG-2)
+	Channels      map[string]string   `yaml:"channels,omitempty"`       // semantic channel → column, over the profile
+	AxisMap       map[string]AxisRefs `yaml:"axis_map,omitempty"`       // table ID → axis channels (FR-LOG-3)
+	OverlayAssign string              `yaml:"overlay_assign,omitempty"` // nearest (default) or bilinear
 }
 
 // Env is what workspaces need from infra, injected by cmd/tun3s.
 type Env struct {
-	Loaders  Loaders
-	Files    Files
-	Repos    Repos
-	Registry Registry
-	Codec    Codec
-	Now      func() time.Time
+	Loaders   Loaders
+	LogLoader LogLoader                         // datalogs (infra/logcsv)
+	Profiles  func() ([]datalog.Profile, error) // log mapping profiles (infra/config)
+	Files     Files
+	Repos     Repos
+	Registry  Registry
+	Codec     Codec
+	Now       func() time.Time
 }
 
 func (e Env) ready() error {
