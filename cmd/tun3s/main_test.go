@@ -65,6 +65,11 @@ func TestFixtureCommands(t *testing.T) {
 	if code != 0 || !strings.Contains(out, "0 errors, 0 warnings, 1 info") {
 		t.Errorf("defcheck: %d %q\n%s", code, errOut, out)
 	}
+	// open stops before the terminal UI when the stock ROM doesn't match.
+	code, _, errOut = tun3s(t, "open", "--xdf", xdfPath, "--bin", binPath, "--stock", logPath)
+	if code != 1 || !strings.Contains(errOut, "differ in size") {
+		t.Errorf("open with a mismatched stock: %d %q", code, errOut)
+	}
 	code, out, _ = tun3s(t, "log", "--info", logPath)
 	if code != 0 || !strings.Contains(out, "100 samples, 4 channels") {
 		t.Errorf("log --info: %d\n%s", code, out)

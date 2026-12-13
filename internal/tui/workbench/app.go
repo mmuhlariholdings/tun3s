@@ -420,15 +420,16 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		case s.navRect.contains(x, y):
 			s.nav.move(wheel)
 		case s.mainRect.contains(x, y):
-			if t := s.activeTab(); t != nil && t.ed != nil {
+			switch t := s.activeTab(); {
+			case t == nil:
+				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
+			case t.ed != nil:
 				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
-			} else if t != nil && t.hx != nil {
+			case t.hx != nil:
 				t.hx.off += wheel
 				t.hx.clampOff()
-			} else if t != nil && t.lv != nil {
+			case t.lv != nil:
 				t.lv.Wheel(x, y, wheel/3)
-			} else if t == nil {
-				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
 			}
 		}
 		return

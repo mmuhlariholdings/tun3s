@@ -24,7 +24,8 @@ type config struct {
 	loaders app.Loaders
 	loadLog LogLoader
 	// view shows a loaded log. Tests replace it so no terminal is needed.
-	view func(cmd *cobra.Command, f *datalog.Frame) error
+	view        func(cmd *cobra.Command, f *datalog.Frame) error
+	viewSession func(cmd *cobra.Command, s *app.Session) error
 }
 
 // WithLogLoader sets how `tun3s log` reads files.
