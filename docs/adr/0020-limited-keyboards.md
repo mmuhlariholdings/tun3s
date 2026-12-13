@@ -1,56 +1,45 @@
-# ADR-0020: Work from limited keyboards, such as phones with hardware keyboards
+# ADR-0020: Limited keyboards are served by remapping every key
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-13
-- Amends: ADR-0016 point 5 (and, depending on the open question below, points 1, 3 and 4)
+- Relates to: ADR-0016 point 5, ADR-0017 point 8
 
 ## Context
-ADR-0016 dropped the Android target and, with it, the rule that every `Ctrl` or `Esc` binding has a plain-key alternative. The project owner now wants tun3s usable from phones with small hardware keyboards, such as the Minimal Phone 2 and the Clicks Communicator, both Android devices.
+The project owner wants tun3s usable from terminals on phones with small hardware keyboards, such as the Minimal Phone 2 and the Clicks Communicator. The Minimal Phone 2's keyboard has letters, `Shift`, `Ctrl`, `Alt`, `Enter`, `Backspace`, `Space`, digits and `# ( ) _ - + @ * / : ; ' " % ? ! , $ .`. It has no `Esc`, `Tab`, arrows, F-keys or `PgUp` / `PgDn` / `Home` / `End`, and no `=` `[` `]` `{` `}`.
 
-On the Minimal Phone 2's keyboard (a BlackBerry-style QWERTY), these keys exist: letters, `Shift`, `Ctrl`, `Alt`, `Enter`, `Backspace`, `Space`, digits on a `123` layer, and `# ( ) _ - + @ * / : ; ' " % ? ! , $ .`.
+One option was to give every key a built-in second key that such keyboards have. The owner chose remapping instead: tun3s keeps one set of defaults, and anyone whose keyboard lacks a key gives that action another one in `config.yaml`. Keyboards differ too much for one set of alternatives to suit them all, and a second key for everything would crowd the keymap for everyone else.
 
-These keys tun3s uses today are missing: `Esc`, `Tab`, the arrows, the F-keys, `PgUp` / `PgDn` / `Home` / `End`, and the symbols `=` `[` `]` `{` `}` `<` `>` `|` `\` `~` `^` `&`. That leaves several core actions unreachable:
+The remapping built in M6 (ADR-0017 point 8) is close, but not enough:
 
-| Key today | Action |
-|---|---|
-| `Esc` | Step back, close a dialog |
-| `Tab` / `Shift+Tab` | Change pane |
-| `{` `}` | Previous / next tab |
-| `=` | Set to a value |
-| `[` `]` | Step down / up |
-| `F10` (ADR-0019) | Open the menu bar |
-| `F1` (M8) | Help centre |
-
-Terminal apps on Android (Termux and others) can add an on-screen row of extra keys, but tun3s shouldn't depend on it.
+- It remaps actions whose default key is a character or `Ctrl`+letter. `Esc`, `Tab`, `Shift+Tab`, the arrows and the F-keys aren't actions in it, so a keyboard without them can't reach "step back" or "next pane".
+- It only applies outside dialogs. The palette, prompts, the Space menu and every dialog read `Esc` and the arrows directly.
+- The keys it accepts are one character, `space` or `ctrl+letter`. `alt+letter` isn't accepted.
 
 ## Decision
-1. **Every action is reachable with letters, digits, `Ctrl`, `Alt`, `Shift`, `Space`, `Enter`, `Backspace` and the symbols `: / ? % * + - ! .`.** A key outside that set may stay as the default, but it needs an alternative inside it. CI enforces this with a test over the keymap and the action registry, so a new binding can't break it.
-2. **The palette (`:`) and the Space menu remain the fallback for everything.** Both are reachable from the limited set.
-3. **Proposed alternatives** (to be confirmed in review; each must not clash with an existing key in its context):
+1. **No built-in alternative keys.** ADR-0016 point 5 stands, and the defaults stay as KEYMAP.md lists them.
+2. **Every key-driven action can be remapped**, including back / cancel (`Esc`), next and previous pane (`Tab` / `Shift+Tab`), cursor movement (the arrows; `hjkl` already exist), paging (`PgUp` / `PgDn` / `Home` / `End`) and the menu bar (`F10`, ADR-0019).
+3. **Remaps apply everywhere a key does something**, dialogs and overlays included. A remapped back key closes the palette, a prompt or a dialog, as `Esc` does.
+4. **Keys a remap can use:** one character, `space`, `ctrl+letter`, `alt+letter`, and the named keys (`esc`, `tab`, `backtab`, `enter`, `backspace`, `up` / `down` / `left` / `right`, `pgup` / `pgdn` / `home` / `end`, `f1`–`f12`).
+5. **Hints follow the remap.** The key bar, the Space menu, the palette, help and the menu bar show the key the user actually has.
+6. **A ready-made example.** KEYMAP.md includes a keymap for keyboards without `Esc`, `Tab`, arrows, F-keys or brackets that people can copy into `config.yaml`:
 
-   | Key today | Alternative | Why this key |
-   |---|---|---|
-   | `Esc` | `Ctrl+G` everywhere; also `Backspace` on an empty input | `Ctrl+G` is the cancel key in Emacs and readline |
-   | `Tab` / `Shift+Tab` | `Ctrl+W` / `Ctrl+B` | `Ctrl+W` moves between windows in vim |
-   | `{` / `}` | `,` / `.` | Free in every context, and next to each other |
-   | `=` | `s` ("set") in a table | Free in tables; `s` in the revisions view is a different context |
-   | `[` / `]` | `(` / `)` | Free; on the phone keyboard's T and Y keys |
-   | `F10` | `Alt+M`, and `Space m` | `Alt+letter` is the menu convention (ADR-0019) |
-   | `F1` (M8) | `Space L` | The Space menu works everywhere |
-   | `PgUp` / `PgDn` / `Home` / `End` | `Ctrl+U` / `Ctrl+D` / `g` / `G`, outside text inputs (where `Ctrl+U` clears the line) | vim and less habits |
+   ```yaml
+   keymap:
+     back: ctrl+g        # Esc
+     pane.next: ctrl+w   # Tab
+     pane.prev: ctrl+b   # Shift+Tab
+     tab.prev: ","       # {
+     tab.next: "."       # }
+     table.set: s        # =
+     table.step.down: "(" # [
+     table.step.up: ")"  # ]
+     menubar: alt+m      # F10
+   ```
 
-   The exact table goes into KEYMAP.md once agreed. `config.yaml` remapping (ADR-0017 point 8) lets users pick their own.
-4. **Help and the key bar show the alternative** when a limited keyboard is configured (`ui.keyboard: limited` in `config.yaml`), so the hints match the keys the user has.
-
-## Open question for the owner
-Where does tun3s itself run?
-
-- **(a) On a computer, with the phone as the terminal** (SSH or similar). The binary targets stay as ADR-0016 says. Only keys and screen size matter.
-- **(b) On the phone** (Termux on Android). This reinstates an `android/arm64` build, which ADR-0016 removed. It could be best-effort and outside CI, like Windows.
-
-Either way, phone screens are about 40–60 columns wide in a usable font. ADR-0016 and ADR-0017 keep 80×24 as the minimum. Supporting phones means bringing back a compact layout below 80 columns: one pane at a time and a shorter top bar. That is the larger part of the work, and the main reason ADR-0016 dropped phones.
+   `tun3s keys` prints the effective keymap.
 
 ## Consequences
-- A keymap test checks rule 1 for every action, in every context.
-- New features (M7's file picker and menu bar, M8's help centre) follow rule 1 from the start, whatever is decided about screen size.
-- If phones are in scope, golden snapshots at a phone size (for example 50×20) come back, as ADR-0014 had.
+- The keymap gains actions for back, pane, page and menu-bar keys, and dialogs read keys through the same translation layer.
+- Tests check that each new action can be remapped, that a remapped back key closes every dialog, and that hints show the remapped key.
+- Phone screens stay out of scope: the 80×24 minimum and the macOS and Linux targets of ADR-0016 are unchanged. Someone using a phone as the terminal for tun3s running on a computer (SSH, for example) needs a window of at least 80×24.
+- The work is part of M7, because M7 adds the menu bar and the file picker.
