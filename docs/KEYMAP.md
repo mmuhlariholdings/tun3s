@@ -6,7 +6,7 @@ tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters a
 - **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
 
-The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in `tun3s open` (the demo is read-only and says so). *early* marks the log viewer, built ahead of M5 at the owner's request.
+The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in a workspace and in `tun3s open` (the demo is read-only and says so); the M4 keys need a workspace (`tun3s` with no arguments, after `tun3s init`), and in `tun3s open` they say so. *early* marks the log viewer, built ahead of M5 at the owner's request.
 
 ## Anywhere
 
@@ -37,13 +37,27 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space n` / `Space i` | Toggle the parameter list / the inspector | M2 |
 | `Space z` | Zoom the focused pane | M2 |
 | `Space h` | Hex view of the parameter | M2 |
-| `Space w` | Save to the working ROM (`tune.bin` → `tune.working.bin`); revisions in M4 | M3 |
-| `Space r` | Revision history | M4 |
-| `Space e` | Export the ROM for flashing (shows the diff and checksum status first) | M4 |
+| `Space w` | In a workspace: save a revision, with a generated message you can edit (typing replaces it). In `tun3s open`: save to the working ROM (`tune.bin` → `tune.working.bin`) | M3, M4 |
+| `Space r` | Revision history: see *Revisions and diffs* | M4 |
+| `Space e` | Export the ROM for flashing: asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. Refused while there are unsaved edits | M4 |
+| `Ctrl+P` *ws* (`:ws`) | List workspaces and switch to another (refused while there are unsaved edits) | M4 |
 | `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
 | `Ctrl+P` *overlay* | Overlay a datalog on the open table | M5 |
 | `Space t` | Change theme | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
+
+## Revisions and diffs (M4)
+
+`Space r` opens the revision history as a tab, newest first.
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓`, `g` / `G` | Move | M4 |
+| `Enter` | Open a diff tab of what the revision changed (against the one before it) | M4 |
+| `m` | Mark the revision (◆); `Enter` on another then compares the two, older → newer. `m` on the marked one clears it | M4 |
+| `s` | Compare the stock ROM with the revision | M4 |
+
+In a diff tab, `j k` move through the changed parameters and `Enter` on a table opens its cell diff: a read-only table tab in Δ mode, where Δ is the newer revision minus the older and *Stock* shows the older. On a scalar or flag, `Enter` shows its change.
 
 ## Parameter list
 
@@ -121,7 +135,7 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `O` | Overlay settings (log, channels, filters) | M5 |
 | `P` | Toggle line plot (1D/2D tables) | M6 |
 
-Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. Locks last for the session until workspaces store them (M4).
+Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
 
 Every edit is one undo step. An edit that would take any value outside the parameter's limits changes nothing: the prompt stays open with a warning, and adding `!` clamps instead.
 

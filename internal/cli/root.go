@@ -32,7 +32,7 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Co
 	root := &cobra.Command{
 		Use:           "tun3s",
 		Short:         "Terminal-first editor for ECU calibration files (TunerPro XDF + .bin)",
-		Long:          "tun3s: your tunes, in your terminal.\n\n" + safetyNote,
+		Long:          "tun3s: your tunes, in your terminal.\n\nWith no command, tun3s opens the workbench on the last workspace used, or\nthe one -w names. Start one with tun3s init NAME.\n\n" + safetyNote,
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		Args:          cobra.NoArgs,

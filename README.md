@@ -105,6 +105,65 @@ Print the version and build details:
 ./bin/tun3s version
 ```
 
+### Workspaces
+
+A workspace keeps one vehicle's stock ROM, your tune, the definition and every saved revision (a git repository inside it). Create one and import your files; the originals are copied in read-only and never written:
+
+```bash
+./bin/tun3s init m140i --flash-tool mhd
+```
+
+```bash
+./bin/tun3s import bin stock.bin --as stock
+```
+
+```bash
+./bin/tun3s import bin tune.bin
+```
+
+```bash
+./bin/tun3s import xdf car.xdf
+```
+
+Then `./bin/tun3s` with no arguments opens the workbench on the last workspace used, and `-w NAME` picks another. In the workbench:
+
+- `Space w` saves a revision; the message is filled in for you (typing replaces it)
+- `Space r` lists revisions: Enter shows what one changed, `m` marks one to compare with another, `s` compares with stock, and Enter on a changed table shows its cells as Δ
+- `Space e` exports a ROM for flashing: it shows the changes from stock and the checksum status and waits for `y` (`f` also tags the revision as flashed)
+- `Ctrl+P` then *lock* locks a parameter; the lock is kept in `workspace.yaml`
+- `:ws` switches workspace
+
+The same from the command line:
+
+```bash
+./bin/tun3s set "Rev limiter" 6800 -m "raise the limiter"
+```
+
+```bash
+./bin/tun3s set "Boost target" @boost.csv
+```
+
+```bash
+./bin/tun3s diff
+```
+
+```bash
+./bin/tun3s revisions
+```
+
+```bash
+./bin/tun3s export ~/flash/m140i-stage1.bin --flashed
+```
+
+- `set` changes a scalar, a flag (`on` / `off`) or a table (a CSV block, pasted at the top-left cell) and saves a revision. A value outside the limits is refused unless `--force` clamps it.
+- `diff [A] [B]` compares stock with the working ROM by default; A and B can be `stock`, `working`, a revision hash, a tag or `HEAD~1`. `--cells` lists table cells and `--json` is for scripts.
+- `export PATH` shows the changes from stock and the checksum status, and asks before writing. It refuses a ROM whose size differs from stock and a path inside the workspace. `--yes` skips the question; `--flashed` or `--tag NAME` tags the revision.
+- `ws` lists workspaces; `ls`, `get` and `defcheck` use the workspace when you don't give `--xdf`.
+
+tun3s doesn't correct checksums: flash with a tool that does (MHD, DS1 and the like), and tun3s shows the status as *delegated*.
+
+### Files outside a workspace
+
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:
 
 ```bash
@@ -126,7 +185,7 @@ To edit, open a table and:
 - `]` / `[` step by one display unit, `i` interpolates, `S` smooths, `y` / `p` copy and paste, and `r` reverts to stock
 - on a scalar card the same edit keys work; on a flag, Enter toggles it
 - `u` undoes and `U` (or `Ctrl+R`) redoes, one step per edit
-- `Space w` saves the ROM to `tune.working.bin` next to `tune.bin`; `q` warns once if there are unsaved changes
+- `Space w` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
 - `Ctrl+P` then *lock* locks the parameter against edits for the session
 
 Or try the workbench on built-in synthetic data, with no files at all:
@@ -165,7 +224,7 @@ In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log,
 
 ### Read a definition and a ROM
 
-Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (workspaces replace these flags in M4). Both files are opened read-only (the workbench saves edits to a separate working copy). The repository ships a synthetic pair to try it on:
+Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (in a workspace, leave them out). Both files are opened read-only (the workbench saves edits to a separate working copy). The repository ships a synthetic pair to try it on:
 
 ```bash
 ./bin/tun3s ls --xdf testdata/fixtures/synthetic.xdf
