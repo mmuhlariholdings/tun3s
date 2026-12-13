@@ -37,13 +37,13 @@ func newHarness(t *testing.T, w, h int) *harness {
 
 // press sends keys. Plain characters are typed as runes; <Enter>, <Esc>,
 // <Tab>, <BTab>, <BS>, <Space>, <Up>, <Down>, <Left>, <Right>, <Home>, <End>,
-// <PgDn>, <C-c> and <C-p> are special keys.
+// <PgUp>, <PgDn>, <C-c>, <C-n> and <C-p> are special keys.
 func (hs *harness) press(keys string) *harness {
 	special := map[string]tcell.Key{
 		"Enter": tcell.KeyEnter, "Esc": tcell.KeyEscape, "Tab": tcell.KeyTab, "BTab": tcell.KeyBacktab,
 		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
-		"C-p": tcell.KeyCtrlP, "PgDn": tcell.KeyPgDn,
+		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
 	}
 	for len(keys) > 0 {
 		if keys[0] == '<' {
