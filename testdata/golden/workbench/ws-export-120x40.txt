@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 2 changed  vs stock.bin  ####### boost        checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─────────────╮╭ Inspector ───────────────────╮
+│ / u16 be                   ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
+│ ▾ Scalars              1/1 ││ 1300.0 hPa                                             ││                              │
+│   # u16 BE scaled        ● ││                                                        ││ Definition                   │
+│                            ││ Stock    1234.5 hPa                                    ││ ID        xdf:0x1003         │
+│                            ││ Change   +65.5 hPa  +5.3%                              ││ Address   0x000102           │
+│                            ││ Raw      13000 (stock 12345)                           ││ Layout    u16 BE             │
+│                            ││                                                        ││ Equation  X*0.1              │
+│                            ││ 0.0 ━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6553.5 ││                              │
+│                            ││                                                        ││                              │
+│                     ╭ Export tun3s synthetic fixture ──────────────────────────────────────────╮                     │
+│                     │ To         /tmp/out.bin                                                  │                     │
+│                     │ Revision   #######  boost                                                │                     │
+│                     │ Size       4096 bytes, same as stock                                     │                     │
+│                     │ Checksums  delegated (MHD): flash with a tool that corrects them         │                     │
+│                     │                                                                          │                     │
+│                     │ Changes from stock: 2 parameters, 6 bytes                                │                     │
+│                     │   u16 BE scaled: 1234.5 → 1300.0 hPa                                     │                     │
+│                     │   Embedded axes 8x8: 4 of 64 cells, max Δ 1.0 hPa                        │                     │
+│                     │                                                                          │                     │
+│                     │ tun3s doesn't check whether a tune is safe for your engine.              │                     │
+│                     │                                                                          │                     │
+│                     │ y export   f export and tag flashed-2026-12-13   Esc cancel              │                     │
+│                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ EXPORT  Scalars › u16 BE scaled                                                                                  saved
+ y export   f export and tag   Esc cancel

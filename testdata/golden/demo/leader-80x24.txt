@@ -11,9 +11,9 @@
 │   ▦ Lambda target      ● ││  # Rev l│ i  Toggle the inspector              │ │
 │   ▦ Injector dead time   ││  # Boost│ z  Zoom the focused pane             │ │
 │   ▦ Fuel pressure tar…   ││  # Throt│ h  Hex view                          │ │
-│   # Injector flow rate   ││  ⚑ Launc│ w  Save to the working ROM           │ │
-│ ▾ Ignition           1/5 ││         │ r  Revision history               M4 │ │
-│   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing        M4 │ │
+│   # Injector flow rate   ││  ⚑ Launc│ w  Save a revision, or the worki…    │ │
+│ ▾ Ignition           1/5 ││         │ r  Revision history                  │ │
+│   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing           │ │
 │   ▦ Ignition timing c…   ││         │ l  Open a log                        │ │
 │   ▦ Knock retard limit   ││         │ t  Change theme                   M6 │ │
 │   # Knock sensitivity    ││         │ ?  Keys and help                     │ │

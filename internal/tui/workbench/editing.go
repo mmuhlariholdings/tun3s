@@ -67,7 +67,7 @@ func opTitle(op rune) string {
 // selection: the table's, or the one value of a scalar or flag.
 func (s *Shell) editTarget() (*tab, edit.Selection, bool) {
 	t := s.activeTab()
-	if t == nil || s.focus != focusMain || t.lv != nil || t.hx != nil {
+	if t == nil || s.focus != focusMain || t.lv != nil || t.hx != nil || t.rv != nil || t.df != nil {
 		return nil, edit.Selection{}, false
 	}
 	if t.ed != nil {
@@ -80,7 +80,7 @@ func (s *Shell) editTarget() (*tab, edit.Selection, bool) {
 // reports whether it used the key.
 func (s *Shell) editKey(ev *tcell.EventKey) bool {
 	t, sel, ok := s.editTarget()
-	if !ok || ev.Key() != tcell.KeyRune && ev.Key() != tcell.KeyEnter {
+	if !ok || ev.Key() != tcell.KeyRune && ev.Key() != tcell.KeyEnter || t.cmp {
 		return false
 	}
 	p := t.p
@@ -413,7 +413,8 @@ func cellCount(n int) string {
 	return fmt.Sprintf("%d cells", n)
 }
 
-// toggleLock locks or unlocks the target parameter for this session.
+// toggleLock locks or unlocks the target parameter: in workspace.yaml in a
+// workspace (FR-ED-5), else for this session.
 func (s *Shell) toggleLock() {
 	p := s.target()
 	switch {
@@ -425,7 +426,14 @@ func (s *Shell) toggleLock() {
 		return
 	}
 	p.Locked = !p.Locked
-	s.be.s.Lock(def.ID(p.ID), p.Locked)
+	if w := s.be.ws; w != nil {
+		if err := w.SetLocked(s.be.s, def.ID(p.ID), p.Locked); err != nil {
+			s.toastWarn("Locked for this session, but not saved in workspace.yaml: " + err.Error() + ".")
+			return
+		}
+	} else {
+		s.be.s.Lock(def.ID(p.ID), p.Locked)
+	}
 	if p.Locked {
 		s.toastInfo(p.Name + " is locked: edits are refused until you unlock it.")
 	} else {
@@ -433,10 +441,15 @@ func (s *Shell) toggleLock() {
 	}
 }
 
-// save writes the ROM to its working copy (tune.bin → tune.working.bin).
+// save makes a revision in a workspace; else it writes the ROM to its
+// working copy (tune.bin → tune.working.bin).
 func (s *Shell) save() {
 	if s.be == nil {
 		s.toastWarn("This is read-only: there is nothing to save.")
+		return
+	}
+	if s.be.ws != nil {
+		s.saveRevision()
 		return
 	}
 	path := s.be.s.SavePath()
@@ -457,13 +470,4 @@ func (s *Shell) quit() {
 		return
 	}
 	s.Quit()
-}
-
-// NewWorkspaceShell builds a workbench on a workspace's session.
-func NewWorkspaceShell(w *app.Workspace, s *app.Session, save app.Saver) *Shell {
-	sh := NewSessionShell(s, save)
-	if sh.be != nil {
-		sh.be.ws = w
-	}
-	return sh
 }

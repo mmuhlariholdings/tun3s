@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 0 changed  vs stock.bin                       checksum: delegated (MHD)
+╭ Parameters ──────────── 17 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ u8 raw                       │
+│  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
+│ ▾ Scalars                7 ││ working.bin compared with stock.bin · ####### import:… ││                              │
+│   # u8 raw                 ││                                                        ││ Value     200                │
+│   # s8 raw                 ││ 0 changes from stock                                   ││ Stock     200                │
+│   # u16 BE scaled          ││                                                        ││                              │
+│   # u16 LE offset          ││ Getting around                                         ││ Limits                       │
+│   # s16 LE percent         ││  Enter   open the selected parameter                   ││ Range     0 – 255            │
+│   # u32 LE raw             ││  Ctrl+P  find any parameter or command                 ││                              │
+│   # float32 LE             ││  Space   actions menu                                  ││ Definition                   │
+│ ▾ Read-only              1 ││  /       filter the parameter list                     ││ ID        xdf:0x1001         │
+│   # Non-monotonic          ││  Tab     switch between panes                          ││ Address   0x000100           │
+│ ▾ Flags                  3 ││  ?       every key                                     ││ Layout    u8                 │
+│   ⚑ Mask 0x01              ││                                                        ││ Equation  X                  │
+│   ⚑ Mask 0x80              ││                                                        ││                              │
+│   ⚑ Mask 0x0100            ││                                                        ││                              │
+│ ▾ Tables                 6 ││                                                        ││                              │
+│   ▦ Gear labels 1x8        ││                                                        ││                              │
+│   ▦ Embedded axes 8x8      ││                                                        ││                              │
+│   ▦ Column-major 16x12     ││                                                        ││                              │
+│   ▦ Minor stride 10x10     ││                                                        ││                              │
+│   ▦ RPM breakpoints        ││                                                        ││                              │
+│   ▦ Linked axis 4x6        ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LIST  Scalars › u8 raw                                                                                           saved
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

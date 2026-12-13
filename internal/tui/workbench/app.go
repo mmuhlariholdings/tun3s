@@ -6,6 +6,8 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
 )
 
@@ -35,7 +37,10 @@ const (
 	inputPalette
 	inputLeader
 	inputHelp
-	inputPrompt // the value prompt of an edit
+	inputPrompt     // the value prompt of an edit
+	inputMessage    // a revision's message (Space w in a workspace)
+	inputExport     // the export path, then its confirmation
+	inputWorkspaces // the workspace list (:ws)
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -44,6 +49,10 @@ type tab struct {
 	ed *tableEditor
 	lv *logview.View // for logs
 	hx *hexView      // the parameter's bytes (Space h)
+	rv *revView      // the revision history (Space r)
+	df *diffView     // what changed between two revisions
+	// cmp marks a table comparing two revisions: read-only.
+	cmp bool
 }
 
 // Shell is the whole workbench: top bar, navigator, editor tabs, inspector,
@@ -76,6 +85,14 @@ type Shell struct {
 	clip      [][]float64  // the last copied cells
 	screen    tcell.Screen // from the last draw, for the system clipboard
 	quitArmed bool         // q was pressed once with unsaved changes
+
+	// Workspace dialogs (history.go).
+	line      string          // the revision message or export path being typed
+	lineFresh bool            // line is still the suggestion: typing replaces it
+	pending   diff.Result     // what the revision being saved records
+	plan      *app.ExportPlan // the export waiting for confirmation
+	wsNames   []string        // the workspace list
+	wsSel     int
 
 	root tview.Primitive
 
@@ -249,6 +266,17 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.toast = ""
 		s.promptKey(ev)
 		return
+	case inputMessage:
+		s.toast = ""
+		s.messageKey(ev)
+		return
+	case inputExport:
+		s.toast = ""
+		s.exportKey(ev)
+		return
+	case inputWorkspaces:
+		s.workspacesKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -327,6 +355,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		var used bool
 		var msg string
 		switch {
+		case t.rv != nil:
+			used = s.revKey(t.rv, ev)
+		case t.df != nil:
+			used = s.diffKey(t.df, ev)
 		case t.ed != nil:
 			used, msg = t.ed.handleKey(ev)
 		case t.lv != nil:
@@ -428,8 +460,10 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			s.input = inputNone
 		}
 		return
-	case inputLeader, inputFilter, inputPrompt:
+	case inputLeader, inputFilter, inputPrompt, inputWorkspaces:
 		s.input = inputNone
+	case inputMessage, inputExport:
+		return // finish or cancel these with the keyboard
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -533,6 +567,12 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawHelp(screen, body)
 	case inputPrompt:
 		s.drawPrompt(screen, s.mainRect)
+	case inputMessage:
+		s.drawMessage(screen, body)
+	case inputExport:
+		s.drawExport(screen, body)
+	case inputWorkspaces:
+		s.drawWorkspaces(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -626,7 +666,7 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 		if t.hx != nil {
 			labels[i] = " ⌗ " + t.p.Name + " hex "
 		}
-		if t.p.Modified() {
+		if t.p.Modified() && !t.cmp {
 			labels[i] += "● "
 		}
 	}
@@ -672,6 +712,10 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	switch t := s.activeTab(); {
 	case t == nil:
 		s.welcome.draw(screen, in, focused)
+	case t.rv != nil:
+		s.drawRevisions(screen, in, t.rv)
+	case t.df != nil:
+		s.drawDiff(screen, in, t.df)
 	case t.ed != nil:
 		t.ed.draw(screen, in)
 	case t.lv != nil:
@@ -696,6 +740,12 @@ func (s *Shell) statusMode() string {
 		return "HELP"
 	case inputPrompt:
 		return "EDIT"
+	case inputMessage:
+		return "SAVE"
+	case inputExport:
+		return "EXPORT"
+	case inputWorkspaces:
+		return "WORKSPACES"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -705,8 +755,15 @@ func (s *Shell) statusMode() string {
 		if t.lv != nil && t.lv.Picking {
 			return "CHANNELS"
 		}
-		if t.hx != nil {
+		switch {
+		case t.hx != nil:
 			return "HEX"
+		case t.rv != nil:
+			return "HISTORY"
+		case t.df != nil:
+			return "DIFF"
+		case t.cmp:
+			return "COMPARE"
 		}
 		return map[Kind]string{KindTable: "TABLE", KindScalar: "SCALAR", KindFlag: "FLAG", KindLog: "LOG"}[t.p.Kind]
 	}
@@ -796,6 +853,15 @@ func (s *Shell) keyHints() [][2]string {
 			return [][2]string{{"r", "rows"}, {"c", "columns"}, {"b", "both"}, {"Esc", "cancel"}}
 		}
 		return [][2]string{{"type", "a number"}, {"Enter", "apply"}, {"!", "clamp to the limits"}, {"Esc", "cancel"}}
+	case inputMessage:
+		return [][2]string{{"type", "the message"}, {"Enter", "save the revision"}, {"Ctrl+U", "clear"}, {"Esc", "cancel"}}
+	case inputExport:
+		if s.plan != nil {
+			return [][2]string{{"y", "export"}, {"f", "export and tag"}, {"Esc", "cancel"}}
+		}
+		return [][2]string{{"type", "a path"}, {"Enter", "review"}, {"Ctrl+U", "clear"}, {"Esc", "cancel"}}
+	case inputWorkspaces:
+		return [][2]string{{"↑↓", "choose"}, {"Enter", "switch"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -810,6 +876,12 @@ func (s *Shell) keyHints() [][2]string {
 		}
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
 		switch {
+		case t.rv != nil:
+			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"m", "mark"}, {"s", "vs stock"}, {"x", "close"}}
+		case t.df != nil:
+			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"x", "close"}}
+		case t.cmp:
+			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"x", "close"}}
 		case t.ed != nil && s.be != nil:
 			hints = [][2]string{{"hjkl", "move"}, {"v", "select"}, {"= + - * %", "edit"}, {"u", "undo"}, {"1-4", "mode"}, {"Esc", "list"}}
 		case t.ed != nil:

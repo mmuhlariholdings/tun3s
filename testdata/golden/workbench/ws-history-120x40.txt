@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 2 changed  vs stock.bin  ####### boost        checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭‹  # u16 BE scaled ● ─ ◷ Revisions ─────────────────────╮╭ Inspector ───────────────────╮
+│ / u16 be                   ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ 5 revisions, newest first                              ││ Range     none               │
+│ ▾ Scalars              1/1 ││                                                        ││                              │
+│   # u16 BE scaled        ● ││   #######  YYYY-MM-DD hh:mm  boost                     ││ Definition                   │
+│                            ││   #######  YYYY-MM-DD hh:mm  edit: Embedded axes 8x8   ││ Address   0x000000           │
+│                            ││   #######  YYYY-MM-DD hh:mm  import: synthetic.xdf     ││ Layout                       │
+│                            ││   #######  YYYY-MM-DD hh:mm  import: synthetic.bin as… ││ Equation                     │
+│                            ││   #######  YYYY-MM-DD hh:mm  init: golf                ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ HISTORY  Workspace › Revisions                                                                                   saved
+ ↑↓ move   Enter changes   m mark   s vs stock   x close   z zoom   Space menu   ^P find   ? keys   q quit

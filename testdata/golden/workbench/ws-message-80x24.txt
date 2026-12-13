@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+╭ # u8 raw ● ──────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Value                                                                        │
+│ 201                                                                          │
+│                                                                              │
+│ Stock    200                                                                 │
+│ Change   +1  +0.5%                                                           │
+│ ╭ Save a revision ─────────────────────────────────────────────────────────╮ │
+│ │ › edit: u8 raw▏                                                          │ │
+│ │                                                                          │ │
+│ │ 1 parameter, 1 byte                                                      │ │
+│ │   u8 raw: 200 → 201                                                      │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ SAVE  Scalars › u8 raw                                               ● unsaved
+ type the message   Enter save the revision   Ctrl+U clear   Esc cancel
