@@ -319,6 +319,7 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		lv.HandleKey(ev)
 		return
 	}
+	ev = s.remap(ev)
 	s.toast = ""
 	if (ev.Key() != tcell.KeyRune || ev.Rune() != 'q') && ev.Key() != tcell.KeyCtrlC {
 		s.quitArmed = false

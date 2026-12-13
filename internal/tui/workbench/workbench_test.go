@@ -46,7 +46,7 @@ func (hs *harness) press(keys string) *harness {
 		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
-		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV,
+		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV, "C-k": tcell.KeyCtrlK,
 		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {

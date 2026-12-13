@@ -37,3 +37,13 @@ func TestSettingsWarnings(t *testing.T) {
 		t.Errorf("load error: %+v %q", st.UI, errOut.String())
 	}
 }
+
+func TestKeysCommand(t *testing.T) {
+	opts := []Option{WithUI(func() (app.UI, error) {
+		return app.UI{Keymap: map[string]string{"table.overlay": "w", "nope": "x"}}, nil
+	}, nil)}
+	code, out, errOut := runWith(t, opts, "keys")
+	if code != 0 || !strings.Contains(out, "ACTION") || !strings.Contains(out, "w (default o)") || !strings.Contains(errOut, `no action called "nope"`) {
+		t.Errorf("keys: %d\n%s\n%s", code, out, errOut)
+	}
+}
