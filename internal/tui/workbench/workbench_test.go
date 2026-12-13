@@ -50,7 +50,7 @@ func (hs *harness) press(keys string) *harness {
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
 		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV, "C-k": tcell.KeyCtrlK,
-		"C-o": tcell.KeyCtrlO, "C-a": tcell.KeyCtrlA, "C-g": tcell.KeyCtrlG, "C-w": tcell.KeyCtrlW, "C-b": tcell.KeyCtrlB, "C-d": tcell.KeyCtrlD, "F10": tcell.KeyF10,
+		"C-o": tcell.KeyCtrlO, "C-a": tcell.KeyCtrlA, "C-g": tcell.KeyCtrlG, "C-w": tcell.KeyCtrlW, "C-b": tcell.KeyCtrlB, "C-d": tcell.KeyCtrlD, "F10": tcell.KeyF10, "F1": tcell.KeyF1,
 		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {
@@ -595,6 +595,8 @@ func TestGolden(t *testing.T) {
 		{"menu-file", "<F10>"},
 		{"menu-edit", "<Enter><A-e>"},
 		{"menu-view", "<A-v>"},
+		{"learn", "<F1>"},
+		{"learn-article", "<F1>jjj<Enter>"},
 		{"new-workspace", "<Enter>golf<Enter>"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {

@@ -69,7 +69,7 @@ func init() {
 		{title: "Show the change from stock", menu: "Table", keys: "2", run: func(s *Shell) { s.sendKey('2') }},
 		{title: "Next display mode", menu: "Table", keys: "m", run: func(s *Shell) { s.sendKey('m') }},
 		{title: "Plot the table", menu: "Table", keys: "P", run: func(s *Shell) { s.sendKey('P') }},
-		{title: "Help centre: tuning from the ground up", menu: "Learn", keys: "F1", milestone: "M8"},
+		{title: "Help centre: tuning from the ground up", menu: "Learn", keys: "F1", run: func(s *Shell) { s.openLearn() }},
 		{title: "Missions: guided first changes", menu: "Learn", milestone: "M8"},
 		{title: "Coming from another editor", menu: "Learn", milestone: "M8"},
 		{title: "Change theme", menu: "View", leader: 't', run: func(s *Shell) { s.openThemes() }},

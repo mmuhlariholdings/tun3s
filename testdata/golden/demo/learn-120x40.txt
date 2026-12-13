@@ -1,0 +1,40 @@
+ tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+╭ Parameters ──────────── 29 ╮╭ ? Help centre ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Help centre                  │
+│  Category   Type   Changed ││ Help centre                                            ││ 10 articles. Start at the    │
+│ ▾ Boost                1/4 ││ Tuning from the ground up, then tuning in tun3s. Ever… ││ top if you're new to tuning; │
+│   ▦ Boost target         ● ││                                                        ││ each one ends by pointing to │
+│   ▦ Boost limit by gear    ││ Fundamentals                                           ││ the next.                    │
+│   ▦ Wastegate duty base    ││   What an ECU calibration is The engine control unit…  ││                              │
+│   ▦ Wastegate P gain       ││   Reading a map              Most of tuning is readin… ││ The engine control unit      │
+│ ▾ Fuel                 1/4 ││   Torque-based engine manag… Older ECUs translated th… ││ (ECU) is a small computer    │
+│   ▦ Lambda target        ● ││   Boost                      A turbocharger forces mo… ││ that decides, many times a   │
+│   ▦ Injector dead time     ││   Fuelling and lambda        Petrol burns completely…  ││ second, how much air, fuel   │
+│   ▦ Fuel pressure target   ││   Ignition timing and knock  The spark plug fires bef… ││ and spark the engine gets.   │
+│   # Injector flow rate     ││   Limiters                   Limiters keep the engine… ││ Its program is the same for  │
+│ ▾ Ignition             1/5 ││   Logging and reading logs   A tune is a guess until…  ││ every car of a model. What   │
+│   ▦ Ignition timing main ● ││   Making a change safely     Every change follows the… ││ makes one car behave         │
+│   ▦ Ignition timing cold   ││   Your first session in tun… This walks through tunin… ││ differently from another is  │
+│   ▦ Knock retard limit     ││                                                        ││ the calibration: thousands   │
+│   # Knock sensitivity      ││                                                        ││ of numbers the program       │
+│   ⚑ Knock adaptation       ││                                                        ││ reads.                       │
+│ ▾ Torque               1/4 ││                                                        ││                              │
+│   ▦ Torque limit (drive…   ││                                                        ││                              │
+│   ▦ Torque request map     ││                                                        ││                              │
+│   # Throttle response    ● ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
+│ ▾ Idle                   3 ││                                                        ││                              │
+│   ▦ Idle speed target      ││                                                        ││                              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│ ▾ Limits               3/8 ││                                                        ││                              │
+│   # Rev limiter          ● ││                                                        ││                              │
+│   # Rev limiter (launch)   ││                                                        ││                              │
+│   # Speed limiter          ││                                                        ││                              │
+│   # Boost cut threshold  ● ││                                                        ││                              │
+│   # Max coolant temp       ││                                                        ││                              │
+│   # Max intake air temp    ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LEARN  Learn › Help centre                                                                              read-only demo
+ ↑↓ choose   Enter read   Esc list   x close   z zoom   Space menu   ^P find   ? keys   q quit

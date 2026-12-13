@@ -32,6 +32,8 @@ func kindIcon(k Kind) string {
 		return "∿"
 	case kindHistory:
 		return "◷"
+	case kindLearn:
+		return "?"
 	default:
 		return "⚑"
 	}

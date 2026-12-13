@@ -1,0 +1,24 @@
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+╭ ? Help centre ───────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Boost                                                                        │
+│ Fundamentals · 4 of 10                                                  30%  │
+│                                                                              │
+│ A turbocharger forces more air into the engine than it would breathe on its  │
+│ own. More air allows more fuel, and more fuel makes more power. Boost is the │
+│ pressure the turbo builds in the intake.                                     │
+│                                                                              │
+│ Absolute and relative pressure                                               │
+│                                                                              │
+│ • Absolute pressure includes the atmosphere. At sea level the atmosphere is  │
+│   about 1013 hPa, so an absolute target of 2000 hPa is about 1 bar (14.5     │
+│   psi) of boost.                                                             │
+│ • Relative or gauge pressure is measured above the atmosphere: 1000 hPa      │
+│   relative is about the same boost as 2013 hPa absolute at sea level.        │
+│                                                                              │
+│ Check which a table uses before changing it: the unit, the description and   │
+│ the stock values usually tell you (a table that never goes below about 1000  │
+│ hPa is absolute).                                                            │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ LEARN  Learn › Help centre                                      read-only demo
+ j k scroll   PgDn page   n p next / previous   Esc contents   x close

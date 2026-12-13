@@ -56,6 +56,7 @@ type tab struct {
 	lv *logview.View // for logs
 	hx *hexView      // the parameter's bytes (Space h)
 	rv *revView      // the revision history (Space r)
+	lc *learnView    // the help centre (F1)
 	df *diffView     // what changed between two revisions
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
@@ -392,7 +393,7 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 		s.openFiles()
 		return
 	case tcell.KeyF1:
-		s.runAction(action{title: "The help centre", milestone: "M8"})
+		s.openLearn()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -458,6 +459,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 		switch {
 		case t.rv != nil:
 			used = s.revKey(t.rv, ev)
+		case t.lc != nil:
+			used = s.learnKey(t.lc, ev)
 		case t.df != nil:
 			used = s.diffKey(t.df, ev)
 		case t.ed != nil:
@@ -490,6 +493,7 @@ func (s *Shell) escape() {
 		t.ed.selecting = false
 	case s.zoom:
 		s.zoom = false
+	case s.focus == focusMain && t != nil && t.lc != nil && t.lc.back():
 	case s.focus == focusMain && s.opener(t) >= 0:
 		s.active = s.opener(t)
 	case s.focus == focusMain:
@@ -606,6 +610,10 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 				t.hx.clampOff()
 			case t.lv != nil:
 				t.lv.Wheel(x, y, wheel/3)
+			case t.lc != nil && t.lc.open >= 0:
+				t.lc.scroll = max(0, t.lc.scroll+wheel)
+			case t.lc != nil:
+				t.lc.sel = clamp(t.lc.sel+wheel/3, 0, len(t.lc.articles)-1)
 			}
 		}
 		return
@@ -633,6 +641,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			}
 			if t.lv != nil {
 				t.lv.Click(x, y)
+			}
+			if t.lc != nil {
+				t.lc.click(x, y)
 			}
 		} else if p := s.welcome.click(x, y); p != nil {
 			s.open(p)
@@ -924,6 +935,8 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.welcome.draw(screen, in, focused)
 	case t.rv != nil:
 		s.drawRevisions(screen, in, t.rv)
+	case t.lc != nil:
+		s.drawLearn(screen, in, t.lc)
 	case t.df != nil:
 		s.drawDiff(screen, in, t.df)
 	case t.ed != nil:
@@ -974,6 +987,8 @@ func (s *Shell) statusMode() string {
 			return "HEX"
 		case t.rv != nil:
 			return "HISTORY"
+		case t.lc != nil:
+			return "LEARN"
 		case t.df != nil:
 			return "DIFF"
 		case t.cmp:
@@ -1112,6 +1127,10 @@ func (s *Shell) keyHints() [][2]string {
 		switch {
 		case t.rv != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"m", "mark"}, {"s", "vs stock"}, {"x", "close"}}
+		case t.lc != nil && t.lc.open >= 0:
+			hints = [][2]string{{"j k", "scroll"}, {"PgDn", "page"}, {"n p", "next / previous"}, {"Esc", "contents"}, {"x", "close"}}
+		case t.lc != nil:
+			hints = [][2]string{{"↑↓", "choose"}, {"Enter", "read"}, {"Esc", "list"}, {"x", "close"}}
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:

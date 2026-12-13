@@ -70,6 +70,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				inspectLogView(pn, t.lv)
 				return
 			}
+			if t.lc != nil {
+				inspectLearn(pn, t.lc)
+				return
+			}
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
 				pn.gap()

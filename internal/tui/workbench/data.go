@@ -24,6 +24,7 @@ const (
 	KindFlag
 	KindLog     // a datalog, opened in the log viewer
 	kindHistory // a revisions or diff tab; never in the parameter list
+	kindLearn   // the help centre tab
 )
 
 func (k Kind) String() string {
@@ -36,6 +37,8 @@ func (k Kind) String() string {
 		return "log"
 	case kindHistory:
 		return "history"
+	case kindLearn:
+		return "help"
 	default:
 		return "flag"
 	}
