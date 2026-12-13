@@ -74,6 +74,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				inspectLearn(pn, t.lc)
 				return
 			}
+			if t.mv != nil {
+				inspectMissions(pn, s.ms, t.mv)
+				return
+			}
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
 				pn.gap()

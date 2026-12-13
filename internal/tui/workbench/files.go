@@ -21,10 +21,11 @@ type Host struct {
 	ReadDir   func(dir string) ([]app.DirEntry, error)
 	Recent    func() ([]app.RecentSession, error)
 	AddRecent func(app.RecentSession) error
-	Env       *app.Env  // workspaces; nil without a home directory
-	Save      app.Saver // writes the working ROM of sessions opened here
-	Dir       string    // where the picker starts: the working directory
-	Home      string    // for ~ in typed paths
+	Env       *app.Env                  // workspaces; nil without a home directory
+	Save      app.Saver                 // writes the working ROM of sessions opened here
+	Dir       string                    // where the picker starts: the working directory
+	Home      string                    // for ~ in typed paths
+	Training  func() (*Training, error) // the training car and missions; nil where there are none
 }
 
 // role is what an opened file becomes.
@@ -453,7 +454,7 @@ func (s *Shell) replaceWith(n *Shell) {
 	n.nav.refresh()
 	n.Quit, n.root, n.screen = s.Quit, s.root, s.screen
 	n.st, n.keys, n.keysBack, n.coloursChecked = s.st, s.keys, s.keysBack, s.coloursChecked
-	n.pickDir = s.pickDir
+	n.pickDir, n.ms = s.pickDir, s.ms
 	*s = *n
 	s.nav.hits = s.hasHits // bound to s, not the discarded n
 }

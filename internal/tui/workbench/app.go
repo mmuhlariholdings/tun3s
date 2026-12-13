@@ -57,6 +57,7 @@ type tab struct {
 	hx *hexView      // the parameter's bytes (Space h)
 	rv *revView      // the revision history (Space r)
 	lc *learnView    // the help centre (F1)
+	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
@@ -136,12 +137,13 @@ type Shell struct {
 
 	// Files (files.go).
 	pk          *picker
-	pickDir     string       // the picker's last folder
-	paths       sessionPaths // the files this session was opened from
-	confirmNext func()       // what runs once unsaved changes are dealt with
-	nw          *newWS       // the new-workspace form, while open
-	mb          *menuState   // the open menu
-	menuHits    []rect       // menu titles on the top bar, for clicks
+	pickDir     string        // the picker's last folder
+	paths       sessionPaths  // the files this session was opened from
+	confirmNext func()        // what runs once unsaved changes are dealt with
+	nw          *newWS        // the new-workspace form, while open
+	mb          *menuState    // the open menu
+	ms          *missionState // the training mode, once started (missions.go)
+	menuHits    []rect        // menu titles on the top bar, for clicks
 
 	root tview.Primitive
 
@@ -461,6 +463,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.revKey(t.rv, ev)
 		case t.lc != nil:
 			used = s.learnKey(t.lc, ev)
+		case t.mv != nil:
+			used = s.missionKey(t.mv, ev)
 		case t.df != nil:
 			used = s.diffKey(t.df, ev)
 		case t.ed != nil:
@@ -494,6 +498,7 @@ func (s *Shell) escape() {
 	case s.zoom:
 		s.zoom = false
 	case s.focus == focusMain && t != nil && t.lc != nil && t.lc.back():
+	case s.focus == focusMain && t != nil && t.mv != nil && t.mv.back(s.ms):
 	case s.focus == focusMain && s.opener(t) >= 0:
 		s.active = s.opener(t)
 	case s.focus == focusMain:
@@ -614,6 +619,8 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 				t.lc.scroll = max(0, t.lc.scroll+wheel)
 			case t.lc != nil:
 				t.lc.sel = clamp(t.lc.sel+wheel/3, 0, len(t.lc.articles)-1)
+			case t.mv != nil:
+				t.mv.scroll = max(0, t.mv.scroll+wheel)
 			}
 		}
 		return
@@ -644,6 +651,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			}
 			if t.lc != nil {
 				t.lc.click(x, y)
+			}
+			if t.mv != nil {
+				t.mv.click(s.ms, x, y, s.startMission)
 			}
 		} else if p := s.welcome.click(x, y); p != nil {
 			s.open(p)
@@ -937,6 +947,8 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.drawRevisions(screen, in, t.rv)
 	case t.lc != nil:
 		s.drawLearn(screen, in, t.lc)
+	case t.mv != nil:
+		s.drawMissions(screen, in, t.mv)
 	case t.df != nil:
 		s.drawDiff(screen, in, t.df)
 	case t.ed != nil:
@@ -989,6 +1001,8 @@ func (s *Shell) statusMode() string {
 			return "HISTORY"
 		case t.lc != nil:
 			return "LEARN"
+		case t.mv != nil:
+			return "MISSION"
 		case t.df != nil:
 			return "DIFF"
 		case t.cmp:
@@ -1131,6 +1145,8 @@ func (s *Shell) keyHints() [][2]string {
 			hints = [][2]string{{"j k", "scroll"}, {"PgDn", "page"}, {"n p", "next / previous"}, {"Esc", "contents"}, {"x", "close"}}
 		case t.lc != nil:
 			hints = [][2]string{{"↑↓", "choose"}, {"Enter", "read"}, {"Esc", "list"}, {"x", "close"}}
+		case t.mv != nil:
+			hints = s.missionHints(t.mv)
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:

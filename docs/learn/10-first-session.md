@@ -1,6 +1,6 @@
 # Your first session in tun3s
 
-This walks through tuning in tun3s from the start. Try it on the training car first (the *Missions* section of this help centre), then on your own files.
+This walks through tuning in tun3s from the start. Try it on the training car first (Learn menu, *Missions*), then on your own files.
 
 ## Start a workspace
 

@@ -1,0 +1,19 @@
+id: rev-limiter
+title: Raise the rev limiter by 200 rpm
+briefing: |
+  The training car cuts fuel at its **rev limiter**. The engine is built for a little more, and the owner asks for **200 rpm** more.
+
+  Open *Rev limiter* and raise it by exactly 200 rpm. Then press `Space m` to check.
+hints:
+  - "Find it with `Ctrl+P` and *rev*, then `Enter`."
+  - "On a scalar card, `+` asks how much to add. Type 200 and press `Enter`."
+  - "Made a mistake? `u` undoes it, and `r` puts the value back to stock."
+debrief: |
+  The limiter is now 200 rpm higher. On a real car, a rev limiter protects the engine: only raise one when you know the valvetrain and the bottom end can take it, and check the next pull in a log.
+
+  `+` `-` `*` `%` and `=` work the same on tables, on whole selections at once.
+goal:
+  kind: scalar
+  param: Rev limiter
+  change: 200
+  tolerance: 0.5

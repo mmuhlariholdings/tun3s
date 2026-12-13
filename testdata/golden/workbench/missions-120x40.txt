@@ -1,0 +1,40 @@
+ tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+╭ Parameters ──────────── 29 ╮╭ ? Missions ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Training car                 │
+│  Category   Type   Changed ││ Missions                                               ││ A synthetic car that ships   │
+│ ▾ Boost                1/4 ││ 0 of 5 done · on the training car, so nothing real is… ││ with tun3s. Each mission     │
+│   ▦ Boost target         ● ││                                                        ││ starts it afresh from stock; │
+│   ▦ Boost limit by gear    ││  · 1  Find the speed limiter                           ││ edits never touch your own   │
+│   ▦ Wastegate duty base    ││  · 2  Raise the rev limiter by 200 rpm                 ││ files.                       │
+│   ▦ Wastegate P gain       ││  · 3  4th gear and up                                  ││                              │
+│ ▾ Fuel                 1/4 ││  · 4  Pull timing where it knocks                      ││ Done      0                  │
+│   ▦ Lambda target        ● ││  · 5  Smooth a stepped table                           ││ Streak    0 days             │
+│   ▦ Injector dead time     ││                                                        ││                              │
+│   ▦ Fuel pressure target   ││                                                        ││ Missions are YAML: put your  │
+│   # Injector flow rate     ││                                                        ││ own in missions/ in the      │
+│ ▾ Ignition             1/5 ││                                                        ││ config directory.            │
+│   ▦ Ignition timing main ● ││                                                        ││                              │
+│   ▦ Ignition timing cold   ││                                                        ││                              │
+│   ▦ Knock retard limit     ││                                                        ││                              │
+│   # Knock sensitivity      ││                                                        ││                              │
+│   ⚑ Knock adaptation       ││                                                        ││                              │
+│ ▾ Torque               1/4 ││                                                        ││                              │
+│   ▦ Torque limit (drive…   ││                                                        ││                              │
+│   ▦ Torque request map     ││                                                        ││                              │
+│   # Throttle response    ● ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
+│ ▾ Idle                   3 ││                                                        ││                              │
+│   ▦ Idle speed target      ││                                                        ││                              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│ ▾ Limits               3/8 ││                                                        ││                              │
+│   # Rev limiter          ● ││                                                        ││                              │
+│   # Rev limiter (launch)   ││                                                        ││                              │
+│   # Speed limiter          ││                                                        ││                              │
+│   # Boost cut threshold  ● ││                                                        ││                              │
+│   # Max coolant temp       ││                                                        ││                              │
+│   # Max intake air temp    ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ MISSION  Learn › Missions                                                                               read-only demo
+ ↑↓ choose   Enter start   Esc list   x close   z zoom   Space menu   ^P find   ? keys   q quit

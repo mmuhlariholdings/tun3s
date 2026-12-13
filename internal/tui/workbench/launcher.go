@@ -44,6 +44,9 @@ func (s *Shell) buildLauncher() {
 		}},
 	}
 	h := s.host()
+	if h.Training != nil {
+		items = append(items, launchItem{icon: "◎", label: "Missions", detail: "learn on the training car: nothing real is at risk", run: s.openMissions})
+	}
 	if h.Recent != nil {
 		if list, err := h.Recent(); err == nil {
 			for _, r := range list {

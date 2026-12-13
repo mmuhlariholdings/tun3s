@@ -25,10 +25,14 @@ import (
 
 func main() {
 	out := flag.String("out", "testdata/fixtures", "output directory")
+	train := flag.String("training", "training/car", "output directory for the training car")
 	flag.Parse()
 	files, err := generate()
 	if err == nil {
 		err = write(*out, files)
+	}
+	if err == nil {
+		err = write(*train, generateTraining())
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "fixturegen:", err)

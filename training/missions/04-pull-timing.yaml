@@ -1,0 +1,21 @@
+id: pull-timing
+title: Pull timing where it knocks
+briefing: |
+  The training car comes with a log of two pulls. It shows **knock retard**: the ECU took timing out because the engine knocked.
+
+  Find where it knocks, and take **2°** out of *Ignition advance* there, and only there. Press `Space m` to check.
+hints:
+  - "Open the log from the list: it's under *Logs*. `j k` choose a channel, `h l` move the cursor; the inspector shows every channel at the cursor."
+  - "Knock retard rises from 4000 to 5000 rpm, at 80 % load and above."
+  - "In *Ignition advance*, rpm runs down and load across. Select 4000 to 5000 rpm and 80 to 100 % with `v`, then press `-`, type 2 and `Enter`."
+debrief: |
+  Timing is now 2° lower where the engine knocked. That's the safe answer to knock: take timing out, log again, and add it back slowly only if the log stays clean. Raising knock thresholds or switching knock control off hides the problem instead.
+goal:
+  kind: table
+  param: Ignition advance
+  delta: -2
+  tolerance: 0.25
+  region:
+    x_min: 80
+    y_min: 4000
+    y_max: 5000

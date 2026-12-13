@@ -12,25 +12,25 @@
 │   ▦ Injector dead time     ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
 │   ▦ Fuel pressure target   ││  # Throttle response     0.35 → 0.25                   ││                              │
 │   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
-│ ▾ Ignition             1/5 ││                                                        ││ Table                        │
-│   ▦ Ignition timing main ● ││ Getting around                                ╭ Space ───────────────────────────────╮ │
-│   ▦ Ignition timing cold   ││  Enter   open the selected change             │ f  Find a parameter or command       │ │
-│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        │ o  Open a file                       │ │
-│   # Knock sensitivity      ││  Space l open the sample datalog              │ /  Filter the parameter list         │ │
-│   ⚑ Knock adaptation       ││  Space   actions menu                         │ c  Show changed parameters only      │ │
-│ ▾ Torque               1/4 ││  /       filter the parameter list            │ g  Group by category                 │ │
-│   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ k  Group by type                     │ │
-│   ▦ Torque request map     ││  ?       every key                            │ s  Start screen                      │ │
-│   # Throttle response    ● ││                                               │ x  Close tab                         │ │
-│   ⚑ Rev-matching on dow…   ││                                               │ n  Toggle the parameter list         │ │
-│ ▾ Idle                   3 ││                                               │ i  Toggle the inspector              │ │
-│   ▦ Idle speed target      ││                                               │ z  Zoom the focused pane             │ │
-│   # Idle speed (warm)      ││                                               │ h  Hex view                          │ │
-│   ⚑ Cold-start idle rai…   ││                                               │ w  Save a revision, or the worki…    │ │
-│ ▾ Limits               3/8 ││                                               │ r  Revision history                  │ │
-│   # Rev limiter          ● ││                                               │ e  Export ROM for flashing           │ │
-│   # Rev limiter (launch)   ││                                               │ l  Open a log                        │ │
-│   # Speed limiter          ││                                               │ a  What is this parameter?           │ │
+│ ▾ Ignition             1/5 ││                                               ╭ Space ───────────────────────────────╮ │
+│   ▦ Ignition timing main ● ││ Getting around                                │ f  Find a parameter or command       │ │
+│   ▦ Ignition timing cold   ││  Enter   open the selected change             │ o  Open a file                       │ │
+│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        │ /  Filter the parameter list         │ │
+│   # Knock sensitivity      ││  Space l open the sample datalog              │ c  Show changed parameters only      │ │
+│   ⚑ Knock adaptation       ││  Space   actions menu                         │ g  Group by category                 │ │
+│ ▾ Torque               1/4 ││  /       filter the parameter list            │ k  Group by type                     │ │
+│   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ s  Start screen                      │ │
+│   ▦ Torque request map     ││  ?       every key                            │ x  Close tab                         │ │
+│   # Throttle response    ● ││                                               │ n  Toggle the parameter list         │ │
+│   ⚑ Rev-matching on dow…   ││                                               │ i  Toggle the inspector              │ │
+│ ▾ Idle                   3 ││                                               │ z  Zoom the focused pane             │ │
+│   ▦ Idle speed target      ││                                               │ h  Hex view                          │ │
+│   # Idle speed (warm)      ││                                               │ w  Save a revision, or the worki…    │ │
+│   ⚑ Cold-start idle rai…   ││                                               │ r  Revision history                  │ │
+│ ▾ Limits               3/8 ││                                               │ e  Export ROM for flashing           │ │
+│   # Rev limiter          ● ││                                               │ l  Open a log                        │ │
+│   # Rev limiter (launch)   ││                                               │ a  What is this parameter?           │ │
+│   # Speed limiter          ││                                               │ m  Check the mission                 │ │
 │   # Boost cut threshold  ● ││                                               │ t  Change theme                      │ │
 │   # Max coolant temp       ││                                               │ ?  Keys and help                     │ │
 │   # Max intake air temp    ││                                               │ q  Quit                              │ │

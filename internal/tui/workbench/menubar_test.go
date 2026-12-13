@@ -45,9 +45,9 @@ func TestMenuBarKeys(t *testing.T) {
 	hs.press("<Enter>")
 	hs.wantScreen("Set to")
 
-	// Items that arrive later say so.
+	// Missions need the training car, which this host doesn't offer.
 	hs.press("<Esc><Esc><A-l><Down><Down><Enter>")
-	hs.wantToast("arrives in M8")
+	hs.wantToast("training car")
 }
 
 func TestMenuBarNarrowAndMouse(t *testing.T) {

@@ -10,6 +10,7 @@ coverage.out
 *.bin
 *.csv
 !testdata/fixtures/**
+!training/car/**
 
 # Opt-in real-file tests (TUN3S_REAL_FIXTURES)
 /testdata/real/

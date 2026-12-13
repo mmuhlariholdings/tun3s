@@ -1,0 +1,24 @@
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+╭ ? Missions ──────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Missions                                                                     │
+│ 0 of 5 done · on the training car, so nothing real is at risk                │
+│                                                                              │
+│  · 1  Find the speed limiter                                                 │
+│  · 2  Raise the rev limiter by 200 rpm                                       │
+│  · 3  4th gear and up                                                        │
+│  · 4  Pull timing where it knocks                                            │
+│  · 5  Smooth a stepped table                                                 │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ MISSION  Learn › Missions                                       read-only demo
+ ↑↓ choose   Enter start   Esc list   x close   z zoom   Space menu   ^P find
