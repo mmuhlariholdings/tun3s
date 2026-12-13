@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ ∿ 3rd gear pull ─────────────────────────────────────────────────────────────╮
+│       ╭─ Channels ───────────────────────────────────────── 4 shown ─╮       │
+│  Stack│ › search channels                                            │· 1:15 │
+│       │──────────────────────────────────────────────────────────────│       │
+│ ● Engi│ ● Engine speed                                808 – 6904 rpm │       │
+│    714│ ○ Vehicle speed                                 0 – 128 km/h │       │
+│     56│ ○ Gear                                                 0 – 4 │⣀⣀⣀⣀⣀⣀ │
+│ ● Boos│ ● Accelerator pedal                                0 – 100 % │       │
+│    231│ ○ Throttle angle                                4.0 – 96.0 % │       │
+│     95│ ○ Boost target                               1013 – 2263 hPa │⣀⣀⣀⣀⣀⣀ │
+│ ● Acce│ ● Boost actual                               1007 – 2268 hPa │       │
+│     10│ ○ Wastegate duty                               12.0 – 92.0 % │       │
+│      -│ ○ Lambda target                              0.820 – 1.000 λ │⣀⣀⣀⣀⣀⣀ │
+│ ● Lamb│ ● Lambda actual                              0.810 – 1.600 λ │       │
+│   1.63│ ○ Ignition timing cyl 1                        11.7 – 32.4 ° │       │
+│       │ ○ Knock retard cyl 1                            -2.2 – 0.0 ° │       │
+│       │ ○ Intake air temp                             31.0 – 37.0 °C │⣀⣀⣀⣀⣀⣀ │
+│   0.77╰─ Space shows or hides · Esc done ────────────────────────────╯       │
+│          0:00.0           ╵0:20             ╵0:40             ╵1:00          │
+│ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ CHANNELS  Logs › 3rd gear pull › 0:00.0   Engine speed 825 rpm  read-only demo
+ type to search   ↑↓ move   Space show/hide   Esc done

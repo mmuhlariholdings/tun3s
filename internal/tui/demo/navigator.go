@@ -28,6 +28,8 @@ func kindIcon(k Kind) string {
 		return "▦"
 	case KindScalar:
 		return "#"
+	case KindLog:
+		return "∿"
 	default:
 		return "⚑"
 	}
@@ -267,7 +269,11 @@ func (n *navigator) draw(screen tcell.Screen, r rect, focused, filtering bool) {
 	if focused {
 		titleSt = fg(colText).Bold(true)
 	}
-	panelTitle(screen, r.x+1, r.y, "Parameters", titleSt)
+	title := "Parameters"
+	if n.ds.logOnly() {
+		title = "Logs"
+	}
+	panelTitle(screen, r.x+1, r.y, title, titleSt)
 	count := fmt.Sprintf(" %d ", len(n.rows))
 	text(screen, r.x+r.w-1-textWidth(count), r.y, count, fg(colDim))
 

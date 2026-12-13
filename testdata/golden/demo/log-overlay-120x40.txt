@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Cursor  0:08.8               │
+│  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed      1478 rpm │
+│   ▦ Wastegate duty base    ││                                                        ││ ● Boost actual      1018 hPa │
+│   ▦ Wastegate P gain       ││ ● Engine speed 1478 rpm  ● Boost actual 1018 hPa  …    ││ ● Accelerator pedal     25 % │
+│ ▾ Fuel                ●1 4 ││    7148      │                                         ││ ● Lambda actual      1.002 λ │
+│   ▦ Lambda target        ● ││              │            ⣿⠉⢩⠟⢻⣹        ⢸⠉⠉⠉⠉⢹         ││                              │
+│   ▦ Injector dead time     ││              │            ⣿ ⢸ ⠘⣿        ⢸    ⢸         ││ Window · Engine speed        │
+│   ▦ Fuel pressure target   ││              │            ⣿ ⢸  ⣿        ⢸    ⢸         ││ Min       808 rpm            │
+│   # Injector flow rate     ││              │            ⣿ ⡏ ⢸⣿        ⢸    ⢸         ││ Max       6904 rpm           │
+│ ▾ Ignition            ●1 5 ││              │            ⣿ ⡇ ⢸⣿        ⢸    ⢸         ││ Mean      2122 rpm           │
+│   ▦ Ignition timing main ● ││              │            ⣿ ⡇ ⡼⢹        ⢸    ⢸         ││ Span      1:15.0             │
+│   ▦ Ignition timing cold   ││              │            ⣿ ⡇ ⡇⢸        ⢸    ⢸         ││                              │
+│   ▦ Knock retard limit     ││              │            ⣿ ⡇⢀⡇⢸        ⢸    ⢸         ││ Log                          │
+│   # Knock sensitivity      ││              │            ⣿ ⡇⢸ ⢸⣆       ⢸    ⢸         ││ File      3rd-gear-pull.csv  │
+│   ⚑ Knock adaptation       ││              │            ⣿ ⡇⢸ ⢸⢸       ⢸    ⢸         ││ Samples   1501               │
+│ ▾ Torque              ●1 4 ││              │            ⣿ ⡇⡏ ⢸⣘⡆      ⢸    ⢸         ││ Length    75.0 s             │
+│   ▦ Torque limit (drive…   ││              │            ⣿ ⡇⡇ ⢸⢸⢧      ⢸    ⢸         ││ Rate      20 Hz              │
+│   ▦ Torque request map     ││              │            ⣿ ⣿⠁ ⢸⢸⢸⡀     ⢸    ⢸         ││ Channels  14                 │
+│   # Throttle response    ● ││              │            ⣿⢀⣿  ⢸⢸ ⡇     ⢸    ⢸         ││                              │
+│   ⚑ Rev-matching on dow…   ││              │            ⣿⢸⡏  ⢸⢸ ⢹     ⢸    ⢸         ││                              │
+│ ▾ Idle                   3 ││              │            ⣿⢸⡇  ⢸⢸ ⠘⡆    ⢸    ⢸         ││                              │
+│   ▦ Idle speed target      ││              │            ⣿⢸⠁  ⢸⢸  ⢹    ⢸    ⢸         ││                              │
+│   # Idle speed (warm)      ││              │            ⣿⣸   ⢸⢸  ⠈⡇   ⢸    ⢸         ││                              │
+│   ⚑ Cold-start idle rai…   ││              │  ⣠   ⡄     ⡟⣿   ⢸⢸   ⢹⡀  ⢸    ⢸         ││                              │
+│ ▾ Limits              ●3 8 ││              ⣰⢦⢠⢿ ⡴⣾⡇  ⡖⡆ ⣷⢻   ⢸⢸    ⢳  ⢸    ⢸         ││                              │
+│   # Rev limiter          ● ││         ⡿⢿⠿⠿⢿⣿⠿⣿⢿⢿⢿⠿⡿⢿⢿⡿⣿⣿⡿⢿   ⢸⣿⠿⡿⠿⠿⠿⢿⢿⠿    ⠸⠿⢿⠿⡿⡿⠿⠿⠿ ││                              │
+│   # Rev limiter (launch)   ││             ⢸│⢰⢳⢸⡞⡼ ⣧ ⣏⣠⠞⣏⡇⢸   ⢸⢸     ⠈⢧               ││                              │
+│   # Speed limiter          ││             ⢸⢀⡏⠈⢿⢳⠃ ⣿⠾⠋  ⠘⡇⢸   ⢸⣸      ⠈⢧⡀             ││                              │
+│   # Boost cut threshold  ● ││             ⢸⡼  ⢸⡏        ⡇⣼   ⢸⢻        ⠹⣄            ││                              │
+│   # Max coolant temp       ││             ⢸⠇  ⠸         ⡇⣿   ⢸⢸⢤⣀⣀      ⠈⠓⢦⡀         ││                              │
+│   # Max intake air temp    ││             ⢸│            ⡇⣿   ⢸⢸  ⠈⠙⠲⢤⣀     ⠉⠓⠦⣤⣀⡀    ││                              │
+│   ⚑ Launch control       ● ││         ⣤⣤⣤⣤⣼⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣤⣧⡏⢿⣿⣿⡿⠸⣤⣤⣤⣤⣤⣤⣬⣽⣶⣤⣤⣤⣤⣤⣤⣤⣬⣭⣽⣷⣶ ││                              │
+│   ⚑ Flat-foot shifting     ││     564      │                                         ││                              │
+│ ▾ Logs                   1 ││           0:08.8    ╵0:20       ╵0:40       ╵1:00      ││                              │
+│   ∿ 3rd gear pull          ││ log     ━━━━━┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LOG  Logs › 3rd gear pull › 0:08.8   Engine speed 1478 rpm                                              read-only demo
+ h l cursor   + - zoom   0 fit   j k channel   c channels   1-2 view   z zoom   Esc list   Space menu   ? keys

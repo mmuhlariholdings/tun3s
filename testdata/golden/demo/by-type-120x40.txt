@@ -1,5 +1,5 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
-╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
 │ ▾ Tables             ●3 13 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
@@ -16,11 +16,11 @@
 │   ▦ Torque limit (drive…   ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Torque request map     ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Idle speed target      ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
-│ ▾ Scalars            ●3 10 ││  Space   actions menu                                  ││ Max Δ     +71 hPa            │
-│   # Rev limiter          ● ││  /       filter the parameter list                     ││ Limits    514 – 3545 hPa     │
-│   # Rev limiter (launch)   ││  Tab     switch between panes                          ││                              │
-│   # Speed limiter          ││  ?       every key                                     ││ Definition                   │
-│   # Boost cut threshold  ● ││                                                        ││ Address   0x040000           │
+│ ▾ Scalars            ●3 10 ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
+│   # Rev limiter          ● ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
+│   # Rev limiter (launch)   ││  /       filter the parameter list                     ││                              │
+│   # Speed limiter          ││  Tab     switch between panes                          ││ Definition                   │
+│   # Boost cut threshold  ● ││  ?       every key                                     ││ Address   0x040000           │
 │   # Max coolant temp       ││                                                        ││ Layout    u16 LE, row-major  │
 │   # Max intake air temp    ││                                                        ││ Equation  X*0.1              │
 │   # Idle speed (warm)      ││                                                        ││                              │
@@ -33,8 +33,8 @@
 │   ⚑ Rev-matching on dow…   ││                                                        ││                              │
 │   ⚑ Knock adaptation       ││                                                        ││                              │
 │   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│ ▾ Logs                   1 ││                                                        ││                              │
+│   ∿ 3rd gear pull          ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  LIST  Tables › Boost target                                                                             read-only demo
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

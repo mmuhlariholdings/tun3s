@@ -6,6 +6,9 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
+
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
 )
 
 // pen writes inspector content top to bottom and stops at the bottom edge.
@@ -63,6 +66,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 
 	if s.focus == focusMain {
 		if t := s.activeTab(); t != nil {
+			if t.lv != nil {
+				inspectLogView(pn, t.lv)
+				return
+			}
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
 				pn.gap()
@@ -114,6 +121,20 @@ func axisUnit(a Axis) string {
 // inspectParam describes a parameter; preview adds a small heatmap or value.
 func inspectParam(pn *pen, p *Param, preview bool) {
 	unit := unitSuffix(p)
+	if p.Kind == KindLog {
+		pn.line(p.Name, fg(colText).Bold(true))
+		pn.line("log · "+p.Log.Name, fg(colDim))
+		pn.gap()
+		inspectFrame(pn, p.Log)
+		pn.gap()
+		pn.heading("Channels")
+		for _, c := range p.Log.Channels {
+			pn.kv(c.Name, c.Unit, fg(colDim))
+		}
+		pn.gap()
+		pn.wrapped(p.Desc, fg(colDim))
+		return
+	}
 	if preview {
 		pn.line(p.Name, fg(colText).Bold(true))
 		meta := p.Kind.String() + " · " + p.Category
@@ -224,14 +245,14 @@ func miniHeatmap(pn *pen, p *Param) {
 
 func inspectGroup(pn *pen, n *navigator, it navItem) {
 	pn.line(it.group, fg(colAccent).Bold(true))
-	var k [3]int
+	var k [4]int
 	for _, p := range n.rows {
 		if n.groupOf(p) == it.group {
 			k[p.Kind]++
 		}
 	}
 	pn.gap()
-	for i, label := range []string{"Tables", "Scalars", "Flags"} {
+	for i, label := range []string{"Tables", "Scalars", "Flags", "Logs"} {
 		if k[i] > 0 {
 			pn.kv(label, fmt.Sprint(k[i]), fg(colText))
 		}
@@ -241,4 +262,64 @@ func inspectGroup(pn *pen, n *navigator, it navItem) {
 	}
 	pn.gap()
 	pn.wrapped("Enter folds or unfolds the group. o changes how parameters are grouped.", fg(colDim))
+}
+
+// inspectLogView is the log viewer's readout: every shown channel at the
+// cursor, the focused channel over the visible window, and the log itself.
+func inspectLogView(pn *pen, v *logview.View) {
+	pn.heading("Cursor  " + v.CursorTime())
+	for _, r := range v.Readings() {
+		if pn.full() {
+			return
+		}
+		bg := colBG
+		if r.Focused {
+			bg = colSelectLo
+		}
+		putStr(pn.screen, pn.x, pn.y, pn.w, "", fgbg(colText, bg), tview.AlignLeft)
+		x := text(pn.screen, pn.x, pn.y, "● ", fgbg(r.Color, bg))
+		val := "–"
+		if r.OK {
+			val = r.Value + unitText(r.Unit)
+		}
+		vw := textWidth(val)
+		putStr(pn.screen, x, pn.y, max(0, pn.w-2-vw-1), r.Name, fgbg(colText, bg), tview.AlignLeft)
+		putStr(pn.screen, pn.x+pn.w-vw, pn.y, vw, val, fgbg(r.Color, bg).Bold(true), tview.AlignRight)
+		pn.y++
+	}
+	if len(v.Sel) == 0 {
+		pn.line("No channels shown. c chooses.", fg(colDim))
+	}
+	pn.gap()
+	if c := v.Focused(); c != nil {
+		if lo, hi, mean, ok := v.WindowStats(); ok {
+			pn.heading("Window · " + c.Name)
+			pn.kv("Min", lo+unitText(c.Unit), fg(colText))
+			pn.kv("Max", hi+unitText(c.Unit), fg(colText))
+			pn.kv("Mean", mean+unitText(c.Unit), fg(colText))
+			pn.kv("Span", v.FormatTime(v.T1-v.T0, 1), fg(colText))
+			pn.gap()
+		}
+	}
+	inspectFrame(pn, v.F)
+}
+
+func inspectFrame(pn *pen, f *datalog.Frame) {
+	pn.heading("Log")
+	pn.kv("File", f.Name, fg(colText))
+	pn.kv("Samples", fmt.Sprint(f.Len()), fg(colText))
+	if !f.TimeSynthetic {
+		pn.kv("Length", fmt.Sprintf("%.1f s", f.Duration()), fg(colText))
+		if f.Len() > 1 && f.Duration() > 0 {
+			pn.kv("Rate", fmt.Sprintf("%.0f Hz", float64(f.Len()-1)/f.Duration()), fg(colText))
+		}
+	}
+	pn.kv("Channels", fmt.Sprint(len(f.Channels)), fg(colText))
+	if len(f.Warnings) > 0 {
+		pn.gap()
+		pn.heading("Import notes")
+		for _, w := range f.Warnings {
+			pn.wrapped("· "+w, fg(colDim))
+		}
+	}
 }

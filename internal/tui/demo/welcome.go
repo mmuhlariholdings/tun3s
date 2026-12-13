@@ -19,7 +19,7 @@ type welcome struct {
 func newWelcome(ds *Dataset) *welcome {
 	w := &welcome{ds: ds}
 	for _, p := range ds.Params {
-		if p.Modified() {
+		if p.Modified() || ds.logOnly() && p.Kind == KindLog {
 			w.changes = append(w.changes, p)
 		}
 	}
@@ -49,6 +49,12 @@ func (w *welcome) handleKey(ev *tcell.EventKey) (open *Param, used bool) {
 
 func changeSummary(p *Param) string {
 	switch p.Kind {
+	case KindLog:
+		s := fmt.Sprintf("%d channels", len(p.Log.Channels))
+		if !p.Log.TimeSynthetic {
+			s += fmt.Sprintf(" · %.1f s", p.Log.Duration())
+		}
+		return s
 	case KindTable:
 		return fmt.Sprintf("%d/%d cells · max %s%s", p.ChangedCells(), p.Rows()*p.Cols(), signed(p.Format(p.MaxDelta())), unitSuffix(p))
 	case KindScalar:
@@ -63,12 +69,17 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 		return
 	}
 	y := r.y
-	putStr(screen, r.x, y, r.w, w.ds.Vehicle, fg(colText).Bold(true), tview.AlignLeft)
-	sub := fmt.Sprintf("%s compared with %s · %s", w.ds.ROM, w.ds.Stock, w.ds.Revision)
+	title, sub := w.ds.Vehicle, fmt.Sprintf("%s compared with %s · %s", w.ds.ROM, w.ds.Stock, w.ds.Revision)
+	heading := fmt.Sprintf("%d changes from stock", len(w.changes))
+	if w.ds.logOnly() {
+		title, sub = "Log viewer", "Read-only: nothing is written to disk."
+		heading = "Open logs"
+	}
+	putStr(screen, r.x, y, r.w, title, fg(colText).Bold(true), tview.AlignLeft)
 	putStr(screen, r.x, y+1, r.w, sub, fg(colDim), tview.AlignLeft)
 	y += 3
 
-	putStr(screen, r.x, y, r.w, fmt.Sprintf("%d changes from stock", len(w.changes)), fg(colInfo).Bold(true), tview.AlignLeft)
+	putStr(screen, r.x, y, r.w, heading, fg(colInfo).Bold(true), tview.AlignLeft)
 	y++
 	// Summaries are the point of this list: the name column gives way first.
 	sumW := 0
@@ -98,6 +109,7 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 	tips := [][2]string{
 		{"Enter", "open the selected change"},
 		{"Ctrl+P", "find any parameter or command"},
+		{"Space l", "open the sample datalog"},
 		{"Space", "actions menu"},
 		{"/", "filter the parameter list"},
 		{"Tab", "switch between panes"},

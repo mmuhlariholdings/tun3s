@@ -5,6 +5,8 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
+
+	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
 )
 
 // Minimum terminal size (ADR-0016).
@@ -39,6 +41,7 @@ const (
 type tab struct {
 	p  *Param
 	ed *tableEditor
+	lv *logview.View // for logs
 }
 
 // Shell is the whole workbench: top bar, navigator, editor tabs, inspector,
@@ -103,8 +106,12 @@ func (s *Shell) open(p *Param) {
 		}
 	}
 	t := &tab{p: p}
-	if p.Kind == KindTable {
+	switch p.Kind {
+	case KindTable:
 		t.ed = newTableEditor(p)
+	case KindLog:
+		t.lv = logview.New(p.Log)
+	default:
 	}
 	s.tabs = append(s.tabs, t)
 	s.active = len(s.tabs) - 1
@@ -174,6 +181,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	case inputNone:
 	}
+	if lv := s.picker(); lv != nil {
+		lv.HandleKey(ev)
+		return
+	}
 	s.toast = ""
 	switch ev.Key() {
 	case tcell.KeyCtrlC:
@@ -231,12 +242,19 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 			return
 		}
 	} else if t := s.activeTab(); t != nil {
-		if t.ed != nil {
-			if used, msg := t.ed.handleKey(ev); used {
-				if msg != "" {
-					s.toastWarn(msg)
-				}
-				return
+		var used bool
+		var msg string
+		switch {
+		case t.ed != nil:
+			used, msg = t.ed.handleKey(ev)
+		case t.lv != nil:
+			used, msg = t.lv.HandleKey(ev)
+		}
+		if used && msg != "" {
+			if t.lv != nil {
+				s.toastInfo(msg)
+			} else {
+				s.toastWarn(msg)
 			}
 		}
 	} else if p, used := s.welcome.handleKey(ev); used {
@@ -327,6 +345,14 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		s.input = inputNone
 	case inputNone:
 	}
+	if lv := s.picker(); lv != nil {
+		if wheel != 0 {
+			lv.Wheel(x, y, wheel/3)
+		} else {
+			lv.Click(x, y)
+		}
+		return
+	}
 	s.toast = ""
 	if wheel != 0 {
 		switch {
@@ -335,6 +361,8 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		case s.mainRect.contains(x, y):
 			if t := s.activeTab(); t != nil && t.ed != nil {
 				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
+			} else if t != nil && t.lv != nil {
+				t.lv.Wheel(x, y, wheel/3)
 			} else if t == nil {
 				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
 			}
@@ -358,6 +386,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		if t := s.activeTab(); t != nil {
 			if t.ed != nil {
 				t.ed.click(x, y)
+			}
+			if t.lv != nil {
+				t.lv.Click(x, y)
 			}
 		} else if p := s.welcome.click(x, y); p != nil {
 			s.open(p)
@@ -409,6 +440,9 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 	case inputHelp:
 		s.drawHelp(screen, body)
 	case inputNone, inputFilter:
+		if lv := s.picker(); lv != nil {
+			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
+		}
 	}
 }
 
@@ -446,6 +480,10 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 	bar := fgbg(colDim, colBarBG)
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " tun3s ", fgbg(colTabFG, colAccent).Bold(true))
+	if s.ds.ROM == "" {
+		s.drawLogTopBar(screen, r, x)
+		return
+	}
 	mod := len(s.welcome.changes)
 	parts := []struct {
 		s  string
@@ -533,6 +571,8 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 		s.welcome.draw(screen, in, focused)
 	case t.ed != nil:
 		t.ed.draw(screen, in)
+	case t.lv != nil:
+		t.lv.Draw(screen, in.x, in.y, in.w, in.h)
 	default:
 		drawCard(screen, in, t.p)
 	}
@@ -555,7 +595,10 @@ func (s *Shell) statusMode() string {
 		return "LIST"
 	}
 	if t := s.activeTab(); t != nil {
-		return map[Kind]string{KindTable: "TABLE", KindScalar: "SCALAR", KindFlag: "FLAG"}[t.p.Kind]
+		if t.lv != nil && t.lv.Picking {
+			return "CHANNELS"
+		}
+		return map[Kind]string{KindTable: "TABLE", KindScalar: "SCALAR", KindFlag: "FLAG", KindLog: "LOG"}[t.p.Kind]
 	}
 	return "START"
 }
@@ -587,6 +630,16 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 			put("   "+t.p.Format(cur)+unitSuffix(t.p), fgbg(colText, colBarBG).Bold(true))
 			if ch := changeText(t.p, cur, stock); ch != "" {
 				put("   Δ "+ch, fgbg(colAccent, colBarBG))
+			}
+		}
+		if lv := t.lv; lv != nil {
+			sep()
+			put(lv.CursorTime(), fgbg(colInfo, colBarBG))
+			if c := lv.Focused(); c != nil {
+				if v, ok := c.ValueAt(lv.F, lv.Cursor); ok {
+					put("   "+c.Name+" ", bar)
+					put(lv.Format(c, v)+unitText(c.Unit), fgbg(colText, colBarBG).Bold(true))
+				}
 			}
 		}
 	} else if it, ok := s.nav.current(); ok && s.focus == focusNav {
@@ -623,6 +676,12 @@ func (s *Shell) keyHints() [][2]string {
 		return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"h l", "fold"}, {"/", "filter"}, {"o", "group"}, {"Tab", "editor"}}, common...)
 	}
 	if t := s.activeTab(); t != nil {
+		if t.lv != nil {
+			if t.lv.Picking {
+				return t.lv.Hints()
+			}
+			return append(t.lv.Hints(), [][2]string{{"z", "zoom"}, {"Esc", "list"}, {"Space", "menu"}, {"?", "keys"}}...)
+		}
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
 		if t.ed != nil {
 			hints = append([][2]string{{"hjkl", "move"}, {"1-4", "mode"}}, hints...)
@@ -642,5 +701,63 @@ func (s *Shell) drawKeyBar(screen tcell.Screen, r rect) {
 		}
 		x = text(screen, x, r.y, h[0], fg(colAccent).Bold(true))
 		x = text(screen, x+1, r.y, h[1], fg(colDim)) + 3
+	}
+}
+
+// picker returns the open log tab's channel picker, if it is showing.
+func (s *Shell) picker() *logview.View {
+	if t := s.activeTab(); t != nil && t.lv != nil && t.lv.Picking && s.focus == focusMain {
+		return t.lv
+	}
+	return nil
+}
+
+func unitText(u string) string {
+	if u == "" {
+		return ""
+	}
+	return " " + u
+}
+
+// drawLogTopBar is the top bar when only logs are open, with no ROM.
+func (s *Shell) drawLogTopBar(screen tcell.Screen, r rect, x int) {
+	bar := fgbg(colDim, colBarBG)
+	for _, p := range s.ds.Params {
+		if p.Kind != KindLog {
+			continue
+		}
+		f := p.Log
+		x = text(screen, x, r.y, "  "+f.Name, fgbg(colText, colBarBG).Bold(true))
+		info := fmt.Sprintf("  %d channels · %d samples", len(f.Channels), f.Len())
+		if !f.TimeSynthetic {
+			info += fmt.Sprintf(" · %.1f s", f.Duration())
+		}
+		if x+textWidth(info) < r.x+r.w {
+			x = text(screen, x, r.y, info, bar)
+		}
+		break
+	}
+	right := "log viewer · read-only "
+	if x+textWidth(right)+2 < r.x+r.w {
+		text(screen, r.x+r.w-textWidth(right), r.y, right, bar)
+	}
+}
+
+// openLog opens the session's log, or lists the logs if there are several.
+func (s *Shell) openLog() {
+	var logs []*Param
+	for _, p := range s.ds.Params {
+		if p.Kind == KindLog {
+			logs = append(logs, p)
+		}
+	}
+	switch len(logs) {
+	case 0:
+		s.toastInfo("No log is loaded. Run tun3s log FILE.csv to open one.")
+	case 1:
+		s.open(logs[0])
+	default:
+		s.nav.setFilter("k:log")
+		s.focusNavPane()
 	}
 }

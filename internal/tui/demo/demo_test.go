@@ -92,6 +92,16 @@ func (hs *harness) screen() string {
 	return b.String()
 }
 
+// newLogHarness is a session like `tun3s log FILE`: one log and no ROM.
+func newLogHarness(t *testing.T, w, h int) *harness {
+	t.Helper()
+	hs := newHarness(t, w, h)
+	hs.s = NewShell(LogDataset(sampleLog()))
+	hs.s.Quit = func() { hs.quits++ }
+	hs.s.open(hs.s.ds.Params[0])
+	return hs
+}
+
 func (hs *harness) wantScreen(substr ...string) {
 	hs.t.Helper()
 	scr := hs.screen()
@@ -550,12 +560,21 @@ func TestGolden(t *testing.T) {
 		{"leader", "<Space>"},
 		{"help", "?"},
 		{"zoom", "<Enter>z"},
+		{"log", "<Space>l"},
+		{"log-overlay", "<Space>l2lllllll"},
+		{"log-picker", "<Space>lc"},
+		{"log-zoom", "<Space>lzLLL++"},
+		{"log-only", ""},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {
-				got := newHarness(t, size[0], size[1]).press(v.keys).screen()
+				hs := newHarness(t, size[0], size[1])
+				if v.name == "log-only" {
+					hs = newLogHarness(t, size[0], size[1])
+				}
+				got := hs.press(v.keys).screen()
 				path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")
 				if *update {
 					if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -585,4 +604,87 @@ func param(ds *Dataset, name string) *Param {
 		}
 	}
 	return nil
+}
+
+func TestLogViewer(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Space>l")
+	hs.wantTab("3rd gear pull")
+	hs.wantScreen("LOG", "Stacked", "Overlay", "Engine speed", "Cursor", "Window · Engine speed", "20 Hz")
+	lv := hs.s.activeTab().lv
+	hs.press("lll")
+	if lv.Cursor <= 0 {
+		t.Fatal("l should move the log cursor")
+	}
+	hs.press("+")
+	if !lv.Zoomed() {
+		t.Fatal("+ should zoom")
+	}
+	hs.press("2")
+	if lv.Mode != 1 {
+		t.Fatal("2 should switch to overlay")
+	}
+	hs.press("a")
+	hs.wantScreen("Y axes now fit")
+}
+
+func TestLogPickerCapturesKeys(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Space>lc")
+	hs.wantScreen("CHANNELS", "search channels")
+	hs.press("qx/?")
+	if hs.quits != 0 || len(hs.s.tabs) != 1 || hs.s.input != inputNone {
+		t.Fatal("keys typed into the picker must not reach the workbench")
+	}
+	hs.press("<Esc>")
+	if hs.s.activeTab().lv.Picking {
+		t.Fatal("Esc should close the picker")
+	}
+	hs.press("<Esc>")
+	hs.wantFocus(focusNav)
+}
+
+func TestLogFindAndFilter(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press(":pull<Enter>")
+	hs.wantTab("3rd gear pull")
+	hs.press("<Esc>/k:log")
+	if names := hs.navNames(); len(names) != 1 || names[0] != "3rd gear pull" {
+		t.Fatalf("k:log lists %v", names)
+	}
+	hs.press("<Esc><Esc>o")
+	hs.wantScreen("Logs")
+}
+
+func TestLogMouse(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Space>l")
+	hs.screen()
+	lv := hs.s.activeTab().lv
+	x, y := hs.find("Overlay")
+	hs.click(x, y)
+	if lv.Mode != 1 {
+		t.Fatal("clicking Overlay should switch mode")
+	}
+	m := hs.s.mainRect
+	hs.s.HandleMouse(tview.MouseScrollUp, m.x+m.w/2, m.y+m.h/2)
+	if !lv.Zoomed() {
+		t.Fatal("wheel over the chart should zoom")
+	}
+	hs.press("c")
+	hs.click(1, 1)
+	if lv.Picking {
+		t.Fatal("clicking outside the picker closes it")
+	}
+}
+
+func TestLogOnlySession(t *testing.T) {
+	hs := newLogHarness(t, 120, 40)
+	hs.wantScreen("3rd-gear-pull.csv", "14 channels", "log viewer · read-only", "Logs")
+	hs.press("x")
+	hs.wantScreen("Log viewer", "Open logs")
+	hs.press("<Tab><Enter>")
+	hs.wantTab("3rd-gear-pull.csv")
+	hs.press("<Space>l")
+	hs.wantTab("3rd-gear-pull.csv")
 }

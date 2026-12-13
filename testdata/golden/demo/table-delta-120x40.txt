@@ -1,5 +1,5 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
-╭ Parameters ──────────── 28 ╮╭ ▦ Boost target ● ──────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 29 ╮╭ ▦ Boost target ● ──────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      −71                  +71 hPa ││ rpm       3000               │
 │ ▾ Boost               ●1 4 ││                                                        ││ load      100 %              │

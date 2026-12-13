@@ -5,12 +5,22 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
+
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 )
 
 // Run starts the demo TUI and blocks until the user quits or ctx is cancelled.
-func Run(ctx context.Context) error {
+func Run(ctx context.Context) error { return run(ctx, NewShell(Sample())) }
+
+// RunLog opens an imported log in the log viewer.
+func RunLog(ctx context.Context, f *datalog.Frame) error {
+	s := NewShell(LogDataset(f))
+	s.open(s.ds.Params[0])
+	return run(ctx, s)
+}
+
+func run(ctx context.Context, s *Shell) error {
 	app := tview.NewApplication()
-	s := NewShell(Sample())
 	s.Quit = app.Stop
 	app.SetRoot(s.Root(), true)
 	app.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
