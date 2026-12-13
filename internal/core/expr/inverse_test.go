@@ -30,6 +30,9 @@ func inverter(t *testing.T, src string, d Domain) *Inverter {
 
 func TestInvertLinear(t *testing.T) {
 	v := inverter(t, "X*0.1", u8)
+	if lo, hi := v.Range(); lo != 0 || hi != 25.5 {
+		t.Errorf("Range = %v, %v", lo, hi)
+	}
 	raw, stored, err := v.Invert(12.34)
 	if err != nil || raw != 123 || math.Abs(stored-12.3) > 1e-12 {
 		t.Errorf("Invert(12.34) = %v, %v, %v", raw, stored, err)

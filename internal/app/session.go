@@ -42,6 +42,12 @@ type Session struct {
 	BinPath string
 
 	StockPath string
+	SavedPath string // where Save last wrote the ROM
+
+	history   image.History
+	locked    map[def.ID]bool
+	inverters map[def.ID]*expr.Inverter
+	savedSHA  string // the ROM as loaded or last saved, for Dirty
 }
 
 // Open loads a definition and, if binPath isn't empty, a ROM image.
@@ -66,6 +72,7 @@ func Open(l Loaders, defPath, binPath string) (*Session, error) {
 			return nil, err
 		}
 		s.Image = image.New(b)
+		s.savedSHA = s.Image.SHA256()
 	}
 	return s, nil
 }

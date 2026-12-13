@@ -86,6 +86,9 @@ func (v *Inverter) halfStep(end, next float64) float64 {
 	return math.Abs(a-b) / 2
 }
 
+// Range is the lowest and highest value the domain can store.
+func (v *Inverter) Range() (lo, hi float64) { return v.lo, v.hi }
+
 // Invert returns the raw value whose engineering value is nearest y, and
 // that stored value. The difference between y and stored is the
 // quantisation the UI reports. A y beyond what the domain can hold is
