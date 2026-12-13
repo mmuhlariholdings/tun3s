@@ -6,7 +6,7 @@ Thanks for helping. tun3s is built in the open, mostly by AI coding sessions ste
 
 1. **Open an issue first** with the bug or feature template. Wait for `status: accepted`.
 2. **Claim it** with a comment, and wait to be assigned. `agent-ready` issues are ready to hand to an AI agent as written.
-3. **Branch and build**, following [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the [ADRs](docs/adr/).
+3. **Set up and build**: install the tools in the [README prerequisites](README.md#prerequisites) and run `make doctor`. Then branch, following [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) and the [ADRs](docs/adr/).
 4. **Test**: `make test` and `make lint` must pass locally.
 5. **Commit** with conventional messages, an `Assisted-by:` trailer if AI helped, and a DCO sign-off (`git commit -s`).
 6. **Open a PR** titled `<type>(<scope>): <summary>` (e.g. `feat(core/expr): add hex literals`) that says `Closes #N`, and fill in the template, including the AI disclosure.

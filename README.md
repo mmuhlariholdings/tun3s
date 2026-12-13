@@ -10,9 +10,90 @@ Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M
 
 It works with any vehicle that has an XDF definition: nothing in it is tied to a make, ECU or flash tool. It is an **editor and analyser, not a flasher**. You still flash with your usual tool, such as MHD (BMW) or DS1 (VAG).
 
+## Prerequisites
+
+tun3s runs in macOS and Linux terminals (ADR-0016). To build it from source you need:
+
+| Tool | Version | Needed for |
+|---|---|---|
+| [Go](https://go.dev/dl/) | 1.24.5 or later | building and testing (`make build`, `make test`) |
+| `git` | any recent | cloning; the build stamps the commit into `tun3s version` |
+| `make` | GNU Make or the macOS one | the build targets |
+| [golangci-lint](https://golangci-lint.run/) | v2.5.0 | `make lint` only (contributors) |
+
+You don't need a C compiler, a database or anything else: tun3s is a single static binary. Any terminal with 256 colours works; one with true colour (iTerm2, WezTerm, Kitty, Ghostty, Alacritty, GNOME Terminal, Windows Terminal) looks best.
+
+If your Go is 1.21 or later but older than 1.24.5, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
+
+### macOS
+
+```bash
+xcode-select --install
+```
+
+```bash
+brew install go golangci-lint
+```
+
+`xcode-select` installs `git` and `make`. Without Homebrew, use the Go installer from <https://go.dev/dl/>.
+
+### Debian and Ubuntu
+
+```bash
+sudo apt install -y git make
+```
+
+The `golang-go` package is often too old (Debian 12 ships Go 1.19), so install Go from go.dev. Use `arm64` instead of `amd64` on an ARM machine:
+
+```bash
+curl -LO https://go.dev/dl/go1.24.7.linux-amd64.tar.gz
+```
+
+```bash
+sudo tar -C /usr/local -xzf go1.24.7.linux-amd64.tar.gz
+```
+
+```bash
+echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> ~/.profile && . ~/.profile
+```
+
+If `/usr/local/go` already holds an older Go, remove that directory first: unpacking over it leaves a broken install. Alternatively, `sudo snap install go --classic` gives you a current Go.
+
+### Fedora and Arch
+
+```bash
+sudo dnf install -y golang git make
+```
+
+```bash
+sudo pacman -S --needed go git make
+```
+
+### golangci-lint (contributors)
+
+On Linux, or anywhere without Homebrew:
+
+```bash
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.5.0
+```
+
+`go install` puts binaries in `$(go env GOPATH)/bin`, usually `~/go/bin`; make sure that directory is on your `PATH`.
+
+### Check your setup
+
+```bash
+make doctor
+```
+
+It lists each tool with its version, or tells you what is missing.
+
 ## Usage
 
-tun3s runs in macOS and Linux terminals (ADR-0016). It needs Go 1.24 or later to build.
+Build `bin/tun3s` from a clone of the repository:
+
+```bash
+git clone https://github.com/mmuhlariholdings/tun3s.git && cd tun3s
+```
 
 ```bash
 make build
