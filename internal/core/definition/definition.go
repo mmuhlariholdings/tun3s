@@ -131,6 +131,15 @@ func (s Scaling) Analyze(l Layout) expr.Analysis {
 	return s.Expr.Analyze(expr.Domain{Min: lo, Max: hi, Integer: l.Integer()})
 }
 
+// Inverter converts values back to raw values for the layout (ADR-0008).
+func (s Scaling) Inverter(l Layout) (*expr.Inverter, error) {
+	if s.Err != nil {
+		return nil, fmt.Errorf("%w: %w", expr.ErrNotInvertible, s.Err)
+	}
+	lo, hi := l.Range()
+	return s.Expr.Inverter(expr.Domain{Min: lo, Max: hi, Integer: l.Integer()})
+}
+
 // Scalar is a single value.
 type Scalar struct {
 	Common
