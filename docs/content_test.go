@@ -21,6 +21,18 @@ func TestArticles(t *testing.T) {
 	if as[0].ID != "01-what-is-a-calibration" || as[0].Section != "Fundamentals" {
 		t.Errorf("first = %s in %s", as[0].ID, as[0].Section)
 	}
+	guides := 0
+	for _, a := range as {
+		if a.Section == "Coming from …" {
+			guides++
+			if !strings.HasPrefix(a.Title, "Coming from ") || !strings.Contains(a.Body, "## Bringing your files across") {
+				t.Errorf("guide %s lacks its title or file section", a.ID)
+			}
+		}
+	}
+	if guides != 8 {
+		t.Errorf("%d guides, want 8", guides)
+	}
 }
 
 func TestParse(t *testing.T) {

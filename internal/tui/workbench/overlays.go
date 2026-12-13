@@ -72,7 +72,7 @@ func init() {
 		{title: "Help centre: tuning from the ground up", menu: "Learn", keys: "F1", run: func(s *Shell) { s.openLearn() }},
 		{title: "What is this parameter?", menu: "Learn", leader: 'a', run: func(s *Shell) { s.explainTarget() }},
 		{title: "Missions: guided first changes", menu: "Learn", milestone: "M8"},
-		{title: "Coming from another editor", menu: "Learn", milestone: "M8"},
+		{title: "Coming from another editor", menu: "Learn", run: func(s *Shell) { s.openGuides() }},
 		{title: "Change theme", menu: "View", leader: 't', run: func(s *Shell) { s.openThemes() }},
 		{title: "Keys and help", menu: "Help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: "Quit", menu: "File", leader: 'q', keys: "q", run: func(s *Shell) { s.quit() }},

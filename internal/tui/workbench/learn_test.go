@@ -76,3 +76,14 @@ func TestEveryArticleRenders(t *testing.T) {
 		}
 	}
 }
+
+func TestComingFromGuides(t *testing.T) {
+	hs := newHarness(t, 80, 24)
+	hs.press("<A-l><Down><Down><Down><Enter>")
+	hs.wantTab("Help centre")
+	hs.wantScreen("Coming from …", "Coming from TunerPro")
+	hs.press("<Enter>")
+	hs.wantScreen("XDF definition", "1 of 8")
+	hs.press("G")
+	hs.wantScreen("try the missions on the training car.")
+}

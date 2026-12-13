@@ -2,6 +2,7 @@ package workbench
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -205,7 +206,16 @@ func (s *Shell) drawArticle(screen tcell.Screen, r rect, v *learnView) {
 	w := min(r.w, 96) // long lines are hard to read
 	v.layout(w)
 	putStr(screen, r.x, r.y, r.w, a.Title, fg(colText).Bold(true), tview.AlignLeft)
-	pos := fmt.Sprintf("%s · %d of %d", a.Section, v.open+1, len(v.articles))
+	n, at := 0, 0
+	for i, b := range v.articles {
+		if b.Section == a.Section {
+			n++
+			if i <= v.open {
+				at++
+			}
+		}
+	}
+	pos := fmt.Sprintf("%s · %d of %d", a.Section, at, n)
 	putStr(screen, r.x, r.y+1, r.w, pos, fg(colDim), tview.AlignLeft)
 	top := r.y + 3
 	h := max(0, r.y+r.h-top)
@@ -269,5 +279,19 @@ func (v *learnView) layout(w int) {
 	}
 	if v.page <= 0 {
 		v.page = 20
+	}
+}
+
+// openGuides opens the help centre's contents at the first "Coming from …"
+// guide.
+func (s *Shell) openGuides() {
+	s.openLearn()
+	lc := s.tabs[s.active].lc
+	lc.back()
+	for i, a := range lc.articles {
+		if strings.HasPrefix(a.Section, "Coming from") {
+			lc.sel = i
+			return
+		}
 	}
 }

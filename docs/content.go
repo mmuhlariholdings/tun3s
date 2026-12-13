@@ -12,7 +12,7 @@ import (
 	"strings"
 )
 
-//go:embed learn/*.md
+//go:embed learn/*.md guides/*.md
 var content embed.FS
 
 // Article is one help-centre page.
