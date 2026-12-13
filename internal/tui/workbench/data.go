@@ -1,9 +1,10 @@
-// Package demo is a throwaway prototype of the tun3s TUI, run with `tun3s demo`.
+// Package workbench is the tun3s TUI (ADR-0017): a navigator, tabs of open
+// parameters and an inspector, drawn on tcell inside one tview primitive.
 //
-// It uses synthetic, in-memory sample data so the workbench design (ADR-0017) can be
-// tried before the real core (M1) and views (M2) exist. Nothing here reads files.
-// The real implementation replaces this package piece by piece; keep it self-contained.
-package demo
+// It draws a Dataset, a view model of parameters with their current and stock
+// values. FromSession builds one from an app.Session (tun3s open); Sample builds
+// a synthetic one for tun3s demo, so the workbench can be tried without files.
+package workbench
 
 import (
 	"fmt"

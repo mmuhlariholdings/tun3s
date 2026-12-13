@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"github.com/gdamore/tcell/v2"

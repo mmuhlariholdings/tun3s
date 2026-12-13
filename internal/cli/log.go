@@ -9,7 +9,7 @@ import (
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
-	"github.com/mmuhlariholdings/tun3s/internal/tui/demo"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
 )
 
@@ -99,5 +99,5 @@ func printLogInfo(cmd *cobra.Command, f *datalog.Frame) {
 }
 
 func viewLog(cmd *cobra.Command, f *datalog.Frame) error {
-	return demo.RunLog(cmd.Context(), f)
+	return workbench.RunLog(cmd.Context(), f)
 }
