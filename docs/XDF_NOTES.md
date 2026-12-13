@@ -85,6 +85,22 @@ XDF is TunerPro's XML definition format. There is no formal public schema, so th
 2. **Real-file smoke test (local only).** Real XDFs and bins from the user's cars live outside the repo (`$TUN3S_REAL_FIXTURES`). A test lists every parameter and compares a sample of values with numbers the user reads off TunerPro by hand (`testdata/real-expectations.yaml`, gitignored).
 3. Every unknown element or attribute is logged with its count at the end of `defcheck`, so gaps show up.
 
+## What M1 implements
+
+`infra/xdf` reads XDFs with the interpretations below. Each ⚠ row in the table above is still unverified: these are the choices the loader makes until real files confirm or correct them (SPEC open question 9). `tun3s defcheck` reports anything it skips.
+
+- **XML.** The reader is lenient (a bare `&` is accepted) and decodes `ISO-8859-1` and `windows-1252` as well as UTF-8.
+- **Type flags** ⚠. `0x01` signed, `0x02` LSB-first, `0x04` column-major, `0x10000` float. When `mmedtypeflags` is present it decides all of these; when it is absent, the `DEFAULTS` `signed`, `lsbfirst` and `float` attributes apply. The element size falls back to `DEFAULTS datasizeinbits`, then 8.
+- **Addresses** ⚠. `mmedaddress + offset`, or `- offset` when `BASEOFFSET subtract="1"`.
+- **Categories** ⚠. `CATEGORYMEM category="N"` refers to the Nth header `CATEGORY` (1-based). A number with no matching category gives a `category` warning.
+- **Strides** ⚠. Extra bits, not total bits: the minor stride follows each element, the major stride follows each row (each column for column-major data). Negative strides are accepted; strides must keep every element on a byte boundary, otherwise `defcheck` reports a `layout` error.
+- **Counts.** The `z` axis `mmedrowcount`/`mmedcolcount` win; otherwise an axis's `indexcount`; otherwise the number of `LABEL`s; otherwise 1.
+- **Axis sources** ⚠. In order: a nonzero `linkobjid` links the axis to another parameter; an `EMBEDDATA mmedaddress` reads breakpoints from the ROM; `LABEL`s give fixed text; otherwise the breakpoints are 0…n-1. A linked axis takes the target table's values in storage order (their count must equal the axis count) or a scalar's single value. It uses its own `decimalpl` if set, else the target's.
+- **Equations.** Forward only in M1 (ADR-0008). Functions: `abs`, `sqrt`, `log` (natural), `exp`, `pow`, `min`, `max`, and `^`. A `VAR` other than `X` parses, but the parameter can't be read yet and is read-only.
+- **Read-only.** A constant or non-monotonic equation (for example `(X-128)^2`) makes the parameter read-only; `defcheck` lists it as info.
+- **IDs.** `xdf:0x<uniqueid in lowercase hex>`, or `xdf:h<fnv32 of the title>` when `uniqueid` is missing. The first parameter with a given ID wins; later ones give a `duplicate-id` error.
+- **Kept but ignored.** `flags` on `XDFTABLE`/`XDFCONSTANT`, `DATATYPE`, `UNITTYPE`, `OUTPUTTYPE`, `DALINK`, header `FLAGS`, `FILEVERSION` and `AUTHOR` are kept on the parameter and are not counted as unknown. Anything else unrecognised is counted and listed by `defcheck`.
+
 ## Licensing note
 
 Third-party XDFs and stock bins may be copyrighted or licensed (for example, XDFs distributed by MHD or DS1 communities, or ECU vendor software). **Never commit them.** All committed test data must be synthetic.

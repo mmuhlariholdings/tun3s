@@ -139,6 +139,27 @@ tun3s works out the delimiter (comma, semicolon, tab or pipe), decimal commas, p
 
 In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log, `j` `k` pick a channel and `J` `K` reorder, `1` `2` switch between stacked charts and one overlay, `c` chooses channels by name and `a` switches the y scale between the visible window and the whole log. The inspector shows every channel at the cursor, and the min, max and mean of the focused channel across the window. In `tun3s demo`, `Space l` opens a synthetic 3rd-gear pull. Logs are opened read-only and are never written.
 
+### Read a definition and a ROM
+
+Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (workspaces replace these flags in M4). Both files are opened read-only. The repository ships a synthetic pair to try it on:
+
+```bash
+./bin/tun3s ls --xdf testdata/fixtures/synthetic.xdf
+```
+
+```bash
+./bin/tun3s get "Embedded axes" --xdf testdata/fixtures/synthetic.xdf --bin testdata/fixtures/synthetic.bin
+```
+
+```bash
+./bin/tun3s defcheck --xdf testdata/fixtures/synthetic.xdf --bin testdata/fixtures/synthetic.bin
+```
+
+- `ls` lists every parameter with its ID, kind, title, category and unit. `--kind scalar|flag|table` and `--filter TEXT` narrow the list.
+- `get PARAM` prints a value in engineering units: a scalar with its unit, a flag as on or off, a table as a grid with its axes. PARAM is an ID (`xdf:0x1003`, or just `0x1003`), a title, or any part of a title that matches only one parameter. `--raw` prints the stored integers instead.
+- `defcheck` checks the definition: layouts, equations, axes, links, overlaps and addresses outside the ROM (with `--bin`, or the XDF's declared size). It lists XDF elements and attributes tun3s doesn't understand yet, and parameters that are read-only because their equation can't be inverted. It exits 1 if it finds any errors.
+- All three take `--json` for scripts.
+
 Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
 
 ## This pack

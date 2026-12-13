@@ -8,7 +8,9 @@ import (
 	"runtime/debug"
 
 	"github.com/mmuhlariholdings/tun3s/internal/cli"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/logcsv"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/xdf"
 )
 
 // Set at build time with -ldflags "-X main.version=… -X main.commit=… -X main.date=…".
@@ -26,7 +28,9 @@ func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	return cli.Execute(ctx, buildInfo(), os.Args[1:], os.Stdout, os.Stderr,
-		cli.WithLogLoader(logcsv.Load))
+		cli.WithLogLoader(logcsv.Load),
+		cli.WithDefinitionLoader(xdf.Load),
+		cli.WithBinLoader(fsx.ReadBin))
 }
 
 // buildInfo fills in the commit and date from the Go toolchain's VCS stamp

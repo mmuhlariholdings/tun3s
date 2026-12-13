@@ -43,6 +43,7 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Co
 	root.AddCommand(newVersionCmd(info))
 	root.AddCommand(newDemoCmd())
 	root.AddCommand(newLogCmd(cfg))
+	root.AddCommand(newLsCmd(cfg), newGetCmd(cfg), newDefcheckCmd(cfg))
 	return root
 }
 

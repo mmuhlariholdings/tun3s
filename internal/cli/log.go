@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/demo"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
@@ -20,6 +21,7 @@ type LogLoader func(path string) (*datalog.Frame, error)
 type Option func(*config)
 
 type config struct {
+	loaders app.Loaders
 	loadLog LogLoader
 	// view shows a loaded log. Tests replace it so no terminal is needed.
 	view func(cmd *cobra.Command, f *datalog.Frame) error
