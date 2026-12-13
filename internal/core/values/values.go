@@ -160,7 +160,7 @@ func readLinked(d *def.Definition, r Reader, a *def.Axis) (Axis, error) {
 		if err != nil {
 			return Axis{}, wrap(&p.Common, err)
 		}
-		return fromValues(flatten(vals), p.Decimals), nil
+		return fromValues(flatten(vals), decimals(a, p.Decimals)), nil
 	case *def.Scalar:
 		if a.Count != 1 {
 			return Axis{}, fmt.Errorf("linked scalar %q gives 1 value for %d breakpoints", p.Title, a.Count)
@@ -169,12 +169,20 @@ func readLinked(d *def.Definition, r Reader, a *def.Axis) (Axis, error) {
 		if err != nil {
 			return Axis{}, err
 		}
-		return fromValues([]float64{v.Value}, p.Decimals), nil
+		return fromValues([]float64{v.Value}, decimals(a, p.Decimals)), nil
 	case nil:
 		return Axis{}, fmt.Errorf("linked parameter %s is missing", a.Link)
 	default:
 		return Axis{}, fmt.Errorf("linked %q is a %s, which has no values", p.Base().Title, p.Kind())
 	}
+}
+
+// decimals is the axis's own precision, or the linked parameter's.
+func decimals(a *def.Axis, linked int) int {
+	if a.Decimals >= 0 {
+		return a.Decimals
+	}
+	return linked
 }
 
 func flatten(g [][]float64) []float64 {

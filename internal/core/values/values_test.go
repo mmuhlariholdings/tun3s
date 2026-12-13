@@ -71,8 +71,8 @@ func fixture() (*def.Definition, *image.Image) {
 	})
 	d.Add(&def.Table{
 		Common: def.Common{ID: "lt", Title: "Linked"},
-		X:      def.Axis{Count: 3, Source: def.AxisLinked, Link: "bp"},
-		Y:      def.Axis{Count: 1, Source: def.AxisLinked, Link: "s"},
+		X:      def.Axis{Count: 3, Source: def.AxisLinked, Link: "bp", Decimals: -1},
+		Y:      def.Axis{Count: 1, Source: def.AxisLinked, Link: "s", Decimals: -1},
 		Data:   def.Grid{Addr: 0x40, Rows: 1, Cols: 3, Layout: u8},
 		Scale:  def.NewScaling("X"),
 	})
@@ -150,6 +150,12 @@ func TestLinkedAxes(t *testing.T) {
 	}
 	if tv.Y.Labels[0] != "123.4" {
 		t.Errorf("linked y = %+v", tv.Y)
+	}
+	// The axis's own precision wins over the linked parameter's.
+	own := *d.Lookup("lt").(*def.Table)
+	own.X.Decimals = 0
+	if tv, _ := ReadTable(d, img, &own); strings.Join(tv.X.Labels, ",") != "2,5,8" {
+		t.Errorf("own decimals: %v", tv.X.Labels)
 	}
 	bp, _ := ReadTable(d, img, d.Lookup("bp").(*def.Table))
 	if strings.Join(bp.X.Labels, ",") != "0,1,2" || !bp.X.Numeric {
