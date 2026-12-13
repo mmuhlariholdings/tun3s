@@ -87,7 +87,7 @@ The TUI is a workbench of persistent panes (ADR-0017). A **top bar** shows the v
 
 | Surface | How to reach it | Purpose |
 |---|---|---|
-| Start screen | At launch, `Space s` | Vehicle and ROM, every change from stock (Enter opens it), first steps |
+| Start screen | At launch, `Space s` | Vehicle and ROM, every change from stock (Enter opens it; the list scrolls, with `PgUp` `PgDn` `Home` `End`), first steps |
 | Navigator | `Tab`, `/`, `Esc` from the editor | Every parameter, grouped by category, type or changed; filter by name and prefixes |
 | Table tab | Enter on a table | Heatmap grid, frozen axis headers, display modes, selection, edit operations, overlay |
 | Scalar / flag tab | Enter on a scalar or flag | Value, stock, change and range bar; on/off state |
