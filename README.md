@@ -159,7 +159,7 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
 
 ## Website
 
-The home page is a single plain HTML page with a stylesheet in `website/`, styled like an old text-based car forum. It has no JavaScript, web fonts, images, trackers or third-party requests, and no build step. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
+The home page is a single plain HTML page with a stylesheet in `website/`, in the same dark, pane-based look as the terminal UI. Its screenshots in `website/img/` are WebP captures of `tun3s demo` on synthetic data. It has no JavaScript, web fonts, trackers or third-party requests, and no build step. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
 
 ## Licence
 
