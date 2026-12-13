@@ -2,6 +2,8 @@ package workbench
 
 import (
 	"errors"
+	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -98,5 +100,22 @@ func TestLowColourFallsBackToMono(t *testing.T) {
 	hs.s.draw(lowColour{hs.sim}, rect{0, 0, 120, 40})
 	if !monoHeat() || !strings.Contains(hs.s.toast, "16 colours") {
 		t.Errorf("16 colours: %s %q", heatName, hs.s.toast)
+	}
+}
+
+// TestGoldenThemes snapshots a table in the mono heatmap and the light
+// theme. The text shows the mono scale's shades; colours are covered by
+// TestConfigureAndSteps.
+func TestGoldenThemes(t *testing.T) {
+	for _, size := range [][2]int{{80, 24}, {120, 40}} {
+		for _, v := range []struct{ name, theme, heat string }{{"table-mono", "dark", "mono"}, {"table-light", "light", "viridis"}} {
+			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
+			t.Run(name, func(t *testing.T) {
+				resetTheme(t)
+				hs := newFixtureHarness(t, size[0], size[1], true)
+				hs.s.Configure(Settings{UI: app.UI{Theme: v.theme, Heatmap: v.heat}})
+				golden(t, filepath.Join("..", "..", "..", "testdata", "golden", "workbench", name+".txt"), hs.press("/embedded<Enter>jjll").screen())
+			})
+		}
 	}
 }

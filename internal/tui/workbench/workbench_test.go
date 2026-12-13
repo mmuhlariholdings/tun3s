@@ -572,6 +572,7 @@ func TestGolden(t *testing.T) {
 		{"changed", "oo"},
 		{"palette", ":ign"},
 		{"leader", "<Space>"},
+		{"theme", "<Space>tjjj"},
 		{"help", "?"},
 		{"zoom", "<Enter>z"},
 		{"log", "<Space>l"},
@@ -584,6 +585,7 @@ func TestGolden(t *testing.T) {
 		for _, v := range views {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {
+				resetTheme(t) // the theme view previews another theme
 				hs := newHarness(t, size[0], size[1])
 				if v.name == "log-only" {
 					hs = newLogHarness(t, size[0], size[1])
