@@ -28,11 +28,13 @@ var (
 func wsOpts(t *testing.T, extra ...Option) []Option {
 	t.Helper()
 	home := t.TempDir()
+	reg := infracfg.Registry{P: infracfg.Paths{Config: home, State: filepath.Join(home, "state"), Workspaces: filepath.Join(home, "workspaces")}}
 	env := app.Env{
 		Files:    fsx.Files{},
 		Repos:    app.Repos{Init: gitstore.Init, Open: gitstore.Open},
-		Registry: infracfg.Registry{P: infracfg.Paths{Config: home, State: filepath.Join(home, "state"), Workspaces: filepath.Join(home, "workspaces")}},
+		Registry: reg,
 		Codec:    infracfg.Codec,
+		Profiles: reg.Profiles,
 	}
 	return append([]Option{WithDefinitionLoader(xdf.Load), WithBinLoader(fsx.ReadBin), WithWorkspaces(env)}, extra...)
 }

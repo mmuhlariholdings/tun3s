@@ -34,6 +34,9 @@ func withWorkspaceView(v func(*cobra.Command, *app.Workspace, *app.Session) erro
 func (c *config) wsEnv() app.Env {
 	e := c.env
 	e.Loaders = c.loaders
+	if c.loadLog != nil && e.LogLoader == nil {
+		e.LogLoader = app.LogLoader(c.loadLog)
+	}
 	return e
 }
 
@@ -105,7 +108,7 @@ func setVehicle(w *app.Workspace, vehicle string) error { return w.SetVehicle(ve
 
 func newImportCmd(cfg *config) *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "import bin|xdf FILE",
+		Use:   "import bin|xdf|log FILE",
 		Short: "Copy a ROM or definition into the workspace",
 		Long: `Copy a file into the workspace and commit it. The copy is read-only and its
 SHA-256 is recorded in workspace.yaml; the file you import is only read.
@@ -113,7 +116,8 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
   import bin FILE --as stock   the stock ROM: the baseline every change is
                                compared with and reverted to
   import bin FILE              your current ROM: it becomes the working ROM
-  import xdf FILE              the definition, checked against the ROM`,
+  import xdf FILE              the definition, checked against the ROM
+  import log FILE              a datalog CSV, for overlays`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 	}
@@ -159,7 +163,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 			return nil
 		},
 	}
-	cmd.AddCommand(bin, xdfCmd)
+	cmd.AddCommand(bin, xdfCmd, newImportLogCmd(cfg))
 	return cmd
 }
 

@@ -216,6 +216,13 @@ func (w *Workspace) SetAxisRefs(id def.ID, r AxisRefs) error {
 	return w.writeConfig()
 }
 
+// CommitConfig commits workspace.yaml alone, for settings changed outside
+// the workbench (an axis map from the CLI). ErrNoChanges when nothing
+// changed.
+func (w *Workspace) CommitConfig(message string) (Revision, error) {
+	return w.repo.Commit(message, ConfigFile)
+}
+
 // SetAssign records how samples are assigned to cells.
 func (w *Workspace) SetAssign(a overlay.Assign) error {
 	w.Config.OverlayAssign = a.String()
