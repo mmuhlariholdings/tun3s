@@ -6,10 +6,10 @@
 │                                                                              │
 │ Stock    off                                                                 │
 │ Change   off → on                                                            │
+│ Raw      255 (stock 127)  (mask 0x80)                                        │
 │                                                                              │
 │                                                                              │
 │ Editing arrives in M3.                                                       │
-│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

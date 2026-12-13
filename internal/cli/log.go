@@ -9,8 +9,8 @@ import (
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
-	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 )
 
 // LogLoader reads a datalog file. cmd/tun3s supplies infra/logcsv.Load, since

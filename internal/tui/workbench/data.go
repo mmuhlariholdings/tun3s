@@ -92,7 +92,8 @@ type Param struct {
 	CurRaw, StockRaw float64     // raw scalar value, or a flag's raw element
 	CurRawGrid       [][]float64 // raw table cells
 	StockRawGrid     [][]float64
-	Start, End       int64 // byte range in the ROM, for the hex view
+	Start, End       int64      // smallest byte range holding the parameter
+	Ranges           [][2]int64 // the exact byte ranges [start, end), for the hex view
 }
 
 // HasRaw reports whether raw values are available.

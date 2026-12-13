@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/gdamore/tcell/v2"
+
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/codec"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
@@ -210,6 +212,9 @@ func TestGoldenSession(t *testing.T) {
 		{"read-only", "/non-mono<Enter>", true},
 		{"flag", "/mask 0x80<Enter>", true},
 		{"changed", "oo", true},
+		{"hex", "/embedded<Enter><Space>h", true},
+		{"hex-scalar", "/u16 be<Esc><Space>h", true},
+		{"raw", "/embedded<Enter>:raw<Enter>", true},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
@@ -242,5 +247,81 @@ func golden(t *testing.T, path, got string) {
 	}
 	if got != string(want) {
 		t.Errorf("snapshot %s differs (run make golden-update if intended)\n--- got\n%s--- want\n%s", filepath.Base(path), got, want)
+	}
+}
+
+func TestHexView(t *testing.T) {
+	hs := newFixtureHarness(t, 120, 40, true)
+	hs.press("/embedded<Enter><Space>h")
+	if len(hs.s.tabs) != 2 || hs.s.activeTab().hx == nil || hs.s.statusMode() != "HEX" {
+		t.Fatalf("tabs = %d, mode %s", len(hs.s.tabs), hs.s.statusMode())
+	}
+	hx := hs.s.activeTab().hx
+	if hx.changedBytes() != 2 || hx.size() != 128+16+16 { // +10 changes only the low byte of each cell
+		t.Errorf("size = %d", hx.size())
+		t.Errorf("changed bytes = %d", hx.changedBytes())
+	}
+	hs.wantScreen("⌗ Embedded axes 8x8 hex", "0x000400–0x0004A0 · 160 bytes · 2 changed from stock", "offset", "j k scroll")
+	// Opening again switches to the same tab; the table tab stays separate.
+	hs.press("<Space>h")
+	if len(hs.s.tabs) != 2 {
+		t.Errorf("reopening made %d tabs", len(hs.s.tabs))
+	}
+	hs.press("Gk<PgDn>gg<Down><Up><End><Home><PgUp>")
+	if hx.off != 0 {
+		t.Errorf("off = %d after Home", hx.off)
+	}
+	hs.press("G")
+	if hx.off == 0 && hx.rows() > hx.visRows {
+		t.Error("G didn't scroll")
+	}
+	if hx.handleKey(tcell.NewEventKey(tcell.KeyRune, 'q', tcell.ModNone)) {
+		t.Error("q handled by the hex view")
+	}
+	// Narrow panes show 8 bytes a row.
+	small := newFixtureHarness(t, 80, 24, true).press("/embedded<Enter><Space>h")
+	small.screen()
+	if small.s.activeTab().hx.perRow != 16 {
+		t.Errorf("80 columns: %d bytes a row", small.s.activeTab().hx.perRow)
+	}
+}
+
+func TestHexViewUnavailable(t *testing.T) {
+	hs := newHarness(t, 120, 40) // the demo has no ROM bytes
+	hs.press("<Space>h")
+	if len(hs.s.tabs) != 0 || !strings.Contains(hs.s.toast, "needs a ROM") {
+		t.Errorf("demo hex: tabs %d, toast %q", len(hs.s.tabs), hs.s.toast)
+	}
+	fx := newFixtureHarness(t, 120, 40, false)
+	fx.s.nav.sel = 0 // a group header
+	fx.press("<Space>h")
+	if !strings.Contains(fx.s.toast, "Select a parameter") {
+		t.Errorf("group hex: toast %q", fx.s.toast)
+	}
+}
+
+func TestRawToggle(t *testing.T) {
+	hs := newFixtureHarness(t, 120, 40, true)
+	hs.press(":raw<Enter>")
+	if !strings.Contains(hs.s.toast, "open a table") {
+		t.Errorf("raw without a table: %q", hs.s.toast)
+	}
+	hs.press("/embedded<Enter>jjjjllll:raw<Enter>")
+	ed := hs.s.activeTab().ed
+	if !ed.raw || ed.cellText(4, 4) != "414" || ed.format(1.5) != "1.5" {
+		t.Errorf("raw = %v, cell %q", ed.raw, ed.cellText(4, 4))
+	}
+	hs.wantScreen(" raw ", "Raw       414 (stock 404)")
+	hs.press("2")
+	if ed.cellText(4, 4) != "+10" {
+		t.Errorf("raw Δ = %q", ed.cellText(4, 4))
+	}
+	hs.press(":raw<Enter>")
+	if ed.raw || !strings.Contains(hs.s.toast, "engineering") {
+		t.Errorf("raw off: %v %q", ed.raw, hs.s.toast)
+	}
+	demo := newHarness(t, 120, 40).press("<Enter>:raw<Enter>")
+	if demo.s.activeTab().ed.raw {
+		t.Error("raw mode in the demo, which has no raw values")
 	}
 }

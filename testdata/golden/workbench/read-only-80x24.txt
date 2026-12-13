@@ -6,6 +6,7 @@
 │                                                                              │
 │ Stock    144                                                                 │
 │ Change   unchanged                                                           │
+│ Raw      140                                                                 │
 │                                                                              │
 │ 0 ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16384                 │
 │                                                                              │
@@ -13,7 +14,6 @@
 │ Read-only: the equation is not monotonic: raw 128 and 129                    │
 │ don't keep the same direction, so a value can't be converted                 │
 │ back to one raw value.                                                       │
-│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

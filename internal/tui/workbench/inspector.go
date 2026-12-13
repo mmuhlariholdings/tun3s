@@ -104,6 +104,9 @@ func inspectCell(pn *pen, e *tableEditor) {
 	pn.kv(p.X.Name, p.X.Label(e.col)+axisUnit(p.X), fg(colText))
 	pn.kv("Value", p.Format(cur)+unit, fg(colText).Bold(true))
 	pn.kv("Stock", p.Format(stock)+unit, fg(colText))
+	if p.CurRawGrid != nil {
+		pn.kv("Raw", rawText(p.CurRawGrid[e.row][e.col], p.StockRawGrid[e.row][e.col]), fg(colDim))
+	}
 	if ch := changeText(p, cur, stock); ch != "" {
 		pn.kv("Change", ch, fg(colAccent).Bold(true))
 	} else {

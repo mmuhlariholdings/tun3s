@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed    checksum: not checked
+╭ ⌗ u16 BE scaled hex ● ───────────────────────────────────────────────────────╮
+│                                                                              │
+│ 0x000102–0x000104 · 2 bytes · 2 changed from stock                           │
+│                                                                              │
+│ offset    00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F                    │
+│ 0x0000C0  B4 EB CF 1D 2F 83 39 F8 39 C6 3A 2A D4 DE F7 72  ..../.9.9.:*...r  │
+│ 0x0000D0  E1 88 E3 AC 23 D2 B9 8B 9F 51 60 27 64 75 7D 51  ....#....Q`'du}Q  │
+│ 0x0000E0  80 14 A3 20 FB F1 41 06 5B DD 83 38 E3 4D B4 36  ... ..A.[..8.M.6  │
+│ 0x0000F0  8E EF 48 BA BA 23 30 A5 14 82 70 CF F6 E1 9B F1  ..H..#0...p.....  │
+│ 0x000100  C8 9C 32 C8 00 C0 01 FF 00 5E D0 B2 00 00 50 40  ..2......^....P@  │
+│ 0x000110  8C 8B BA 1A 7E B1 16 4C 7B 37 E4 4E A3 06 0A 67  ....~..L{7.N...g  │
+│ 0x000120  11 93 1D AA E0 CA 43 4C 32 94 9B 39 A6 50 00 57  ......CL2..9.P.W  │
+│ 0x000130  44 85 32 67 EE 71 29 05 B7 88 A8 C8 1D 5C 1C 25  D.2g.q)......\.%  │
+│ 0x000140  86 E1 43 68 1F 76 E6 F1 C7 04 62 27 5E 3A A0 50  ..Ch.v....b'^:.P  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ HEX  Scalars › u16 BE scaled                                         read-only
+ j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find

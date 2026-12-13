@@ -42,6 +42,7 @@ type tab struct {
 	p  *Param
 	ed *tableEditor
 	lv *logview.View // for logs
+	hx *hexView      // the parameter's bytes (Space h)
 }
 
 // Shell is the whole workbench: top bar, navigator, editor tabs, inspector,
@@ -100,7 +101,7 @@ func (s *Shell) open(p *Param) {
 	s.focus = focusMain
 	s.nav.selectParam(p)
 	for i, t := range s.tabs {
-		if t.p == p {
+		if t.p == p && t.hx == nil {
 			s.active = i
 			return
 		}
@@ -119,6 +120,60 @@ func (s *Shell) open(p *Param) {
 	}
 	s.tabs = append(s.tabs, t)
 	s.active = len(s.tabs) - 1
+}
+
+// target is the parameter an action applies to: the open tab's, or the one
+// selected in the list or on the start screen.
+func (s *Shell) target() *Param {
+	if t := s.activeTab(); t != nil && s.focus == focusMain {
+		return t.p
+	}
+	if s.focus == focusMain {
+		if p := s.welcome.selected(); p != nil {
+			return p
+		}
+	}
+	return s.nav.selected()
+}
+
+// openHex opens a hex tab for the target parameter.
+func (s *Shell) openHex() {
+	p := s.target()
+	switch {
+	case s.ds.ROMBytes == nil:
+		s.toastInfo("The hex view needs a ROM: open one with tun3s open.")
+		return
+	case p == nil || p.Kind == KindLog:
+		s.toastInfo("Select a parameter for the hex view.")
+		return
+	case p.End <= p.Start:
+		s.toastInfo(p.Name + " has no bytes in the ROM.")
+		return
+	}
+	s.focus = focusMain
+	for i, t := range s.tabs {
+		if t.p == p && t.hx != nil {
+			s.active = i
+			return
+		}
+	}
+	s.tabs = append(s.tabs, &tab{p: p, hx: newHexView(p, s.ds.ROMBytes, s.ds.StockBytes)})
+	s.active = len(s.tabs) - 1
+}
+
+// toggleRaw switches the open table between engineering and raw values.
+func (s *Shell) toggleRaw() {
+	t := s.activeTab()
+	if t == nil || t.ed == nil || !t.p.HasRaw() {
+		s.toastInfo("Raw values: open a table from a ROM first. Scalars and flags show theirs on the card.")
+		return
+	}
+	t.ed.raw = !t.ed.raw
+	if t.ed.raw {
+		s.toastInfo("Showing raw values.")
+	} else {
+		s.toastInfo("Showing engineering values.")
+	}
 }
 
 func (s *Shell) closeTab() {
@@ -253,6 +308,8 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 			used, msg = t.ed.handleKey(ev)
 		case t.lv != nil:
 			used, msg = t.lv.HandleKey(ev)
+		case t.hx != nil:
+			used = t.hx.handleKey(ev)
 		}
 		if used && msg != "" {
 			if t.lv != nil {
@@ -365,6 +422,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		case s.mainRect.contains(x, y):
 			if t := s.activeTab(); t != nil && t.ed != nil {
 				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
+			} else if t != nil && t.hx != nil {
+				t.hx.off += wheel
+				t.hx.clampOff()
 			} else if t != nil && t.lv != nil {
 				t.lv.Wheel(x, y, wheel/3)
 			} else if t == nil {
@@ -533,6 +593,9 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	labels := make([]string, len(s.tabs))
 	for i, t := range s.tabs {
 		labels[i] = " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
+		if t.hx != nil {
+			labels[i] = " ⌗ " + t.p.Name + " hex "
+		}
 		if t.p.Modified() {
 			labels[i] += "● "
 		}
@@ -583,6 +646,8 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 		t.ed.draw(screen, in)
 	case t.lv != nil:
 		t.lv.Draw(screen, in.x, in.y, in.w, in.h)
+	case t.hx != nil:
+		t.hx.draw(screen, in)
 	default:
 		drawCard(screen, in, t.p)
 	}
@@ -607,6 +672,9 @@ func (s *Shell) statusMode() string {
 	if t := s.activeTab(); t != nil {
 		if t.lv != nil && t.lv.Picking {
 			return "CHANNELS"
+		}
+		if t.hx != nil {
+			return "HEX"
 		}
 		return map[Kind]string{KindTable: "TABLE", KindScalar: "SCALAR", KindFlag: "FLAG", KindLog: "LOG"}[t.p.Kind]
 	}
@@ -696,8 +764,11 @@ func (s *Shell) keyHints() [][2]string {
 			return append(t.lv.Hints(), [][2]string{{"z", "zoom"}, {"Esc", "list"}, {"Space", "menu"}, {"?", "keys"}}...)
 		}
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
-		if t.ed != nil {
+		switch {
+		case t.ed != nil:
 			hints = append([][2]string{{"hjkl", "move"}, {"1-4", "mode"}}, hints...)
+		case t.hx != nil:
+			hints = append([][2]string{{"j k", "scroll"}}, hints...)
 		}
 		return append(append(hints, [][2]string{{"z", "zoom"}}...), common...)
 	}

@@ -6,10 +6,10 @@
 │   ⚑ Mask 0x80            ● ││                                                        ││ Definition                   │
 │                            ││ Stock    off                                           ││ ID        xdf:0x2002         │
 │                            ││ Change   off → on                                      ││ Address   0x000201           │
-│                            ││                                                        ││ Layout    u8 bitmask         │
+│                            ││ Raw      255 (stock 127)  (mask 0x80)                  ││ Layout    u8 bitmask         │
 │                            ││                                                        ││ Equation  -                  │
-│                            ││ Editing arrives in M3.                                 ││                              │
 │                            ││                                                        ││                              │
+│                            ││ Editing arrives in M3.                                 ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

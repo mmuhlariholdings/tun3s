@@ -10,7 +10,7 @@
 │ ▾ Fuel                 4 ││  ▦ Ignit│ n  Toggle the parameter list         │ │
 │   ▦ Lambda target      ● ││  # Rev l│ i  Toggle the inspector              │ │
 │   ▦ Injector dead time   ││  # Boost│ z  Zoom the focused pane             │ │
-│   ▦ Fuel pressure tar…   ││  # Throt│ h  Hex view                       M2 │ │
+│   ▦ Fuel pressure tar…   ││  # Throt│ h  Hex view                          │ │
 │   # Injector flow rate   ││  ⚑ Launc│ w  Save a revision                M4 │ │
 │ ▾ Ignition             5 ││         │ r  Revision history               M4 │ │
 │   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing        M4 │ │

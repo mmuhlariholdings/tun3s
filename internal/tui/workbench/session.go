@@ -57,8 +57,9 @@ func fromParam(s *app.Session, dp def.Parameter) *Param {
 	}
 	if rs := dp.Ranges(); len(rs) > 0 {
 		p.Start, p.End = rs[0].Start, rs[0].End
-		for _, r := range rs[1:] {
+		for _, r := range rs {
 			p.Start, p.End = min(p.Start, r.Start), max(p.End, r.End)
+			p.Ranges = append(p.Ranges, [2]int64{r.Start, r.End})
 		}
 	}
 	switch dp := dp.(type) {
