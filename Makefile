@@ -57,8 +57,8 @@ fmt: ## Format code with gofumpt
 golden-update: check-go ## Rewrite TUI golden snapshots after an intended UI change
 	$(GO) test ./internal/tui/... -update
 
-fixtures: ## Regenerate synthetic fixtures (tools/fixturegen arrives in M1)
-	@if [ -d tools/fixturegen ]; then $(GO) run ./tools/fixturegen; else echo "fixturegen arrives in M1"; fi
+fixtures: check-go ## Regenerate the synthetic fixtures in testdata/fixtures
+	$(GO) run ./tools/fixturegen -out testdata/fixtures
 
 run: build ## Build and run tun3s
 	./$(BIN)
