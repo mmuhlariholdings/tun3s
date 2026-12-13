@@ -6,7 +6,7 @@ tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters a
 - **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
 
-The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in a workspace and in `tun3s open` (the demo is read-only and says so); the M4 keys need a workspace (`tun3s` with no arguments, after `tun3s init`), and in `tun3s open` they say so. *early* marks the log viewer, built ahead of M5 at the owner's request.
+The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action, and `config.yaml` can remap single keys (M6): see *Remapping keys* below. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in a workspace and in `tun3s open` (the demo is read-only and says so); the M4 keys need a workspace (`tun3s` with no arguments, after `tun3s init`), and in `tun3s open` they say so. *early* marks the log viewer, built ahead of M5 at the owner's request.
 
 ## Anywhere
 
@@ -15,7 +15,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Ctrl+P` / `:` | Command palette: fuzzy search over actions and parameters; Enter runs or opens | M2 |
 | `Space` | Actions menu (shows each action's key; later actions show their milestone) | M2 |
 | `/` | Filter the parameter list (focuses it) | M2 |
-| `Tab` / `Shift+Tab` | Next / previous pane | M2 |
+| `Tab` / `Shift+Tab` | Next / previous pane; in split view, list → left half → right half | M2, M6 |
 | `{` / `}` | Previous / next open tab | M2 |
 | `x` | Close the tab | M2 |
 | `z` | Zoom the focused pane; `Esc` or `z` again restores | M2 |
@@ -43,7 +43,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Ctrl+P` *ws* (`:ws`) | List workspaces and switch to another (refused while there are unsaved edits) | M4 |
 | `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
 | `Ctrl+P` *overlay* | Overlay settings for the open table (the same as `O`); *cycle the overlay* is `o` | M5 |
-| `Space t` | Change theme | M6 |
+| `Space t` | Theme: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
 
 ## Revisions and diffs (M4)
@@ -124,7 +124,7 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `+` / `-` | Add / subtract | M3 |
 | `*` | Multiply | M3 |
 | `%` | Change by percentage | M3 |
-| `]` / `[` | Step up / down by one display unit (configurable steps in M6) | M3 |
+| `]` / `[` | Step up / down by one display unit, or by the unit's step from `steps:` in `config.yaml` | M3, M6 |
 | `i` | Interpolate (one row or column goes straight along it; a block prompts: rows / cols / both) | M3 |
 | `S` | Smooth selection | M3 |
 | `y` / `p` | Copy / paste at the cursor (copy also puts TSV on the system clipboard where the terminal supports it) | M3 |
@@ -133,9 +133,9 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `Esc` | Clear the selection, then back to the list | M3 |
 | `o` | Cycle the datalog overlay: off → hits → dwell → value → deviation. Value and deviation are skipped until `O` names their channels. The first time on a table with no axis map, it opens `O` with the channels guessed from the axis units | M5 |
 | `O` | Overlay settings: log, X/Y axis channels, value and target channels, time range, gear, minimum throttle, steady state (max rpm/s), nearest or bilinear cells. `↑↓` field, `←→` choose, type numbers, `Enter` applies, `Esc` cancels. The axis map and cell assignment go into `workspace.yaml` and the next revision; the rest lasts for the session | M5 |
-| `P` | Toggle line plot (1D/2D tables) | M6 |
+| `P` | Toggle the line plot below the grid: one row's values in braille, stock dim, the cursor's column marked. On by default for one-row tables; in a table with rows it follows the cursor's row | M6 |
 
-Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
+Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Split* shows two tabs side by side: the other half gets the tab you were on before, `{` `}` change the focused half's tab, and *split* again (or closing down to one tab) ends it. It needs two open tabs and a main pane of 60 columns; the inspector, then the list, give way to make room. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
 
 With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: `tun3s import log FILE.csv`.
 
@@ -169,3 +169,20 @@ Opened with `Space h` for the selected or open parameter. It shows the parameter
 | Click a cell | Move the cursor there | M2 |
 | Wheel | Scroll the pane under the pointer | M2 |
 | Click outside an overlay | Close it | M2 |
+
+## Remapping keys (M6)
+
+`config.yaml` (in `$XDG_CONFIG_HOME/tun3s/`, or `$TUN3S_HOME`) maps action names to keys:
+
+```yaml
+keymap:
+  table.plot: t          # t toggles the plot too (P still does)
+  table.overlay: ctrl+o
+theme: light             # dark | light
+heatmap: viridis         # thermal | viridis | mono
+steps:                   # ] and [ step by these, per unit
+  hPa: 10
+  rpm: 100
+```
+
+`tun3s keys` lists every action with its context (global, list or table) and its key, with your overrides applied and any problems at the end. A key is one character, `space` or `ctrl+LETTER`. An override adds a key: the default keeps working. It can't take another action's default key where both work (a global action can't take `y`, the table's copy key), but a list or table action may take a global key, which then means that action in its own context only (`list.group: space` groups the list, and `Space` still opens the menu everywhere else). Key sequences (`g g`, `g a`), the arrows and the keys after `Space` can't be remapped. Unknown action names, keys tun3s can't read, keys already taken and two overrides on one key are printed when tun3s starts and ignored; the alphabetically first override keeps a contested key.
