@@ -233,3 +233,7 @@ h3 { font-size: 19px; margin: 0 0 .5em; color: var(--info); }
   .roadmap .st { display: none; }
   .statusbar .right { display: none; }
 }
+h3.sub { margin-top: 32px; }
+.kv.dl th { white-space: normal; color: var(--text); }
+.kv.dl td { white-space: nowrap; text-align: right; }
+.stack { margin-top: 18px; }
