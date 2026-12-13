@@ -90,9 +90,11 @@ function evaluate({ title, body, labels, files, issues, commits }) {
 }
 
 async function run({ github, context, core }) {
-  const pr = context.payload.pull_request;
   const { owner, repo } = context.repo;
-  const labels = pr.labels.map((l) => l.name);
+  // Read the PR as it is now: a re-run reuses the original event payload,
+  // whose title, body and labels may be out of date.
+  const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: context.payload.pull_request.number });
+  const labels = pr.labels.map((l) => (typeof l === 'string' ? l : l.name));
 
   const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
   const rawCommits = await github.paginate(github.rest.pulls.listCommits, { owner, repo, pull_number: pr.number, per_page: 100 });
