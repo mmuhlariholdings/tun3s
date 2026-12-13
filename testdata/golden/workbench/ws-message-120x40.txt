@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 1 changed  vs stock.bin                       checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭ # u8 raw ● ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / u8 raw                   ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ Value                                                  ││ Range     0 – 255            │
+│ ▾ Scalars              1/1 ││ 201                                                    ││                              │
+│   # u8 raw               ● ││                                                        ││ Definition                   │
+│                            ││ Stock    200                                           ││ ID        xdf:0x1001         │
+│                            ││ Change   +1  +0.5%                                     ││ Address   0x000100           │
+│                            ││ Raw      201 (stock 200)                               ││ Layout    u8                 │
+│                            ││                                                        ││ Equation  X                  │
+│                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━ 255 ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                     ╭ Save a revision ─────────────────────────────────────────────────────────╮                     │
+│                     │ › edit: u8 raw▏                                                          │                     │
+│                     │                                                                          │                     │
+│                     │ 1 parameter, 1 byte                                                      │                     │
+│                     │   u8 raw: 200 → 201                                                      │                     │
+│                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ SAVE  Scalars › u8 raw                                                                                       ● unsaved
+ type the message   Enter save the revision   Ctrl+U clear   Esc cancel

@@ -52,3 +52,9 @@ func run(ctx context.Context, s *Shell) error {
 func RunSession(ctx context.Context, s *app.Session, save app.Saver) error {
 	return run(ctx, NewSessionShell(s, save))
 }
+
+// RunWorkspace opens the workbench on a workspace's session: saving makes
+// a revision, and the revisions and export views are available.
+func RunWorkspace(ctx context.Context, w *app.Workspace, s *app.Session, save app.Saver) error {
+	return run(ctx, NewWorkspaceShell(w, s, save))
+}

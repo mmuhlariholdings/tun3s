@@ -26,7 +26,8 @@ func WithBinLoader(l app.BinLoader) Option {
 	return func(c *config) { c.loaders.Bin = l }
 }
 
-// files are the --xdf and --bin flags. Workspaces (M4) will supply these.
+// files are the --xdf and --bin flags. Without --xdf, commands use the
+// workspace (-w, or the last used).
 type files struct{ xdf, bin string }
 
 func (f *files) register(cmd *cobra.Command, binHelp string) {
@@ -34,9 +35,16 @@ func (f *files) register(cmd *cobra.Command, binHelp string) {
 	cmd.Flags().StringVar(&f.bin, "bin", "", binHelp)
 }
 
-func (f *files) open(cfg *config, needBin bool) (*app.Session, error) {
+func (f *files) open(cmd *cobra.Command, cfg *config, needBin bool) (*app.Session, error) {
+	if f.xdf == "" && f.bin == "" && cfg.env.Files != nil {
+		_, s, err := cfg.session(cmd)
+		if errors.Is(err, app.ErrNoWorkspace) && cfg.wsRef == "" {
+			return nil, errors.New("give the definition with --xdf FILE, or create a workspace with tun3s init NAME")
+		}
+		return s, err
+	}
 	if f.xdf == "" {
-		return nil, errors.New("give the definition with --xdf FILE (workspaces arrive in M4)")
+		return nil, errors.New("give the definition with --xdf FILE, or use a workspace (tun3s init NAME)")
 	}
 	if needBin && f.bin == "" {
 		return nil, errors.New("give the ROM image with --bin FILE")
@@ -88,7 +96,7 @@ func newLsCmd(cfg *config) *cobra.Command {
 whose title, ID, category or unit contains the text, ignoring case.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			s, err := f.open(cfg, false)
+			s, err := f.open(cmd, cfg, false)
 			if err != nil {
 				return err
 			}
@@ -188,7 +196,7 @@ with the y axis down the side and the x axis across the top. The ROM image
 is only read, never changed.`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			s, err := f.open(cfg, true)
+			s, err := f.open(cmd, cfg, true)
 			if err != nil {
 				return err
 			}
@@ -364,7 +372,7 @@ against the size the definition declares. Exits with status 1 if there are
 errors.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			s, err := f.open(cfg, false)
+			s, err := f.open(cmd, cfg, false)
 			if err != nil {
 				return err
 			}

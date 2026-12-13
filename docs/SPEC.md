@@ -233,7 +233,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
    - Until the M2 workbench exists, `tun3s log` opens the viewer in the demo shell (`internal/tui/demo`) with no ROM loaded, and the demo has a synthetic sample log under *Logs*.
    - Overlaying a log on a table stays M5.
 9. *(M1)* Choices made while building the read path, simplest first:
-   - Until workspaces exist (M4), `ls`, `get` and `defcheck` take the files as `--xdf FILE` and `--bin FILE`.
+   - Until workspaces exist (M4), `ls`, `get` and `defcheck` take the files as `--xdf FILE` and `--bin FILE`. *(M4: without those flags they use the workspace.)*
    - The XDF interpretations in XDF_NOTES "What M1 implements" are unverified (1-based `CATEGORYMEM`, stride bits as extra bits, the type-flag bits, linked-axis values). Confirm them with `defcheck` and `get` on the user's real XDFs against TunerPro (`TUN3S_REAL_FIXTURES`).
    - Decoded values live in `core/values`, which reads a definition against a `core/image` image. The element layout type is `codec.Layout`, and `definition.Layout` is an alias for it, so codec doesn't depend on definition.
    - `get` matches PARAM by ID, then exact title, then a part of a title that matches only one parameter; anything else is an error that lists the matches.
@@ -246,9 +246,9 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - The top bar shows the XDF title where a workspace will show the vehicle, no revision, and "checksum: not checked" (ADR-0007; export arrives in M4).
     - The workbench tests open the synthetic fixtures through `infra/xdf` and `infra/fsx`, like `tun3s open`. Test code may import infra; `internal/archtest` checks only the packages themselves.
 11. *(M3)* Choices made for editing, simplest first:
-    - Until revisions exist (M4), `Space w` saves the whole ROM to a working copy next to it: `tune.bin` → `tune.working.bin`, through `fsx.AtomicWrite`. `app.Session.Save` refuses the XDF, the ROM it opened and the stock ROM. Reopen the working copy with `tun3s open --bin tune.working.bin` to keep going. M4 replaces this with revisions in the workspace.
+    - Until revisions exist (M4), `Space w` saves the whole ROM to a working copy next to it: `tune.bin` → `tune.working.bin`, through `fsx.AtomicWrite`. `app.Session.Save` refuses the XDF, the ROM it opened and the stock ROM. Reopen the working copy with `tun3s open --bin tune.working.bin` to keep going. M4 replaces this with revisions in the workspace. *(Done in M4: in a workspace `Space w` saves a revision; `tun3s open` keeps the working copy.)*
     - Without `--stock`, the baseline is the ROM as opened (`Session.Baseline`), so edits show as changes and `r` reverts to it. This replaces the M2 rule above.
-    - Locks (FR-ED-5) live in the session only; M4 stores them in the workspace config. Locking is the palette action *Lock or unlock the parameter*.
+    - Locks (FR-ED-5) live in the session only; M4 stores them in the workspace config. *(Done in M4.)* Locking is the palette action *Lock or unlock the parameter*.
     - Limits are the definition's min/max intersected with the range the layout can store (the inverter's range). An edit with any value outside them is refused as a whole; `!` in the prompt clamps each value. Raw values that can't hold the exact value round to the nearest stored value (ADR-0008); the toast counts these as *quantised*.
     - `]` / `[` step by one display unit (10^-decimals); configurable steps wait for config in M6.
     - `i` on a single row or column interpolates along it without asking; a block prompts for rows, columns or both (bilinear from the four corners). `S` is a 3×3 mean, clipped at the edges, over the original values.
@@ -256,3 +256,18 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - Edits use engineering values. They are refused while a table shows raw values, so `=` never means two things.
     - `q` with unsaved changes warns once; a second `q` (or `Ctrl+C`) quits without saving. Any other key disarms it.
     - Flags toggle with `Enter` or `=`, and `r` restores only their masked bits.
+12. *(M4)* Choices made for workspaces, revisions and export, simplest first:
+    - `tun3s` with no arguments opens the last workspace used; `-w NAME` (or a directory holding `workspace.yaml`) picks another, and becomes the last used. With no workspace yet it prints how to start. `ls`, `get` and `defcheck` still take `--xdf` / `--bin`; without them they use the workspace. `tun3s open` stays for files outside a workspace.
+    - `init NAME [--path DIR] [--flash-tool mhd|ds1|other] [--vehicle TEXT]` creates the ADR-0011 layout under the workspace root and commits `init: NAME`. The registry is `config.yaml` (`workspaces:` name → path, other keys kept) and `state.yaml` (`last_workspace`).
+    - `import bin FILE --as stock` copies the stock ROM to `bins/stock.bin` (read-only, mode 0444) and makes it the baseline; `import bin FILE` (the default `--as working`) replaces `bins/working.bin`. Every ROM must be the size of the baseline. `import xdf FILE` copies the definition to `defs/` read-only. An original is never replaced: importing a second file under the same name is refused, and the names `stock.bin` and `working.bin` are reserved for those roles. Each import is one commit.
+    - Locks are stored in `workspace.yaml` as parameter IDs; titles are accepted when reading. The file is committed with each revision.
+    - A revision is a commit of `workspace.yaml` and `bins/working.bin` with go-git. The message's first line is yours or a generated one (`edit: <param>`, `edit: N params`, `edit: N bytes`, or `edit: settings` when only locks changed); the body lists each change with its max Δ (ADR-0006). The CLI `set` saves a revision per call (`-m` sets the message).
+    - `set PARAM VALUE|@FILE.csv` sets a scalar, a flag (`on`/`off`) or a table from a CSV block (comma, semicolon or tab; decimal comma with semicolons or tabs) pasted at the top-left cell. Out-of-limit values are refused unless `--force` clamps them (SPEC §9.5).
+    - The revision list is `tun3s revisions` (aliases `revs`, `history`), `tun3s ws` lists workspaces (the last used marked `*`), and `diff [A] [B]` defaults to `stock` → `working`. A revision is `stock`, `working`, a hash prefix (4+ hex digits), a tag, `HEAD` or `HEAD~n`.
+    - Export refuses unsaved edits in the workbench (save a revision first), a path inside the workspace and a size mismatch with the baseline. It warns when there is no stock ROM, when the ROM matches no revision, on changed bytes outside every parameter, and when it will replace an existing file. It writes through `fsx.AtomicWrite`. `--flashed` (or `f` in the dialog) tags the revision `flashed-YYYY-MM-DD`; `--tag NAME` sets any tag. The checksum status is always "delegated (TOOL)" (ADR-0007).
+    - Opening a workspace whose `working.bin` matches no revision prints a warning on stderr (SPEC §9.4); export warns too.
+    - Partial revert of a parameter to a chosen revision (FR-ED-6) is not built; `r` still reverts to stock. A later issue can add it on top of `Session.ReadImage`.
+    - The keys follow KEYMAP.md (`Space w`, `Space e`, the palette's *lock*) rather than the single letters in FR-ED-3/4/5 (`w`, `X`, `L`), which are taken by table movement and editing.
+    - FR-WS-3: each import records the source path and its SHA-256 under `imports:` in `workspace.yaml`. FR-WS-4: the import warns when the XDF's declared size differs from the ROM's and when parameters lie outside the ROM; XDF base offsets are not modelled yet (XDF_NOTES), so they aren't checked.
+    - go-git is pinned to v5.16.5, the last release that builds with Go 1.24 (question 6).
+    - The workbench's cell diff reuses the table editor read-only, with *Stock* showing the older revision; revision hashes and times are masked in its golden snapshots.

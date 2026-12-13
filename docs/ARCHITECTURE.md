@@ -119,13 +119,17 @@ tun3s/
       overlay/
       checksum/     # Provider interface + "delegated" no-op
     app/
-      session.go  commands.go  queries.go  revisions.go  logs.go
+      session.go    # Session: definition + ROM + baseline, reads
+      edit.go       # edit commands, undo/redo, locks, working-copy save
+      queries.go
+      ports.go      # what infra provides: Repo (revisions), Files, Registry, Codec
+      workspace.go  # init, import, revisions, diff, export plan (M4)
     infra/
       xdf/          # XDF → definition
       logcsv/
-      gitstore/
-      fsx/          # read-only file loads, AtomicWrite
-      config/
+      gitstore/     # app.Repo on go-git: commit, log, read, tag; never checks out
+      fsx/          # read-only file loads, AtomicWrite, read-only imports
+      config/       # XDG paths, config.yaml registry, state.yaml, YAML codec
     tui/
       workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
                     # palette, Space menu, help, toasts; Dataset view model built
@@ -267,25 +271,35 @@ sequenceDiagram
 
 ### 6.2 Save revision and export
 
+As built in M4: `app.Workspace` is the revision service, and it reaches git and the disk only through the ports in `app/ports.go`.
+
 ```mermaid
 sequenceDiagram
   actor U as User
-  participant V as View
-  participant RS as RevisionService
-  participant FS as infra.fsx
-  participant G as infra.gitstore
-  U->>V: w
-  V->>RS: Save(message?)
-  RS->>RS: diff(image, lastRevision) → summary
-  RS->>FS: AtomicWrite(bins/working.bin)
-  RS->>G: Commit(working.bin, message)
-  RS-->>V: Revision{id, summary}
-  U->>V: X
-  V->>RS: PrepareExport()
-  RS-->>V: diff vs baseline, checksum status, size check
-  V->>U: confirm dialog
-  U->>V: y, path
-  V->>FS: AtomicWrite(path)
+  participant V as Workbench or CLI
+  participant W as app.Workspace
+  participant D as core.diff
+  participant FS as infra.fsx (Files)
+  participant G as infra.gitstore (Repo)
+  U->>V: Space w (or tun3s set)
+  V->>W: Pending(session)
+  W->>D: Images(def, HEAD rom, session rom)
+  W-->>V: changes → DefaultMessage
+  V->>U: message prompt
+  U->>V: Enter
+  V->>W: SaveRevision(session, message)
+  W->>FS: WriteFile(bins/working.bin) (AtomicWrite)
+  W->>G: Commit(message + body, workspace.yaml, working.bin)
+  W-->>V: Revision
+  U->>V: Space e, path (or tun3s export PATH)
+  V->>W: PrepareExport(session, path)
+  W->>D: Images(def, baseline, rom)
+  W-->>V: plan: diff, checksum status, warnings (refuses unsaved, size mismatch, inside the workspace)
+  V->>U: plan + confirm
+  U->>V: y (or f: tag flashed-DATE)
+  V->>W: Export(plan, tag)
+  W->>FS: WriteFile(path) (AtomicWrite)
+  W->>G: Tag(revision, tag)
 ```
 
 ## 7. Datalog overlay model
@@ -301,7 +315,7 @@ sequenceDiagram
 
 - **Framework:** `rivo/tview` on `gdamore/tcell/v2` (ADR-0002). The workbench is one tview primitive that draws on tcell directly, so layout and interaction aren't limited by tview's widgets.
 - **Workbench** (ADR-0017): a top bar (vehicle, ROM, changes, stock, revision, checksum), three panes (navigator, main, inspector), a status line with a mode pill, and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
-- **Focus and tabs:** focus is either the navigator or the main pane; `Tab` switches and `Esc` steps back towards the list. The main pane holds the start screen or a list of open tabs, each with its own pane state (cursor, display mode, scroll). There is no view stack and no breadcrumb trail: the status line shows the location instead.
+- **Focus and tabs:** focus is either the navigator or the main pane; `Tab` switches and `Esc` steps back towards the list. The main pane holds the start screen or a list of open tabs, each with its own pane state (cursor, display mode, scroll). There is no view stack and no breadcrumb trail: the status line shows the location instead. A tab opened from inside another (a diff from the revision history, a cell diff from a diff) remembers that tab, and `Esc` returns to it while it is open, so drilling down never leaves you stranded at the list.
 - **Overlays:** the palette, Space menu, help, confirmations and toasts draw over the panes and capture input until closed. An `inputMode` decides who gets keys: overlay first, then the global keys, then the focused pane.
 - **Pane interface:**
 

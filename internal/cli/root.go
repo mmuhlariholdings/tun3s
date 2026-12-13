@@ -32,18 +32,24 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Co
 	root := &cobra.Command{
 		Use:           "tun3s",
 		Short:         "Terminal-first editor for ECU calibration files (TunerPro XDF + .bin)",
-		Long:          "tun3s: your tunes, in your terminal.\n\n" + safetyNote,
+		Long:          "tun3s: your tunes, in your terminal.\n\nWith no command, tun3s opens the workbench on the last workspace used, or\nthe one -w names. Start one with tun3s init NAME.\n\n" + safetyNote,
 		SilenceUsage:  true,
 		SilenceErrors: true,
-		// Until the workspace TUI lands (M2/M4), the bare command prints help.
-		RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
+		Args:          cobra.NoArgs,
+		// The bare command opens the workspace named by -w, or the last used.
+		RunE: func(cmd *cobra.Command, _ []string) error { return openWorkspace(cmd, cfg) },
 	}
+	root.PersistentFlags().StringVarP(&cfg.wsRef, "workspace", "w", "", "workspace name or directory (default: the last used)")
 	root.SetOut(stdout)
 	root.SetErr(stderr)
+	if cfg.stdin != nil {
+		root.SetIn(cfg.stdin)
+	}
 	root.AddCommand(newVersionCmd(info))
 	root.AddCommand(newDemoCmd())
 	root.AddCommand(newLogCmd(cfg))
 	root.AddCommand(newOpenCmd(cfg), newLsCmd(cfg), newGetCmd(cfg), newDefcheckCmd(cfg))
+	root.AddCommand(newInitCmd(cfg), newImportCmd(cfg), newSetCmd(cfg), newDiffCmd(cfg), newExportCmd(cfg), newRevisionsCmd(cfg), newWsCmd(cfg))
 	return root
 }
 

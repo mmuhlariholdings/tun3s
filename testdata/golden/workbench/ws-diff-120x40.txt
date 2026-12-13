@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 2 changed  vs stock.bin  ####### boost        checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭‹  ◷ Revisions ─ ◷ ####### → ####### ───────────────────╮╭ Inspector ───────────────────╮
+│ / u16 be                   ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ ####### → #######: 2 parameters, 6 bytes               ││ Range     none               │
+│ ▾ Scalars              1/1 ││                                                        ││                              │
+│   # u16 BE scaled        ● ││ # u16 BE scaled      1234.5 → 1300.0 hPa               ││ Definition                   │
+│                            ││ ▦ Embedded axes 8x8  4 of 64 cells, max Δ 1.0 hPa      ││ Address   0x000000           │
+│                            ││                                                        ││ Layout                       │
+│                            ││                                                        ││ Equation                     │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ DIFF  Diff › ####### → #######                                                                                   saved
+ ↑↓ move   Enter cells   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit

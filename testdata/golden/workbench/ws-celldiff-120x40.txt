@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  working.bin ● 2 changed  vs stock.bin  ####### boost        checksum: delegated (MHD)
+╭ Parameters ───────────── 1 ╮╭‹  ▦ Embedded axes 8x8 #######→####### ─────────────────╮╭ Inspector ───────────────────╮
+│ / u16 be                   ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock    −1.0                  +1.0 hPa ││ rpm       1000               │
+│ ▾ Scalars              1/1 ││                                                        ││ %         10                 │
+│   # u16 BE scaled        ● ││        % →                                             ││ Value     1.0 hPa            │
+│                            ││ rpm ↓       10      20      30      40      50       › ││ Stock     0.0 hPa            │
+│                            ││  1000     +1.0    +1.0       ·       ·       ·         ││ Raw       10 (stock 0)       │
+│                            ││  1500     +1.0    +1.0       ·       ·       ·         ││ Change    +1.0 hPa           │
+│                            ││  2000        ·       ·       ·       ·       ·         ││                              │
+│                            ││  2500        ·       ·       ·       ·       ·         ││ Table                        │
+│                            ││  3000        ·       ·       ·       ·       ·         ││ Size      8×8                │
+│                            ││  3500        ·       ·       ·       ·       ·         ││ Range     0.2 – 70.7 hPa     │
+│                            ││  4000        ·       ·       ·       ·       ·         ││ Changed   4 of 64 cells      │
+│                            ││  4500        ·       ·       ·       ·       ·         ││ Max Δ     +1.0 hPa           │
+│                            ││                                                        ││ Limits    0.0 – 6553.5 hPa   │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ ID        xdf:0x3002         │
+│                            ││                                                        ││ Address   0x000400           │
+│                            ││                                                        ││ Layout    u16 LE, row-major  │
+│                            ││                                                        ││ Equation  X*0.1              │
+│                            ││                                                        ││ Writable  no                 │
+│                            ││                                                        ││ it compares two revisions    │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                          ╭────────────────────────────────────────────╮│
+│                            ││                                          │ Δ shows ####### minus #######; Stock shows ││
+│                            ││                                          │ #######.                                   ││
+╰────────────────────────────╯╰──────────────────────────────────────────╰────────────────────────────────────────────╯╯
+ COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10   1.0 hPa   Δ +1.0 hPa                     saved
+ hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit

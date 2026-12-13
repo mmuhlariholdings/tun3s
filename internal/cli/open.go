@@ -1,6 +1,9 @@
 package cli
 
 import (
+	"errors"
+	"fmt"
+
 	"github.com/spf13/cobra"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
@@ -20,6 +23,41 @@ func viewSession(cfg *config) func(*cobra.Command, *app.Session) error {
 	return func(cmd *cobra.Command, s *app.Session) error {
 		return workbench.RunSession(cmd.Context(), s, cfg.save)
 	}
+}
+
+func viewWorkspace(cfg *config) func(*cobra.Command, *app.Workspace, *app.Session) error {
+	return func(cmd *cobra.Command, w *app.Workspace, s *app.Session) error {
+		return workbench.RunWorkspace(cmd.Context(), w, s, cfg.save)
+	}
+}
+
+// openWorkspace opens the workbench on a workspace: -w, or the last used.
+// With no workspace yet it explains how to start.
+func openWorkspace(cmd *cobra.Command, cfg *config) error {
+	if cfg.env.Files == nil {
+		return cmd.Help()
+	}
+	w, s, err := cfg.session(cmd)
+	if errors.Is(err, app.ErrNoWorkspace) && cfg.wsRef == "" {
+		fmt.Fprintln(cmd.OutOrStdout(), `No workspace yet. Create one and import your files:
+
+  tun3s init NAME
+  tun3s import bin stock.bin --as stock
+  tun3s import bin tune.bin
+  tun3s import xdf car.xdf
+
+or open files directly with tun3s open --xdf FILE --bin FILE, or try tun3s demo.
+tun3s --help lists every command.`)
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	view := cfg.viewWorkspace
+	if view == nil {
+		view = viewWorkspace(cfg)
+	}
+	return view(cmd, w, s)
 }
 
 func newOpenCmd(cfg *config) *cobra.Command {
@@ -46,7 +84,7 @@ a parameter's bytes, Esc steps back, ? lists every key and q quits.`,
 		Example: `  tun3s open --xdf car.xdf --bin tune.bin --stock stock.bin`,
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			s, err := f.open(cfg, true)
+			s, err := f.open(cmd, cfg, true)
 			if err != nil {
 				return err
 			}

@@ -80,6 +80,8 @@ func fromParam(s *app.Session, dp def.Parameter) *Param {
 		p.Min, p.Max = limits(dp.Scale, dp.Data.Layout, dp.Bounds)
 	}
 
+	p.Locked = s.Locked(c.ID)
+
 	cur, err := s.Read(dp)
 	if err != nil {
 		p.Err = err.Error()

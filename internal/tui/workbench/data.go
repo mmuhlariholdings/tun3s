@@ -22,7 +22,8 @@ const (
 	KindTable Kind = iota
 	KindScalar
 	KindFlag
-	KindLog // a datalog, opened in the log viewer
+	KindLog     // a datalog, opened in the log viewer
+	kindHistory // a revisions or diff tab; never in the parameter list
 )
 
 func (k Kind) String() string {
@@ -33,6 +34,8 @@ func (k Kind) String() string {
 		return "scalar"
 	case KindLog:
 		return "log"
+	case kindHistory:
+		return "history"
 	default:
 		return "flag"
 	}

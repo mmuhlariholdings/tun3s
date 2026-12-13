@@ -7,8 +7,11 @@ import (
 	"os/signal"
 	"runtime/debug"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/cli"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/config"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/gitstore"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/logcsv"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/xdf"
 )
@@ -27,11 +30,32 @@ func main() {
 func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
-	return cli.Execute(ctx, buildInfo(), os.Args[1:], os.Stdout, os.Stderr,
+	return cli.Execute(ctx, buildInfo(), os.Args[1:], os.Stdout, os.Stderr, options()...)
+}
+
+// options wires infra into the CLI (ADR-0012: only main knows both).
+func options() []cli.Option {
+	opts := []cli.Option{
 		cli.WithLogLoader(logcsv.Load),
 		cli.WithDefinitionLoader(xdf.Load),
 		cli.WithBinLoader(fsx.ReadBin),
-		cli.WithSaver(saveWorking))
+		cli.WithSaver(saveWorking),
+	}
+	// Without a home directory (or TUN3S_HOME) there is nowhere to keep
+	// workspaces; the commands that need one then say so.
+	if paths, err := config.Default(); err == nil {
+		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)))
+	}
+	return opts
+}
+
+func workspaceEnv(paths config.Paths) app.Env {
+	return app.Env{
+		Files:    fsx.Files{},
+		Repos:    app.Repos{Init: gitstore.Init, Open: gitstore.Open},
+		Registry: config.Registry{P: paths},
+		Codec:    config.Codec,
+	}
 }
 
 // saveWorking writes the working ROM atomically; it is never one of the

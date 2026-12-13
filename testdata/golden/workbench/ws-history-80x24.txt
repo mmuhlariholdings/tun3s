@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─ ◷ Revisions ─────────────────────╮
+│                                                                              │
+│ 5 revisions, newest first                                                    │
+│                                                                              │
+│   #######  YYYY-MM-DD hh:mm  boost                                           │
+│   #######  YYYY-MM-DD hh:mm  edit: Embedded axes 8x8                         │
+│   #######  YYYY-MM-DD hh:mm  import: synthetic.xdf                           │
+│   #######  YYYY-MM-DD hh:mm  import: synthetic.bin as stock                  │
+│   #######  YYYY-MM-DD hh:mm  init: golf                                      │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ HISTORY  Workspace › Revisions                                           saved
+ ↑↓ move   Enter changes   m mark   s vs stock   x close   z zoom
