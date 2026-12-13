@@ -22,11 +22,11 @@
     <a href="#logs">Log viewer</a>
     <a href="#safety">Safety</a>
     <a href="#install">Install</a>
-    <a href="#contribute">Contribute</a>
+    <a href="#contribute">Developers</a>
     <a href="#roadmap">Roadmap</a>
     <a href="https://github.com/mmuhlariholdings/tun3s">GitHub</a>
   </nav>
-  <span class="status"><span class="dot">●</span> pre-alpha · MIT</span>
+  <span class="status"><span class="dot">●</span> v0.1.0-rc.1 · MIT</span>
 </header>
 
 <main>
@@ -42,12 +42,15 @@
       export a .bin and flash it with the tool you already trust.
     </p>
     <p class="actions">
-      <a class="key-btn primary" href="#install"><kbd>i</kbd> Install from source</a>
+      <a class="key-btn primary" href="#install"><kbd>i</kbd> Download v0.1.0-rc.1</a>
       <a class="key-btn" href="#logs"><kbd>l</kbd> See the log viewer</a>
       <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s"><kbd>g</kbd> GitHub</a>
     </p>
-    <pre class="term" aria-label="Commands"><span class="pr">$</span> tun3s demo          <span class="c"># try the workbench</span>
-<span class="pr">$</span> tun3s log pull.csv  <span class="c"># plot a datalog</span></pre>
+    <pre class="term" aria-label="Commands"><span class="pr">$</span> tun3s demo                    <span class="c"># try the workbench</span>
+<span class="pr">$</span> tun3s open --xdf car.xdf \
+    --bin tune.bin --stock stock.bin  <span class="c"># your files</span>
+<span class="pr">$</span> tun3s log pull.csv            <span class="c"># plot a datalog</span></pre>
+    <p class="dim-p">First release candidate out now for macOS and Linux. Free, no account, nothing to sign up for.</p>
   </div>
   <figure class="pane shot hero-shot">
     <figcaption class="pane-title active">▦ Boost target ●</figcaption>
@@ -202,28 +205,40 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
 <!-- Install -->
 <section id="install" class="section">
   <h2><span class="num">05</span> Install</h2>
-  <div class="notice"><b>Not released yet.</b> tun3s is pre-alpha. You can build it and try the workbench demo and the log viewer today; <a href="https://github.com/mmuhlariholdings/tun3s">watch the repository</a> to hear about the first release.</div>
+  <div class="notice"><b>Release candidate.</b> v0.1.0-rc.1 is the first build for testing before v0.1.0. It reads and edits real files, so keep your stock file somewhere safe (tun3s never writes to the files you open, but backups cost nothing), and please <a href="https://github.com/mmuhlariholdings/tun3s/issues/new/choose">report anything that goes wrong</a>.</div>
 
   <div class="grid2">
     <div class="pane card">
-      <span class="pane-title">You'll need</span>
-      <table class="kv">
-        <tr><th>Go</th><td>1.24.5 or later</td></tr>
-        <tr><th>git</th><td>any recent version</td></tr>
-        <tr><th>make</th><td>GNU make or BSD make</td></tr>
-        <tr><th>golangci-lint</th><td>v2.5.0, only to run <code>make lint</code></td></tr>
+      <span class="pane-title">1 · Download for your computer</span>
+      <table class="kv dl">
+        <tr><th>Mac with Apple silicon (M1–M4)</th><td><a href="https://github.com/mmuhlariholdings/tun3s/releases/download/v0.1.0-rc.1/tun3s-v0.1.0-rc.1-darwin-arm64.tar.gz">darwin-arm64.tar.gz</a></td></tr>
+        <tr><th>Mac with an Intel chip</th><td><a href="https://github.com/mmuhlariholdings/tun3s/releases/download/v0.1.0-rc.1/tun3s-v0.1.0-rc.1-darwin-amd64.tar.gz">darwin-amd64.tar.gz</a></td></tr>
+        <tr><th>Linux on a PC (x86-64)</th><td><a href="https://github.com/mmuhlariholdings/tun3s/releases/download/v0.1.0-rc.1/tun3s-v0.1.0-rc.1-linux-amd64.tar.gz">linux-amd64.tar.gz</a></td></tr>
+        <tr><th>Linux on 64-bit ARM, e.g. a Raspberry Pi 4 or 5</th><td><a href="https://github.com/mmuhlariholdings/tun3s/releases/download/v0.1.0-rc.1/tun3s-v0.1.0-rc.1-linux-arm64.tar.gz">linux-arm64.tar.gz</a></td></tr>
+        <tr><th>Checksums</th><td><a href="https://github.com/mmuhlariholdings/tun3s/releases/download/v0.1.0-rc.1/SHA256SUMS">SHA256SUMS</a></td></tr>
       </table>
-      <p class="dim-p">On macOS: <code>xcode-select --install</code> and <code>brew install go</code>. On Linux, install Go from go.dev or your package manager. The <a href="https://github.com/mmuhlariholdings/tun3s#prerequisites">README</a> has steps for each system.</p>
+      <p class="dim-p">Not sure which Mac you have? Apple menu → About This Mac: "Chip: Apple M…" means Apple silicon. Every release is listed on <a href="https://github.com/mmuhlariholdings/tun3s/releases">GitHub Releases</a>.</p>
     </div>
     <div class="pane card focus">
-      <span class="pane-title active">Build from source</span>
-<pre class="term flat"><span class="pr">$</span> git clone https://github.com/mmuhlariholdings/tun3s.git
-<span class="pr">$</span> cd tun3s
-<span class="pr">$</span> make doctor   <span class="c"># checks your tools</span>
-<span class="pr">$</span> make build
-<span class="pr">$</span> ./bin/tun3s demo</pre>
-      <p class="dim-p">Or, with Go installed: <code>go install github.com/mmuhlariholdings/tun3s/cmd/tun3s@latest</code>. Binaries for macOS and Linux will be on <a href="https://github.com/mmuhlariholdings/tun3s/releases">GitHub Releases</a> from the first release.</p>
+      <span class="pane-title active">2 · Unpack and run</span>
+<pre class="term flat"><span class="pr">$</span> cd ~/Downloads
+<span class="pr">$</span> tar -xzf tun3s-v0.1.0-rc.1-darwin-arm64.tar.gz
+<span class="pr">$</span> sudo mkdir -p /usr/local/bin
+<span class="pr">$</span> sudo mv tun3s-v0.1.0-rc.1-darwin-arm64/tun3s /usr/local/bin/
+<span class="pr">$</span> tun3s demo</pre>
+      <p class="dim-p">Use the name of the file you downloaded. On a Mac, tun3s isn't signed by Apple yet, so the first run may be blocked: run <code>xattr -d com.apple.quarantine /usr/local/bin/tun3s</code> once and try again. To check the download first, put <code>SHA256SUMS</code> next to it and run <code>shasum -a 256 --ignore-missing -c SHA256SUMS</code> (on Linux, <code>sha256sum --ignore-missing -c SHA256SUMS</code>).</p>
     </div>
+  </div>
+
+  <div class="pane card stack">
+    <span class="pane-title">3 · Open your own files</span>
+<pre class="term flat"><span class="pr">$</span> tun3s open --xdf car.xdf --bin tune.bin --stock stock.bin   <span class="c"># look and edit; saves to tune.working.bin</span>
+<span class="pr">$</span> tun3s init m140i                                         <span class="c"># or keep a workspace with revisions</span>
+<span class="pr">$</span> tun3s import bin stock.bin --as stock
+<span class="pr">$</span> tun3s import bin tune.bin
+<span class="pr">$</span> tun3s import xdf car.xdf
+<span class="pr">$</span> tun3s                                                    <span class="c"># opens the workspace</span></pre>
+    <p class="dim-p">Inside, <kbd>Ctrl+P</kbd> finds anything, <kbd>Space</kbd> lists every action and <kbd>?</kbd> every key. When you're happy, <kbd>Space</kbd> <kbd>e</kbd> exports a .bin to flash with your usual tool.</p>
   </div>
 </section>
 
@@ -237,13 +252,14 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
     <details><summary>Do I still need TunerPro?</summary><p>No. tun3s reads the same XDF and .bin files directly and converts nothing, so you can keep using both.</p></details>
     <details><summary>Does it flash my ECU or fix checksums?</summary><p>No. Export a .bin and flash it with your usual tool, which also corrects the checksums. Every export shows the checksum status.</p></details>
     <details><summary>Does anything leave my machine?</summary><p>No. tun3s makes no network connections at all: no telemetry, no update checks, no cloud. Your logs and tunes stay on your disk. An opt-in AI explainer is planned (ADR-0018): it stays off unless you add your own API key, runs only when you ask, and shows you exactly what it sends first.</p></details>
+    <details><summary>Is it ready to use?</summary><p>v0.1.0-rc.1 is a release candidate: everything on this page works, and it's being tested on real cars before v0.1.0. Because it never writes the files you open and every save is a revision you can roll back, trying it is low-risk. Still, check every export before you flash it.</p></details>
     <details><summary>What about Windows?</summary><p>tun3s is built for macOS and Linux terminals. Windows Terminal may work, but it's best-effort.</p></details>
   </div>
 </section>
 
 <!-- Contribute -->
 <section id="contribute" class="section">
-  <h2><span class="num">07</span> Vibe-coded, human-owned</h2>
+  <h2><span class="num">07</span> For developers: vibe-coded, human-owned</h2>
   <p class="intro">
     tun3s is built with AI, and we say so openly. Coding agents write most of the code from a public
     <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/docs/SPEC.md">spec</a>,
@@ -276,6 +292,29 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s/blob/main/CONTRIBUTING.md">How to contribute</a>
     <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s/labels/agent-ready">Agent-ready issues</a>
   </p>
+
+  <h3 class="sub">Build from source</h3>
+  <div class="grid2">
+    <div class="pane card">
+      <span class="pane-title">You'll need</span>
+      <table class="kv">
+        <tr><th>Go</th><td>1.24.5 or later</td></tr>
+        <tr><th>git</th><td>any recent version</td></tr>
+        <tr><th>make</th><td>GNU make or BSD make</td></tr>
+        <tr><th>golangci-lint</th><td>v2.5.0, only to run <code>make lint</code></td></tr>
+      </table>
+      <p class="dim-p">On macOS: <code>xcode-select --install</code> and <code>brew install go</code>. On Linux, install Go from go.dev or your package manager. The <a href="https://github.com/mmuhlariholdings/tun3s#prerequisites">README</a> has steps for each system.</p>
+    </div>
+    <div class="pane card focus">
+      <span class="pane-title active">Clone and build</span>
+<pre class="term flat"><span class="pr">$</span> git clone https://github.com/mmuhlariholdings/tun3s.git
+<span class="pr">$</span> cd tun3s
+<span class="pr">$</span> make doctor   <span class="c"># checks your tools</span>
+<span class="pr">$</span> make build
+<span class="pr">$</span> ./bin/tun3s demo</pre>
+      <p class="dim-p">Or, with Go installed: <code>go install github.com/mmuhlariholdings/tun3s/cmd/tun3s@latest</code>. <code>make test</code> and <code>make lint</code> run the checks CI runs.</p>
+    </div>
+  </div>
 </section>
 
 <!-- Roadmap -->
@@ -291,7 +330,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <li class="done"><span class="m">M4</span><span class="what">Workspaces, git revisions, diff and safe export</span><span class="st">done</span></li>
     <li class="done"><span class="m">M5</span><span class="what">Log overlay on tables: mapping profiles, hits, dwell, deviation</span><span class="st">done</span></li>
     <li class="done"><span class="m">M6</span><span class="what">Polish: split view, plots, themes, remappable keys, CSV table import and export</span><span class="st">done</span></li>
-    <li class="next"><span class="m">v0.1</span><span class="what">First release: archives for macOS and Linux with checksums</span><span class="st">next</span></li>
+    <li class="next"><span class="m">v0.1</span><span class="what">First release: archives for macOS and Linux with checksums. Release candidate 1 is out for testing</span><span class="st">rc.1 out</span></li>
     <li><span class="m">M7</span><span class="what">Files from the workbench: open and switch ROMs, stock, definitions and logs from disk; a new-workspace flow; a menu bar</span><span class="st">planned</span></li>
     <li><span class="m">M8</span><span class="what">Learn: a help centre from first principles, guides for people coming from other tuning tools, and training missions on a practice car</span><span class="st">planned</span></li>
     <li><span class="m">M9</span><span class="what">Opt-in AI explanations of a change or a whole tune, with your own key and model</span><span class="st">planned</span></li>
