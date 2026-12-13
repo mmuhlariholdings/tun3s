@@ -89,12 +89,12 @@ XDF is TunerPro's XML definition format. There is no formal public schema, so th
 
 `infra/xdf` reads XDFs with the interpretations below. Each ⚠ row in the table above is still unverified: these are the choices the loader makes until real files confirm or correct them (SPEC open question 9). `tun3s defcheck` reports anything it skips.
 
-- **XML.** The reader is lenient (a bare `&` is accepted) and decodes `ISO-8859-1` and `windows-1252` as well as UTF-8.
+- **XML.** The reader is lenient (a bare `&` is accepted) and decodes `ISO-8859-1` and `windows-1252` as well as UTF-8. A file with no encoding declaration that isn't valid UTF-8 is read as `windows-1252`: TunerPro writes it without a declaration (a degree sign arrives as the byte `0xB0`).
 - **Type flags** ⚠. `0x01` signed, `0x02` LSB-first, `0x04` column-major, `0x10000` float. When `mmedtypeflags` is present it decides all of these; when it is absent, the `DEFAULTS` `signed`, `lsbfirst` and `float` attributes apply. The element size falls back to `DEFAULTS datasizeinbits`, then 8.
 - **Addresses** ⚠. `mmedaddress + offset`, or `- offset` when `BASEOFFSET subtract="1"`.
 - **Categories** ⚠. `CATEGORYMEM category="N"` refers to the Nth header `CATEGORY` (1-based). A number with no matching category gives a `category` warning.
 - **Strides** ⚠. Extra bits, not total bits: the minor stride follows each element, the major stride follows each row (each column for column-major data). Negative strides are accepted; strides must keep every element on a byte boundary, otherwise `defcheck` reports a `layout` error.
-- **Counts.** The `z` axis `mmedrowcount`/`mmedcolcount` win; otherwise an axis's `indexcount`; otherwise the number of `LABEL`s; otherwise 1.
+- **Counts.** The `z` axis `mmedrowcount`/`mmedcolcount` win; otherwise an axis's `indexcount`; otherwise the number of `LABEL`s; otherwise 1. ⚠ One exception, not verified against TunerPro: when the data has `mmedrowcount="N"` and no `mmedcolcount`, the y axis's `indexcount` is 1 and the x axis's is N, the table is read as 1×N, as its axes say. Some generated XDFs store axis breakpoints this way, and reading them as N×N broke every table linked to them.
 - **Axis sources** ⚠. In order: a nonzero `linkobjid` links the axis to another parameter; an `EMBEDDATA mmedaddress` reads breakpoints from the ROM; `LABEL`s give fixed text; otherwise the breakpoints are 0…n-1. A linked axis takes the target table's values in storage order (their count must equal the axis count) or a scalar's single value. It uses its own `decimalpl` if set, else the target's.
 - **Equations.** Forward only in M1 (ADR-0008). Functions: `abs`, `sqrt`, `log` (natural), `exp`, `pow`, `min`, `max`, and `^`. A `VAR` other than `X` parses, but the parameter can't be read yet and is read-only.
 - **Read-only.** A constant or non-monotonic equation (for example `(X-128)^2`) makes the parameter read-only; `defcheck` lists it as info.

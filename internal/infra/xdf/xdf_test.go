@@ -314,6 +314,64 @@ func TestLatin1(t *testing.T) {
 	}
 }
 
+// TunerPro writes Windows-1252 without an XML declaration, so a degree sign
+// arrives as the single byte 0xB0, which isn't UTF-8.
+func TestUndeclaredWindows1252(t *testing.T) {
+	src := "<XDFFORMAT version=\"1.60\"><XDFHEADER><deftitle>Temp \xb0C \x96 \x80</deftitle></XDFHEADER>" +
+		"<XDFCONSTANT uniqueid=\"0x1\"><title>Coolant</title><units>\xb0C</units>" +
+		"<EMBEDDEDDATA mmedaddress=\"0x0\" mmedelementsizebits=\"8\" /></XDFCONSTANT></XDFFORMAT>"
+	d := load(t, src)
+	if d.Title != "Temp °C – €" {
+		t.Errorf("title = %q", d.Title)
+	}
+	if u := d.Lookup("xdf:0x1").(*def.Scalar).Unit; u != "°C" {
+		t.Errorf("unit = %q", u)
+	}
+	// Valid UTF-8 without a declaration is read as UTF-8, not re-decoded.
+	if d := load(t, "<XDFFORMAT><XDFHEADER><deftitle>Temp °C</deftitle></XDFHEADER></XDFFORMAT>"); d.Title != "Temp °C" {
+		t.Errorf("utf-8 title = %q", d.Title)
+	}
+	// A file that says it is UTF-8 and isn't stays an error.
+	bad := "<?xml version=\"1.0\" encoding=\"UTF-8\"?><XDFFORMAT><XDFHEADER><deftitle>\xb0</deftitle></XDFHEADER></XDFFORMAT>"
+	if _, err := Parse(strings.NewReader(bad), "bad.xdf"); !errors.Is(err, ErrFormat) {
+		t.Errorf("declared UTF-8 with a 0xB0 byte: %v", err)
+	}
+}
+
+// Some generated XDFs store an axis's breakpoints as a table whose axes say
+// one row of N, with only mmedrowcount="N" on the data. Read it as its axes
+// say, so the table that links to it gets N breakpoints.
+func TestRowCountOnlyVector(t *testing.T) {
+	src := `<XDFFORMAT><XDFHEADER><DEFAULTS datasizeinbits="8"/></XDFHEADER>
+<XDFTABLE uniqueid="0x10"><title>Speed x rpm</title>
+  <XDFAXIS id="x"><indexcount>6</indexcount></XDFAXIS>
+  <XDFAXIS id="y"><indexcount>1</indexcount></XDFAXIS>
+  <XDFAXIS id="z"><EMBEDDEDDATA mmedaddress="0x0" mmedelementsizebits="8" mmedrowcount="6"/></XDFAXIS>
+</XDFTABLE>
+<XDFTABLE uniqueid="0x11"><title>Speed</title>
+  <XDFAXIS id="x"><indexcount>6</indexcount><embedinfo type="3" linkobjid="0x10"/></XDFAXIS>
+  <XDFAXIS id="y"><indexcount>1</indexcount></XDFAXIS>
+  <XDFAXIS id="z"><EMBEDDEDDATA mmedaddress="0x10" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="6"/></XDFAXIS>
+</XDFTABLE>
+<XDFTABLE uniqueid="0x12"><title>Real column</title>
+  <XDFAXIS id="x"><indexcount>1</indexcount></XDFAXIS>
+  <XDFAXIS id="y"><indexcount>4</indexcount></XDFAXIS>
+  <XDFAXIS id="z"><EMBEDDEDDATA mmedaddress="0x20" mmedelementsizebits="8" mmedrowcount="4"/></XDFAXIS>
+</XDFTABLE></XDFFORMAT>`
+	d := load(t, src)
+	if g := d.Lookup("xdf:0x10").(*def.Table).Data; g.Rows != 1 || g.Cols != 6 {
+		t.Errorf("vector read as %d×%d, want 1×6", g.Rows, g.Cols)
+	}
+	if g := d.Lookup("xdf:0x12").(*def.Table).Data; g.Rows != 4 || g.Cols != 1 {
+		t.Errorf("a real 4-row table read as %d×%d", g.Rows, g.Cols)
+	}
+	for _, x := range def.Check(d, 0x100) {
+		if x.Severity == def.Error {
+			t.Errorf("unexpected error: %s %s %s", x.Code, x.Param, x.Message)
+		}
+	}
+}
+
 func TestLooseXML(t *testing.T) {
 	// TunerPro files sometimes carry bare ampersands.
 	src := `<XDFFORMAT><XDFHEADER><deftitle>A & B</deftitle></XDFHEADER></XDFFORMAT>`

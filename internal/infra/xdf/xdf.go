@@ -20,6 +20,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/codec"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
@@ -51,7 +52,19 @@ func Load(path string) (*def.Definition, error) {
 
 // Parse reads an XDF document. name is recorded as the definition's source.
 func Parse(r io.Reader, name string) (*def.Definition, error) {
-	root, err := readTree(r)
+	b, err := io.ReadAll(r)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %s: %w", ErrFormat, name, err)
+	}
+	if !utf8.Valid(b) && !declaresEncoding(b) {
+		// TunerPro writes Windows-1252 without saying so (a degree sign is
+		// the byte 0xB0). XML without a declaration must be UTF-8, so read
+		// such a file as Windows-1252 instead of refusing it.
+		if b, err = decodeSingleByte(b, &cp1252); err != nil {
+			return nil, fmt.Errorf("%w: %s: %w", ErrFormat, name, err)
+		}
+	}
+	root, err := readTree(bytes.NewReader(b))
 	if err != nil {
 		return nil, fmt.Errorf("%w: %s: %w", ErrFormat, name, err)
 	}
@@ -191,6 +204,26 @@ func charsetReader(label string, r io.Reader) (io.Reader, error) {
 var cp1252 = [32]rune{
 	'€', 0, '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', 0, 'Ž', 0,
 	0, '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', 0, 'ž', 'Ÿ',
+}
+
+// declaresEncoding reports whether the document opens with an XML
+// declaration that names an encoding.
+func declaresEncoding(b []byte) bool {
+	b = bytes.TrimLeft(b, "\ufeff \t\r\n")
+	if !bytes.HasPrefix(b, []byte("<?xml")) {
+		return false
+	}
+	end := bytes.Index(b, []byte("?>"))
+	return end > 0 && bytes.Contains(b[:end], []byte("encoding"))
+}
+
+// decodeSingleByte is singleByte on a byte slice, returning UTF-8.
+func decodeSingleByte(b []byte, high *[32]rune) ([]byte, error) {
+	r, err := singleByte(bytes.NewReader(b), high)
+	if err != nil {
+		return nil, err
+	}
+	return io.ReadAll(r)
 }
 
 func singleByte(r io.Reader, high *[32]rune) (io.Reader, error) {
@@ -677,6 +710,12 @@ func (l *loader) table(n *node) {
 	}
 	if z.emb.hasCols {
 		cols = z.emb.cols
+	}
+	// Some generated XDFs store an axis's N breakpoints as a table whose
+	// axes say one row of N, with only mmedrowcount="N" on the data. Read
+	// it as its axes say (⚠ unverified against TunerPro; XDF_NOTES).
+	if z.emb.hasRows && !z.emb.hasCols && y.hasCount && countOf(y) == 1 && rows > 1 && rows == countOf(x) {
+		rows, cols = 1, countOf(x)
 	}
 	t.Data = def.Grid{
 		Addr: z.emb.addr, Rows: rows, Cols: cols, Layout: z.emb.layout,
