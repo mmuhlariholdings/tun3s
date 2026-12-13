@@ -218,6 +218,16 @@ func (w *Workspace) Checksum() checksum.Status {
 	return p.Status(nil)
 }
 
+// SetVehicle names the vehicle shown in the workbench and commits it.
+func (w *Workspace) SetVehicle(v string) error {
+	w.Config.Vehicle = v
+	if err := w.writeConfig(); err != nil {
+		return err
+	}
+	_, err := w.repo.Commit("edit: vehicle "+v, ConfigFile)
+	return err
+}
+
 // Title is the vehicle, or the workspace name.
 func (w *Workspace) Title() string {
 	if w.Config.Vehicle != "" {
@@ -613,16 +623,16 @@ func (w *Workspace) PrepareExport(s *Session, path string) (*ExportPlan, error) 
 	if len(p.Diff.Unmapped) > 0 {
 		p.Warnings = append(p.Warnings, fmt.Sprintf("%d changed byte ranges lie outside every parameter", len(p.Diff.Unmapped)))
 	}
+	if w.env.Files.Exists(abs) {
+		p.Warnings = append(p.Warnings, abs+" exists: exporting replaces it")
+	}
 	return p, nil
 }
 
 // Export writes a prepared plan through save (fsx.AtomicWrite). With a tag
 // it also names the exported revision, e.g. flashed-2026-12-13.
-func (w *Workspace) Export(p *ExportPlan, save Saver, tag string) error {
-	if save == nil {
-		return ErrNoSaver
-	}
-	if err := save(p.Path, p.Image); err != nil {
+func (w *Workspace) Export(p *ExportPlan, tag string) error {
+	if err := w.env.Files.WriteFile(p.Path, p.Image); err != nil {
 		return err
 	}
 	if tag == "" {

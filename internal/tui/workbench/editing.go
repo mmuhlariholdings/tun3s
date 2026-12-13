@@ -22,7 +22,8 @@ import (
 type backend struct {
 	s     *app.Session
 	save  app.Saver
-	dirty bool // cached: Session.Dirty hashes the ROM
+	dirty bool           // cached: Session.Dirty hashes the ROM
+	ws    *app.Workspace // nil for tun3s open
 }
 
 // NewSessionShell builds a workbench that edits the session's ROM and saves
@@ -456,4 +457,13 @@ func (s *Shell) quit() {
 		return
 	}
 	s.Quit()
+}
+
+// NewWorkspaceShell builds a workbench on a workspace's session.
+func NewWorkspaceShell(w *app.Workspace, s *app.Session, save app.Saver) *Shell {
+	sh := NewSessionShell(s, save)
+	if sh.be != nil {
+		sh.be.ws = w
+	}
+	return sh
 }

@@ -348,16 +348,11 @@ func TestExport(t *testing.T) {
 	if p.Revision == nil || len(p.Warnings) != 0 || p.Diff.Bytes == 0 || len(p.Diff.Changes) != 1 || p.Checksum.String() != "delegated (MHD)" {
 		t.Fatalf("plan: rev %v, warnings %v, diff %+v, checksum %v", p.Revision, p.Warnings, p.Diff, p.Checksum)
 	}
-	var wrote string
-	save := func(path string, b []byte) error { wrote = path; return os.WriteFile(path, b, 0o644) }
-	if err := w.Export(p, nil, ""); !errors.Is(err, app.ErrNoSaver) {
-		t.Errorf("no saver: %v", err)
-	}
-	if err := w.Export(p, save, w.FlashedTag()); err != nil {
+	if err := w.Export(p, w.FlashedTag()); err != nil {
 		t.Fatal(err)
 	}
-	if wrote != path || w.FlashedTag() != "flashed-2026-12-13" {
-		t.Errorf("wrote %s", wrote)
+	if w.FlashedTag() != "flashed-2026-12-13" {
+		t.Errorf("tag %s", w.FlashedTag())
 	}
 	head, _ := w.Head()
 	if len(head.Tags) != 1 || head.Tags[0] != "flashed-2026-12-13" {
@@ -378,8 +373,12 @@ func TestExport(t *testing.T) {
 
 	// Without a revision to match, export warns and won't tag.
 	p.Revision = nil
-	if err := w.Export(p, save, "x"); !errors.Is(err, app.ErrUnsaved) {
+	if err := w.Export(p, "x"); !errors.Is(err, app.ErrUnsaved) {
 		t.Errorf("tag without a revision: %v", err)
+	}
+	// Exporting again over the file says it will be replaced.
+	if p, err := w.PrepareExport(s, path); err != nil || len(p.Warnings) != 1 || !strings.Contains(p.Warnings[0], "replaces") {
+		t.Errorf("re-export warnings: %v %v", p, err)
 	}
 }
 

@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"io"
 	"text/tabwriter"
 
 	"github.com/spf13/cobra"
@@ -27,6 +28,11 @@ type config struct {
 	view        func(cmd *cobra.Command, f *datalog.Frame) error
 	viewSession func(cmd *cobra.Command, s *app.Session) error
 	save        app.Saver
+
+	env           app.Env // workspaces (WithWorkspaces)
+	wsRef         string  // -w
+	viewWorkspace func(cmd *cobra.Command, w *app.Workspace, s *app.Session) error
+	stdin         io.Reader // export's confirmation; tests set it
 }
 
 // WithLogLoader sets how `tun3s log` reads files.
