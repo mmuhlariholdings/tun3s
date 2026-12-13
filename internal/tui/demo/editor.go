@@ -9,7 +9,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-// Display modes, cycled with Tab (FR-UI-6). Raw values need the real codec (M1).
+// Display modes (FR-UI-6). Raw values need the real codec (M1).
 const (
 	modeValue = iota
 	modeDelta
@@ -20,48 +20,27 @@ const (
 
 var modeNames = [modeCount]string{"Value", "Δ", "Δ%", "Stock"}
 
-// tableEditor shows a table as a heatmap grid (ADR-0009), read-only in the demo.
+// tableEditor shows a table as a heatmap grid (ADR-0009). Read-only in the demo.
 type tableEditor struct {
-	*tview.Box
 	p              *Param
 	row, col       int
 	rowOff, colOff int
 	mode           int
 	pendingG       bool
+
+	// Set while drawing, for mouse hits.
+	g         gridLayout
+	gridX     int // x of the first visible column
+	gridY     int // y of the first visible row
+	modeRects [modeCount]rect
 }
 
-func newTableEditor(p *Param) *tableEditor {
-	e := &tableEditor{Box: tview.NewBox(), p: p}
-	e.SetBorder(true).SetBorderColor(colBorder).SetTitleColor(colInfo).SetBackgroundColor(colBG)
-	e.updateTitle()
-	return e
-}
+func newTableEditor(p *Param) *tableEditor { return &tableEditor{p: p} }
 
-func (e *tableEditor) name() string               { return e.p.Name }
-func (e *tableEditor) primitive() tview.Primitive { return e }
-func (e *tableEditor) selected() *Param           { return e.p }
+// editKeys are the M3 edit operations; the demo explains instead of editing.
+const editKeys = "=+-*%[]iSyprvVuU"
 
-func (e *tableEditor) hints() []hint {
-	return []hint{
-		{"hjkl", "move"},
-		{"tab", "cycle mode"},
-		{"d", "describe"},
-		{"gg/G", "first/last"},
-		{"H/L", "row start/end"},
-		{"esc", "back"},
-	}
-}
-
-func (e *tableEditor) updateTitle() {
-	unit := ""
-	if e.p.Unit != "" && e.p.Unit != "-" {
-		unit = " · " + e.p.Unit
-	}
-	e.SetTitle(fmt.Sprintf(" %s%s%s%s · %s · %s ", tagText, tview.Escape(e.p.Name), tagInfo, unit, e.p.Dims(), e.p.Category))
-	e.SetTitleAlign(tview.AlignLeft)
-}
-
-func (e *tableEditor) handleKey(s *Shell, ev *tcell.EventKey) bool {
+func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 	rows, cols := e.p.Rows(), e.p.Cols()
 	g := e.pendingG
 	e.pendingG = false
@@ -78,49 +57,49 @@ func (e *tableEditor) handleKey(s *Shell, ev *tcell.EventKey) bool {
 		e.col = 0
 	case tcell.KeyEnd:
 		e.col = cols - 1
-	case tcell.KeyTab:
-		e.mode = (e.mode + 1) % modeCount
-		e.updateTitle()
-	case tcell.KeyBacktab:
-		e.mode = (e.mode + modeCount - 1) % modeCount
-		e.updateTitle()
+	case tcell.KeyPgUp:
+		e.row -= max(1, e.g.visRows-1)
+	case tcell.KeyPgDn:
+		e.row += max(1, e.g.visRows-1)
 	case tcell.KeyRune:
-		switch r := ev.Rune(); r {
-		case 'h':
+		switch r := ev.Rune(); {
+		case r == 'h':
 			e.col--
-		case 'l':
+		case r == 'l':
 			e.col++
-		case 'k':
+		case r == 'k':
 			e.row--
-		case 'j':
+		case r == 'j':
 			e.row++
-		case 'H':
+		case r == 'H':
 			e.col = 0
-		case 'L':
+		case r == 'L':
 			e.col = cols - 1
-		case 'G':
+		case r == 'G':
 			e.row = rows - 1
-		case 'g':
+		case r == 'g':
 			if g {
 				e.row = 0
 			} else {
 				e.pendingG = true
 			}
-		case '=', '+', '-', '*', '%', '[', ']', 'i', 'S', 'y', 'p', 'r', 'v', 'V', 'u', 'U':
-			s.flashWarn(fmt.Sprintf("Editing (%c) arrives in M3. The demo is read-only.", r))
+		case r == 'm':
+			e.mode = (e.mode + 1) % modeCount
+		case r == 'M':
+			e.mode = (e.mode + modeCount - 1) % modeCount
+		case r >= '1' && r <= '4':
+			e.mode = int(r - '1')
+		case strings.ContainsRune(editKeys, r):
+			return true, fmt.Sprintf("Editing (%c) arrives in M3. The demo is read-only.", r)
 		default:
-			return false
+			return false, ""
 		}
 	default:
-		return false
+		return false, ""
 	}
 	e.row = clamp(e.row, 0, rows-1)
 	e.col = clamp(e.col, 0, cols-1)
-	return true
-}
-
-func clamp(v, lo, hi int) int {
-	return max(lo, min(v, hi))
+	return true, ""
 }
 
 // cellText returns the text shown for a cell in the current mode.
@@ -151,16 +130,23 @@ func signed(s string) string {
 	return "+" + s
 }
 
-// cellStyle colours a cell: thermal by value (scaled to this table's range),
-// or diverging by change in the Δ modes.
-func (e *tableEditor) cellStyle(r, c int, lo, hi, maxAbs float64) tcell.Style {
+func trimFloat(v float64) string {
+	if v == math.Trunc(v) {
+		return fmt.Sprintf("%.0f", v)
+	}
+	return fmt.Sprintf("%g", v)
+}
+
+// cellStyle colours a cell: thermal by value, or diverging by change in the Δ
+// modes. Changed cells are also underlined, so colour is never the only cue.
+func (e *tableEditor) cellStyle(r, c int, g gridLayout) tcell.Style {
 	cur, stock := e.p.Cur[r][c], e.p.Stock[r][c]
 	var st tcell.Style
 	switch e.mode {
 	case modeDelta, modeDeltaPct:
 		t := 0.0
-		if maxAbs > 0 {
-			t = (cur - stock) / maxAbs
+		if g.maxAbs > 0 {
+			t = (cur - stock) / g.maxAbs
 		}
 		st = deltaStyle(t)
 	default:
@@ -169,8 +155,8 @@ func (e *tableEditor) cellStyle(r, c int, lo, hi, maxAbs float64) tcell.Style {
 			v = stock
 		}
 		t := 0.5
-		if hi > lo {
-			t = (v - lo) / (hi - lo)
+		if g.hi > g.lo {
+			t = (v - g.lo) / (g.hi - g.lo)
 		}
 		st = heatStyle(t)
 		if e.mode == modeValue && cur != stock {
@@ -180,18 +166,9 @@ func (e *tableEditor) cellStyle(r, c int, lo, hi, maxAbs float64) tcell.Style {
 	return st
 }
 
-func (e *tableEditor) Draw(screen tcell.Screen) {
-	e.DrawForSubclass(screen, e)
-	x0, y0, w, h := e.GetInnerRect()
-	e.drawModeTabs(screen)
-	if w < 20 || h < 7 {
-		return
-	}
-	g := e.layoutGrid(w, h-5)
-	e.drawToolbar(screen, x0, y0, w, g)
-	e.drawGrid(screen, x0, y0+1, g)
-	e.drawInspector(screen, x0, y0+h-3, w)
-}
+// colGap is the space between cells. Cells carry their own padding, so the
+// heatmap reads as one surface.
+const colGap = 0
 
 // gridLayout holds the sizes and colour ranges computed for one frame.
 type gridLayout struct {
@@ -213,9 +190,9 @@ func axisCaption(a Axis, arrow string) string {
 	return c + " " + arrow
 }
 
-// layoutGrid works out column widths, the visible window and colour ranges,
-// and scrolls so the cursor stays visible. gridH counts the header row.
-func (e *tableEditor) layoutGrid(w, gridH int) gridLayout {
+// layout works out column widths, the visible window and colour ranges, and
+// scrolls so the cursor stays visible.
+func (e *tableEditor) layout(w, gridH int) gridLayout {
 	p := e.p
 	rows, cols := p.Rows(), p.Cols()
 	g := gridLayout{oneD: rows == 1 && p.Y.Name == "", lo: math.Inf(1), hi: math.Inf(-1)}
@@ -231,17 +208,17 @@ func (e *tableEditor) layoutGrid(w, gridH int) gridLayout {
 	if !g.oneD {
 		g.yCaption = axisCaption(p.Y, "↓")
 	}
-	g.labelW = len([]rune(g.yCaption))
+	g.labelW = textWidth(g.yCaption)
 	if !g.oneD {
 		for _, v := range p.Y.Values {
 			g.labelW = max(g.labelW, len(trimFloat(v)))
 		}
 	}
 	g.labelW += 2
-	g.cellW = 6
+	g.cellW = 5
 	for r := range rows {
 		for c := range cols {
-			g.cellW = max(g.cellW, len([]rune(p.Format(p.Cur[r][c])))+2, len([]rune(p.Format(p.Stock[r][c])))+2)
+			g.cellW = max(g.cellW, textWidth(p.Format(p.Cur[r][c]))+2, textWidth(p.Format(p.Stock[r][c]))+2)
 		}
 	}
 	for _, v := range p.X.Values {
@@ -250,8 +227,8 @@ func (e *tableEditor) layoutGrid(w, gridH int) gridLayout {
 	if e.mode == modeDeltaPct || e.mode == modeDelta {
 		g.cellW = max(g.cellW, 8)
 	}
-	g.visRows = max(1, gridH-1)
-	g.visCols = max(1, (w-g.labelW)/(g.cellW+1))
+	g.visRows = max(1, gridH)
+	g.visCols = max(1, (w-g.labelW)/(g.cellW+colGap))
 
 	if e.row < e.rowOff {
 		e.rowOff = e.row
@@ -266,37 +243,30 @@ func (e *tableEditor) layoutGrid(w, gridH int) gridLayout {
 	return g
 }
 
-// drawModeTabs draws the display modes as tabs in the top border, right-aligned.
-func (e *tableEditor) drawModeTabs(screen tcell.Screen) {
-	x, y, w, _ := e.GetRect()
-	border := tcell.StyleDefault.Foreground(colBorder).Background(colBG)
-	width := 2
-	for _, n := range modeNames {
-		width += len([]rune(n)) + 2
-	}
-	cx := x + w - width - 2
-	if cx < x+len([]rune(e.p.Name))+20 {
+// draw renders the editor into the content area r.
+func (e *tableEditor) draw(screen tcell.Screen, r rect) {
+	if r.w < 20 || r.h < 6 {
 		return
 	}
-	screen.SetContent(cx, y, '┤', nil, border)
-	cx++
-	for i, n := range modeNames {
-		st := tcell.StyleDefault.Foreground(colDim).Background(colBG)
-		if i == e.mode {
-			st = tcell.StyleDefault.Foreground(colTabFG).Background(colAccent).Bold(true)
-		}
-		label := " " + n + " "
-		putStr(screen, cx, y, len([]rune(label)), label, st, tview.AlignLeft)
-		cx += len([]rune(label))
-	}
-	screen.SetContent(cx, y, '├', nil, border)
+	g := e.layout(r.w, r.h-4)
+	e.g = g
+	e.drawToolbar(screen, r, g)
+	putStr(screen, r.x+g.labelW, r.y+2, textWidth(g.xCaption), g.xCaption, fg(colDim), tview.AlignLeft)
+	e.drawGrid(screen, r.x, r.y+3, r.w, g)
 }
 
-// drawToolbar draws the x-axis caption over the columns and the colour scale.
-func (e *tableEditor) drawToolbar(screen tcell.Screen, x0, y, w int, g gridLayout) {
-	dim := tcell.StyleDefault.Foreground(colDim).Background(colBG)
-	text := tcell.StyleDefault.Foreground(colText).Background(colBG)
-	putStr(screen, x0+g.labelW, y, len([]rune(g.xCaption)), g.xCaption, dim, tview.AlignLeft)
+// drawToolbar draws the display-mode switcher and the colour scale.
+func (e *tableEditor) drawToolbar(screen tcell.Screen, r rect, g gridLayout) {
+	x := r.x
+	for i, n := range modeNames {
+		label := " " + n + " "
+		st := fgbg(colDim, colHeaderBG)
+		if i == e.mode {
+			st = fgbg(colTabFG, colAccent).Bold(true)
+		}
+		e.modeRects[i] = rect{x, r.y, textWidth(label), 1}
+		x = text(screen, x, r.y, label, st)
+	}
 
 	unit := e.p.Unit
 	if unit == "-" {
@@ -312,151 +282,186 @@ func (e *tableEditor) drawToolbar(screen tcell.Screen, x0, y, w int, g gridLayou
 		loL, hiL = e.p.Format(g.lo), e.p.Format(g.hi)
 	}
 	const barW = 16
-	total := len([]rune(loL)) + 1 + barW + 1 + len([]rune(hiL)) + len([]rune(unit)) + 1
-	cx := x0 + w - total - 1
-	if cx < x0+g.labelW+len([]rune(g.xCaption))+2 {
+	total := textWidth(loL) + 1 + barW + 1 + textWidth(hiL) + 1 + textWidth(unit)
+	cx := r.x + r.w - total
+	if cx < x+2 {
 		return
 	}
-	putStr(screen, cx, y, len([]rune(loL)), loL, text, tview.AlignLeft)
-	cx += len([]rune(loL)) + 1
+	cx = text(screen, cx, r.y, loL+" ", fg(colText))
 	for i := range barW {
-		st := style(float64(i) / float64(barW-1))
-		screen.SetContent(cx+i, y, ' ', nil, st)
+		screen.SetContent(cx+i, r.y, ' ', nil, style(float64(i)/float64(barW-1)))
 	}
-	cx += barW + 1
-	putStr(screen, cx, y, len([]rune(hiL)), hiL, text, tview.AlignLeft)
-	cx += len([]rune(hiL)) + 1
-	putStr(screen, cx, y, len([]rune(unit)), unit, dim, tview.AlignLeft)
+	cx = text(screen, cx+barW, r.y, " "+hiL+" ", fg(colText))
+	text(screen, cx, r.y, unit, fg(colDim))
 }
 
-func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0 int, g gridLayout) {
+func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout) {
 	p := e.p
 	rows, cols := p.Rows(), p.Cols()
-	dimStyle := tcell.StyleDefault.Foreground(colDim).Background(colBG)
-	axisStyle := tcell.StyleDefault.Foreground(colAccent).Background(colBG).Bold(true)
-	putStr(screen, x0, y0, g.labelW, g.yCaption, dimStyle, tview.AlignLeft)
+	axisSt := fg(colAccent).Bold(true)
+	putStr(screen, x0, y0, g.labelW, g.yCaption, fg(colDim), tview.AlignLeft)
+	e.gridX, e.gridY = x0+g.labelW, y0+1
 	for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
-		x := x0 + g.labelW + (c-e.colOff)*(g.cellW+1)
-		st := axisStyle
+		x := e.gridX + (c-e.colOff)*(g.cellW+colGap)
+		st := axisSt
 		if c == e.col {
 			st = st.Underline(true)
 		}
 		lbl := trimFloat(p.X.Values[c])
-		putStr(screen, x, y0, g.cellW-1-len(lbl), "", axisStyle, tview.AlignLeft)
-		putStr(screen, x+g.cellW-1-len(lbl), y0, len(lbl), lbl, st, tview.AlignLeft)
+		text(screen, x+g.cellW-1-len(lbl), y0, lbl, st)
 	}
 	for r := e.rowOff; r < min(rows, e.rowOff+g.visRows); r++ {
-		y := y0 + 1 + (r - e.rowOff)
-		label := ""
+		y := e.gridY + r - e.rowOff
 		if !g.oneD {
-			label = trimFloat(p.Y.Values[r])
+			lbl := trimFloat(p.Y.Values[r])
+			st := axisSt
+			if r == e.row {
+				st = st.Underline(true)
+			}
+			text(screen, x0+g.labelW-2-len(lbl), y, lbl, st)
 		}
-		st := axisStyle
-		if r == e.row {
-			st = st.Underline(true)
-		}
-		pad := max(0, g.labelW-2-len(label))
-		putStr(screen, x0, y, pad, "", axisStyle, tview.AlignLeft)
-		putStr(screen, x0+pad, y, len(label), label, st, tview.AlignLeft)
 		for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
-			x := x0 + g.labelW + (c-e.colOff)*(g.cellW+1)
-			cs := e.cellStyle(r, c, g.lo, g.hi, g.maxAbs)
+			x := e.gridX + (c-e.colOff)*(g.cellW+colGap)
+			cs := e.cellStyle(r, c, g)
 			if r == e.row && c == e.col {
-				cs = tcell.StyleDefault.Background(tcell.ColorWhite).Foreground(tcell.ColorBlack).Bold(true)
+				cs = fgbg(tcell.ColorBlack, tcell.ColorWhite).Bold(true)
 			}
 			putStr(screen, x, y, g.cellW, e.cellText(r, c)+" ", cs, tview.AlignRight)
 		}
 	}
-	// More-content markers.
 	if e.colOff+g.visCols < cols {
-		_, _, w, _ := e.GetInnerRect()
-		putStr(screen, x0+w-1, y0, 1, "›", axisStyle, tview.AlignLeft)
+		text(screen, x0+w-1, y0, "›", axisSt)
+	}
+	if e.colOff > 0 {
+		text(screen, e.gridX-1, y0, "‹", axisSt)
 	}
 	if e.rowOff+g.visRows < rows {
-		putStr(screen, x0, y0+g.visRows, 1, "⌄", axisStyle, tview.AlignLeft)
+		text(screen, x0, e.gridY+g.visRows-1, "⌄", axisSt)
 	}
 }
 
-// field is one label/value pair in the inspector.
-type field struct {
-	label, value string
-	style        tcell.Style
+// click handles a mouse click on the toolbar or the grid.
+func (e *tableEditor) click(x, y int) {
+	for i, r := range e.modeRects {
+		if r.contains(x, y) {
+			e.mode = i
+			return
+		}
+	}
+	if y < e.gridY || x < e.gridX || e.g.cellW == 0 {
+		return
+	}
+	c := e.colOff + (x-e.gridX)/(e.g.cellW+colGap)
+	r := e.rowOff + y - e.gridY
+	if r < e.p.Rows() && c < e.p.Cols() && r < e.rowOff+e.g.visRows && c < e.colOff+e.g.visCols {
+		e.row, e.col = r, c
+	}
 }
 
-// drawInspector draws a separator and two rows of aligned label/value columns
-// describing the focused cell.
-func (e *tableEditor) drawInspector(screen tcell.Screen, x0, y, w int) {
-	border := tcell.StyleDefault.Foreground(colBorder).Background(colBG)
-	screen.SetContent(x0-1, y, '├', nil, border)
-	for i := range w {
-		screen.SetContent(x0+i, y, '─', nil, border)
-	}
-	screen.SetContent(x0+w, y, '┤', nil, border)
-
+// where describes the focused cell by its axis breakpoints.
+func (e *tableEditor) where() string {
 	p := e.p
-	text := tcell.StyleDefault.Foreground(colText).Background(colBG)
-	dim := tcell.StyleDefault.Foreground(colDim).Background(colBG)
-	accent := tcell.StyleDefault.Foreground(colAccent).Background(colBG).Bold(true)
-	info := tcell.StyleDefault.Foreground(colInfo).Background(colBG)
-	unit := ""
-	if p.Unit != "" && p.Unit != "-" {
-		unit = " " + p.Unit
-	}
-	cur, stock := p.Cur[e.row][e.col], p.Stock[e.row][e.col]
-	where := fmt.Sprintf("%s %s", p.X.Name, trimFloat(p.X.Values[e.col]))
+	s := fmt.Sprintf("%s %s", p.X.Name, trimFloat(p.X.Values[e.col]))
 	if p.Rows() > 1 || p.Y.Name != "" {
-		where = fmt.Sprintf("%s %s · %s", p.Y.Name, trimFloat(p.Y.Values[e.row]), where)
+		s = fmt.Sprintf("%s %s · %s", p.Y.Name, trimFloat(p.Y.Values[e.row]), s)
 	}
-	delta := field{"Change", "unchanged", dim}
-	if cur != stock {
-		v := signed(p.Format(cur-stock)) + unit
-		if stock != 0 {
-			v += "  " + signed(fmt.Sprintf("%.1f", (cur-stock)/math.Abs(stock)*100)) + "%"
+	return s
+}
+
+func unitSuffix(p *Param) string {
+	if p.Unit == "" || p.Unit == "-" {
+		return ""
+	}
+	return " " + p.Unit
+}
+
+// changeText formats cur against stock: "+51 hPa  +3.0%", or "" if unchanged.
+func changeText(p *Param, cur, stock float64) string {
+	if cur == stock {
+		return ""
+	}
+	s := signed(p.Format(cur-stock)) + unitSuffix(p)
+	if stock != 0 {
+		s += "  " + signed(fmt.Sprintf("%.1f", (cur-stock)/math.Abs(stock)*100)) + "%"
+	}
+	return s
+}
+
+// drawCard renders a scalar or flag as a card in the content area.
+func drawCard(screen tcell.Screen, r rect, p *Param) {
+	if r.w < 20 || r.h < 6 {
+		return
+	}
+	y := r.y
+	unit := unitSuffix(p)
+	switch p.Kind {
+	case KindScalar:
+		putStr(screen, r.x, y, r.w, "Value", fg(colDim), tview.AlignLeft)
+		st := fg(colText).Bold(true)
+		if p.Modified() {
+			st = fg(colAccent).Bold(true)
 		}
-		delta = field{"Change", v, accent}
-	}
-	changes := field{"Changed", "no cells", dim}
-	if n := p.ChangedCells(); n > 0 {
-		changes = field{"Changed", fmt.Sprintf("%d of %d cells", n, p.Rows()*p.Cols()), text}
-	}
-	cols := [][2]field{
-		{{"Cell", where, info}, changes},
-		{{"Value", p.Format(cur) + unit, text.Bold(true)}, {"Stock", p.Format(stock) + unit, text}},
-		{delta, {"Limits", p.Format(p.Min) + " – " + p.Format(p.Max) + unit, text}},
-	}
-	cx := x0 + 1
-	for _, col := range cols {
-		lw, vw := 0, 0
-		for _, f := range col {
-			lw = max(lw, len([]rune(f.label)))
-			vw = max(vw, len([]rune(f.value)))
+		text(screen, r.x, y+1, p.Format(p.CurVal)+unit, st)
+		field(screen, r.x, y+3, r.w, 9, "Stock", p.Format(p.StockVal)+unit, fg(colText))
+		if ch := changeText(p, p.CurVal, p.StockVal); ch != "" {
+			field(screen, r.x, y+4, r.w, 9, "Change", ch, fg(colAccent))
+		} else {
+			field(screen, r.x, y+4, r.w, 9, "Change", "unchanged", fg(colDim))
 		}
-		for i, f := range col {
-			if cx+lw+2 >= x0+w {
-				break
-			}
-			putStr(screen, cx, y+1+i, lw, f.label, dim, tview.AlignLeft)
-			putStr(screen, cx+lw+2, y+1+i, min(vw, x0+w-cx-lw-2), f.value, f.style, tview.AlignLeft)
+		drawRangeBar(screen, r.x, y+6, min(r.w, 60), p)
+		y += 8
+	case KindFlag:
+		putStr(screen, r.x, y, r.w, "State", fg(colDim), tview.AlignLeft)
+		on, off := fgbg(colDim, colHeaderBG), fgbg(colDim, colHeaderBG)
+		if p.CurOn {
+			on = fgbg(colTabFG, colOK).Bold(true)
+		} else {
+			off = fgbg(colTabFG, colDim).Bold(true)
 		}
-		cx += lw + 2 + vw + 4
+		x := text(screen, r.x, y+1, "  On  ", on)
+		text(screen, x, y+1, "  Off  ", off)
+		field(screen, r.x, y+3, r.w, 9, "Stock", onOff(p.StockOn), fg(colText))
+		if p.CurOn != p.StockOn {
+			field(screen, r.x, y+4, r.w, 9, "Change", onOff(p.StockOn)+" → "+onOff(p.CurOn), fg(colAccent))
+		} else {
+			field(screen, r.x, y+4, r.w, 9, "Change", "unchanged", fg(colDim))
+		}
+		y += 6
+	}
+	for _, l := range wrap(p.Desc, min(r.w, 60)) {
+		if y >= r.y+r.h {
+			return
+		}
+		putStr(screen, r.x, y, r.w, l, fg(colDim), tview.AlignLeft)
+		y++
+	}
+	if y+1 < r.y+r.h {
+		putStr(screen, r.x, y+1, r.w, "Editing arrives in M3.", fg(colQuiet), tview.AlignLeft)
 	}
 }
 
-// putStr writes s into a field of width w with a single style, padding to w.
-func putStr(screen tcell.Screen, x, y, w int, s string, st tcell.Style, align int) {
-	runes := []rune(s)
-	if len(runes) > w {
-		runes = runes[:w]
+func onOff(b bool) string {
+	if b {
+		return "on"
 	}
-	pad := w - len(runes)
-	start := x
-	if align == tview.AlignRight {
-		start = x + pad
+	return "off"
+}
+
+// drawRangeBar draws min ━━━●━━ max with the value marked, and stock as ┊.
+func drawRangeBar(screen tcell.Screen, x, y, w int, p *Param) {
+	lo, hi := p.Format(p.Min), p.Format(p.Max)
+	barW := w - textWidth(lo) - textWidth(hi) - 2
+	if barW < 5 || p.Max <= p.Min {
+		return
 	}
-	for i := range w {
-		screen.SetContent(x+i, y, ' ', nil, st)
+	pos := func(v float64) int {
+		return clamp(int(math.Round((v-p.Min)/(p.Max-p.Min)*float64(barW-1))), 0, barW-1)
 	}
-	for i, r := range runes {
-		screen.SetContent(start+i, y, r, nil, st)
+	cx := text(screen, x, y, lo+" ", fg(colDim))
+	for i := range barW {
+		screen.SetContent(cx+i, y, '━', nil, fg(colQuiet))
 	}
+	screen.SetContent(cx+pos(p.StockVal), y, '┊', nil, fg(colDim))
+	screen.SetContent(cx+pos(p.CurVal), y, '●', nil, fg(colAccent))
+	text(screen, cx+barW+1, y, hi, fg(colDim))
 }

@@ -5,10 +5,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/gdamore/tcell/v2"
+	"github.com/rivo/tview"
 )
 
 var update = flag.Bool("update", false, "rewrite golden snapshots")
@@ -34,13 +36,14 @@ func newHarness(t *testing.T, w, h int) *harness {
 }
 
 // press sends keys. Plain characters are typed as runes; <Enter>, <Esc>,
-// <Tab>, <BTab>, <BS>, <Up>, <Down>, <Left>, <Right>, <Home>, <End> and <C-c>
-// are special keys.
+// <Tab>, <BTab>, <BS>, <Space>, <Up>, <Down>, <Left>, <Right>, <Home>, <End>,
+// <PgDn>, <C-c> and <C-p> are special keys.
 func (hs *harness) press(keys string) *harness {
 	special := map[string]tcell.Key{
 		"Enter": tcell.KeyEnter, "Esc": tcell.KeyEscape, "Tab": tcell.KeyTab, "BTab": tcell.KeyBacktab,
 		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
+		"C-p": tcell.KeyCtrlP, "PgDn": tcell.KeyPgDn,
 	}
 	for len(keys) > 0 {
 		if keys[0] == '<' {
@@ -89,15 +92,6 @@ func (hs *harness) screen() string {
 	return b.String()
 }
 
-func (hs *harness) crumbs() string { return strings.Join(hs.s.Crumbs(), " > ") }
-
-func (hs *harness) wantCrumbs(want string) {
-	hs.t.Helper()
-	if got := hs.crumbs(); got != want {
-		hs.t.Fatalf("crumbs = %q, want %q", got, want)
-	}
-}
-
 func (hs *harness) wantScreen(substr ...string) {
 	hs.t.Helper()
 	scr := hs.screen()
@@ -108,454 +102,402 @@ func (hs *harness) wantScreen(substr ...string) {
 	}
 }
 
-func (hs *harness) list() *listView {
+func (hs *harness) noScreen(substr ...string) {
 	hs.t.Helper()
-	v, ok := hs.s.top().(*listView)
-	if !ok {
-		hs.t.Fatalf("top view is %T, want a list", hs.s.top())
-	}
-	return v
-}
-
-func count(ds *Dataset, k Kind) int {
-	n := 0
-	for _, p := range ds.Params {
-		if p.Kind == k {
-			n++
+	scr := hs.screen()
+	for _, s := range substr {
+		if strings.Contains(scr, s) {
+			hs.t.Fatalf("screen unexpectedly contains %q:\n%s", s, scr)
 		}
 	}
-	return n
 }
 
-func TestStartsOnTables(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.wantCrumbs("tables")
-	n := count(Sample(), KindTable)
-	hs.wantScreen(fmt.Sprintf("tables(all)[%d]", n), "Boost target", "Vehicle", "ROM", "Stock", "Revision", "1 Tables")
+// click draws first, so pane geometry is current, then clicks at x, y.
+func (hs *harness) click(x, y int) *harness {
+	hs.screen()
+	hs.s.HandleMouse(tview.MouseLeftClick, x, y)
+	return hs
 }
 
-func TestCommandsSwitchViews(t *testing.T) {
-	ds := Sample()
-	cases := []struct {
-		keys, crumb, title string
-	}{
-		{":scalars<Enter>", "scalars", fmt.Sprintf("scalars(all)[%d]", count(ds, KindScalar))},
-		{":s<Enter>", "scalars", "Rev limiter"},
-		{":f<Enter>", "flags", fmt.Sprintf("flags(all)[%d]", count(ds, KindFlag))},
-		{":all<Enter>", "all", fmt.Sprintf("all(all)[%d]", len(ds.Params))},
-		{":cat<Enter>", "categories", "categories["},
-		{":diff<Enter>", "diff", "diff(all)["},
-		{":t<Enter>", "tables", "tables(all)"},
+// find returns the screen position of the first occurrence of substr.
+func (hs *harness) find(substr string) (int, int) {
+	hs.t.Helper()
+	scr := hs.screen()
+	for y, line := range strings.Split(scr, "\n") {
+		if i := strings.Index(line, substr); i >= 0 {
+			return len([]rune(line[:i])), y
+		}
 	}
-	hs := newHarness(t, 120, 40)
-	for _, c := range cases {
-		hs.press(c.keys)
-		hs.wantCrumbs(c.crumb)
-		hs.wantScreen(c.title)
+	hs.t.Fatalf("%q not on screen:\n%s", substr, scr)
+	return 0, 0
+}
+
+func (hs *harness) wantTab(name string) {
+	hs.t.Helper()
+	t := hs.s.activeTab()
+	if t == nil || t.p.Name != name {
+		got := "<none>"
+		if t != nil {
+			got = t.p.Name
+		}
+		hs.t.Fatalf("active tab = %s, want %s\n%s", got, name, hs.screen())
 	}
 }
 
-func TestCommandResetsStack(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press("<Enter>d")
-	hs.wantCrumbs("tables > Boost target > describe: Boost target")
-	hs.press(":flags<Enter>")
-	hs.wantCrumbs("flags")
+// navNames lists the parameters visible in the navigator, in order.
+func (hs *harness) navNames() []string {
+	var out []string
+	for _, it := range hs.s.nav.items {
+		if it.p != nil {
+			out = append(out, it.p.Name)
+		}
+	}
+	return out
 }
 
-func TestTabCompletesCommand(t *testing.T) {
+func (hs *harness) navHas(name string) bool {
+	return slices.Contains(hs.navNames(), name)
+}
+
+func (hs *harness) wantFocus(f focus) {
+	hs.t.Helper()
+	if hs.s.focus != f {
+		hs.t.Fatalf("focus = %d, want %d", hs.s.focus, f)
+	}
+}
+
+func TestStartsOnWelcome(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press(":sca")
-	hs.wantScreen(":scalars", "scalar list") // palette suggestion
+	hs.wantFocus(focusNav)
+	if hs.s.activeTab() != nil {
+		t.Fatal("no tab should be open at start")
+	}
+	hs.wantScreen("tun3s", "Parameters", "Boost", "changes from stock", "LIST", "read-only demo")
+}
+
+func TestOpenFromNavigator(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Enter>") // first parameter
+	hs.wantTab("Boost target")
+	hs.wantFocus(focusMain)
+	hs.wantScreen("TABLE", "Boost target", "Value")
+	hs.press("<Esc>")
+	hs.wantFocus(focusNav)
+	if hs.s.activeTab() == nil {
+		t.Fatal("Esc should keep the tab open")
+	}
+}
+
+func TestTabs(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Enter><Esc>j<Enter><Esc>j<Enter>")
+	if len(hs.s.tabs) != 3 {
+		t.Fatalf("tabs = %d, want 3", len(hs.s.tabs))
+	}
+	hs.wantTab("Wastegate duty base")
+	hs.press("{")
+	hs.wantTab("Boost limit by gear")
+	hs.press("}}")
+	hs.wantTab("Boost target")
+	// Opening an already-open parameter reuses its tab.
+	hs.press("<Esc>gg<Enter>")
+	if len(hs.s.tabs) != 3 {
+		t.Fatalf("reopening made a new tab: %d", len(hs.s.tabs))
+	}
+	hs.press("x")
+	if len(hs.s.tabs) != 2 {
+		t.Fatalf("x should close a tab: %d left", len(hs.s.tabs))
+	}
+	hs.press("xx")
+	if hs.s.activeTab() != nil {
+		t.Fatal("all tabs should be closed")
+	}
+	hs.press("x")
+	hs.wantScreen("No tab is open")
+}
+
+func TestFocusCycles(t *testing.T) {
+	hs := newHarness(t, 120, 40)
 	hs.press("<Tab>")
-	if hs.s.promptText != "scalars" {
-		t.Fatalf("Tab completed to %q", hs.s.promptText)
-	}
-	hs.press("<Enter>")
-	hs.wantCrumbs("scalars")
+	hs.wantFocus(focusMain)
+	hs.wantScreen("START")
+	hs.press("<BTab>")
+	hs.wantFocus(focusNav)
 }
 
-func TestNumberKeysSwitchViews(t *testing.T) {
+func TestWelcomeOpensChange(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	for _, c := range []struct{ key, crumb string }{
-		{"2", "scalars"}, {"3", "flags"}, {"4", "all"}, {"5", "diff"}, {"6", "categories"}, {"1", "tables"},
-	} {
-		hs.press(c.key)
-		hs.wantCrumbs(c.crumb)
+	hs.press("<Tab><Enter>")
+	if hs.s.activeTab() == nil || !hs.s.activeTab().p.Modified() {
+		t.Fatal("Enter on the start screen should open a changed parameter")
 	}
-	hs.press("<Enter>3") // from inside the editor, a number resets the stack
-	hs.wantCrumbs("flags")
-}
-
-func TestPaletteJumpsToParameter(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press("2")
-	hs.wantCrumbs("scalars")
-	hs.press(":ign")
-	hs.wantScreen("Ignition timing main", "table · Ignition")
-	hs.press("<Enter>")
-	hs.wantCrumbs("tables > Ignition timing main")
-	hs.press("<Esc>")
-	if got := hs.list().selected().Name; got != "Ignition timing main" {
-		t.Fatalf("back from a jump should land on the parameter, got %q", got)
-	}
-
-	hs.press(":boost limit<Enter>") // spaces: a parameter search, not command args
-	hs.wantCrumbs("tables > Boost limit by gear")
-
-	hs.press(":ign<Down><Enter>") // second suggestion
-	hs.wantCrumbs("tables > Ignition timing cold")
-
-	hs.press(":rev limiter<Enter>") // scalars open in describe
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-}
-
-func TestPaletteListsCommandsWhenEmpty(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":")
-	hs.wantScreen(":tables", ":scalars", ":diff", "changes against stock", ":quit")
-	hs.press("<Esc>")
-	if hs.s.promptMode != 0 {
-		t.Fatal("Esc should close the palette")
-	}
-}
-
-func TestUnknownAndLaterCommands(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":zzqx<Enter>")
-	hs.wantScreen("Unknown command :zzqx")
-	hs.press(":logs<Enter>")
-	hs.wantScreen(":logs arrives in M5")
-	hs.wantCrumbs("tables")
 }
 
 func TestQuit(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":q<Enter>")
-	hs.press("<C-c>")
+	hs := newHarness(t, 80, 24)
+	hs.press("<Esc>")
+	if hs.quits != 0 {
+		t.Fatal("Esc must not quit")
+	}
+	hs.wantScreen("Press q to quit")
+	hs.press("q<C-c>")
 	if hs.quits != 2 {
-		t.Fatalf("quit called %d times, want 2", hs.quits)
+		t.Fatalf("quits = %d, want 2", hs.quits)
 	}
 }
 
 func TestFilter(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("/boost")
-	v := hs.list()
-	if len(v.rows) == 0 || v.rows[0].Name != "Boost target" {
-		t.Fatalf("live filter: rows = %v", names(v.rows))
+	hs.press("/ign")
+	hs.wantScreen("FILTER", "Ignition timing main")
+	if hs.navHas("Boost target") {
+		t.Fatalf("filter should hide non-matches: %v", hs.navNames())
 	}
-	hs.wantScreen("tables(/boost)", "filter")
-	hs.press("<Enter>")
-	if v.filter() != "boost" {
-		t.Fatalf("filter after Enter = %q", v.filter())
+	hs.press("<Down><Enter>")
+	hs.wantTab("Ignition timing cold")
+	if hs.s.nav.q != "ign" {
+		t.Fatalf("Enter should keep the filter, got %q", hs.s.nav.q)
 	}
-	// Esc clears the filter first, then (at the root) does nothing harmful.
-	hs.press("<Esc>")
-	if v.filter() != "" {
-		t.Fatalf("Esc should clear the filter, got %q", v.filter())
+	hs.press("<Esc><Esc>")
+	if hs.s.nav.q != "" {
+		t.Fatal("Esc in the list should clear the filter")
 	}
-	hs.press("<Esc>")
-	hs.wantCrumbs("tables")
-	hs.wantScreen("Already at the top")
-}
-
-func TestFilterEscRestoresPrevious(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press("/fuel<Enter>/xyz<Esc>")
-	if f := hs.list().filter(); f != "fuel" {
-		t.Fatalf("Esc in the prompt should restore %q, got %q", "fuel", f)
+	hs.press("/xyz<Esc>")
+	if hs.s.nav.q != "" || hs.s.input != inputNone {
+		t.Fatal("Esc while typing should clear and leave the filter")
 	}
 }
 
 func TestFilterPrefixes(t *testing.T) {
-	ds := Sample()
-	all := ds.Params
-	cases := []struct {
-		q    string
-		keep func(p *Param) bool
-	}{
-		{"c:fuel", func(p *Param) bool { return p.Category == "Fuel" }},
-		{"k:scalar", func(p *Param) bool { return p.Kind == KindScalar }},
-		{"u:rpm", func(p *Param) bool { return p.Unit == "rpm" }},
-		{"m:", func(p *Param) bool { return p.Modified() }},
-		{"c:ignition !cold", func(p *Param) bool { return p.Category == "Ignition" && !strings.Contains(p.Name, "cold") }},
-	}
-	for _, c := range cases {
-		got := parseQuery(c.q).apply(all)
-		var want []*Param
-		for _, p := range all {
-			if c.keep(p) {
-				want = append(want, p)
-			}
-		}
-		if strings.Join(names(got), ",") != strings.Join(names(want), ",") {
-			t.Errorf("%q: got %v, want %v", c.q, names(got), names(want))
-		}
-		if len(want) == 0 {
-			t.Errorf("%q: sample data should have matches", c.q)
-		}
-	}
-}
-
-func names(ps []*Param) []string {
-	out := make([]string, len(ps))
-	for i, p := range ps {
-		out[i] = p.Name
-	}
-	return out
-}
-
-func TestCommandArgumentFilters(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press(":all ignition<Enter>")
-	hs.wantCrumbs("all")
-	if f := hs.list().filter(); f != "ignition" {
-		t.Fatalf("filter = %q", f)
+	hs.press("/k:flag")
+	for _, n := range hs.navNames() {
+		if p := param(hs.s.ds, n); p.Kind != KindFlag {
+			t.Fatalf("k:flag listed %s", n)
+		}
+	}
+	if !hs.navHas("Launch control") {
+		t.Fatal("k:flag should list Launch control")
+	}
+	hs.press("<BS><BS><BS><BS><BS><BS><BS>")
+	if hs.s.input != inputNone {
+		t.Fatal("backspace past empty should leave the filter")
 	}
 }
 
-func TestDrillIntoTableAndBack(t *testing.T) {
+func TestGrouping(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("jj") // third table
-	want := hs.list().selected().Name
-	hs.press("<Enter>")
-	hs.wantCrumbs("tables > " + want)
-	ed, ok := hs.s.top().(*tableEditor)
-	if !ok {
-		t.Fatalf("top view is %T", hs.s.top())
+	hs.press("o")
+	if hs.s.nav.group != groupKind {
+		t.Fatalf("o should group by type, got %d", hs.s.nav.group)
 	}
-	hs.press("ljjl")
-	if ed.row != 2 || ed.col != 2 {
-		t.Fatalf("cursor = %d,%d, want 2,2", ed.row, ed.col)
+	hs.wantScreen("Tables", "Scalars", "Flags")
+	hs.press("o")
+	for _, n := range hs.navNames() {
+		if !param(hs.s.ds, n).Modified() {
+			t.Fatalf("Changed grouping listed unchanged %s", n)
+		}
 	}
-	hs.press("G")
-	if ed.row != ed.p.Rows()-1 {
-		t.Fatalf("G: row = %d", ed.row)
+	hs.press("o")
+	if hs.s.nav.group != groupCategory {
+		t.Fatal("o should cycle back to category")
 	}
-	hs.press("gg")
-	if ed.row != 0 {
-		t.Fatalf("gg: row = %d", ed.row)
+}
+
+func TestFolding(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("h") // fold Boost
+	hs.wantScreen("▸ Boost")
+	if hs.navHas("Boost target") {
+		t.Fatal("folded group should hide its parameters")
 	}
-	hs.press("L")
-	if ed.col != ed.p.Cols()-1 {
-		t.Fatalf("L: col = %d", ed.col)
+	hs.press("l")
+	hs.wantScreen("▾ Boost")
+	if !hs.navHas("Boost target") {
+		t.Fatal("l should unfold")
 	}
-	hs.press("hhhhhhhhhhhhhhhhhhhhhhhh") // clamps at 0
-	if ed.col != 0 {
-		t.Fatalf("clamp: col = %d", ed.col)
+}
+
+func TestPalette(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press(":")
+	hs.wantScreen("Find anything", "FIND")
+	hs.press("lambda<Enter>")
+	hs.wantTab("Lambda target")
+	hs.press("<C-p>close<Enter>")
+	if hs.s.activeTab() != nil {
+		t.Fatal("palette action should close the tab")
 	}
+	hs.press(":<Esc>")
+	if hs.s.input != inputNone {
+		t.Fatal("Esc should close the palette")
+	}
+}
+
+func TestPaletteLaterMilestone(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press(":export<Enter>")
+	hs.wantScreen("M4")
+}
+
+func TestLeaderMenu(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<Space>")
+	hs.wantScreen("SPACE", "Find", "Filter")
+	hs.press("c")
+	if hs.s.nav.group != groupChanged {
+		t.Fatal("Space c should show changed parameters")
+	}
+	hs.press("<Space>n")
+	if hs.s.showNav {
+		t.Fatal("Space n should hide the list")
+	}
+	hs.press("<Space>n<Space>?")
+	hs.wantScreen("HELP")
+	hs.press("<Esc><Space><Esc>")
+	if hs.s.input != inputNone {
+		t.Fatal("Esc should cancel the menu")
+	}
+}
+
+func TestHelp(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("?")
+	hs.wantScreen("Anywhere", "Table", "Mouse")
 	hs.press("<Esc>")
-	hs.wantCrumbs("tables")
-	if got := hs.list().selected().Name; got != want {
-		t.Fatalf("selection after back = %q, want %q", got, want)
-	}
+	hs.noScreen("Anywhere")
 }
 
 func TestEditorModesAndStatus(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Enter>") // Boost target
-	ed := hs.s.top().(*tableEditor)
-	hs.wantScreen("Boost target", "Value", "Stock", "load (%) →", "rpm ↓", "rpm 1000 · load 20", "unchanged", "Limits")
-	// Boost target rows 3..6, cols 4..7 are +3% in the sample.
-	hs.press("jjjjllll")
-	hs.wantScreen("rpm 3000 · load 100", "+51 hPa  +3.0%", "16 of 64 cells")
-	for _, mode := range []int{modeDelta, modeDeltaPct, modeStock, modeValue} {
-		hs.press("<Tab>")
-		if ed.mode != mode {
-			t.Fatalf("mode = %d, want %d", ed.mode, mode)
-		}
+	hs.press("<Enter>jjll")
+	ed := hs.s.activeTab().ed
+	if ed.row != 2 || ed.col != 2 {
+		t.Fatalf("cursor = %d,%d, want 2,2", ed.row, ed.col)
 	}
-	hs.press("<BTab>")
-	if ed.mode != modeStock {
-		t.Fatalf("Shift+Tab: mode = %d", ed.mode)
+	hs.press("2")
+	if ed.mode != modeDelta {
+		t.Fatal("2 should select Δ mode")
 	}
-	hs.press("<Tab><Tab>")
-	hs.wantScreen("−71", "+71") // the colour scale switches to the change range
+	hs.press("m")
+	if ed.mode != modeDeltaPct {
+		t.Fatal("m should cycle modes")
+	}
+	hs.press("M1")
+	if ed.mode != modeValue {
+		t.Fatal("1 should select Value mode")
+	}
+	hs.press("G")
+	if ed.row != hs.s.activeTab().p.Rows()-1 {
+		t.Fatal("G should jump to the last row")
+	}
+	hs.press("gg")
+	if ed.row != 0 {
+		t.Fatal("gg should jump to the first row")
+	}
 }
 
 func TestEditorIsReadOnly(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Enter>=")
-	hs.wantScreen("Editing (=) arrives in M3")
+	hs.press("<Enter>+")
+	hs.wantScreen("arrives in M3")
+	hs.press("j")
+	hs.noScreen("arrives in M3")
 }
 
-func TestScrollingLargeTable(t *testing.T) {
+func TestScalarCard(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("/rev limiter<Enter>")
+	hs.wantTab("Rev limiter")
+	hs.wantScreen("SCALAR", "Stock", "Change")
+	hs.press("<Esc><Esc>/launch control<Enter>")
+	hs.wantScreen("FLAG", "On", "Off")
+}
+
+func TestZoomAndPanes(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.screen()
+	if hs.s.inspRect.empty() || hs.s.navRect.empty() {
+		t.Fatal("120 columns should show all three panes")
+	}
+	hs.press("<Enter>z")
+	hs.screen()
+	if !hs.s.navRect.empty() || !hs.s.inspRect.empty() {
+		t.Fatal("zoom should show only the editor")
+	}
+	hs.press("<Esc>")
+	if hs.s.zoom {
+		t.Fatal("Esc should leave zoom first")
+	}
+	hs.press("<Space>i")
+	hs.screen()
+	if !hs.s.inspRect.empty() {
+		t.Fatal("Space i should hide the inspector")
+	}
+}
+
+func TestResponsive(t *testing.T) {
 	hs := newHarness(t, 80, 24)
-	hs.press("/ignition timing main<Enter><Enter>")
-	ed := hs.s.top().(*tableEditor)
-	hs.press("GL")
-	scr := hs.screen()
-	last := trimFloat(ed.p.Y.Values[ed.p.Rows()-1])
-	lastCol := trimFloat(ed.p.X.Values[ed.p.Cols()-1])
-	if !strings.Contains(scr, " "+last+" ") || !strings.Contains(scr, " "+lastCol) {
-		t.Fatalf("scrolled view should show row %s and column %s:\n%s", last, lastCol, scr)
-	}
-}
-
-func TestDescribeAndHelp(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":s<Enter>d")
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-	hs.wantScreen("Address:", "0x", "Stock:")
-	hs.press("d") // describing a describe view is a no-op
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-	hs.press("?") // help is an overlay, not another level
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-	hs.wantScreen("Everywhere", "Esc or ? closes")
-	hs.press("j2") // keys go to the help window while it is open
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-	hs.press("?")
-	if hs.s.help != nil {
-		t.Fatal("? should close help")
-	}
-	hs.press(":help<Enter>")
-	if hs.s.help == nil {
-		t.Fatal(":help should open help")
-	}
-	hs.press("<Esc>q")
-	hs.wantCrumbs("scalars")
-	hs.press("<Enter>") // scalars open describe
-	hs.wantCrumbs("scalars > describe: Rev limiter")
-}
-
-func TestGroupingAndFolding(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	v := hs.list()
-	if v.items[0].p != nil || v.items[0].group != "Boost" {
-		t.Fatalf("tables should start grouped by category, first row %+v", v.items[0])
-	}
-	hs.wantScreen("by category", "▾ Boost (4)")
-	n := len(v.items)
-
-	hs.press("h") // fold the group the cursor is in
-	if !v.folded["Boost"] || hs.list().selected() != nil || len(v.items) != n-4 {
-		t.Fatalf("h should fold Boost and land on its header (items %d → %d)", n, len(v.items))
-	}
-	hs.wantScreen("▸ Boost (4)")
-	hs.press("d")
-	hs.wantScreen("Nothing selected to describe")
-	hs.press("<Enter>") // unfold
-	if v.folded["Boost"] || len(v.items) != n {
-		t.Fatal("Enter on a folded header should unfold it")
-	}
-	hs.press("<Space>")
-	if !v.folded["Boost"] {
-		t.Fatal("Space on a header should fold it")
-	}
-	hs.press("l")
-	if v.folded["Boost"] {
-		t.Fatal("l should unfold")
-	}
-
-	// Filtering shows matches even inside folded groups.
-	hs.press("h/wastegate p")
-	if got := v.selected(); got == nil || got.Name != "Wastegate P gain" {
-		t.Fatalf("filter should reach into folded groups, selected %v", got)
-	}
-	hs.press("<Enter><Esc>")
-
-	hs.press("o") // a single-kind list goes category → none
-	if v.group != groupNone || v.items[0].p == nil {
-		t.Fatalf("o: group = %v", v.group)
-	}
-	hs.wantScreen("Organised by none", "CATEGORY")
-	hs.press("o")
-	if v.group != groupCategory {
-		t.Fatalf("o again: group = %v", v.group)
-	}
-
-	hs.press("4") // the all view also offers type
-	all := hs.list()
-	hs.press("o")
-	if all.group != groupKind || all.items[0].group != "Tables" {
-		t.Fatalf("all view o: group %v first %+v", all.group, all.items[0])
-	}
-	hs.wantScreen("▾ Scalars (", "▾ Flags (")
-}
-
-func TestPreviewPane(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.wantScreen("preview", "Range", "16 of 64 cells, max +71 hPa", "rpm 1000–4500 ↓")
-	hs.press("2")
-	hs.wantScreen("preview", "Value", "+200 rpm  +2.9%", "Fuel cut engine speed.")
-	hs.press("3")
-	hs.wantScreen("State", "Mask")
-	hs.press("p")
-	if hs.s.prefs.preview || strings.Contains(hs.screen(), "┌ preview") {
-		t.Fatal("p should hide the preview")
-	}
-	hs.press("1") // the setting is shared by every list
-	if strings.Contains(hs.screen(), "┌ preview") {
-		t.Fatal("preview setting should carry across views")
-	}
-
-	narrow := newHarness(t, 80, 24)
-	if strings.Contains(narrow.screen(), "┌ preview") {
-		t.Fatal("no preview below 100 columns")
-	}
-	narrow.press("pp")
-	narrow.wantScreen("needs a terminal at least 100 columns wide")
-}
-
-// TestHintsAligned checks that every description in a hint column starts in
-// the same screen column.
-func TestHintsAligned(t *testing.T) {
-	for _, keys := range []string{"", "<Enter>", ":s<Enter>d"} {
-		hs := newHarness(t, 120, 40).press(keys)
-		lines := strings.Split(hs.screen(), "\n")[:headerRows]
-		var descCols []int
-		for _, ht := range hs.s.top().hints() {
-			for _, l := range lines {
-				r := []rune(l)
-				key := []rune("<" + ht.key + ">")
-				if i := strings.Index(l, string(key)); i >= 0 {
-					col := len([]rune(l[:i])) + len(key)
-					for col < len(r) && r[col] == ' ' {
-						col++
-					}
-					descCols = append(descCols, col)
-					break
-				}
-			}
-		}
-		for _, c := range descCols {
-			if c != descCols[0] {
-				t.Fatalf("%q: descriptions start at columns %v", keys, descCols)
-			}
-		}
-	}
-}
-
-func TestCategoriesDrillDown(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":cat<Enter><Enter>") // first category: Boost
-	hs.wantCrumbs("categories > all")
-	v := hs.list()
-	if v.filter() != "c:boost" || len(v.rows) == 0 {
-		t.Fatalf("filter %q, rows %v", v.filter(), names(v.rows))
-	}
-	for _, p := range v.rows {
-		if p.Category != "Boost" {
-			t.Fatalf("unexpected %s in Boost", p.Name)
-		}
-	}
-	hs.press("<Esc><Esc>") // clear filter, then back
-	hs.wantCrumbs("categories")
-}
-
-func TestDiffOpensInDeltaMode(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.press(":diff<Enter>")
-	for _, p := range hs.list().rows {
-		if !p.Modified() {
-			t.Fatalf("%s is not modified", p.Name)
-		}
+	hs.screen()
+	if !hs.s.inspRect.empty() {
+		t.Fatal("80 columns has no room for the inspector")
 	}
 	hs.press("<Enter>")
-	if ed, ok := hs.s.top().(*tableEditor); !ok || ed.mode != modeDelta {
-		t.Fatalf("diff should open tables in Δ mode, got %T", hs.s.top())
+	hs.screen()
+	if !hs.s.navRect.empty() {
+		t.Fatal("below 100 columns an open editor takes the full width")
 	}
+	hs.press("<Esc>")
+	hs.screen()
+	if hs.s.navRect.empty() {
+		t.Fatal("the list comes back when it has focus")
+	}
+}
+
+func TestInspectorFollowsSelection(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("j")
+	hs.wantScreen("Address")
+	hs.press("<Enter>")
+	hs.wantScreen("Cell")
+}
+
+func TestMouse(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	x, y := hs.find("Lambda target")
+	hs.click(x, y)
+	hs.wantTab("Lambda target")
+	// Click a mode segment in the toolbar.
+	x, y = hs.find("Δ%")
+	hs.click(x, y)
+	if hs.s.activeTab().ed.mode != modeDeltaPct {
+		t.Fatal("clicking Δ% should select that mode")
+	}
+	// Open a second tab, then click the first tab's title.
+	x, y = hs.find("Boost target")
+	hs.click(x, y)
+	hs.wantTab("Boost target")
+	x, y = hs.find("Lambda target ")
+	hs.click(x, y)
+	hs.wantTab("Lambda target")
+	// Wheel scrolls the table.
+	hs.s.HandleMouse(tview.MouseScrollDown, hs.s.mainRect.x+5, hs.s.mainRect.y+5)
+	if hs.s.activeTab().ed.row != 3 {
+		t.Fatalf("wheel should move the cursor, row = %d", hs.s.activeTab().ed.row)
+	}
+	// Clicking outside the palette closes it.
+	hs.press(":")
+	hs.click(1, 1)
+	if hs.s.input != inputNone {
+		t.Fatal("clicking outside should close the palette")
+	}
+}
+
+func TestKeyBarFollowsContext(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.wantScreen("Enter open")
+	hs.press("<Enter>")
+	hs.wantScreen("hjkl move", "1-4 mode")
 }
 
 func TestTooSmall(t *testing.T) {
@@ -590,24 +532,24 @@ func TestSampleData(t *testing.T) {
 	}
 }
 
-// TestGolden snapshots each main view at 80×24 and 120×40 (ADR-0013, ADR-0016).
+// TestGolden snapshots each screen at 80×24 and 120×40 (ADR-0013, ADR-0016).
 // Run `make golden-update` to rewrite them after an intended UI change.
 func TestGolden(t *testing.T) {
 	views := []struct{ name, keys string }{
-		{"tables", ""},
-		{"scalars", ":scalars<Enter>"},
-		{"flags", ":flags<Enter>"},
-		{"categories", ":cat<Enter>"},
-		{"editor", "<Enter>jjjjllll"},
-		{"editor-delta", "<Enter>jjjjllll<Tab>"},
-		{"editor-large", ":lambda<Enter>GL"},
-		{"describe", ":s<Enter>d"},
+		{"welcome", ""},
+		{"table", "<Enter>jjjjllll"},
+		{"table-delta", "<Enter>jjjjllll2"},
+		{"table-large", "/lambda<Enter>GL"},
+		{"scalar", "/rev limiter<Enter>"},
+		{"flag", "/launch control<Enter>"},
+		{"tabs", "<Enter><Esc>j<Enter><Esc>/torque req<Enter>"},
 		{"filter", "/c:fuel"},
+		{"by-type", "o"},
+		{"changed", "oo"},
 		{"palette", ":ign"},
+		{"leader", "<Space>"},
 		{"help", "?"},
-		{"folded", "h"},
-		{"by-type", "4o"},
-		{"diff", "5"},
+		{"zoom", "<Enter>z"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
@@ -634,4 +576,13 @@ func TestGolden(t *testing.T) {
 			})
 		}
 	}
+}
+
+func param(ds *Dataset, name string) *Param {
+	for _, p := range ds.Params {
+		if p.Name == name {
+			return p
+		}
+	}
+	return nil
 }

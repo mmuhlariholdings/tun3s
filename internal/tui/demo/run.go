@@ -17,6 +17,12 @@ func Run(ctx context.Context) error {
 		s.HandleKey(ev)
 		return nil
 	})
+	app.EnableMouse(true)
+	app.SetMouseCapture(func(ev *tcell.EventMouse, action tview.MouseAction) (*tcell.EventMouse, tview.MouseAction) {
+		x, y := ev.Position()
+		s.HandleMouse(action, x, y)
+		return nil, action
+	})
 
 	done := make(chan struct{})
 	defer close(done)

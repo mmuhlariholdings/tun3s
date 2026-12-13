@@ -1,24 +1,24 @@
- Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
- Definition demo.xdf · 28 params      <d>     describe       <:>   palette
- ROM        tune.bin ● 7 changed      </>     filter         <?>   help
- Stock      stock.bin                 <o>     organise by
- Revision   r3 · Stage 1 boost        <p>     preview
- Checksum   fixed by flash tool       <esc>   back / clear
-  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
-┌ palette: a command or a parameter name ──────────────────────────────────────┐
-│ :ign                                                                         │
-└──────────────────────────────────────────────────────────────────────────────┘
-┌┌────────────────────────────────────────────────────────────────────┐────────┐
-││ Ignition timing main            table · Ignition                   │    MOD │
-││ Ignition timing cold            table · Ignition                   │     1● │
-││ Rev-matching on downshift       flag · Torque                      │      ● │
-│└────────────────────────────────────────────────────────────────────┘        │
-│  Wastegate duty base                            16×12 %                      │
-│  Wastegate P gain                                 1×8 -                      │
-│▾ Fuel (3)                                                                 1● │
-│  Lambda target                                  16×12 λ                    ● │
-│  Injector dead time                               1×8 ms                     │
-│  Fuel pressure target                             8×8 bar                    │
-└──────────────────────────────────────────────────────────────────────────────┘
- tables                                                          read-only demo
-
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ────────── 28 ╮╭ Start ───────────────────────────────────────────╮
+│ /╭ Find anything ─────────────────────────────────────────────────────────╮  │
+│ C│ › ign▏                                                                 │  │
+│ ▾│────────────────────────────────────────────────────────────────────────│… │
+│  │ ▦ Ignition timing main                                table · Ignition │  │
+│  │ ▦ Ignition timing cold                                table · Ignition │  │
+│  │ ⚑ Rev-matching on downshift                              flag · Torque │  │
+│  ╰────────────────────────────────────────────────────────────────────────╯  │
+│ ▾ Fuel              ●1 4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
+│   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
+│   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
+│   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
+│ ▾ Ignition          ●1 5 ││                                                  │
+│   ▦ Ignition timing m… ● ││                                                  │
+│   ▦ Ignition timing c…   ││                                                  │
+│   ▦ Knock retard limit   ││                                                  │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque            ●1 4 ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ FIND  Boost › Boost target                                      read-only demo
+ type to search   ↑↓ choose   Enter go   Esc close

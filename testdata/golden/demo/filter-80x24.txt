@@ -1,24 +1,24 @@
- Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
- Definition demo.xdf · 28 params      <d>     describe       <:>   palette
- ROM        tune.bin ● 7 changed      </>     filter         <?>   help
- Stock      stock.bin                 <o>     organise by
- Revision   r3 · Stage 1 boost        <p>     preview
- Checksum   fixed by flash tool       <esc>   back / clear
-  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
-┌ filter: text, c:category, u:unit, k:kind, m: changed, !not ──────────────────┐
-│ /c:fuel                                                                      │
-└──────────────────────────────────────────────────────────────────────────────┘
-┌ tables(/c:fuel)[3] · by category ────────────────────────────────────────────┐
-│NAME                                              SIZE UNIT               MOD │
-│▾ Fuel (3)                                                                 1● │
-│  Lambda target                                  16×12 λ                    ● │
-│  Injector dead time                               1×8 ms                     │
-│  Fuel pressure target                             8×8 bar                    │
-│                                                                              │
-│                                                                              │
-│                                                                              │
-│                                                                              │
-│                                                                              │
-└──────────────────────────────────────────────────────────────────────────────┘
- tables                                                          read-only demo
-
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ─────────── 4 ╮╭ Start ───────────────────────────────────────────╮
+│ / c:fuel▏                ││                                                  │
+│ Category  Type  Changed  ││ Demo car                                         │
+│ ▾ Fuel              ●1 4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│   ▦ Lambda target      ● ││                                                  │
+│   ▦ Injector dead time   ││ 7 changes from stock                             │
+│   ▦ Fuel pressure tar…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
+│   # Injector flow rate   ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
+│                          ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│                          ││  # Rev limiter     6800 → 7000 rpm               │
+│                          ││  # Boost cut thre… 2600 → 2700 hPa               │
+│                          ││  # Throttle respo… 0.35 → 0.25                   │
+│                          ││  ⚑ Launch control  off → on                      │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ FILTER  Fuel › Lambda target   4 matches                        read-only demo
+ type to filter   ↑↓ move   Enter open   Esc clear   c: u: k: m: ! prefixes

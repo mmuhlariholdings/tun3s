@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ──────────── 28 ╮╭ ▦ Boost target ● ──────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock      −71                  +71 hPa ││ rpm       3000               │
+│ ▾ Boost               ●1 4 ││                                                        ││ load      100 %              │
+│   ▦ Boost target         ● ││        load (%) →                                      ││ Value     1757 hPa           │
+│   ▦ Boost limit by gear    ││ rpm ↓       20      40      60      80     100       › ││ Stock     1706 hPa           │
+│   ▦ Wastegate duty base    ││  1000        ·       ·       ·       ·       ·         ││ Change    +51 hPa  +3.0%     │
+│   ▦ Wastegate P gain       ││  1500        ·       ·       ·       ·       ·         ││                              │
+│ ▾ Fuel                ●1 4 ││  2000        ·       ·       ·       ·       ·         ││ Table                        │
+│   ▦ Lambda target        ● ││  2500        ·       ·       ·       ·     +47         ││ Size      8×8                │
+│   ▦ Injector dead time     ││  3000        ·       ·       ·       ·     +51         ││ Range     1028 – 2434 hPa    │
+│   ▦ Fuel pressure target   ││  3500        ·       ·       ·       ·     +53         ││ Changed   16 of 64 cells     │
+│   # Injector flow rate     ││  4000        ·       ·       ·       ·     +52         ││ Max Δ     +71 hPa            │
+│ ▾ Ignition            ●1 5 ││  4500        ·       ·       ·       ·       ·         ││ Limits    514 – 3545 hPa     │
+│   ▦ Ignition timing main ● ││                                                        ││                              │
+│   ▦ Ignition timing cold   ││                                                        ││ Definition                   │
+│   ▦ Knock retard limit     ││                                                        ││ Address   0x040000           │
+│   # Knock sensitivity      ││                                                        ││ Layout    u16 LE, row-major  │
+│   ⚑ Knock adaptation       ││                                                        ││ Equation  X*0.1              │
+│ ▾ Torque              ●1 4 ││                                                        ││                              │
+│   ▦ Torque limit (drive…   ││                                                        ││ Requested manifold pressure  │
+│   ▦ Torque request map     ││                                                        ││ by engine speed and load.    │
+│   # Throttle response    ● ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
+│ ▾ Idle                   3 ││                                                        ││                              │
+│   ▦ Idle speed target      ││                                                        ││                              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│ ▾ Limits              ●3 8 ││                                                        ││                              │
+│   # Rev limiter          ● ││                                                        ││                              │
+│   # Rev limiter (launch)   ││                                                        ││                              │
+│   # Speed limiter          ││                                                        ││                              │
+│   # Boost cut threshold  ● ││                                                        ││                              │
+│   # Max coolant temp       ││                                                        ││                              │
+│   # Max intake air temp    ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ TABLE  Boost › Boost target › rpm 3000 · load 100   1757 hPa   Δ +51 hPa  +3.0%                         read-only demo
+ hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

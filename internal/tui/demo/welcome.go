@@ -1,0 +1,124 @@
+package demo
+
+import (
+	"fmt"
+
+	"github.com/gdamore/tcell/v2"
+	"github.com/rivo/tview"
+)
+
+// welcome is the start screen shown when no parameter is open: what changed
+// against stock, and how to get around.
+type welcome struct {
+	ds       *Dataset
+	changes  []*Param
+	sel      int
+	rowsRect rect
+}
+
+func newWelcome(ds *Dataset) *welcome {
+	w := &welcome{ds: ds}
+	for _, p := range ds.Params {
+		if p.Modified() {
+			w.changes = append(w.changes, p)
+		}
+	}
+	return w
+}
+
+func (w *welcome) selected() *Param {
+	if w.sel < 0 || w.sel >= len(w.changes) {
+		return nil
+	}
+	return w.changes[w.sel]
+}
+
+func (w *welcome) handleKey(ev *tcell.EventKey) (open *Param, used bool) {
+	switch {
+	case ev.Key() == tcell.KeyUp || ev.Key() == tcell.KeyRune && ev.Rune() == 'k':
+		w.sel = clamp(w.sel-1, 0, len(w.changes)-1)
+	case ev.Key() == tcell.KeyDown || ev.Key() == tcell.KeyRune && ev.Rune() == 'j':
+		w.sel = clamp(w.sel+1, 0, len(w.changes)-1)
+	case ev.Key() == tcell.KeyEnter || ev.Key() == tcell.KeyRune && ev.Rune() == 'l':
+		return w.selected(), true
+	default:
+		return nil, false
+	}
+	return nil, true
+}
+
+func changeSummary(p *Param) string {
+	switch p.Kind {
+	case KindTable:
+		return fmt.Sprintf("%d/%d cells · max %s%s", p.ChangedCells(), p.Rows()*p.Cols(), signed(p.Format(p.MaxDelta())), unitSuffix(p))
+	case KindScalar:
+		return p.Format(p.StockVal) + " → " + p.Format(p.CurVal) + unitSuffix(p)
+	default:
+		return onOff(p.StockOn) + " → " + onOff(p.CurOn)
+	}
+}
+
+func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
+	if r.w < 20 || r.h < 4 {
+		return
+	}
+	y := r.y
+	putStr(screen, r.x, y, r.w, w.ds.Vehicle, fg(colText).Bold(true), tview.AlignLeft)
+	sub := fmt.Sprintf("%s compared with %s · %s", w.ds.ROM, w.ds.Stock, w.ds.Revision)
+	putStr(screen, r.x, y+1, r.w, sub, fg(colDim), tview.AlignLeft)
+	y += 3
+
+	putStr(screen, r.x, y, r.w, fmt.Sprintf("%d changes from stock", len(w.changes)), fg(colInfo).Bold(true), tview.AlignLeft)
+	y++
+	// Summaries are the point of this list: the name column gives way first.
+	sumW := 0
+	for _, p := range w.changes {
+		sumW = max(sumW, textWidth(changeSummary(p)))
+	}
+	nameW := clamp(r.w-5-sumW, 14, 28)
+	w.rowsRect = rect{r.x, y, r.w, len(w.changes)}
+	for i, p := range w.changes {
+		if y >= r.y+r.h {
+			return
+		}
+		bg := colBG
+		if i == w.sel {
+			bg = colSelectLo
+			if focused {
+				bg = colSelectBG
+			}
+		}
+		putStr(screen, r.x, y, r.w, "", fgbg(colText, bg), tview.AlignLeft)
+		x := text(screen, r.x+1, y, kindIcon(p.Kind)+" ", fgbg(colInfo, bg))
+		putStr(screen, x, y, nameW-1, p.Name, fgbg(colText, bg), tview.AlignLeft)
+		putStr(screen, x+nameW, y, max(0, r.x+r.w-x-nameW), changeSummary(p), fgbg(colAccent, bg), tview.AlignLeft)
+		y++
+	}
+	y++
+	tips := [][2]string{
+		{"Enter", "open the selected change"},
+		{"Ctrl+P", "find any parameter or command"},
+		{"Space", "actions menu"},
+		{"/", "filter the parameter list"},
+		{"Tab", "switch between panes"},
+		{"?", "every key"},
+	}
+	if y+len(tips)+1 > r.y+r.h {
+		return
+	}
+	putStr(screen, r.x, y, r.w, "Getting around", fg(colInfo).Bold(true), tview.AlignLeft)
+	y++
+	for _, t := range tips {
+		x := text(screen, r.x+1, y, fmt.Sprintf("%-8s", t[0]), fg(colAccent))
+		putStr(screen, x, y, max(0, r.x+r.w-x), t[1], fg(colDim), tview.AlignLeft)
+		y++
+	}
+}
+
+func (w *welcome) click(x, y int) *Param {
+	if !w.rowsRect.contains(x, y) {
+		return nil
+	}
+	w.sel = y - w.rowsRect.y
+	return w.selected()
+}

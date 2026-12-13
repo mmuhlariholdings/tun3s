@@ -1,6 +1,6 @@
 // Package demo is a throwaway prototype of the tun3s TUI, run with `tun3s demo`.
 //
-// It uses synthetic, in-memory sample data so the navigation model (ADR-0010) can be
+// It uses synthetic, in-memory sample data so the workbench design (ADR-0017) can be
 // tried before the real core (M1) and views (M2) exist. Nothing here reads files.
 // The real implementation replaces this package piece by piece; keep it self-contained.
 package demo

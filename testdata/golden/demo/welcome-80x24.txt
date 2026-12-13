@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ────────── 28 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ Demo car                                         │
+│ ▾ Boost             ●1 4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│   ▦ Boost target       ● ││                                                  │
+│   ▦ Boost limit by ge…   ││ 7 changes from stock                             │
+│   ▦ Wastegate duty ba…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
+│   ▦ Wastegate P gain     ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
+│ ▾ Fuel              ●1 4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
+│   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
+│   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
+│   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
+│ ▾ Ignition          ●1 5 ││                                                  │
+│   ▦ Ignition timing m… ● ││                                                  │
+│   ▦ Ignition timing c…   ││                                                  │
+│   ▦ Knock retard limit   ││                                                  │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque            ●1 4 ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Boost › Boost target                                      read-only demo
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

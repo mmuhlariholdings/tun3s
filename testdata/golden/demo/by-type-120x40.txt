@@ -1,40 +1,40 @@
- Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view               _               _____
- Definition demo.xdf · 28 params      <d>     describe       <:>   palette                  | |_ _   _ _ __ |___ / ___
- ROM        tune.bin ● 7 changed      </>     filter         <?>   help                     | __| | | | '_ \  |_ \/ __|
- Stock      stock.bin                 <o>     organise by                                   | |_| |_| | | | |___) \__ \
- Revision   r3 · Stage 1 boost        <p>     preview                                        \__|\__,_|_| |_|____/|___/
- Checksum   fixed by flash tool       <esc>   back / clear
-  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
-┌ all(all)[28] · by type ────────────────────────────────────────┐┌ preview ───────────────────────────────────────────┐
-│NAME                              CATEGORY    UNIT          MOD ││ Boost target                                       │
-│▾ Tables (13)                                                3● ││ table · Boost · 8×8 · hPa                          │
-│  Boost target                    Boost       hPa             ● ││                                                    │
-│  Boost limit by gear             Boost       hPa               ││ 1000 1028 1050 1074 1100 1128 1158 1189 1221       │
-│  Wastegate duty base             Boost       %                 ││ 1500 1048 1096 1150 1209 1273 1339 1408 1480       │
-│  Wastegate P gain                Boost       -                 ││ 2000 1067 1142 1226 1319 1417 1520 1628 1740       │
-│  Lambda target                   Fuel        λ               ● ││ 2500 1086 1187 1303 1428 1608 1753 1903 2060       │
-│  Injector dead time              Fuel        ms                ││ 3000 1106 1233 1379 1537 1757 1939 2130 2327       │
-│  Fuel pressure target            Fuel        bar               ││ 3500 1113 1252 1409 1581 1816 2014 2220 2434       │
-│  Ignition timing main            Ignition    °               ● ││ 4000 1108 1238 1387 1548 1772 1958 2153 2355       │
-│  Ignition timing cold            Ignition    °                 ││ 4500 1093 1204 1330 1467 1613 1767 1927 2093       │
-│  Knock retard limit              Ignition    °                 ││                                                    │
-│  Torque limit (driver)           Torque      Nm                ││ rpm 1000–4500 ↓   load 20–160 →                    │
-│  Torque request map              Torque      %                 ││ Range    1028 – 2434 hPa                           │
-│  Idle speed target               Idle        rpm               ││ Changed  16 of 64 cells, max +71 hPa               │
-│▾ Scalars (10)                                               3● ││                                                    │
-│  Rev limiter                     Limits      rpm             ● ││ Requested manifold pressure by engine speed and    │
-│  Rev limiter (launch)            Limits      rpm               ││ load.                                              │
-│  Speed limiter                   Limits      km/h              ││                                                    │
-│  Boost cut threshold             Limits      hPa             ● ││                                                    │
-│  Max coolant temp                Limits      °C                ││                                                    │
-│  Max intake air temp             Limits      °C                ││                                                    │
-│  Idle speed (warm)               Idle        rpm               ││                                                    │
-│  Throttle response               Torque      -               ● ││                                                    │
-│  Knock sensitivity               Ignition    -                 ││                                                    │
-│  Injector flow rate              Fuel        cc/min            ││                                                    │
-│▾ Flags (5)                                                  1● ││                                                    │
-│  Launch control                  Limits                      ● ││                                                    │
-│  Flat-foot shifting              Limits                        ││                                                    │
-└────────────────────────────────────────────────────────────────┘└────────────────────────────────────────────────────┘
- all                                                                                                     read-only demo
- Organised by type. Press o to change.
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Boost target                 │
+│  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
+│ ▾ Tables             ●3 13 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│   ▦ Boost target         ● ││                                                        ││                              │
+│   ▦ Boost limit by gear    ││ 7 changes from stock                                   ││                              │
+│   ▦ Wastegate duty base    ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
+│   ▦ Wastegate P gain       ││  ▦ Lambda target         18/192 cells · max +0.020 λ   ││         • • • •              │
+│   ▦ Lambda target        ● ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││         • • • •              │
+│   ▦ Injector dead time     ││  # Rev limiter           6800 → 7000 rpm               ││         • • • •              │
+│   ▦ Fuel pressure target   ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
+│   ▦ Ignition timing main ● ││  # Throttle response     0.35 → 0.25                   ││                              │
+│   ▦ Ignition timing cold   ││  ⚑ Launch control        off → on                      ││                              │
+│   ▦ Knock retard limit     ││                                                        ││ Table                        │
+│   ▦ Torque limit (drive…   ││ Getting around                                         ││ Size      8×8                │
+│   ▦ Torque request map     ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
+│   ▦ Idle speed target      ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
+│ ▾ Scalars            ●3 10 ││  Space   actions menu                                  ││ Max Δ     +71 hPa            │
+│   # Rev limiter          ● ││  /       filter the parameter list                     ││ Limits    514 – 3545 hPa     │
+│   # Rev limiter (launch)   ││  Tab     switch between panes                          ││                              │
+│   # Speed limiter          ││  ?       every key                                     ││ Definition                   │
+│   # Boost cut threshold  ● ││                                                        ││ Address   0x040000           │
+│   # Max coolant temp       ││                                                        ││ Layout    u16 LE, row-major  │
+│   # Max intake air temp    ││                                                        ││ Equation  X*0.1              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   # Throttle response    ● ││                                                        ││ Requested manifold pressure  │
+│   # Knock sensitivity      ││                                                        ││ by engine speed and load.    │
+│   # Injector flow rate     ││                                                        ││                              │
+│ ▾ Flags               ●1 5 ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+│   ⚑ Flat-foot shifting     ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
+│   ⚑ Knock adaptation       ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LIST  Tables › Boost target                                                                             read-only demo
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

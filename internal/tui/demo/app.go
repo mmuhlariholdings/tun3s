@@ -1,0 +1,646 @@
+package demo
+
+import (
+	"fmt"
+
+	"github.com/gdamore/tcell/v2"
+	"github.com/rivo/tview"
+)
+
+// Minimum terminal size (ADR-0016).
+const minW, minH = 80, 24
+
+// Responsive breakpoints (ADR-0017).
+const (
+	wideW      = 140 // roomier side panes
+	inspectorW = 110 // the inspector needs at least this many columns
+	splitW     = 100 // below this, an open editor takes the full width
+)
+
+type focus int
+
+const (
+	focusNav focus = iota
+	focusMain
+)
+
+// inputMode is set while something captures the keyboard.
+type inputMode int
+
+const (
+	inputNone inputMode = iota
+	inputFilter
+	inputPalette
+	inputLeader
+	inputHelp
+)
+
+// tab is an open parameter. Tables keep their own cursor and display mode.
+type tab struct {
+	p  *Param
+	ed *tableEditor
+}
+
+// Shell is the whole workbench: top bar, navigator, editor tabs, inspector,
+// status line and key bar, plus overlays.
+type Shell struct {
+	ds      *Dataset
+	nav     *navigator
+	welcome *welcome
+	tabs    []*tab
+	active  int // index into tabs, or -1 for the start screen
+	focus   focus
+	input   inputMode
+
+	showNav, showInspector, zoom bool
+
+	palQuery string
+	palSel   int
+	palRect  rect
+	helpOff  int
+
+	toast      string
+	toastColor tcell.Color
+
+	// Geometry from the last draw, for mouse hits.
+	navRect, mainRect, inspRect rect
+	tabRects                    []rect
+
+	root tview.Primitive
+
+	// Quit is called on q or Ctrl+C.
+	Quit func()
+}
+
+// NewShell builds the workbench on the given dataset.
+func NewShell(ds *Dataset) *Shell {
+	s := &Shell{
+		ds: ds, nav: newNavigator(ds), welcome: newWelcome(ds), active: -1,
+		showNav: true, showInspector: true, Quit: func() {},
+	}
+	s.root = &frame{Box: tview.NewBox(), s: s}
+	return s
+}
+
+// Root is the primitive to hand to tview.Application.SetRoot.
+func (s *Shell) Root() tview.Primitive { return s.root }
+
+func (s *Shell) activeTab() *tab {
+	if s.active < 0 || s.active >= len(s.tabs) {
+		return nil
+	}
+	return s.tabs[s.active]
+}
+
+// open shows a parameter in a tab, reusing its tab if it is already open.
+func (s *Shell) open(p *Param) {
+	s.focus = focusMain
+	s.nav.selectParam(p)
+	for i, t := range s.tabs {
+		if t.p == p {
+			s.active = i
+			return
+		}
+	}
+	t := &tab{p: p}
+	if p.Kind == KindTable {
+		t.ed = newTableEditor(p)
+	}
+	s.tabs = append(s.tabs, t)
+	s.active = len(s.tabs) - 1
+}
+
+func (s *Shell) closeTab() {
+	if s.activeTab() == nil {
+		s.toastInfo("No tab is open.")
+		return
+	}
+	s.tabs = append(s.tabs[:s.active], s.tabs[s.active+1:]...)
+	s.active = min(s.active, len(s.tabs)-1)
+}
+
+func (s *Shell) cycleTab(d int) {
+	if len(s.tabs) == 0 {
+		s.toastInfo("No tabs are open. Enter opens a parameter.")
+		return
+	}
+	s.active = (max(s.active, 0) + d + len(s.tabs)) % len(s.tabs)
+	s.focus = focusMain
+}
+
+func (s *Shell) focusNavPane() {
+	s.focus = focusNav
+	s.showNav = true
+}
+
+func (s *Shell) toggleNav() {
+	s.showNav = !s.showNav
+	if !s.showNav && s.focus == focusNav {
+		s.focus = focusMain
+	}
+}
+
+func (s *Shell) setGroup(g groupMode) {
+	s.nav.setGroup(g)
+	s.focusNavPane()
+	s.toastInfo("Grouped by " + groupNames[g] + ". Press o in the list to change.")
+}
+
+func (s *Shell) startFilter() {
+	s.focusNavPane()
+	s.input = inputFilter
+}
+
+func (s *Shell) openHelp() {
+	s.input = inputHelp
+	s.helpOff = 0
+}
+
+// HandleKey processes one key event. All input goes through here, which keeps
+// the workbench deterministic and testable without a running application.
+func (s *Shell) HandleKey(ev *tcell.EventKey) {
+	switch s.input {
+	case inputHelp:
+		s.helpKey(ev)
+		return
+	case inputPalette:
+		s.paletteKey(ev)
+		return
+	case inputLeader:
+		s.leaderKey(ev)
+		return
+	case inputFilter:
+		s.filterKey(ev)
+		return
+	case inputNone:
+	}
+	s.toast = ""
+	switch ev.Key() {
+	case tcell.KeyCtrlC:
+		s.Quit()
+		return
+	case tcell.KeyCtrlP:
+		s.openPalette()
+		return
+	case tcell.KeyTab, tcell.KeyBacktab:
+		if s.focus == focusNav {
+			s.focus = focusMain
+		} else {
+			s.focusNavPane()
+		}
+		return
+	case tcell.KeyEscape:
+		s.escape()
+		return
+	case tcell.KeyRune:
+		switch ev.Rune() {
+		case ':':
+			s.openPalette()
+			return
+		case ' ':
+			s.input = inputLeader
+			return
+		case '/':
+			s.startFilter()
+			return
+		case '?':
+			s.openHelp()
+			return
+		case 'q':
+			s.Quit()
+			return
+		case '{':
+			s.cycleTab(-1)
+			return
+		case '}':
+			s.cycleTab(1)
+			return
+		case 'x':
+			s.closeTab()
+			return
+		case 'z':
+			s.zoom = !s.zoom
+			return
+		}
+	}
+	if s.focus == focusNav {
+		if p, used := s.nav.handleKey(ev); used {
+			if p != nil {
+				s.open(p)
+			}
+			return
+		}
+	} else if t := s.activeTab(); t != nil {
+		if t.ed != nil {
+			if used, msg := t.ed.handleKey(ev); used {
+				if msg != "" {
+					s.toastWarn(msg)
+				}
+				return
+			}
+		}
+	} else if p, used := s.welcome.handleKey(ev); used {
+		if p != nil {
+			s.open(p)
+		}
+	}
+}
+
+// escape steps back: editor → list → clear filter.
+func (s *Shell) escape() {
+	switch {
+	case s.zoom:
+		s.zoom = false
+	case s.focus == focusMain:
+		s.focusNavPane()
+	case s.nav.q != "":
+		s.nav.setFilter("")
+	default:
+		s.toastInfo("Press q to quit.")
+	}
+}
+
+// filterKey edits the navigator filter. Arrows move the selection while you
+// type, and Enter opens it, as in fzf.
+func (s *Shell) filterKey(ev *tcell.EventKey) {
+	n := s.nav
+	switch ev.Key() {
+	case tcell.KeyEscape:
+		n.setFilter("")
+		s.input = inputNone
+	case tcell.KeyEnter:
+		s.input = inputNone
+		if p := n.selected(); p != nil {
+			s.open(p)
+		}
+	case tcell.KeyUp, tcell.KeyCtrlP:
+		n.move(-1)
+	case tcell.KeyDown, tcell.KeyCtrlN:
+		n.move(1)
+	case tcell.KeyBackspace, tcell.KeyBackspace2:
+		r := []rune(n.q)
+		if len(r) == 0 {
+			s.input = inputNone
+			return
+		}
+		n.setFilter(string(r[:len(r)-1]))
+	case tcell.KeyCtrlU:
+		n.setFilter("")
+	case tcell.KeyRune:
+		n.setFilter(n.q + string(ev.Rune()))
+	}
+}
+
+// HandleMouse processes a click or wheel event at screen position x, y.
+func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
+	wheel := 0
+	switch action {
+	case tview.MouseScrollUp:
+		wheel = -3
+	case tview.MouseScrollDown:
+		wheel = 3
+	case tview.MouseLeftClick:
+	default:
+		return
+	}
+	switch s.input {
+	case inputPalette:
+		items := s.paletteItems()
+		switch {
+		case wheel != 0:
+			s.palSel = clamp(s.palSel+wheel/3, 0, len(items)-1)
+		case s.palRect.contains(x, y) && y-s.palRect.y < len(items):
+			s.palSel = y - s.palRect.y
+			s.paletteKey(tcell.NewEventKey(tcell.KeyEnter, 0, tcell.ModNone))
+		default:
+			s.input = inputNone
+		}
+		return
+	case inputHelp:
+		if wheel != 0 {
+			s.helpOff = max(0, s.helpOff+wheel)
+		} else {
+			s.input = inputNone
+		}
+		return
+	case inputLeader, inputFilter:
+		s.input = inputNone
+	case inputNone:
+	}
+	s.toast = ""
+	if wheel != 0 {
+		switch {
+		case s.navRect.contains(x, y):
+			s.nav.move(wheel)
+		case s.mainRect.contains(x, y):
+			if t := s.activeTab(); t != nil && t.ed != nil {
+				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
+			} else if t == nil {
+				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
+			}
+		}
+		return
+	}
+	for i, r := range s.tabRects {
+		if r.contains(x, y) {
+			s.active, s.focus = i, focusMain
+			return
+		}
+	}
+	switch {
+	case s.navRect.contains(x, y):
+		s.focus = focusNav
+		if p := s.nav.click(x, y); p != nil {
+			s.open(p)
+		}
+	case s.mainRect.contains(x, y):
+		s.focus = focusMain
+		if t := s.activeTab(); t != nil {
+			if t.ed != nil {
+				t.ed.click(x, y)
+			}
+		} else if p := s.welcome.click(x, y); p != nil {
+			s.open(p)
+		}
+	}
+}
+
+// --- drawing -------------------------------------------------------------------
+
+// frame is the root primitive; it draws the whole workbench.
+type frame struct {
+	*tview.Box
+	s *Shell
+}
+
+func (f *frame) Draw(screen tcell.Screen) {
+	x, y, w, h := f.GetRect()
+	f.s.draw(screen, rect{x, y, w, h})
+}
+
+func (s *Shell) draw(screen tcell.Screen, r rect) {
+	fill(screen, r, fg(colText))
+	if r.w < minW || r.h < minH {
+		msg := fmt.Sprintf("tun3s needs at least %d×%d (this terminal is %d×%d)", minW, minH, r.w, r.h)
+		putStr(screen, r.x, r.y+r.h/2, r.w, msg, fg(colAccent), tview.AlignCenter)
+		return
+	}
+	s.drawTopBar(screen, rect{r.x, r.y, r.w, 1})
+	body := rect{r.x, r.y + 1, r.w, r.h - 3}
+	s.layoutPanes(body)
+	if !s.navRect.empty() {
+		s.nav.draw(screen, s.navRect, s.focus == focusNav, s.input == inputFilter)
+	}
+	if !s.mainRect.empty() {
+		s.drawMain(screen, s.mainRect)
+	}
+	if !s.inspRect.empty() {
+		s.drawInspector(screen, s.inspRect)
+	}
+	s.drawStatus(screen, rect{r.x, r.y + r.h - 2, r.w, 1})
+	s.drawKeyBar(screen, rect{r.x, r.y + r.h - 1, r.w, 1})
+
+	s.drawToast(screen, body)
+	switch s.input {
+	case inputLeader:
+		s.drawLeader(screen, body)
+	case inputPalette:
+		s.drawPalette(screen, body)
+	case inputHelp:
+		s.drawHelp(screen, body)
+	case inputNone, inputFilter:
+	}
+}
+
+// layoutPanes splits the body into navigator, editor and inspector. Narrow
+// terminals give an open editor the whole width; zoom shows only the focused pane.
+func (s *Shell) layoutPanes(body rect) {
+	navW, inspW := 28, 0
+	if body.w >= inspectorW {
+		navW, inspW = 30, 32
+	}
+	if body.w >= wideW {
+		navW, inspW = 34, 38
+	}
+	editorOnly := body.w < splitW && s.focus == focusMain && s.activeTab() != nil
+	showNav := s.showNav && !editorOnly
+	showInsp := s.showInspector && inspW > 0
+	if s.zoom {
+		showNav, showInsp = s.focus == focusNav, false
+	}
+	if !showNav {
+		navW = 0
+	}
+	if !showInsp {
+		inspW = 0
+	}
+	if s.zoom && s.focus == focusNav {
+		navW = body.w
+	}
+	s.navRect = rect{body.x, body.y, navW, body.h}
+	s.inspRect = rect{body.x + body.w - inspW, body.y, inspW, body.h}
+	s.mainRect = rect{body.x + navW, body.y, body.w - navW - inspW, body.h}
+}
+
+func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
+	bar := fgbg(colDim, colBarBG)
+	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
+	x := text(screen, r.x, r.y, " tun3s ", fgbg(colTabFG, colAccent).Bold(true))
+	mod := len(s.welcome.changes)
+	parts := []struct {
+		s  string
+		st tcell.Style
+	}{
+		{"  " + s.ds.Vehicle, fgbg(colText, colBarBG).Bold(true)},
+		{"  " + s.ds.ROM, fgbg(colText, colBarBG)},
+		{fmt.Sprintf(" ● %d changed", mod), fgbg(colAccent, colBarBG)},
+		{"  vs " + s.ds.Stock, bar},
+		{"  " + s.ds.Revision, bar},
+	}
+	right := "checksum: " + s.ds.Checksum + " "
+	limit := r.x + r.w - textWidth(right) - 2
+	for _, p := range parts {
+		if x+textWidth(p.s) > limit {
+			break
+		}
+		x = text(screen, x, r.y, p.s, p.st)
+	}
+	if x < limit {
+		cx := text(screen, r.x+r.w-textWidth(right), r.y, "checksum: ", bar)
+		text(screen, cx, r.y, s.ds.Checksum+" ", fgbg(colInfo, colBarBG))
+	}
+}
+
+func (s *Shell) drawMain(screen tcell.Screen, r rect) {
+	focused := s.focus == focusMain
+	panel(screen, r, focused, colBG)
+	if len(s.tabs) == 0 {
+		st := fg(colDim)
+		if focused {
+			st = fg(colText).Bold(true)
+		}
+		panelTitle(screen, r.x+1, r.y, "Start", st)
+	}
+	// Tab strip. Scroll it so the active tab is always visible.
+	labels := make([]string, len(s.tabs))
+	for i, t := range s.tabs {
+		labels[i] = " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
+		if t.p.Modified() {
+			labels[i] += "● "
+		}
+	}
+	avail := r.w - 6
+	first := 0
+	for first < s.active {
+		used := 0
+		for i := first; i <= s.active; i++ {
+			used += textWidth(labels[i]) + 1
+		}
+		if used <= avail-2 {
+			break
+		}
+		first++
+	}
+	x := r.x + 1
+	if first > 0 {
+		x = text(screen, x, r.y, "‹ ", fg(colDim))
+	}
+	s.tabRects = s.tabRects[:0]
+	for range first {
+		s.tabRects = append(s.tabRects, rect{}) // hidden tabs take no clicks
+	}
+	for i := first; i < len(s.tabs); i++ {
+		label := labels[i]
+		if x+textWidth(label) > r.x+avail {
+			text(screen, x, r.y, " … ", fg(colDim))
+			break
+		}
+		st := fg(colDim)
+		if i == s.active {
+			st = fgbg(colText, colSelectLo).Bold(true)
+			if focused {
+				st = fgbg(colTabFG, colAccent).Bold(true)
+			}
+		}
+		s.tabRects = append(s.tabRects, rect{x, r.y, textWidth(label), 1})
+		x = text(screen, x, r.y, label, st) + 1
+	}
+	in := r.inner()
+	in.y++ // breathing room under the tabs
+	in.h--
+	switch t := s.activeTab(); {
+	case t == nil:
+		s.welcome.draw(screen, in, focused)
+	case t.ed != nil:
+		t.ed.draw(screen, in)
+	default:
+		drawCard(screen, in, t.p)
+	}
+}
+
+// statusMode names what the keyboard is doing right now.
+func (s *Shell) statusMode() string {
+	switch s.input {
+	case inputFilter:
+		return "FILTER"
+	case inputPalette:
+		return "FIND"
+	case inputLeader:
+		return "SPACE"
+	case inputHelp:
+		return "HELP"
+	case inputNone:
+	}
+	if s.focus == focusNav {
+		return "LIST"
+	}
+	if t := s.activeTab(); t != nil {
+		return map[Kind]string{KindTable: "TABLE", KindScalar: "SCALAR", KindFlag: "FLAG"}[t.p.Kind]
+	}
+	return "START"
+}
+
+func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
+	bar := fgbg(colDim, colBarBG)
+	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
+	x := text(screen, r.x, r.y, " "+s.statusMode()+" ", fgbg(colTabFG, colInfo).Bold(true))
+	x++
+	right := "read-only demo "
+	limit := r.x + r.w - textWidth(right) - 1
+	put := func(str string, st tcell.Style) {
+		if x < limit {
+			w := min(textWidth(str), limit-x)
+			putStr(screen, x, r.y, w, str, st, tview.AlignLeft)
+			x += w
+		}
+	}
+	sep := func() { put(" › ", bar) }
+	if t := s.activeTab(); s.focus == focusMain && t != nil {
+		put(t.p.Category, bar)
+		sep()
+		put(t.p.Name, fgbg(colText, colBarBG))
+		if t.ed != nil {
+			e := t.ed
+			cur, stock := t.p.Cur[e.row][e.col], t.p.Stock[e.row][e.col]
+			sep()
+			put(e.where(), fgbg(colInfo, colBarBG))
+			put("   "+t.p.Format(cur)+unitSuffix(t.p), fgbg(colText, colBarBG).Bold(true))
+			if ch := changeText(t.p, cur, stock); ch != "" {
+				put("   Δ "+ch, fgbg(colAccent, colBarBG))
+			}
+		}
+	} else if it, ok := s.nav.current(); ok && s.focus == focusNav {
+		put(it.group, bar)
+		if it.p != nil {
+			sep()
+			put(it.p.Name, fgbg(colText, colBarBG))
+		}
+		if s.nav.q != "" {
+			put(fmt.Sprintf("   %d match", len(s.nav.rows)), bar)
+			if len(s.nav.rows) != 1 {
+				put("es", bar)
+			}
+		}
+	}
+	text(screen, r.x+r.w-textWidth(right), r.y, right, bar)
+}
+
+// keyHints are the most useful keys right now, most important first.
+func (s *Shell) keyHints() [][2]string {
+	common := [][2]string{{"Space", "menu"}, {"^P", "find"}, {"?", "keys"}, {"q", "quit"}}
+	switch s.input {
+	case inputFilter:
+		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"Esc", "clear"}, {"c: u: k: m: !", "prefixes"}}
+	case inputPalette:
+		return [][2]string{{"type", "to search"}, {"↑↓", "choose"}, {"Enter", "go"}, {"Esc", "close"}}
+	case inputLeader:
+		return [][2]string{{"key", "run the action"}, {"Esc", "cancel"}}
+	case inputHelp:
+		return [][2]string{{"j k", "scroll"}, {"Esc", "close"}}
+	case inputNone:
+	}
+	if s.focus == focusNav {
+		return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"h l", "fold"}, {"/", "filter"}, {"o", "group"}, {"Tab", "editor"}}, common...)
+	}
+	if t := s.activeTab(); t != nil {
+		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
+		if t.ed != nil {
+			hints = append([][2]string{{"hjkl", "move"}, {"1-4", "mode"}}, hints...)
+		}
+		return append(append(hints, [][2]string{{"z", "zoom"}}...), common...)
+	}
+	return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"Tab", "list"}}, common...)
+}
+
+func (s *Shell) drawKeyBar(screen tcell.Screen, r rect) {
+	putStr(screen, r.x, r.y, r.w, "", fg(colDim), tview.AlignLeft)
+	x := r.x + 1
+	for _, h := range s.keyHints() {
+		w := textWidth(h[0]) + 1 + textWidth(h[1]) + 3
+		if x+w > r.x+r.w {
+			break
+		}
+		x = text(screen, x, r.y, h[0], fg(colAccent).Bold(true))
+		x = text(screen, x+1, r.y, h[1], fg(colDim)) + 3
+	}
+}
