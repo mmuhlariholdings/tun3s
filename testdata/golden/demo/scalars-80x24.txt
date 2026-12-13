@@ -1,24 +1,24 @@
- Workspace:  demo-car  (demo)             <enter> open       <esc> back/clear
- Definition: demo.xdf · 28 params         <d> describe       <?> help
- Image:      working.bin ● 7 modified     </> filter         <:q> quit
- Baseline:   stock.bin                    <:> command
- Checksum:   delegated (demo)             <j/k> up/down
-
-┌────────────────────────────── scalars(all)[10] ──────────────────────────────┐
-│NAME                          CATEGORY       VALUE    STOCK UNIT        MOD   │
-│Rev limiter                   Limits          7000     6800 rpm          ●    │
-│Rev limiter (launch)          Limits          4000     4000 rpm               │
-│Speed limiter                 Limits           250      250 km/h              │
-│Boost cut threshold           Limits          2700     2600 hPa          ●    │
-│Max coolant temp              Limits           118      118 °C                │
-│Max intake air temp           Limits            65       65 °C                │
-│Idle speed (warm)             Idle             700      700 rpm               │
-│Throttle response             Torque          0.25     0.35 -            ●    │
-│Knock sensitivity             Ignition        1.00     1.00 -                 │
-│Injector flow rate            Fuel             960      960 cc/min            │
-│                                                                              │
-│                                                                              │
-│                                                                              │
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help
+ Stock      stock.bin                 <o>     organise by
+ Revision   r3 · Stage 1 boost        <p>     preview
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ scalars(all)[10] · by category ──────────────────────────────────────────────┐
+│NAME                                      VALUE      STOCK UNIT           MOD │
+│▾ Limits (6)                                                               2● │
+│  Rev limiter                              7000       6800 rpm              ● │
+│  Rev limiter (launch)                     4000       4000 rpm                │
+│  Speed limiter                             250        250 km/h               │
+│  Boost cut threshold                      2700       2600 hPa              ● │
+│  Max coolant temp                          118        118 °C                 │
+│  Max intake air temp                        65         65 °C                 │
+│▾ Idle (1)                                                                    │
+│  Idle speed (warm)                         700        700 rpm                │
+│▾ Torque (1)                                                               1● │
+│  Throttle response                        0.25       0.35 -                ● │
+│▾ Ignition (1)                                                                │
 └──────────────────────────────────────────────────────────────────────────────┘
- scalars
+ scalars                                                         read-only demo
 

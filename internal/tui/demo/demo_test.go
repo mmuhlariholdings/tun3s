@@ -39,14 +39,18 @@ func newHarness(t *testing.T, w, h int) *harness {
 func (hs *harness) press(keys string) *harness {
 	special := map[string]tcell.Key{
 		"Enter": tcell.KeyEnter, "Esc": tcell.KeyEscape, "Tab": tcell.KeyTab, "BTab": tcell.KeyBacktab,
-		"BS": tcell.KeyBackspace2, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
+		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 	}
 	for len(keys) > 0 {
 		if keys[0] == '<' {
 			if end := strings.IndexByte(keys, '>'); end > 1 {
 				if k, ok := special[keys[1:end]]; ok {
-					hs.s.HandleKey(tcell.NewEventKey(k, 0, tcell.ModNone))
+					r := rune(0)
+					if k == tcell.KeyRune {
+						r = ' '
+					}
+					hs.s.HandleKey(tcell.NewEventKey(k, r, tcell.ModNone))
 					keys = keys[end+1:]
 					continue
 				}
@@ -127,7 +131,7 @@ func TestStartsOnTables(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.wantCrumbs("tables")
 	n := count(Sample(), KindTable)
-	hs.wantScreen(fmt.Sprintf("tables(all)[%d]", n), "Boost target", "Workspace:", "<enter> open")
+	hs.wantScreen(fmt.Sprintf("tables(all)[%d]", n), "Boost target", "Vehicle", "ROM", "Stock", "Revision", "1 Tables")
 }
 
 func TestCommandsSwitchViews(t *testing.T) {
@@ -141,7 +145,6 @@ func TestCommandsSwitchViews(t *testing.T) {
 		{":all<Enter>", "all", fmt.Sprintf("all(all)[%d]", len(ds.Params))},
 		{":cat<Enter>", "categories", "categories["},
 		{":diff<Enter>", "diff", "diff(all)["},
-		{":help<Enter>", "help", "Table editor"},
 		{":t<Enter>", "tables", "tables(all)"},
 	}
 	hs := newHarness(t, 120, 40)
@@ -163,15 +166,64 @@ func TestCommandResetsStack(t *testing.T) {
 func TestTabCompletesCommand(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press(":sca")
-	hs.wantScreen(":scalars") // typed text plus greyed suggestion
-	hs.press("<Tab><Enter>")
+	hs.wantScreen(":scalars", "scalar list") // palette suggestion
+	hs.press("<Tab>")
+	if hs.s.promptText != "scalars" {
+		t.Fatalf("Tab completed to %q", hs.s.promptText)
+	}
+	hs.press("<Enter>")
 	hs.wantCrumbs("scalars")
+}
+
+func TestNumberKeysSwitchViews(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	for _, c := range []struct{ key, crumb string }{
+		{"2", "scalars"}, {"3", "flags"}, {"4", "all"}, {"5", "diff"}, {"6", "categories"}, {"1", "tables"},
+	} {
+		hs.press(c.key)
+		hs.wantCrumbs(c.crumb)
+	}
+	hs.press("<Enter>3") // from inside the editor, a number resets the stack
+	hs.wantCrumbs("flags")
+}
+
+func TestPaletteJumpsToParameter(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("2")
+	hs.wantCrumbs("scalars")
+	hs.press(":ign")
+	hs.wantScreen("Ignition timing main", "table · Ignition")
+	hs.press("<Enter>")
+	hs.wantCrumbs("tables > Ignition timing main")
+	hs.press("<Esc>")
+	if got := hs.list().selected().Name; got != "Ignition timing main" {
+		t.Fatalf("back from a jump should land on the parameter, got %q", got)
+	}
+
+	hs.press(":boost limit<Enter>") // spaces: a parameter search, not command args
+	hs.wantCrumbs("tables > Boost limit by gear")
+
+	hs.press(":ign<Down><Enter>") // second suggestion
+	hs.wantCrumbs("tables > Ignition timing cold")
+
+	hs.press(":rev limiter<Enter>") // scalars open in describe
+	hs.wantCrumbs("scalars > describe: Rev limiter")
+}
+
+func TestPaletteListsCommandsWhenEmpty(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press(":")
+	hs.wantScreen(":tables", ":scalars", ":diff", "changes against stock", ":quit")
+	hs.press("<Esc>")
+	if hs.s.promptMode != 0 {
+		t.Fatal("Esc should close the palette")
+	}
 }
 
 func TestUnknownAndLaterCommands(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press(":frob<Enter>")
-	hs.wantScreen("Unknown command :frob")
+	hs.press(":zzqx<Enter>")
+	hs.wantScreen("Unknown command :zzqx")
 	hs.press(":logs<Enter>")
 	hs.wantScreen(":logs arrives in M5")
 	hs.wantCrumbs("tables")
@@ -303,16 +355,23 @@ func TestDrillIntoTableAndBack(t *testing.T) {
 func TestEditorModesAndStatus(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press("<Enter>") // Boost target
-	hs.wantScreen("Boost target", "[value]", "rpm 1000 · load 20", "unchanged")
+	ed := hs.s.top().(*tableEditor)
+	hs.wantScreen("Boost target", "Value", "Stock", "load (%) →", "rpm ↓", "rpm 1000 · load 20", "unchanged", "Limits")
 	// Boost target rows 3..6, cols 4..7 are +3% in the sample.
 	hs.press("jjjjllll")
-	hs.wantScreen("rpm 3000 · load 100", "Δ +")
-	for _, mode := range []string{"[Δ]", "[Δ%]", "[stock]", "[value]"} {
+	hs.wantScreen("rpm 3000 · load 100", "+51 hPa  +3.0%", "16 of 64 cells")
+	for _, mode := range []int{modeDelta, modeDeltaPct, modeStock, modeValue} {
 		hs.press("<Tab>")
-		hs.wantScreen(mode)
+		if ed.mode != mode {
+			t.Fatalf("mode = %d, want %d", ed.mode, mode)
+		}
 	}
 	hs.press("<BTab>")
-	hs.wantScreen("[stock]")
+	if ed.mode != modeStock {
+		t.Fatalf("Shift+Tab: mode = %d", ed.mode)
+	}
+	hs.press("<Tab><Tab>")
+	hs.wantScreen("−71", "+71") // the colour scale switches to the change range
 }
 
 func TestEditorIsReadOnly(t *testing.T) {
@@ -328,8 +387,9 @@ func TestScrollingLargeTable(t *testing.T) {
 	hs.press("GL")
 	scr := hs.screen()
 	last := trimFloat(ed.p.Y.Values[ed.p.Rows()-1])
-	if !strings.Contains(scr, last) || !strings.Contains(scr, "16/16") {
-		t.Fatalf("scrolled view should show the last row %s:\n%s", last, scr)
+	lastCol := trimFloat(ed.p.X.Values[ed.p.Cols()-1])
+	if !strings.Contains(scr, " "+last+" ") || !strings.Contains(scr, " "+lastCol) {
+		t.Fatalf("scrolled view should show row %s and column %s:\n%s", last, lastCol, scr)
 	}
 }
 
@@ -340,14 +400,131 @@ func TestDescribeAndHelp(t *testing.T) {
 	hs.wantScreen("Address:", "0x", "Stock:")
 	hs.press("d") // describing a describe view is a no-op
 	hs.wantCrumbs("scalars > describe: Rev limiter")
+	hs.press("?") // help is an overlay, not another level
+	hs.wantCrumbs("scalars > describe: Rev limiter")
+	hs.wantScreen("Everywhere", "Esc or ? closes")
+	hs.press("j2") // keys go to the help window while it is open
+	hs.wantCrumbs("scalars > describe: Rev limiter")
 	hs.press("?")
-	hs.wantCrumbs("scalars > describe: Rev limiter > help")
-	hs.press("?") // no second help
-	hs.wantCrumbs("scalars > describe: Rev limiter > help")
-	hs.press("qq")
+	if hs.s.help != nil {
+		t.Fatal("? should close help")
+	}
+	hs.press(":help<Enter>")
+	if hs.s.help == nil {
+		t.Fatal(":help should open help")
+	}
+	hs.press("<Esc>q")
 	hs.wantCrumbs("scalars")
 	hs.press("<Enter>") // scalars open describe
 	hs.wantCrumbs("scalars > describe: Rev limiter")
+}
+
+func TestGroupingAndFolding(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	v := hs.list()
+	if v.items[0].p != nil || v.items[0].group != "Boost" {
+		t.Fatalf("tables should start grouped by category, first row %+v", v.items[0])
+	}
+	hs.wantScreen("by category", "▾ Boost (4)")
+	n := len(v.items)
+
+	hs.press("h") // fold the group the cursor is in
+	if !v.folded["Boost"] || hs.list().selected() != nil || len(v.items) != n-4 {
+		t.Fatalf("h should fold Boost and land on its header (items %d → %d)", n, len(v.items))
+	}
+	hs.wantScreen("▸ Boost (4)")
+	hs.press("d")
+	hs.wantScreen("Nothing selected to describe")
+	hs.press("<Enter>") // unfold
+	if v.folded["Boost"] || len(v.items) != n {
+		t.Fatal("Enter on a folded header should unfold it")
+	}
+	hs.press("<Space>")
+	if !v.folded["Boost"] {
+		t.Fatal("Space on a header should fold it")
+	}
+	hs.press("l")
+	if v.folded["Boost"] {
+		t.Fatal("l should unfold")
+	}
+
+	// Filtering shows matches even inside folded groups.
+	hs.press("h/wastegate p")
+	if got := v.selected(); got == nil || got.Name != "Wastegate P gain" {
+		t.Fatalf("filter should reach into folded groups, selected %v", got)
+	}
+	hs.press("<Enter><Esc>")
+
+	hs.press("o") // a single-kind list goes category → none
+	if v.group != groupNone || v.items[0].p == nil {
+		t.Fatalf("o: group = %v", v.group)
+	}
+	hs.wantScreen("Organised by none", "CATEGORY")
+	hs.press("o")
+	if v.group != groupCategory {
+		t.Fatalf("o again: group = %v", v.group)
+	}
+
+	hs.press("4") // the all view also offers type
+	all := hs.list()
+	hs.press("o")
+	if all.group != groupKind || all.items[0].group != "Tables" {
+		t.Fatalf("all view o: group %v first %+v", all.group, all.items[0])
+	}
+	hs.wantScreen("▾ Scalars (", "▾ Flags (")
+}
+
+func TestPreviewPane(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.wantScreen("preview", "Range", "16 of 64 cells, max +71 hPa", "rpm 1000–4500 ↓")
+	hs.press("2")
+	hs.wantScreen("preview", "Value", "+200 rpm  +2.9%", "Fuel cut engine speed.")
+	hs.press("3")
+	hs.wantScreen("State", "Mask")
+	hs.press("p")
+	if hs.s.prefs.preview || strings.Contains(hs.screen(), "┌ preview") {
+		t.Fatal("p should hide the preview")
+	}
+	hs.press("1") // the setting is shared by every list
+	if strings.Contains(hs.screen(), "┌ preview") {
+		t.Fatal("preview setting should carry across views")
+	}
+
+	narrow := newHarness(t, 80, 24)
+	if strings.Contains(narrow.screen(), "┌ preview") {
+		t.Fatal("no preview below 100 columns")
+	}
+	narrow.press("pp")
+	narrow.wantScreen("needs a terminal at least 100 columns wide")
+}
+
+// TestHintsAligned checks that every description in a hint column starts in
+// the same screen column.
+func TestHintsAligned(t *testing.T) {
+	for _, keys := range []string{"", "<Enter>", ":s<Enter>d"} {
+		hs := newHarness(t, 120, 40).press(keys)
+		lines := strings.Split(hs.screen(), "\n")[:headerRows]
+		var descCols []int
+		for _, ht := range hs.s.top().hints() {
+			for _, l := range lines {
+				r := []rune(l)
+				key := []rune("<" + ht.key + ">")
+				if i := strings.Index(l, string(key)); i >= 0 {
+					col := len([]rune(l[:i])) + len(key)
+					for col < len(r) && r[col] == ' ' {
+						col++
+					}
+					descCols = append(descCols, col)
+					break
+				}
+			}
+		}
+		for _, c := range descCols {
+			if c != descCols[0] {
+				t.Fatalf("%q: descriptions start at columns %v", keys, descCols)
+			}
+		}
+	}
 }
 
 func TestCategoriesDrillDown(t *testing.T) {
@@ -423,9 +600,14 @@ func TestGolden(t *testing.T) {
 		{"categories", ":cat<Enter>"},
 		{"editor", "<Enter>jjjjllll"},
 		{"editor-delta", "<Enter>jjjjllll<Tab>"},
+		{"editor-large", ":lambda<Enter>GL"},
 		{"describe", ":s<Enter>d"},
 		{"filter", "/c:fuel"},
-		{"command", ":sca"},
+		{"palette", ":ign"},
+		{"help", "?"},
+		{"folded", "h"},
+		{"by-type", "4o"},
+		{"diff", "5"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {

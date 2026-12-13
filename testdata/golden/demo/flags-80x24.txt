@@ -1,24 +1,24 @@
- Workspace:  demo-car  (demo)             <enter> open       <esc> back/clear
- Definition: demo.xdf · 28 params         <d> describe       <?> help
- Image:      working.bin ● 7 modified     </> filter         <:q> quit
- Baseline:   stock.bin                    <:> command
- Checksum:   delegated (demo)             <j/k> up/down
-
-┌──────────────────────────────── flags(all)[5] ───────────────────────────────┐
-│NAME                             CATEGORY   STATE    STOCK        MASK   MOD  │
-│Launch control                   Limits     ● on     off          0x01    ●   │
-│Flat-foot shifting               Limits     ○ off    off          0x80        │
-│Rev-matching on downshift        Torque     ● on     on          0x100        │
-│Knock adaptation                 Ignition   ● on     on           0x01        │
-│Cold-start idle raise            Idle       ● on     on           0x80        │
-│                                                                              │
-│                                                                              │
-│                                                                              │
-│                                                                              │
-│                                                                              │
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help
+ Stock      stock.bin                 <o>     organise by
+ Revision   r3 · Stage 1 boost        <p>     preview
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ flags(all)[5] · by category ─────────────────────────────────────────────────┐
+│NAME                                         STATE      STOCK             MOD │
+│▾ Limits (2)                                                               1● │
+│  Launch control                             ● on       off                 ● │
+│  Flat-foot shifting                         ○ off      off                   │
+│▾ Torque (1)                                                                  │
+│  Rev-matching on downshift                  ● on       on                    │
+│▾ Ignition (1)                                                                │
+│  Knock adaptation                           ● on       on                    │
+│▾ Idle (1)                                                                    │
+│  Cold-start idle raise                      ● on       on                    │
 │                                                                              │
 │                                                                              │
 │                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
- flags
+ flags                                                           read-only demo
 

@@ -1,0 +1,24 @@
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help
+ Stock      stock.bin                 <o>     organise by
+ Revision   r3 · Stage 1 boost        <p>     preview
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ diff(all)[7] ────────────────────────────────────────────────────────────────┐
+│NAME                             KIND           CHANGED       MAX Δ UNIT      │
+│Boost target                     table            16/64         +71 hPa       │
+│Lambda target                    table           18/192      +0.020 λ         │
+│Ignition timing main             table           24/192        +1.0 °         │
+│Rev limiter                      scalar               1        +200 rpm       │
+│Boost cut threshold              scalar               1        +100 hPa       │
+│Throttle response                scalar               1       +0.10 -         │
+│Launch control                   flag                 1      off→on           │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+ diff                                                            read-only demo
+

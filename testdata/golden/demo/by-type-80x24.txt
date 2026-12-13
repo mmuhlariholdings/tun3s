@@ -1,0 +1,24 @@
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help
+ Stock      stock.bin                 <o>     organise by
+ Revision   r3 · Stage 1 boost        <p>     preview
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ all(all)[28] · by type ──────────────────────────────────────────────────────┐
+│NAME                                      CATEGORY       UNIT             MOD │
+│▾ Tables (13)                                                              3● │
+│  Boost target                            Boost          hPa                ● │
+│  Boost limit by gear                     Boost          hPa                  │
+│  Wastegate duty base                     Boost          %                    │
+│  Wastegate P gain                        Boost          -                    │
+│  Lambda target                           Fuel           λ                  ● │
+│  Injector dead time                      Fuel           ms                   │
+│  Fuel pressure target                    Fuel           bar                  │
+│  Ignition timing main                    Ignition       °                  ● │
+│  Ignition timing cold                    Ignition       °                    │
+│  Knock retard limit                      Ignition       °                    │
+│  Torque limit (driver)                   Torque         Nm                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+ all                                                             read-only demo
+ Organised by type. Press o to change.

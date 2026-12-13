@@ -1,0 +1,24 @@
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help
+ Stock      stock.bin                 <o>     organise by
+ Revision   r3 · Stage 1 boost        <p>     preview
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ palette: a command or a parameter name ──────────────────────────────────────┐
+│ :ign                                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+┌┌────────────────────────────────────────────────────────────────────┐────────┐
+││ Ignition timing main            table · Ignition                   │    MOD │
+││ Ignition timing cold            table · Ignition                   │     1● │
+││ Rev-matching on downshift       flag · Torque                      │      ● │
+│└────────────────────────────────────────────────────────────────────┘        │
+│  Wastegate duty base                            16×12 %                      │
+│  Wastegate P gain                                 1×8 -                      │
+│▾ Fuel (3)                                                                 1● │
+│  Lambda target                                  16×12 λ                    ● │
+│  Injector dead time                               1×8 ms                     │
+│  Fuel pressure target                             8×8 bar                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+ tables                                                          read-only demo
+

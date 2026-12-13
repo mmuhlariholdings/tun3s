@@ -29,261 +29,17 @@ type filterable interface {
 	filter() string
 }
 
-// --- resource list ---------------------------------------------------------
-
-type column struct {
-	title string
-	align int
-	cell  func(p *Param) (string, tcell.Color)
-}
-
-type listView struct {
-	title   string
-	kinds   []Kind // nil means every kind
-	onlyMod bool   // diff view: modified parameters only
-	cols    []column
-	ds      *Dataset
-	q       string
-	rows    []*Param
-	table   *tview.Table
-}
-
-func newListView(ds *Dataset, title string, kinds []Kind, cols []column) *listView {
-	v := &listView{title: title, kinds: kinds, cols: cols, ds: ds, table: tview.NewTable()}
-	v.table.SetBorder(true).SetBorderColor(colBorder).SetTitleColor(colInfo)
-	v.table.SetSelectable(true, false).SetFixed(1, 0)
-	v.table.SetSelectedStyle(tcell.StyleDefault.Background(colSelectBG).Foreground(tcell.ColorWhite).Bold(true))
-	v.table.SetBackgroundColor(colBG)
-	v.refresh()
-	return v
-}
-
-func (v *listView) name() string               { return v.title }
-func (v *listView) primitive() tview.Primitive { return v.table }
-func (v *listView) filter() string             { return v.q }
-
-func (v *listView) setFilter(q string) {
-	v.q = q
-	v.refresh()
-}
-
-func (v *listView) hints() []hint {
-	return []hint{
-		{"enter", "open"},
-		{"d", "describe"},
-		{"/", "filter"},
-		{":", "command"},
-		{"j/k", "up/down"},
-		{"esc", "back/clear"},
-		{"?", "help"},
-		{":q", "quit"},
-	}
-}
-
-func (v *listView) refresh() {
-	var base []*Param
-	for _, p := range v.ds.Params {
-		if v.onlyMod && !p.Modified() {
-			continue
-		}
-		if v.kinds == nil {
-			base = append(base, p)
-			continue
-		}
-		for _, k := range v.kinds {
-			if p.Kind == k {
-				base = append(base, p)
-			}
-		}
-	}
-	v.rows = parseQuery(v.q).apply(base)
-
-	sel, _ := v.table.GetSelection()
-	v.table.Clear()
-	for c, col := range v.cols {
-		v.table.SetCell(0, c, tview.NewTableCell(col.title).
-			SetTextColor(colText).SetAttributes(tcell.AttrBold).SetSelectable(false).
-			SetAlign(col.align).SetExpansion(expansion(c)))
-	}
-	for r, p := range v.rows {
-		for c, col := range v.cols {
-			text, color := col.cell(p)
-			v.table.SetCell(r+1, c, tview.NewTableCell(text).SetTextColor(color).
-				SetAlign(col.align).SetExpansion(expansion(c)))
-		}
-	}
-	switch {
-	case len(v.rows) == 0:
-		v.table.Select(0, 0)
-	case sel < 1:
-		v.table.Select(1, 0)
-	case sel > len(v.rows):
-		v.table.Select(len(v.rows), 0)
-	default:
-		v.table.Select(sel, 0)
-	}
-	scope := "all"
-	if v.q != "" {
-		scope = "/" + v.q
-	}
-	v.table.SetTitle(fmt.Sprintf(" %s%s(%s%s%s)[%s%d%s] ",
-		tagInfo, v.title, tagAccent, tview.Escape(scope), tagInfo, tagText, len(v.rows), tagInfo))
-}
-
-// expansion makes the first (name) column take the spare width.
-func expansion(c int) int {
-	if c == 0 {
-		return 3
-	}
-	return 1
-}
-
-func (v *listView) selected() *Param {
-	r, _ := v.table.GetSelection()
-	if r < 1 || r > len(v.rows) {
-		return nil
-	}
-	return v.rows[r-1]
-}
-
-func (v *listView) handleKey(s *Shell, ev *tcell.EventKey) bool {
-	if ev.Key() == tcell.KeyEnter {
-		p := v.selected()
-		if p == nil {
-			return true
-		}
-		if p.Kind == KindTable {
-			ed := newTableEditor(p)
-			if v.onlyMod {
-				ed.mode = modeDelta
-			}
-			s.push(ed)
-		} else {
-			s.push(newDescribe(p))
-		}
-		return true
-	}
-	switch ev.Key() {
-	case tcell.KeyUp, tcell.KeyDown, tcell.KeyPgUp, tcell.KeyPgDn, tcell.KeyHome, tcell.KeyEnd:
-	case tcell.KeyRune:
-		if !strings.ContainsRune("jkgG", ev.Rune()) {
-			return false
-		}
-	default:
-		return false
-	}
-	v.table.InputHandler()(ev, func(tview.Primitive) {})
-	return true
-}
-
-// Column helpers.
-func colName() column {
-	return column{"NAME", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return p.Name, colText }}
-}
-
-func colCategory() column {
-	return column{"CATEGORY", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return p.Category, colDim }}
-}
-
-func colUnit() column {
-	return column{"UNIT", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return p.Unit, colDim }}
-}
-
-func colMod() column {
-	return column{"MOD", tview.AlignCenter, func(p *Param) (string, tcell.Color) {
-		if p.Modified() {
-			return "●", colAccent
-		}
-		return "", colDim
-	}}
-}
-
-func newTablesView(ds *Dataset) *listView {
-	return newListView(ds, "tables", []Kind{KindTable}, []column{
-		colName(), colCategory(),
-		{"DIMS", tview.AlignRight, func(p *Param) (string, tcell.Color) { return p.Dims(), colText }},
-		colUnit(), colMod(),
-	})
-}
-
-func newScalarsView(ds *Dataset) *listView {
-	return newListView(ds, "scalars", []Kind{KindScalar}, []column{
-		colName(), colCategory(),
-		{"VALUE", tview.AlignRight, func(p *Param) (string, tcell.Color) {
-			if p.Modified() {
-				return p.Format(p.CurVal), colAccent
-			}
-			return p.Format(p.CurVal), colText
-		}},
-		{"STOCK", tview.AlignRight, func(p *Param) (string, tcell.Color) { return p.Format(p.StockVal), colDim }},
-		colUnit(), colMod(),
-	})
-}
-
-func onOff(b bool) string {
-	if b {
-		return "on"
-	}
-	return "off"
-}
-
-func newFlagsView(ds *Dataset) *listView {
-	return newListView(ds, "flags", []Kind{KindFlag}, []column{
-		colName(), colCategory(),
-		{"STATE", tview.AlignLeft, func(p *Param) (string, tcell.Color) {
-			if p.CurOn {
-				return "● on", colOK
-			}
-			return "○ off", colDim
-		}},
-		{"STOCK", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return onOff(p.StockOn), colDim }},
-		{"MASK", tview.AlignRight, func(p *Param) (string, tcell.Color) { return fmt.Sprintf("0x%02X", p.Mask), colDim }},
-		colMod(),
-	})
-}
-
-func newAllView(ds *Dataset) *listView {
-	return newListView(ds, "all", nil, []column{
-		colName(),
-		{"KIND", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return p.Kind.String(), colInfo }},
-		colCategory(), colUnit(), colMod(),
-	})
-}
-
-func newDiffView(ds *Dataset) *listView {
-	cols := []column{
-		colName(),
-		{"KIND", tview.AlignLeft, func(p *Param) (string, tcell.Color) { return p.Kind.String(), colInfo }},
-		{"CHANGED", tview.AlignRight, func(p *Param) (string, tcell.Color) {
-			if p.Kind == KindTable {
-				return fmt.Sprintf("%d/%d", p.ChangedCells(), p.Rows()*p.Cols()), colText
-			}
-			return "1", colText
-		}},
-		{"MAX Δ", tview.AlignRight, func(p *Param) (string, tcell.Color) {
-			if p.Kind == KindFlag {
-				return onOff(p.StockOn) + "→" + onOff(p.CurOn), colAccent
-			}
-			return "+" + p.Format(p.MaxDelta()), colAccent
-		}},
-		colUnit(),
-	}
-	v := newListView(ds, "diff", nil, cols)
-	v.onlyMod = true
-	v.refresh()
-	return v
-}
-
 // --- categories --------------------------------------------------------------
 
 type categoriesView struct {
 	ds    *Dataset
+	prefs *prefs
 	cats  []string
 	table *tview.Table
 }
 
-func newCategoriesView(ds *Dataset) *categoriesView {
-	v := &categoriesView{ds: ds, cats: ds.Categories(), table: tview.NewTable()}
+func newCategoriesView(ds *Dataset, pr *prefs) *categoriesView {
+	v := &categoriesView{ds: ds, prefs: pr, cats: ds.Categories(), table: tview.NewTable()}
 	v.table.SetBorder(true).SetBorderColor(colBorder).SetTitleColor(colInfo)
 	v.table.SetSelectable(true, false).SetFixed(1, 0)
 	v.table.SetSelectedStyle(tcell.StyleDefault.Background(colSelectBG).Foreground(tcell.ColorWhite).Bold(true))
@@ -327,14 +83,14 @@ func (v *categoriesView) primitive() tview.Primitive { return v.table }
 func (v *categoriesView) selected() *Param           { return nil }
 
 func (v *categoriesView) hints() []hint {
-	return []hint{{"enter", "show params"}, {":", "command"}, {"j/k", "up/down"}, {"esc", "back"}, {"?", "help"}}
+	return []hint{{"enter", "show params"}, {"j/k", "up/down"}, {"esc", "back"}}
 }
 
 func (v *categoriesView) handleKey(s *Shell, ev *tcell.EventKey) bool {
 	if ev.Key() == tcell.KeyEnter {
 		r, _ := v.table.GetSelection()
 		if r >= 1 && r <= len(v.cats) {
-			all := newAllView(v.ds)
+			all := newAllView(v.ds, v.prefs)
 			all.setFilter("c:" + strings.ToLower(v.cats[r-1]))
 			s.push(all)
 		}
@@ -362,11 +118,14 @@ func newTextView(title, content string, p *Param) *textView {
 	return &textView{title: title, tv: tv, param: p}
 }
 
+// lines counts the rendered lines, for sizing the help overlay.
+func (v *textView) lines() int { return strings.Count(v.tv.GetText(false), "\n") + 1 }
+
 func (v *textView) name() string               { return v.title }
 func (v *textView) primitive() tview.Primitive { return v.tv }
 func (v *textView) selected() *Param           { return v.param }
 func (v *textView) hints() []hint {
-	return []hint{{"j/k", "scroll"}, {"esc", "back"}, {":", "command"}, {"?", "help"}}
+	return []hint{{"j/k", "scroll"}, {"esc", "back"}}
 }
 
 func (v *textView) handleKey(_ *Shell, ev *tcell.EventKey) bool {
@@ -430,34 +189,40 @@ func trimFloat(v float64) string {
 	return fmt.Sprintf("%g", v)
 }
 
-func newHelp() *textView {
+// newHelp builds the help overlay: keys for the current view first, then the rest.
+func newHelp(current view) *textView {
 	k := func(key, desc string) string {
-		return fmt.Sprintf("  %s%-14s%s %s\n", tagAccent, tview.Escape(key), tagReset, desc)
+		return fmt.Sprintf("  %s%-15s%s %s\n", tagAccent, tview.Escape(key), tagReset, desc)
 	}
-	h := func(title string) string { return "\n" + tagInfo + title + tagReset + "\n" }
+	h := func(title string) string { return "\n" + tagInfo + "[::b]" + title + "[::-]" + tagReset + "\n" }
 	var b strings.Builder
-	b.WriteString(tagDim + "tun3s demo: a prototype of the navigation model with synthetic data. Read-only." + tagReset + "\n")
-	b.WriteString(h("Commands (type : then Enter)"))
-	b.WriteString(k(":tables  :t", "table list"))
-	b.WriteString(k(":scalars :s", "scalar list"))
-	b.WriteString(k(":flags   :f", "flag list"))
-	b.WriteString(k(":all     :a", "every parameter"))
-	b.WriteString(k(":cat", "categories; Enter filters by category"))
-	b.WriteString(k(":diff    :d", "changes against stock"))
-	b.WriteString(k(":help", "this screen"))
-	b.WriteString(k(":q", "quit"))
+	b.WriteString(tagDim + "Synthetic data, read-only. Esc or ? closes this window." + tagReset + "\n")
+	if ed, ok := current.(*tableEditor); ok {
+		b.WriteString(h("Table editor: " + tview.Escape(ed.p.Name)))
+		b.WriteString(k("h j k l  ←↓↑→", "move the cursor"))
+		b.WriteString(k("H L  Home End", "start / end of the row"))
+		b.WriteString(k("gg  G", "first / last row"))
+		b.WriteString(k("Tab  Shift+Tab", "display: Value → Δ → Δ% → Stock"))
+		b.WriteString(k("= + - * % i S", "edits (arrive in M3)"))
+		b.WriteString(tagDim + "  Underlined cells differ from stock." + tagReset + "\n")
+		b.WriteString(tagDim + "  The bar above the grid is the colour scale for the current mode." + tagReset + "\n")
+	} else {
+		b.WriteString(h("Lists"))
+		b.WriteString(k("j k  ↑ ↓  g G", "move"))
+		b.WriteString(k("Enter", "open a parameter, or fold a group"))
+		b.WriteString(k("Space  h  l", "fold / collapse / expand a group"))
+		b.WriteString(k("o", "organise by category, type or none"))
+		b.WriteString(k("p", "preview pane on / off (100+ columns)"))
+		b.WriteString(k("/", "filter: text, c:cat, u:unit, k:kind, m: changed, !not"))
+	}
 	b.WriteString(h("Everywhere"))
-	b.WriteString(k("/", "filter: text, c:cat, u:unit, k:kind, m: modified, !not"))
-	b.WriteString(k("Enter", "open the selection"))
+	b.WriteString(k("1 … 6", "Tables, Scalars, Flags, All, Diff, Categories"))
+	b.WriteString(k(":", "palette: run a command or jump to any parameter"))
 	b.WriteString(k("d", "describe the selection"))
-	b.WriteString(k("Esc  q", "clear the filter, or go back"))
-	b.WriteString(k("j k ↑ ↓ g G", "move"))
-	b.WriteString(k("Ctrl+c", "quit"))
-	b.WriteString(h("Table editor"))
-	b.WriteString(k("h j k l ←↓↑→", "move the cursor"))
-	b.WriteString(k("H L Home End", "row start / end"))
-	b.WriteString(k("g g  G", "first / last row"))
-	b.WriteString(k("Tab Shift+Tab", "cycle value → Δ → Δ% → stock"))
-	b.WriteString(k("= + - * % i S", "edits (arrive in M3; read-only here)"))
-	return newTextView("help", b.String(), nil)
+	b.WriteString(k("Esc  q", "clear the filter, or go back one level"))
+	b.WriteString(k("Ctrl+c  :q", "quit"))
+	tv := newTextView("help", strings.TrimRight(b.String(), "\n"), nil)
+	tv.tv.SetBorderColor(colAccent).SetBackgroundColor(colHeaderBG).SetBorderPadding(0, 0, 2, 2)
+	tv.tv.SetTextStyle(tcell.StyleDefault.Background(colHeaderBG).Foreground(colText))
+	return tv
 }

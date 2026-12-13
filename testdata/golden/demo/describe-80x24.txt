@@ -1,9 +1,10 @@
- Workspace:  demo-car  (demo)             <j/k> scroll
- Definition: demo.xdf · 28 params         <esc> back
- Image:      working.bin ● 7 modified     <:> command
- Baseline:   stock.bin                    <?> help
- Checksum:   delegated (demo)
-
+ Vehicle    Demo car (synthetic)      <j/k> scroll
+ Definition demo.xdf · 28 params      <esc> back
+ ROM        tune.bin ● 7 changed      <1-6> switch view
+ Stock      stock.bin                 <:>   palette
+ Revision   r3 · Stage 1 boost        <?>   help
+ Checksum   fixed by flash tool
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
 ┌──────────────────────────── describe: Rev limiter ───────────────────────────┐
 │ Name:        Rev limiter                                                     │
 │ Kind:        scalar                                                          │
@@ -18,7 +19,6 @@
 │                                                                              │
 │ Description                                                                  │
 │ Fuel cut engine speed.                                                       │
-│                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
- scalars   describe: Rev limiter
+ scalars   describe: Rev limiter                                 read-only demo
 

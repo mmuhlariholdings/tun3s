@@ -18,6 +18,7 @@ var (
 	colBorder   = tcell.NewRGBColor(0x4a, 0x7f, 0xb5)
 	colSelectBG = tcell.NewRGBColor(0x2d, 0x4a, 0x6e)
 	colHeaderBG = tcell.NewRGBColor(0x1e, 0x24, 0x2c)
+	colTabFG    = tcell.NewRGBColor(0x11, 0x11, 0x11)
 )
 
 // Colour-tag strings for tview text.

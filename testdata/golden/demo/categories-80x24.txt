@@ -1,9 +1,10 @@
- Workspace:  demo-car  (demo)             <enter> show params
- Definition: demo.xdf · 28 params         <:> command
- Image:      working.bin ● 7 modified     <j/k> up/down
- Baseline:   stock.bin                    <esc> back
- Checksum:   delegated (demo)             <?> help
-
+ Vehicle    Demo car (synthetic)      <enter> show params
+ Definition demo.xdf · 28 params      <j/k>   up/down
+ ROM        tune.bin ● 7 changed      <esc>   back
+ Stock      stock.bin                 <1-6>   switch view
+ Revision   r3 · Stage 1 boost        <:>     palette
+ Checksum   fixed by flash tool       <?>     help
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
 ┌──────────────────────────────── categories[6] ───────────────────────────────┐
 │CATEGORY                      TABLES       SCALARS       FLAGS       MODIFIED │
 │Boost                              4             0           0              1 │
@@ -18,7 +19,6 @@
 │                                                                              │
 │                                                                              │
 │                                                                              │
-│                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
- categories
+ categories                                                      read-only demo
 

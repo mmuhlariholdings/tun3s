@@ -131,12 +131,14 @@ func (p *Param) Format(v float64) string {
 	return fmt.Sprintf("%.*f", p.Decimals, v)
 }
 
-// Dataset is a whole sample session.
+// Dataset is a whole sample session. Field names follow the words tuners use
+// (ROM, stock, revision); the domain model's names are in SPEC §5.
 type Dataset struct {
-	Workspace  string
-	Definition string
-	Image      string
-	Baseline   string
+	Vehicle    string // workspace
+	Definition string // XDF
+	ROM        string // working image
+	Stock      string // baseline
+	Revision   string
 	Checksum   string
 	Params     []*Param
 }
@@ -358,11 +360,12 @@ func Sample() *Dataset {
 		}
 	}
 	return &Dataset{
-		Workspace:  "demo-car",
+		Vehicle:    "Demo car",
 		Definition: "demo.xdf",
-		Image:      "working.bin",
-		Baseline:   "stock.bin",
-		Checksum:   "delegated (demo)",
+		ROM:        "tune.bin",
+		Stock:      "stock.bin",
+		Revision:   "r3 · Stage 1 boost",
+		Checksum:   "fixed by flash tool",
 		Params:     ps,
 	}
 }

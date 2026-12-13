@@ -1,0 +1,40 @@
+ Vehicle    Demo car (synthetic)      <enter> open / fold    <1-6> switch view               _               _____
+ Definition demo.xdf · 28 params      <d>     describe       <:>   palette                  | |_ _   _ _ __ |___ / ___
+ ROM        tune.bin ● 7 changed      </>     filter         <?>   help                     | __| | | | '_ \  |_ \/ __|
+ Stock      stock.bin                 <o>     organise by                                   | |_| |_| | | | |___) \__ \
+ Revision   r3 · Stage 1 boost        <p>     preview                                        \__|\__,_|_| |_|____/|___/
+ Checksum   fixed by flash tool       <esc>   back / clear
+  1 Tables 13   2 Scalars 10   3 Flags 5   4 All 28   5 Diff 7   6 Categories 6
+┌ tables(all)[13] · by category ─────────────────────────────────┐┌ preview ───────────────────────────────────────────┐
+│NAME                                     SIZE UNIT          MOD ││ Boost target                                       │
+│▾ Boost (4)                                                  1● ││ table · Boost · 8×8 · hPa                          │
+│  Boost target                            8×8 hPa             ● ││                                                    │
+│  Boost limit by gea┌─────────────────────────────────── help ───────────────────────────────────┐158 1189 1221       │
+│  Wastegate duty bas│  Synthetic data, read-only. Esc or ? closes this window.                   │339 1408 1480       │
+│  Wastegate P gain  │                                                                            │520 1628 1740       │
+│▾ Fuel (3)          │  Lists                                                                     │753 1903 2060       │
+│  Lambda target     │    j k  ↑ ↓  g G   move                                                    │939 2130 2327       │
+│  Injector dead time│    Enter           open a parameter, or fold a group                       │014 2220 2434       │
+│  Fuel pressure targ│    Space  h  l     fold / collapse / expand a group                        │958 2153 2355       │
+│▾ Ignition (3)      │    o               organise by category, type or none                      │767 1927 2093       │
+│  Ignition timing ma│    p               preview pane on / off (100+ columns)                    │                    │
+│  Ignition timing co│    /               filter: text, c:cat, u:unit, k:kind, m: changed, !not   │                    │
+│  Knock retard limit│                                                                            │                    │
+│▾ Torque (2)        │  Everywhere                                                                │1 hPa               │
+│  Torque limit (driv│    1 … 6           Tables, Scalars, Flags, All, Diff, Categories           │                    │
+│  Torque request map│    :               palette: run a command or jump to any parameter         │engine speed and    │
+│▾ Idle (1)          │    d               describe the selection                                  │                    │
+│  Idle speed target │    Esc  q          clear the filter, or go back one level                  │                    │
+│                    │    Ctrl+c  :q      quit                                                    │                    │
+│                    └────────────────────────────────────────────────────────────────────────────┘                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+│                                                                ││                                                    │
+└────────────────────────────────────────────────────────────────┘└────────────────────────────────────────────────────┘
+ tables                                                                                                  read-only demo
+
