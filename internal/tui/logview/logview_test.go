@@ -8,6 +8,7 @@ import (
 	"github.com/gdamore/tcell/v2"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/braille"
 )
 
 // testFrame is a synthetic 10 s log at 10 Hz.
@@ -369,11 +370,11 @@ func TestPlotKeepsPeaks(t *testing.T) {
 	f.Channels[0].Values[5000] = 10
 	v := New(f)
 	v.plotX, v.plotW = 0, 20
-	cv := newCanvas(20, 2)
+	cv := braille.New(20, 2)
 	v.plot(cv, f.Channels[0], 0, 10, Palette[0])
 	top := false
 	for x := range 20 {
-		if cv.bits[x]&dotBits[0][0] != 0 || cv.bits[x]&dotBits[0][1] != 0 {
+		if cv.Cell(x, 0)&0x09 != 0 { // the top row of dots
 			top = true
 		}
 	}

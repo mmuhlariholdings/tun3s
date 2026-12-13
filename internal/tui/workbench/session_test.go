@@ -224,6 +224,7 @@ func TestGoldenSession(t *testing.T) {
 		{"prompt", "/embedded<Enter>vjl*1.05", true},
 		{"edited", "/embedded<Enter>vjl*1.05<Enter>", true},
 		{"interpolate", "/embedded<Enter>vjjlli", true},
+		{"plot-row", "/embedded<Enter>jjjlP", true},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {

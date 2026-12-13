@@ -36,6 +36,9 @@ type tableEditor struct {
 	ov    int
 	ovRes *app.OverlayResult
 
+	plot  bool // the line plot below the grid (P; plot.go)
+	width int  // of the content area, from the last draw
+
 	// A range selection runs from the anchor to the cursor.
 	selecting        bool
 	anchorR, anchorC int
@@ -47,7 +50,7 @@ type tableEditor struct {
 	modeRects [modeCount]rect
 }
 
-func newTableEditor(p *Param) *tableEditor { return &tableEditor{p: p} }
+func newTableEditor(p *Param) *tableEditor { return &tableEditor{p: p, plot: p.Rows() == 1} }
 
 // cur and stock are a cell's values as shown: engineering or raw.
 func (e *tableEditor) cur(r, c int) float64 {
@@ -153,6 +156,8 @@ func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 		case r == 'V':
 			e.selecting, e.anchorR, e.anchorC = true, e.row, 0
 			e.col = cols - 1
+		case r == 'P':
+			e.plot = !e.plot
 		case r == 'm':
 			e.mode = (e.mode + 1) % modeCount
 		case r == 'M':
@@ -336,11 +341,20 @@ func (e *tableEditor) draw(screen tcell.Screen, r rect) {
 	if r.w < 20 || r.h < 6 {
 		return
 	}
-	g := e.layout(r.w, r.h-4)
+	e.width = r.w
+	ph := e.plotHeight(r.h - 4)
+	gridH := r.h - 4
+	if ph > 0 {
+		gridH -= ph + 1
+	}
+	g := e.layout(r.w, gridH)
 	e.g = g
 	e.drawToolbar(screen, r, g)
 	putStr(screen, r.x+g.labelW, r.y+2, textWidth(g.xCaption), g.xCaption, fg(colDim), tview.AlignLeft)
 	e.drawGrid(screen, r.x, r.y+3, r.w, g)
+	if ph > 0 {
+		e.drawPlot(screen, r.x, e.gridY+min(e.p.Rows(), g.visRows)+1, ph, g)
+	}
 }
 
 // drawToolbar draws the display-mode switcher and the colour scale.
