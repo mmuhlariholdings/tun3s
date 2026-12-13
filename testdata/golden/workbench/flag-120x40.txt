@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+╭ Parameters ───────────── 1 ╮╭ ⚑ Mask 0x80 ● ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / mask 0x80                ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ State                                                  ││ Mask      0x80               │
+│ ▾ Flags                  1 ││   On    Off                                            ││                              │
+│   ⚑ Mask 0x80            ● ││                                                        ││ Definition                   │
+│                            ││ Stock    off                                           ││ ID        xdf:0x2002         │
+│                            ││ Change   off → on                                      ││ Address   0x000201           │
+│                            ││                                                        ││ Layout    u8 bitmask         │
+│                            ││                                                        ││ Equation  -                  │
+│                            ││ Editing arrives in M3.                                 ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ FLAG  Flags › Mask 0x80                                                                                      read-only
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

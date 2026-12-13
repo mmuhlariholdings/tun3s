@@ -210,8 +210,8 @@ func (e *tableEditor) layout(w, gridH int) gridLayout {
 	}
 	g.labelW = textWidth(g.yCaption)
 	if !g.oneD {
-		for _, v := range p.Y.Values {
-			g.labelW = max(g.labelW, len(trimFloat(v)))
+		for i := range p.Y.Len() {
+			g.labelW = max(g.labelW, textWidth(p.Y.Label(i)))
 		}
 	}
 	g.labelW += 2
@@ -221,8 +221,8 @@ func (e *tableEditor) layout(w, gridH int) gridLayout {
 			g.cellW = max(g.cellW, textWidth(p.Format(p.Cur[r][c]))+2, textWidth(p.Format(p.Stock[r][c]))+2)
 		}
 	}
-	for _, v := range p.X.Values {
-		g.cellW = max(g.cellW, len(trimFloat(v))+2)
+	for i := range p.X.Len() {
+		g.cellW = max(g.cellW, textWidth(p.X.Label(i))+2)
 	}
 	if e.mode == modeDeltaPct || e.mode == modeDelta {
 		g.cellW = max(g.cellW, 8)
@@ -307,18 +307,18 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 		if c == e.col {
 			st = st.Underline(true)
 		}
-		lbl := trimFloat(p.X.Values[c])
-		text(screen, x+g.cellW-1-len(lbl), y0, lbl, st)
+		lbl := p.X.Label(c)
+		text(screen, x+g.cellW-1-textWidth(lbl), y0, lbl, st)
 	}
 	for r := e.rowOff; r < min(rows, e.rowOff+g.visRows); r++ {
 		y := e.gridY + r - e.rowOff
 		if !g.oneD {
-			lbl := trimFloat(p.Y.Values[r])
+			lbl := p.Y.Label(r)
 			st := axisSt
 			if r == e.row {
 				st = st.Underline(true)
 			}
-			text(screen, x0+g.labelW-2-len(lbl), y, lbl, st)
+			text(screen, x0+g.labelW-2-textWidth(lbl), y, lbl, st)
 		}
 		for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
 			x := e.gridX + (c-e.colOff)*(g.cellW+colGap)
@@ -361,9 +361,9 @@ func (e *tableEditor) click(x, y int) {
 // where describes the focused cell by its axis breakpoints.
 func (e *tableEditor) where() string {
 	p := e.p
-	s := fmt.Sprintf("%s %s", p.X.Name, trimFloat(p.X.Values[e.col]))
+	s := fmt.Sprintf("%s %s", p.X.Name, p.X.Label(e.col))
 	if p.Rows() > 1 || p.Y.Name != "" {
-		s = fmt.Sprintf("%s %s · %s", p.Y.Name, trimFloat(p.Y.Values[e.row]), s)
+		s = fmt.Sprintf("%s %s · %s", p.Y.Name, p.Y.Label(e.row), s)
 	}
 	return s
 }
@@ -434,6 +434,17 @@ func drawCard(screen tcell.Screen, r rect, p *Param) {
 		}
 		putStr(screen, r.x, y, r.w, l, fg(colDim), tview.AlignLeft)
 		y++
+	}
+	if p.ReadOnly != "" {
+		y++
+		for _, l := range wrap("Read-only: "+p.ReadOnly+".", min(r.w, 60)) {
+			if y >= r.y+r.h {
+				return
+			}
+			putStr(screen, r.x, y, r.w, l, fg(colAccent), tview.AlignLeft)
+			y++
+		}
+		return
 	}
 	if y+1 < r.y+r.h {
 		putStr(screen, r.x, y+1, r.w, "Editing arrives in M3.", fg(colQuiet), tview.AlignLeft)

@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed    checksum: not checked
+╭ ⚑ Mask 0x80 ● ───────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ State                                                                        │
+│   On    Off                                                                  │
+│                                                                              │
+│ Stock    off                                                                 │
+│ Change   off → on                                                            │
+│                                                                              │
+│                                                                              │
+│ Editing arrives in M3.                                                       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ FLAG  Flags › Mask 0x80                                              read-only
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys

@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed    checksum: not checked
+╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ tun3s synthetic fixture                          │
+│ ▾ Scalars              7 ││ tune.bin compared with stock.bin                 │
+│   # u8 raw               ││                                                  │
+│   # s8 raw               ││ 3 changes from stock                             │
+│   # u16 BE scaled      ● ││  # u16 BE scaled     1234.5 → 1300.0 hPa         │
+│   # u16 LE offset        ││  ⚑ Mask 0x80         off → on                    │
+│   # s16 LE percent       ││  ▦ Embedded axes 8x8 2/64 cells · max +1.0 hPa   │
+│   # u32 LE raw           ││                                                  │
+│   # float32 LE           ││ Getting around                                   │
+│ ▾ Read-only            1 ││  Enter   open the selected change                │
+│   # Non-monotonic        ││  Ctrl+P  find any parameter or command           │
+│ ▾ Flags                3 ││  Space   actions menu                            │
+│   ⚑ Mask 0x01            ││  /       filter the parameter list               │
+│   ⚑ Mask 0x80          ● ││  Tab     switch between panes                    │
+│   ⚑ Mask 0x0100          ││  ?       every key                               │
+│ ▾ Tables               6 ││                                                  │
+│   ▦ Gear labels 1x8      ││                                                  │
+│   ▦ Embedded axes 8x8  ● ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Scalars › u8 raw                                               read-only
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

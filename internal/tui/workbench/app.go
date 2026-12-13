@@ -105,6 +105,10 @@ func (s *Shell) open(p *Param) {
 			return
 		}
 	}
+	if p.Err != "" {
+		s.toastInfo("Can't read " + p.Name + ": " + p.Err)
+		return
+	}
 	t := &tab{p: p}
 	switch p.Kind {
 	case KindTable:
@@ -495,6 +499,12 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 		{"  vs " + s.ds.Stock, bar},
 		{"  " + s.ds.Revision, bar},
 	}
+	if s.ds.Stock == "" {
+		parts[2].s, parts[3].s = "", "  no stock ROM"
+	}
+	if s.ds.Revision == "" {
+		parts[4].s = ""
+	}
 	right := "checksum: " + s.ds.Checksum + " "
 	limit := r.x + r.w - textWidth(right) - 2
 	for _, p := range parts {
@@ -608,7 +618,10 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " "+s.statusMode()+" ", fgbg(colTabFG, colInfo).Bold(true))
 	x++
-	right := "read-only demo "
+	right := "read-only "
+	if s.ds.Demo {
+		right = "read-only demo "
+	}
 	limit := r.x + r.w - textWidth(right) - 1
 	put := func(str string, st tcell.Style) {
 		if x < limit {

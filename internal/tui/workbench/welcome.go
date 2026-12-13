@@ -69,9 +69,16 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 		return
 	}
 	y := r.y
-	title, sub := w.ds.Vehicle, fmt.Sprintf("%s compared with %s · %s", w.ds.ROM, w.ds.Stock, w.ds.Revision)
+	title, sub := w.ds.Vehicle, fmt.Sprintf("%s compared with %s", w.ds.ROM, w.ds.Stock)
+	if w.ds.Revision != "" {
+		sub += " · " + w.ds.Revision
+	}
 	heading := fmt.Sprintf("%d changes from stock", len(w.changes))
-	if w.ds.logOnly() {
+	switch {
+	case w.ds.Stock == "" && !w.ds.logOnly():
+		sub = fmt.Sprintf("%s · %s from %s · read-only", w.ds.ROM, plural(len(w.ds.Params), "parameter"), w.ds.Definition)
+		heading = "No stock ROM: open with --stock FILE to compare"
+	case w.ds.logOnly():
 		title, sub = "Log viewer", "Read-only: nothing is written to disk."
 		heading = "Open logs"
 	}
@@ -115,6 +122,12 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 		{"Tab", "switch between panes"},
 		{"?", "every key"},
 	}
+	if len(w.changes) == 0 {
+		tips[0] = [2]string{"Enter", "open the selected parameter"}
+	}
+	if !w.ds.hasLogs() {
+		tips = append(tips[:2], tips[3:]...)
+	}
 	if y+len(tips)+1 > r.y+r.h {
 		return
 	}
@@ -133,4 +146,12 @@ func (w *welcome) click(x, y int) *Param {
 	}
 	w.sel = y - w.rowsRect.y
 	return w.selected()
+}
+
+// plural formats a count with a noun: "1 parameter", "2 parameters".
+func plural(n int, noun string) string {
+	if n == 1 {
+		return "1 " + noun
+	}
+	return fmt.Sprintf("%d %ss", n, noun)
 }

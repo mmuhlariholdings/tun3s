@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+╭ Parameters ───────────── 1 ╮╭ # Non-monotonic ───────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / non-mono                 ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ Value                                                  ││ Range     0 – 16384          │
+│ ▾ Read-only              1 ││ 144                                                    ││                              │
+│   # Non-monotonic          ││                                                        ││ Definition                   │
+│                            ││ Stock    144                                           ││ ID        xdf:0x1008         │
+│                            ││ Change   unchanged                                     ││ Address   0x000110           │
+│                            ││                                                        ││ Layout    u8                 │
+│                            ││ 0 ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16384 ││ Equation  (X-128)^2          │
+│                            ││                                                        ││ Writable  no                 │
+│                            ││                                                        ││ the equation is not          │
+│                            ││ Read-only: the equation is not monotonic: raw 128 and  ││ monotonic: raw 128 and 129   │
+│                            ││ 129 don't keep the same direction, so a value can't be ││ don't keep the same          │
+│                            ││ converted back to one raw value.                       ││ direction, so a value can't  │
+│                            ││                                                        ││ be converted back to one raw │
+│                            ││                                                        ││ value                        │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ SCALAR  Read-only › Non-monotonic                                                                            read-only
+ Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

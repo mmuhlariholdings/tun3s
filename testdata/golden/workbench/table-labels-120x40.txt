@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+╭ Parameters ───────────── 1 ╮╭ ▦ Gear labels 1x8 ─────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / gear labels              ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock      10.0                  80.0 % ││ x         1                  │
+│ ▾ Tables                 1 ││                                                        ││ Value     10.0 %             │
+│   ▦ Gear labels 1x8        ││   x →                                                  ││ Stock     10.0 %             │
+│                            ││       1     2     3     4     5     6     7     8      ││ Change    unchanged          │
+│                            ││    10.0  20.0  30.0  40.0  50.0  60.0  70.0  80.0      ││                              │
+│                            ││                                                        ││ Table                        │
+│                            ││                                                        ││ Size      1×8                │
+│                            ││                                                        ││ Range     10.0 – 80.0 %      │
+│                            ││                                                        ││ Changed   none               │
+│                            ││                                                        ││ Limits    0.0 – 255.0 %      │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ ID        xdf:0x3001         │
+│                            ││                                                        ││ Address   0x000300           │
+│                            ││                                                        ││ Layout    u8, row-major      │
+│                            ││                                                        ││ Equation  X                  │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ TABLE  Tables › Gear labels 1x8 › x 1   10.0 %                                                               read-only
+ hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit
