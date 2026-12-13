@@ -216,6 +216,12 @@ func (s *Session) Baseline() *image.Image {
 	return s.opened
 }
 
+// ReadImage reads a parameter from another ROM of the same size, such as
+// a saved revision.
+func (s *Session) ReadImage(p def.Parameter, rom []byte) (*Reading, error) {
+	return s.read(image.New(rom), p)
+}
+
 // ReadBaseline reads a parameter from the baseline.
 func (s *Session) ReadBaseline(p def.Parameter) (*Reading, error) {
 	return s.read(s.Baseline(), p)

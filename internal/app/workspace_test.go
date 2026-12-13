@@ -406,3 +406,47 @@ func TestExportWithoutStock(t *testing.T) {
 		t.Fatalf("plan: %v %v", p.Warnings, err)
 	}
 }
+
+func TestPendingReadImageAndSwitch(t *testing.T) {
+	w, e := newWorkspace(t)
+	s, err := w.Session()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ch, err := w.Pending(s); err != nil || !ch.Empty() || w.ConfigChanged() {
+		t.Fatalf("nothing pending: %+v %v %v", ch, err, w.ConfigChanged())
+	}
+	if err := w.SetLocked(s, "xdf:0x1002", true); err != nil || !w.ConfigChanged() {
+		t.Fatalf("a lock changes workspace.yaml: %v", err)
+	}
+	sc := s.Def.Lookup("xdf:0x1001")
+	if _, err := s.Edit(sc, edit.Single(0, 0), edit.Set(201), false); err != nil {
+		t.Fatal(err)
+	}
+	ch, err := w.Pending(s)
+	if err != nil || app.DefaultMessage(ch) != "edit: u8 raw" {
+		t.Fatalf("pending: %+v %v", ch, err)
+	}
+	stock, err := w.Image(app.RevStock)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r, err := s.ReadImage(sc, stock); err != nil || r.Scalar.Value != 200 {
+		t.Errorf("ReadImage(stock): %+v %v", r, err)
+	}
+
+	if _, err := app.Init(e, "other", "", ""); err != nil {
+		t.Fatal(err)
+	}
+	names, last, err := w.Others()
+	if err != nil || len(names) != 2 || last != "other" {
+		t.Errorf("others: %v %q %v", names, last, err)
+	}
+	o, err := w.Open("golf")
+	if err != nil || o.Config.Name != "golf" {
+		t.Errorf("open golf: %v", err)
+	}
+	if _, err := w.Open("missing"); !errors.Is(err, app.ErrNoWorkspace) {
+		t.Errorf("open missing: %v", err)
+	}
+}

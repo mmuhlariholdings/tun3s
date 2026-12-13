@@ -381,51 +381,22 @@ func toDiffJSON(a, b string, r diff.Result) diffJSON {
 func printDiff(out io.Writer, s *app.Session, r diff.Result, cells bool) {
 	tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
 	for _, c := range r.Changes {
-		p := s.Def.Lookup(c.ID)
-		dec, unit := -1, ""
-		if p != nil {
-			dec, unit = p.Base().Decimals, unitOf(p.Base().Unit)
+		fmt.Fprintf(tw, "  %s\t%s\t%s\n", c.Title, c.Kind, app.DescribeChange(s.Def, c))
+		if !cells {
+			continue
 		}
-		f := func(v float64) string { return values.Format(v, dec) }
-		var what string
-		switch {
-		case c.Err != "":
-			what = "can't read: " + c.Err
-		case c.Kind == def.KindFlag:
-			what = onOff(c.Old) + " → " + onOff(c.New)
-		case c.Kind == def.KindScalar:
-			what = f(c.Old) + " → " + f(c.New) + unit
-		default:
-			what = fmt.Sprintf("%d of %d cells, max Δ %s%s", c.Cells, c.Total, f(c.MaxDelta), unit)
-			if c.Axes {
-				what += ", axis changed"
-			}
+		dec := -1
+		if p := s.Def.Lookup(c.ID); p != nil {
+			dec = p.Base().Decimals
 		}
-		fmt.Fprintf(tw, "  %s\t%s\t%s\n", c.Title, c.Kind, what)
-		if cells {
-			for _, cell := range c.CellDiffs {
-				fmt.Fprintf(tw, "    [%d,%d]\t\t%s → %s\n", cell.Row, cell.Col, f(cell.Old), f(cell.New))
-			}
+		for _, cell := range c.CellDiffs {
+			fmt.Fprintf(tw, "    [%d,%d]\t\t%s → %s\n", cell.Row, cell.Col, values.Format(cell.Old, dec), values.Format(cell.New, dec))
 		}
 	}
 	for _, u := range r.Unmapped {
 		fmt.Fprintf(tw, "  0x%X–0x%X\tbytes\t%d outside any parameter\n", u.Start, u.End-1, u.End-u.Start)
 	}
 	_ = tw.Flush()
-}
-
-func unitOf(u string) string {
-	if u == "" || u == "-" {
-		return ""
-	}
-	return " " + u
-}
-
-func onOff(v float64) string {
-	if v != 0 {
-		return "on"
-	}
-	return "off"
 }
 
 // --- revisions and ws ------------------------------------------------------------

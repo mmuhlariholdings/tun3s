@@ -12,6 +12,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/core/checksum"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
+	"github.com/mmuhlariholdings/tun3s/internal/core/values"
 )
 
 // Workspace files, relative to the workspace directory (ADR-0011).
@@ -479,6 +480,37 @@ func (w *Workspace) Untracked() (bool, error) {
 	return true, nil
 }
 
+// Pending is what SaveRevision would record: the session's ROM against
+// the latest revision.
+func (w *Workspace) Pending(s *Session) (diff.Result, error) {
+	if s.Image == nil {
+		return diff.Result{}, ErrNoImage
+	}
+	cur := s.Image.Bytes()
+	prev, err := w.Image("HEAD")
+	if err != nil {
+		prev = cur
+	}
+	return diff.Images(s.Def, prev, cur)
+}
+
+// ConfigChanged reports whether workspace.yaml (locks, vehicle) changed
+// since the latest revision, so a revision would record something.
+func (w *Workspace) ConfigChanged() bool {
+	saved, err := w.repo.Read("HEAD", ConfigFile)
+	if err != nil {
+		return true
+	}
+	cur, err := w.env.Files.ReadFile(w.Path(ConfigFile))
+	return err != nil || string(cur) != string(saved)
+}
+
+// Open opens another workspace with the same environment (FR-WS-4).
+func (w *Workspace) Open(ref string) (*Workspace, error) { return OpenWorkspace(w.env, ref) }
+
+// Others lists every registered workspace by name, and the last used.
+func (w *Workspace) Others() (map[string]string, string, error) { return Workspaces(w.env) }
+
 // SaveRevision writes the session's ROM to the working file and commits it
 // with workspace.yaml (FR-ED-3). The message's first line is message, or
 // "edit: N params"; the body lists what changed since the last revision.
@@ -487,11 +519,7 @@ func (w *Workspace) SaveRevision(s *Session, message string) (Revision, diff.Res
 		return Revision{}, diff.Result{}, ErrNoImage
 	}
 	cur := s.Image.Bytes()
-	prev, err := w.Image("HEAD")
-	if err != nil {
-		prev = cur
-	}
-	ch, err := diff.Images(s.Def, prev, cur)
+	ch, err := w.Pending(s)
 	if err != nil {
 		return Revision{}, diff.Result{}, err
 	}
@@ -510,6 +538,32 @@ func (w *Workspace) SaveRevision(s *Session, message string) (Revision, diff.Res
 	}
 	s.markSaved(w.Path(w.Config.Working))
 	return rev, ch, nil
+}
+
+// DescribeChange says what changed in one parameter, in its unit:
+// "200 → 210", "on → off", "4 of 64 cells, max Δ 2.5 hPa, axis changed".
+func DescribeChange(d *def.Definition, c diff.Change) string {
+	dec, unit := -1, ""
+	if p := d.Lookup(c.ID); p != nil {
+		dec = p.Base().Decimals
+		if u := p.Base().Unit; u != "" && u != "-" {
+			unit = " " + u
+		}
+	}
+	f := func(v float64) string { return values.Format(v, dec) }
+	switch {
+	case c.Err != "":
+		return "can't read: " + c.Err
+	case c.Kind == def.KindFlag:
+		return onOffText(c.Old) + " → " + onOffText(c.New)
+	case c.Kind == def.KindScalar:
+		return f(c.Old) + " → " + f(c.New) + unit
+	}
+	what := fmt.Sprintf("%d of %d cells, max Δ %s%s", c.Cells, c.Total, f(c.MaxDelta), unit)
+	if c.Axes {
+		what += ", axis changed"
+	}
+	return what
 }
 
 // DefaultMessage is "edit: 3 params", or "edit: settings" when only
