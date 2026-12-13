@@ -130,8 +130,10 @@ func eventFor(key string) *tcell.EventKey {
 // unknown actions, keys it can't read and two actions given one key.
 func buildKeymap(m map[string]string) (map[string]string, []string) {
 	byName := map[string]keyAction{}
+	defaults := map[string]string{} // context|default key → action
 	for _, a := range keyActions {
 		byName[a.name] = a
+		defaults[a.ctx+"|"+a.key] = a.name
 	}
 	names := make([]string, 0, len(m))
 	for n := range m {
@@ -152,6 +154,19 @@ func buildKeymap(m map[string]string) (map[string]string, []string) {
 			problems = append(problems, fmt.Sprintf("keymap: %s: %q is not a key (use one character, space or ctrl+letter)", n, m[n]))
 			continue
 		}
+		// Defaults keep working, so an override must not take another
+		// action's default key where both are live. A list or table action
+		// may take a global key, which then means it in that context only.
+		owner := ""
+		for _, ctx := range shadowed(a.ctx) {
+			if d, ok := defaults[ctx+"|"+k]; ok && d != n {
+				owner = d
+			}
+		}
+		if owner != "" {
+			problems = append(problems, fmt.Sprintf("keymap: %s: %s is %s's key", n, k, owner))
+			continue
+		}
 		clash := ""
 		for _, ctx := range overlapping(a.ctx) {
 			if other, ok := taken[ctx+"|"+k]; ok {
@@ -168,6 +183,16 @@ func buildKeymap(m map[string]string) (map[string]string, []string) {
 		}
 	}
 	return out, problems
+}
+
+// shadowed lists the contexts whose default keys an override in ctx would
+// take over: a global key is live everywhere, a list or table key only in
+// its own context.
+func shadowed(ctx string) []string {
+	if ctx == ctxGlobal {
+		return []string{ctxGlobal, ctxList, ctxTable}
+	}
+	return []string{ctx}
 }
 
 // overlapping lists the contexts whose keys are live together with ctx's.

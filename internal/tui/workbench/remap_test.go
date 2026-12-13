@@ -52,17 +52,22 @@ func TestBuildKeymapProblems(t *testing.T) {
 		"table.copy":     "copy",
 		"table.add":      "w",
 		"table.subtract": "w",
-		"zoom":           "y", // global; clashes with nothing (y is table.copy's default, which stays)
+		"zoom":           "y",     // global, so it would take table.copy's y in tables
+		"table.plot":     "j",     // table.down's key
+		"list.group":     "space", // a list key may take a global key in the list
 		"tab.close":      "W",
 		"table.paste":    "W", // global W is live in tables too
 	})
 	got := strings.Join(problems, "\n")
-	for _, want := range []string{`no action called "teleport"`, `"copy" is not a key`, "table.add and table.subtract both want w", "both want W"} {
+	for _, want := range []string{
+		`no action called "teleport"`, `"copy" is not a key`, "table.add and table.subtract both want w", "both want W",
+		"zoom: y is table.copy's key", "table.plot: j is table.down's key",
+	} {
 		if !strings.Contains(got, want) {
 			t.Errorf("problems lack %q:\n%s", want, got)
 		}
 	}
-	if len(problems) != 4 {
+	if len(problems) != 6 {
 		t.Errorf("%d problems:\n%s", len(problems), got)
 	}
 	for _, k := range []string{"x", "space", "ctrl+b", " ", "é"} {
