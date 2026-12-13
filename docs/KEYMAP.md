@@ -23,6 +23,9 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `?` | Every key, as an overlay | M2 |
 | `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
+| `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log *(proposed)* | M7 |
+| `F10` / `Alt`+letter | Menu bar *(proposed, ADR-0019)* | M7 |
+| `F1` | Help centre: tuning fundamentals, guides and missions *(proposed)* | M8 |
 
 ## Space menu
 
@@ -32,7 +35,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space /` | Filter the parameter list | M2 |
 | `Space c` | Show changed parameters only | M2 |
 | `Space g` / `Space k` | Group by category / by type | M2 |
-| `Space s` | Start screen | M2 |
+| `Space s` | Start screen (`j`/`k`, `PgUp`/`PgDn`, `Home`/`End` move through the changes; the list scrolls) | M2 |
 | `Space x` | Close the tab | M2 |
 | `Space n` / `Space i` | Toggle the parameter list / the inspector | M2 |
 | `Space z` | Zoom the focused pane | M2 |
