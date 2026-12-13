@@ -452,7 +452,7 @@ func (s *Shell) replaceWith(n *Shell) {
 	}
 	n.nav.refresh()
 	n.Quit, n.root, n.screen = s.Quit, s.root, s.screen
-	n.st, n.keys, n.coloursChecked = s.st, s.keys, s.coloursChecked
+	n.st, n.keys, n.keysBack, n.coloursChecked = s.st, s.keys, s.keysBack, s.coloursChecked
 	n.pickDir = s.pickDir
 	*s = *n
 	s.nav.hits = s.hasHits // bound to s, not the discarded n

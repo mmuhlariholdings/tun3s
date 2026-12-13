@@ -53,6 +53,11 @@ func (s *Shell) Configure(st Settings) {
 	s.st = st
 	applyTheme(st.UI.Theme, st.UI.Heatmap)
 	s.keys, _ = buildKeymap(st.UI.Keymap)
+	s.keysBack = map[string]string{}
+	for pressed, def := range s.keys {
+		ctx, k, _ := strings.Cut(pressed, "|")
+		s.keysBack[ctx+"|"+def] = k
+	}
 	if s.ds.Launcher {
 		s.buildLauncher()
 	}

@@ -207,7 +207,7 @@ func (s *Shell) drawPalette(screen tcell.Screen, area rect) {
 				right = fmt.Sprintf("log · %d channels", len(it.p.Log.Channels))
 			}
 		} else {
-			icon, title, right = "›", it.act.title, it.act.keys
+			icon, title, right = "›", it.act.title, s.showKeys(it.act.keys)
 			if it.act.milestone != "" {
 				titleSt, right = fgbg(colDim, bg), it.act.milestone
 			}
@@ -326,7 +326,7 @@ var helpSections = []struct {
 	}},
 }
 
-func helpLines() []string {
+func (s *Shell) helpLines() []string {
 	var lines []string
 	for i, sec := range helpSections {
 		if i > 0 {
@@ -334,7 +334,7 @@ func helpLines() []string {
 		}
 		lines = append(lines, tagInfo+"[::b]"+sec.title+"[::-]")
 		for _, k := range sec.keys {
-			lines = append(lines, fmt.Sprintf("  %s%-16s%s%s", tagAccent, tview.Escape(k[0]), tagText, k[1]))
+			lines = append(lines, fmt.Sprintf("  %s%-16s%s%s", tagAccent, tview.Escape(s.showKeys(k[0])), tagText, k[1]))
 		}
 	}
 	lines = append(lines, "", tagDim+"Changed cells are underlined, so colour is never the only cue.")
@@ -357,7 +357,7 @@ func (s *Shell) helpKey(ev *tcell.EventKey) {
 }
 
 func (s *Shell) drawHelp(screen tcell.Screen, area rect) {
-	lines := helpLines()
+	lines := s.helpLines()
 	w := min(72, area.w-4)
 	h := min(area.h-2, len(lines)+2)
 	r := rect{area.x + (area.w-w)/2, area.y + (area.h-h)/2, w, h}

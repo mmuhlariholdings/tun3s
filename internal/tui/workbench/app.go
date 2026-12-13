@@ -122,6 +122,7 @@ type Shell struct {
 	// Settings (settings.go).
 	st             Settings
 	keys           map[string]string // keymap overrides: pressed key → default key
+	keysBack       map[string]string // context|default key → the override that sends it
 	themeWas       themeChoice       // the theme before Space t, for Esc
 	themeSel       int
 	coloursChecked bool
@@ -304,6 +305,9 @@ func (s *Shell) openHelp() {
 // HandleKey processes one key event. All input goes through here, which keeps
 // the workbench deterministic and testable without a running application.
 func (s *Shell) HandleKey(ev *tcell.EventKey) {
+	if s.input != inputNone || s.picker() != nil {
+		ev = s.remapDialog(ev)
+	}
 	switch s.input {
 	case inputHelp:
 		s.helpKey(ev)
@@ -360,11 +364,12 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		lv.HandleKey(ev)
 		return
 	}
+	ev = s.remap(ev)
 	if s.menuKeyGlobal(ev) {
 		s.toast = ""
 		return
 	}
-	s.dispatch(s.remap(ev))
+	s.dispatch(ev)
 }
 
 // dispatch handles a key in the workbench, after the keymap.
@@ -385,6 +390,9 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 		return
 	case tcell.KeyCtrlO:
 		s.openFiles()
+		return
+	case tcell.KeyF1:
+		s.runAction(action{title: "The help centre", milestone: "M8"})
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -1131,6 +1139,7 @@ func (s *Shell) drawKeyBar(screen tcell.Screen, r rect) {
 	putStr(screen, r.x, r.y, r.w, "", fg(colDim), tview.AlignLeft)
 	x := r.x + 1
 	for _, h := range s.keyHints() {
+		h[0] = s.showKeys(h[0])
 		w := textWidth(h[0]) + 1 + textWidth(h[1]) + 3
 		if x+w > r.x+r.w {
 			break

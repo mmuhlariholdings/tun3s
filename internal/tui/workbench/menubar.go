@@ -226,7 +226,7 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 	titleW, keyW := 0, 0
 	for _, a := range mb.items {
 		titleW = max(titleW, textWidth(a.title))
-		keyW = max(keyW, textWidth(menuKeyText(a)))
+		keyW = max(keyW, textWidth(s.showKeys(menuKeyText(a))))
 	}
 	w := min(titleW+keyW+7, area.w)
 	h := min(len(mb.items)+2, area.h)
@@ -254,7 +254,7 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 		}
 		putStr(screen, r.x+1, y, r.w-2, "", fgbg(col, bg), tview.AlignLeft)
 		putStr(screen, r.x+2, y, r.w-keyW-5, a.title, fgbg(col, bg), tview.AlignLeft)
-		putStr(screen, r.x+r.w-keyW-2, y, keyW, menuKeyText(a), fgbg(keyCol, bg), tview.AlignRight)
+		putStr(screen, r.x+r.w-keyW-2, y, keyW, s.showKeys(menuKeyText(a)), fgbg(keyCol, bg), tview.AlignRight)
 	}
 }
 
