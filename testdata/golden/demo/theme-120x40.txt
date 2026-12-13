@@ -15,11 +15,11 @@
 │ ▾ Ignition          ╭ Theme ───────────────────────────────────────────────────────────────────╮                     │
 │   ▦ Ignition timing │   dark   · thermal  blue to red                                          │  8×8                │
 │   ▦ Ignition timing │   dark   · viridis  colour-blind-safe                                    │  1028 – 2434 hPa    │
-│   ▦ Knock retard lim│   dark   · mono     no colour: dim, plain, bold                          │  16 of 64 cells     │
+│   ▦ Knock retard lim│   dark   · mono     no colour: dim, plain, bold            ░░░▒▒▒▓▓▓███  │  16 of 64 cells     │
 │   # Knock sensitivit│ › light  · thermal  blue to red                                          │  +71 hPa            │
 │   ⚑ Knock adaptation│   light  · viridis  colour-blind-safe                                    │  514 – 3545 hPa     │
-│ ▾ Torque            │   light  · mono     no colour: dim, plain, bold                          │                     │
-│   ▦ Torque limit (dr│                                                                          │on                   │
+│ ▾ Torque            │   light  · mono     no colour: dim, plain, bold            ░░░▒▒▒▓▓▓███  │                     │
+│   ▦ Torque limit (dr│ Heatmaps colour tables: open one to see the palette change.              │on                   │
 │   ▦ Torque request m│ ↑↓ preview · Enter keep · Esc cancel                                     │  0x040000           │
 │   # Throttle respons╰──────────────────────────────────────────────────────────────────────────╯  u16 LE, row-major  │
 │   ⚑ Rev-matching on dow…   ││                                                        ││ Equation  X*0.1              │
