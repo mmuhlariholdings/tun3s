@@ -35,6 +35,10 @@ type config struct {
 	wsRef         string  // -w
 	viewWorkspace func(cmd *cobra.Command, w *app.Workspace, s *app.Session) error
 	stdin         io.Reader // export's confirmation; tests set it
+
+	readDir   func(dir string) ([]app.DirEntry, error) // the file picker (WithFiles)
+	recent    func() ([]app.RecentSession, error)      // recent sessions (WithRecent)
+	addRecent func(app.RecentSession) error
 }
 
 // WithLogLoader sets how `tun3s log` reads files.

@@ -40,12 +40,13 @@ func options() []cli.Option {
 		cli.WithDefinitionLoader(xdf.Load),
 		cli.WithBinLoader(fsx.ReadBin),
 		cli.WithSaver(saveWorking),
+		cli.WithFiles(fsx.ReadDir),
 	}
 	// Without a home directory (or TUN3S_HOME) there is nowhere to keep
 	// workspaces; the commands that need one then say so.
 	if paths, err := config.Default(); err == nil {
 		reg := config.Registry{P: paths}
-		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI))
+		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI), cli.WithRecent(reg.Recent, reg.AddRecent))
 	}
 	return opts
 }

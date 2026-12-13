@@ -53,6 +53,7 @@ tun3s --help lists every command.`)
 	if err != nil {
 		return err
 	}
+	cfg.remember(app.RecentSession{Workspace: w.Config.Name})
 	view := cfg.viewWorkspace
 	if view == nil {
 		view = viewWorkspace(cfg)
@@ -93,6 +94,7 @@ a parameter's bytes, Esc steps back, ? lists every key and q quits.`,
 					return err
 				}
 			}
+			cfg.remember(app.RecentSession{Def: s.DefPath, ROM: s.BinPath, Stock: s.StockPath})
 			view := cfg.viewSession
 			if view == nil {
 				view = viewSession(cfg)

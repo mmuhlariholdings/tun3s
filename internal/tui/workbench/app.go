@@ -43,6 +43,8 @@ const (
 	inputWorkspaces // the workspace list (:ws)
 	inputOverlay    // the overlay settings (O)
 	inputTheme      // the theme picker (Space t)
+	inputFiles      // the file picker (Ctrl+O)
+	inputConfirm    // unsaved changes: save, discard or cancel
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -127,6 +129,12 @@ type Shell struct {
 	splitOther *tab // the tab in the unfocused half
 	splitRight bool // the active tab is in the right half
 	splitRects [2]rect
+
+	// Files (files.go).
+	pk          *picker
+	pickDir     string       // the picker's last folder
+	paths       sessionPaths // the files this session was opened from
+	confirmNext func()       // what runs once unsaved changes are dealt with
 
 	root tview.Primitive
 
@@ -326,6 +334,13 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputTheme:
 		s.themeKey(ev)
 		return
+	case inputFiles:
+		s.toast = ""
+		s.filesKey(ev)
+		return
+	case inputConfirm:
+		s.confirmKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -346,6 +361,9 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	case tcell.KeyCtrlP:
 		s.openPalette()
+		return
+	case tcell.KeyCtrlO:
+		s.openFiles()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -638,6 +656,10 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawOverlaySettings(screen, body)
 	case inputTheme:
 		s.drawThemes(screen, body)
+	case inputFiles:
+		s.drawPicker(screen, body)
+	case inputConfirm:
+		s.drawConfirm(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -969,6 +991,13 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"↑↓", "field"}, {"←→", "choose"}, {"Enter", "apply"}, {"Esc", "cancel"}}
 	case inputTheme:
 		return [][2]string{{"↑↓", "preview"}, {"Enter", "keep"}, {"Esc", "cancel"}}
+	case inputFiles:
+		if s.pk != nil && s.pk.choosing != "" {
+			return [][2]string{{"↑↓", "choose"}, {"Enter", "open"}, {"letter", "role"}, {"Esc", "back"}}
+		}
+		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"BS", "up a folder"}, {"Tab", "all files"}, {"Esc", "close"}}
+	case inputConfirm:
+		return [][2]string{{"w", "save first"}, {"d", "discard"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {

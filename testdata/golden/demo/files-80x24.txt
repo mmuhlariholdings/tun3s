@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
+│ ╭ Open a file ─────────────────────────────────────────────────────────────╮ │
+│ │ ../../../testdata/fixtures                                               │ │
+│ │ › ▏type to filter, or a path                                 known types │ │
+│ │──────────────────────────────────────────────────────────────────────────│ │
+│ │ ↰ ..                                                                     │ │
+│ │ · synthetic-log.csv                                                 1 KB │ │
+│ │ · synthetic.bin                                                     4 KB │ │
+│ │ · synthetic.xdf                                                    11 KB │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │ Enter open · Backspace up a folder · Tab all files · Esc close           │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Boost › Boost target                                      read-only demo
+ type to filter   ↑↓ move   Enter open   BS up a folder   Tab all files

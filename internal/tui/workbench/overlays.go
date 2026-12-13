@@ -24,6 +24,7 @@ var actions []action
 func init() {
 	actions = []action{
 		{title: "Find a parameter or command", leader: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},
+		{title: "Open a file", leader: 'o', keys: "Ctrl+O", run: func(s *Shell) { s.openFiles() }},
 		{title: "Filter the parameter list", leader: '/', keys: "/", run: func(s *Shell) { s.startFilter() }},
 		{title: "Show changed parameters only", leader: 'c', run: func(s *Shell) { s.setGroup(groupChanged) }},
 		{title: "Group by category", leader: 'g', run: func(s *Shell) { s.setGroup(groupCategory) }},

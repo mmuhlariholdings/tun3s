@@ -17,6 +17,7 @@ import (
 type Settings struct {
 	UI     app.UI
 	SaveUI func(app.UI) error // nil: the choice lasts for the session
+	Host   *Host              // opens files from disk; nil turns that off
 }
 
 // CheckSettings lists problems in the settings. The workbench ignores the

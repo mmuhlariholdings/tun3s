@@ -14,9 +14,9 @@
 │   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
 │ ▾ Ignition             1/5 ││                                                        ││ Table                        │
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
-│   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
-│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        ╭ Space ───────────────────────────────╮ │
-│   # Knock sensitivity      ││  Space l open the sample datalog              │ f  Find a parameter or command       │ │
+│   ▦ Ignition timing cold   ││  Enter   open the selected change             ╭ Space ───────────────────────────────╮ │
+│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        │ f  Find a parameter or command       │ │
+│   # Knock sensitivity      ││  Space l open the sample datalog              │ o  Open a file                       │ │
 │   ⚑ Knock adaptation       ││  Space   actions menu                         │ /  Filter the parameter list         │ │
 │ ▾ Torque               1/4 ││  /       filter the parameter list            │ c  Show changed parameters only      │ │
 │   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ g  Group by category                 │ │
