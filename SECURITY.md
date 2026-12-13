@@ -18,6 +18,6 @@ Please include:
 
 ## Scope
 
-In scope: crashes or memory exhaustion from crafted XDF, bin or CSV input; writes outside the workspace or to imported originals; anything that causes a network connection.
+In scope: crashes or memory exhaustion from crafted XDF, bin or CSV input; writes outside the workspace or to imported originals; anything that causes a network connection, other than an AI explanation the user configured and asked for (ADR-0018); a connection made without both is in scope.
 
 Out of scope: whether a tune is safe for an engine. tun3s doesn't validate tunes, and says so.

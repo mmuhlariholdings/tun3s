@@ -1,4 +1,4 @@
- tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+ tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
 ╭ Parameters ───────────── 2 ╮╭ # Rev limiter ● ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / rev limiter              ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 14000 rpm      │

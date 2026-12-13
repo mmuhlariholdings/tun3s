@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+ tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock     0.0                  70.7 hPa ││ rpm       2000               │

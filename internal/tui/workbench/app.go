@@ -43,6 +43,10 @@ const (
 	inputWorkspaces // the workspace list (:ws)
 	inputOverlay    // the overlay settings (O)
 	inputTheme      // the theme picker (Space t)
+	inputFiles      // the file picker (Ctrl+O)
+	inputConfirm    // unsaved changes: save, discard or cancel
+	inputNewWS      // the new-workspace form
+	inputMenu       // the menu bar, open (F10, Alt+letter)
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -118,6 +122,7 @@ type Shell struct {
 	// Settings (settings.go).
 	st             Settings
 	keys           map[string]string // keymap overrides: pressed key → default key
+	keysBack       map[string]string // context|default key → the override that sends it
 	themeWas       themeChoice       // the theme before Space t, for Esc
 	themeSel       int
 	coloursChecked bool
@@ -127,6 +132,15 @@ type Shell struct {
 	splitOther *tab // the tab in the unfocused half
 	splitRight bool // the active tab is in the right half
 	splitRects [2]rect
+
+	// Files (files.go).
+	pk          *picker
+	pickDir     string       // the picker's last folder
+	paths       sessionPaths // the files this session was opened from
+	confirmNext func()       // what runs once unsaved changes are dealt with
+	nw          *newWS       // the new-workspace form, while open
+	mb          *menuState   // the open menu
+	menuHits    []rect       // menu titles on the top bar, for clicks
 
 	root tview.Primitive
 
@@ -291,6 +305,9 @@ func (s *Shell) openHelp() {
 // HandleKey processes one key event. All input goes through here, which keeps
 // the workbench deterministic and testable without a running application.
 func (s *Shell) HandleKey(ev *tcell.EventKey) {
+	if s.input != inputNone || s.picker() != nil {
+		ev = s.remapDialog(ev)
+	}
 	switch s.input {
 	case inputHelp:
 		s.helpKey(ev)
@@ -326,6 +343,21 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputTheme:
 		s.themeKey(ev)
 		return
+	case inputFiles:
+		s.toast = ""
+		s.filesKey(ev)
+		return
+	case inputConfirm:
+		s.confirmKey(ev)
+		return
+	case inputNewWS:
+		s.toast = ""
+		s.newWSKey(ev)
+		return
+	case inputMenu:
+		s.toast = ""
+		s.menuKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -333,6 +365,15 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	}
 	ev = s.remap(ev)
+	if s.menuKeyGlobal(ev) {
+		s.toast = ""
+		return
+	}
+	s.dispatch(ev)
+}
+
+// dispatch handles a key in the workbench, after the keymap.
+func (s *Shell) dispatch(ev *tcell.EventKey) {
 	s.toast = ""
 	if (ev.Key() != tcell.KeyRune || ev.Rune() != 'q') && ev.Key() != tcell.KeyCtrlC {
 		s.quitArmed = false
@@ -346,6 +387,12 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	case tcell.KeyCtrlP:
 		s.openPalette()
+		return
+	case tcell.KeyCtrlO:
+		s.openFiles()
+		return
+	case tcell.KeyF1:
+		s.runAction(action{title: "The help centre", milestone: "M8"})
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -497,6 +544,18 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 	default:
 		return
 	}
+	if s.input == inputMenu {
+		if wheel == 0 {
+			s.menuClick(x, y)
+		}
+		return
+	}
+	if s.input == inputNone && wheel == 0 {
+		if i := s.menuTitleAt(x, y); i >= 0 {
+			s.openMenu(i)
+			return
+		}
+	}
 	switch s.input {
 	case inputPalette:
 		items := s.paletteItems()
@@ -539,7 +598,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		case s.mainRect.contains(x, y):
 			switch t := s.activeTab(); {
 			case t == nil:
-				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
+				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, s.welcome.n()-1)
 			case t.ed != nil:
 				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
 			case t.hx != nil:
@@ -638,6 +697,14 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawOverlaySettings(screen, body)
 	case inputTheme:
 		s.drawThemes(screen, body)
+	case inputFiles:
+		s.drawPicker(screen, body)
+	case inputConfirm:
+		s.drawConfirm(screen, body)
+	case inputNewWS:
+		s.drawNewWS(screen, body)
+	case inputMenu:
+		s.drawMenu(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -695,29 +762,30 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 	bar := fgbg(colDim, colBarBG)
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " tun3s ", fgbg(colTabFG, colAccent).Bold(true))
-	if s.ds.ROM == "" {
+	full := r.w-x-menuTitlesWidth() >= s.topStateWidth()
+	x = s.drawMenuTitles(screen, x, r.y, full)
+	switch {
+	case s.ds.Launcher:
+		text(screen, x, r.y, " no workspace open", bar)
+		return
+	case s.ds.logOnly():
 		s.drawLogTopBar(screen, r, x)
 		return
 	}
-	mod := len(s.welcome.changes)
-	parts := []struct {
-		s  string
-		st tcell.Style
-	}{
-		{"  " + s.ds.Vehicle, fgbg(colText, colBarBG).Bold(true)},
-		{"  " + s.ds.ROM, fgbg(colText, colBarBG)},
-		{fmt.Sprintf(" ● %d changed", mod), fgbg(colAccent, colBarBG)},
-		{"  vs " + s.ds.Stock, bar},
-		{"  " + s.ds.Revision, bar},
-	}
-	if s.ds.Stock == "" {
-		parts[2].s, parts[3].s = "", "  no stock ROM"
-	}
-	if s.ds.Revision == "" {
-		parts[4].s = ""
-	}
-	right := "checksum: " + s.ds.Checksum + " "
+	parts, right := s.topParts()
 	limit := r.x + r.w - textWidth(right) - 2
+	// What doesn't fit gives way: the stock ROM's name first, then the
+	// vehicle, then the revision.
+	for _, drop := range []int{3, 0, 4} {
+		w := 0
+		for _, p := range parts {
+			w += textWidth(p.s)
+		}
+		if x+w <= limit {
+			break
+		}
+		parts[drop].s = ""
+	}
 	for _, p := range parts {
 		if x+textWidth(p.s) > limit {
 			break
@@ -728,6 +796,52 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 		cx := text(screen, r.x+r.w-textWidth(right), r.y, "checksum: ", bar)
 		text(screen, cx, r.y, s.ds.Checksum+" ", fgbg(colInfo, colBarBG))
 	}
+}
+
+type topPart struct {
+	s  string
+	st tcell.Style
+}
+
+// topParts is the state the top bar shows, left to right, and the text on
+// its right.
+func (s *Shell) topParts() ([]topPart, string) {
+	bar := fgbg(colDim, colBarBG)
+	mod := len(s.welcome.changes)
+	parts := []topPart{
+		{"  " + s.ds.Vehicle, fgbg(colText, colBarBG).Bold(true)},
+		{"  " + s.ds.ROM, fgbg(colText, colBarBG)},
+		{fmt.Sprintf(" ● %d changed", mod), fgbg(colAccent, colBarBG)},
+		{"  vs " + s.ds.Stock, bar},
+		{"  " + s.ds.Revision, bar},
+	}
+	if s.ds.Stock == "" {
+		parts[2].s, parts[3].s = "", "  no stock ROM"
+	}
+	if s.ds.ROM == "" {
+		parts[1].s, parts[2].s, parts[3].s = "  no ROM: Ctrl+O opens one", "", ""
+	}
+	if s.ds.Revision == "" {
+		parts[4].s = ""
+	}
+	return parts, "checksum: " + s.ds.Checksum + " "
+}
+
+// topStateWidth is the room the top bar's state wants, so the menu titles
+// give way to it.
+func (s *Shell) topStateWidth() int {
+	switch {
+	case s.ds.Launcher:
+		return 20
+	case s.ds.logOnly():
+		return 80
+	}
+	parts, right := s.topParts()
+	w := textWidth(right) + 2
+	for _, p := range parts {
+		w += textWidth(p.s)
+	}
+	return w
 }
 
 func (s *Shell) drawMain(screen tcell.Screen, r rect) {
@@ -877,6 +991,8 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 	x++
 	right, rightSt := "read-only ", bar
 	switch {
+	case s.ds.Launcher:
+		right = ""
 	case s.ds.Demo:
 		right = "read-only demo "
 	case s.be != nil && s.be.dirty:
@@ -969,6 +1085,17 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"↑↓", "field"}, {"←→", "choose"}, {"Enter", "apply"}, {"Esc", "cancel"}}
 	case inputTheme:
 		return [][2]string{{"↑↓", "preview"}, {"Enter", "keep"}, {"Esc", "cancel"}}
+	case inputFiles:
+		if s.pk != nil && s.pk.choosing != "" {
+			return [][2]string{{"↑↓", "choose"}, {"Enter", "open"}, {"letter", "role"}, {"Esc", "back"}}
+		}
+		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"BS", "up a folder"}, {"Tab", "all files"}, {"Esc", "close"}}
+	case inputConfirm:
+		return [][2]string{{"w", "save first"}, {"d", "discard"}, {"Esc", "cancel"}}
+	case inputNewWS:
+		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"BS", "clear"}, {"Esc", "cancel"}}
+	case inputMenu:
+		return [][2]string{{"↑↓", "choose"}, {"←→", "menus"}, {"Enter", "run"}, {"Esc", "close"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -1002,6 +1129,9 @@ func (s *Shell) keyHints() [][2]string {
 		}
 		return append(append(hints, [][2]string{{"z", "zoom"}}...), common...)
 	}
+	if s.ds.Launcher {
+		return [][2]string{{"↑↓", "choose"}, {"Enter", "open"}, {"^O", "open a file"}, {"Space", "menu"}, {"?", "keys"}, {"q", "quit"}}
+	}
 	return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"Tab", "list"}}, common...)
 }
 
@@ -1009,6 +1139,7 @@ func (s *Shell) drawKeyBar(screen tcell.Screen, r rect) {
 	putStr(screen, r.x, r.y, r.w, "", fg(colDim), tview.AlignLeft)
 	x := r.x + 1
 	for _, h := range s.keyHints() {
+		h[0] = s.showKeys(h[0])
 		w := textWidth(h[0]) + 1 + textWidth(h[1]) + 3
 		if x+w > r.x+r.w {
 			break

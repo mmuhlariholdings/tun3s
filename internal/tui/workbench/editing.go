@@ -30,6 +30,7 @@ type backend struct {
 // it through save (fsx.AtomicWrite in the binary).
 func NewSessionShell(s *app.Session, save app.Saver) *Shell {
 	sh := NewShell(FromSession(s))
+	sh.paths = sessionPaths{def: s.DefPath, rom: s.BinPath, stock: s.StockPath}
 	if s.Image != nil {
 		sh.be = &backend{s: s, save: save, dirty: s.Dirty()}
 	}

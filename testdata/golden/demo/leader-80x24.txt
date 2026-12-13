@@ -1,24 +1,24 @@
- tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
 ╭ Parameters ────────── 29 ╮╭ Start ──╭ Space ───────────────────────────────╮─╮
 │ / filter                 ││         │ f  Find a parameter or command       │ │
-│ Category  Type  Changed  ││ Demo car│ /  Filter the parameter list         │ │
-│ ▾ Boost              1/4 ││ tune.bin│ c  Show changed parameters only      │ │
-│   ▦ Boost target       ● ││         │ g  Group by category                 │ │
-│   ▦ Boost limit by ge…   ││ 7 change│ k  Group by type                     │ │
-│   ▦ Wastegate duty ba…   ││  ▦ Boost│ s  Start screen                      │ │
-│   ▦ Wastegate P gain     ││  ▦ Lambd│ x  Close tab                         │ │
-│ ▾ Fuel               1/4 ││  ▦ Ignit│ n  Toggle the parameter list         │ │
-│   ▦ Lambda target      ● ││  # Rev l│ i  Toggle the inspector              │ │
-│   ▦ Injector dead time   ││  # Boost│ z  Zoom the focused pane             │ │
-│   ▦ Fuel pressure tar…   ││  # Throt│ h  Hex view                          │ │
-│   # Injector flow rate   ││  ⚑ Launc│ w  Save a revision, or the worki…    │ │
-│ ▾ Ignition           1/5 ││         │ r  Revision history                  │ │
-│   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing           │ │
-│   ▦ Ignition timing c…   ││         │ l  Open a log                        │ │
-│   ▦ Knock retard limit   ││         │ t  Change theme                      │ │
-│   # Knock sensitivity    ││         │ ?  Keys and help                     │ │
-│   ⚑ Knock adaptation     ││         │ q  Quit                              │ │
-│ ▾ Torque             1/4 ││         ╰──────────────────────────────────────╯ │
-╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+│ Category  Type  Changed  ││ Demo car│ o  Open a file                       │ │
+│ ▾ Boost              1/4 ││ tune.bin│ /  Filter the parameter list         │ │
+│   ▦ Boost target       ● ││         │ c  Show changed parameters only      │ │
+│   ▦ Boost limit by ge…   ││ 7 change│ g  Group by category                 │ │
+│   ▦ Wastegate duty ba…   ││  ▦ Boost│ k  Group by type                     │ │
+│   ▦ Wastegate P gain     ││  ▦ Lambd│ s  Start screen                      │ │
+│ ▾ Fuel               1/4 ││  ▦ Ignit│ x  Close tab                         │ │
+│   ▦ Lambda target      ● ││  # Rev l│ n  Toggle the parameter list         │ │
+│   ▦ Injector dead time   ││  # Boost│ i  Toggle the inspector              │ │
+│   ▦ Fuel pressure tar…   ││  # Throt│ z  Zoom the focused pane             │ │
+│   # Injector flow rate   ││  ⚑ Launc│ h  Hex view                          │ │
+│ ▾ Ignition           1/5 ││         │ w  Save a revision, or the worki…    │ │
+│   ▦ Ignition timing m… ● ││         │ r  Revision history                  │ │
+│   ▦ Ignition timing c…   ││         │ e  Export ROM for flashing           │ │
+│   ▦ Knock retard limit   ││         │ l  Open a log                        │ │
+│   # Knock sensitivity    ││         │ t  Change theme                      │ │
+│   ⚑ Knock adaptation     ││         │ ?  Keys and help                     │ │
+│ ▾ Torque             1/4 ││         │ q  Quit                              │ │
+╰──────────────────────────╯╰─────────╰──────────────────────────────────────╯─╯
  SPACE  Boost › Boost target                                     read-only demo
  key run the action   Esc cancel

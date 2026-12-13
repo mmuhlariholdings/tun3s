@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+ tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
 ╭ Parameters ───────────── 3 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ u16 BE scaled                │
 │  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │

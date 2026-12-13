@@ -3,6 +3,7 @@ package workbench
 import (
 	"fmt"
 	"path/filepath"
+	"regexp"
 	"testing"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
@@ -172,7 +173,9 @@ func TestGoldenOverlay(t *testing.T) {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {
 				hs, _ := newOverlayHarness(t, size[0], size[1], true)
-				golden(t, filepath.Join("..", "..", "..", "testdata", "golden", "workbench", name+".txt"), hs.press(v.keys).screen())
+				// Commits are timestamped, so the revision's hash changes per run.
+				got := regexp.MustCompile(`\b[0-9a-f]{7} import:`).ReplaceAllString(hs.press(v.keys).screen(), "0000000 import:")
+				golden(t, filepath.Join("..", "..", "..", "testdata", "golden", "workbench", name+".txt"), got)
 			})
 		}
 	}

@@ -23,15 +23,16 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `?` | Every key, as an overlay | M2 |
 | `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
-| `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log *(proposed)* | M7 |
-| `F10` / `Alt`+letter | Menu bar *(proposed, ADR-0019)* | M7 |
-| `F1` | Help centre: tuning fundamentals, guides and missions *(proposed)* | M8 |
+| `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log. See *File picker* | M7 |
+| `F10` / `Alt`+letter | Menu bar: see *Menu bar* | M7 |
+| `F1` | Help centre: tuning fundamentals, guides and missions | M8 |
 
 ## Space menu
 
 | Key | Action | M |
 |---|---|---|
 | `Space f` | Find a parameter or command (same as `Ctrl+P`) | M2 |
+| `Space o` | Open a file (same as `Ctrl+O`) | M7 |
 | `Space /` | Filter the parameter list | M2 |
 | `Space c` | Show changed parameters only | M2 |
 | `Space g` / `Space k` | Group by category / by type | M2 |
@@ -48,6 +49,44 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Ctrl+P` *overlay* | Overlay settings for the open table (the same as `O`); *cycle the overlay* is `o` | M5 |
 | `Space t` | Theme: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
+| `Ctrl+P` *new workspace* | New workspace: see *New workspace* | M7 |
+
+## File picker (M7)
+
+`Ctrl+O` opens a browser of the disk, starting in the folder tun3s was started in (then wherever you last picked a file). It lists folders and the files tun3s can open (`.xdf`, `.bin`, `.ori`, `.rom`, `.mod`, `.ecu`, `.dat`, `.csv`, `.txt`, `.log`, `.tsv`), and above them, with ★, the files of recent sessions.
+
+| Key | Action | M |
+|---|---|---|
+| type | Fuzzy-filter the list; a path (`/…`, `~/…`, `dir/file`) goes straight there on `Enter` | M7 |
+| `↑ ↓` (`Ctrl+P` / `Ctrl+N`), `PgUp PgDn`, `Home End` | Move | M7 |
+| `Enter` / `→` | Open the folder, or choose the file | M7 |
+| `Backspace` / `←` | Delete a character; on an empty filter, up a folder | M7 |
+| `Tab` / `Ctrl+A` | All files, or only the ones tun3s opens | M7 |
+| `Ctrl+U` | Clear the filter | M7 |
+| `Esc` | Close | M7 |
+
+After choosing a file, pick its role (`↑ ↓` and `Enter`, or its letter): `r` the ROM to edit, `s` a stock ROM to compare with, `d` the definition, `l` a log. The likeliest role is preselected by extension. In a workspace the file is imported first (read-only, as `tun3s import` does). A new definition keeps your edits; a new ROM replaces the one you're editing, so with unsaved edits tun3s asks first: `w` saves them (a revision, or the working ROM), `d` discards them, `Esc` cancels.
+
+## New workspace (M7)
+
+From the palette (*new workspace*), the File menu, or the launcher. A form asks for a name, then the definition, the stock ROM, the ROM to tune (the stock ROM unless you choose another) and any logs, each chosen with the file picker. `↑ ↓` / `Tab` move between fields, `Enter` chooses a file (or adds a log), `Backspace` clears a field, and `Enter` on *Create workspace* checks the files, creates the workspace and imports them, as `tun3s init` and `tun3s import` would. Nothing is created when the files can't be read together. `Esc` cancels.
+
+`tun3s` with no workspace yet, in a terminal, opens the **launcher**: *New workspace*, *Open files*, *Try the demo* and your recent sessions. `↑ ↓` choose and `Enter` opens.
+
+## Menu bar (M7)
+
+The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. When the top bar needs the room for the ROM and revision, they collapse to `≡ Menu`. Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone.
+
+| Key | Action | M |
+|---|---|---|
+| `F10` | Open the File menu (`F10` again closes) | M7 |
+| `Alt+F` `Alt+E` `Alt+V` `Alt+T` `Alt+O` `Alt+L` `Alt+H` | Open File, Edit, View, Table, L*o*g, Learn, Help | M7 |
+| `↑ ↓` (`j k`) | Move | M7 |
+| `← →` (`h l`, `Tab`) | Previous / next menu | M7 |
+| `Enter` | Run the item | M7 |
+| `Esc` | Close | M7 |
+
+Click a title to open it, an item to run it, anywhere else to close. Edit and Table items act on the open tab exactly as their keys do. Some terminals send `Alt` as `Esc` then the key, or not at all (macOS Terminal: enable *Use Option as Meta key*; iTerm2: set Option to *Esc+*); `F10` and the mouse always work.
 
 ## Revisions and diffs (M4)
 
@@ -188,4 +227,25 @@ steps:                   # ] and [ step by these, per unit
   rpm: 100
 ```
 
-`tun3s keys` lists every action with its context (global, list or table) and its key, with your overrides applied and any problems at the end. A key is one character, `space` or `ctrl+LETTER`. An override adds a key: the default keeps working. It can't take another action's default key where both work (a global action can't take `y`, the table's copy key), but a list or table action may take a global key, which then means that action in its own context only (`list.group: space` groups the list, and `Space` still opens the menu everywhere else). Key sequences (`g g`, `g a`), the arrows and the keys after `Space` can't be remapped. Unknown action names, keys tun3s can't read, keys already taken and two overrides on one key are printed when tun3s starts and ignored; the alphabetically first override keeps a contested key.
+`tun3s keys` lists every action with its context (global, list or table) and its key, with your overrides applied and any problems at the end. A key is one character, `space`, `ctrl+LETTER`, `alt+LETTER`, or a named key: `esc`, `tab`, `backtab`, `enter`, `backspace`, `up`, `down`, `left`, `right`, `pgup`, `pgdn`, `home`, `end`, `f1` to `f12` (M7, ADR-0020). An override adds a key: the default keeps working. It can't take another action's default key where both work (a global action can't take `y`, the table's copy key), but a list or table action may take a global key, which then means that action in its own context only (`list.group: space` groups the list, and `Space` still opens the menu everywhere else). Table keys also work on scalar and flag cards. Key sequences (`g g`, `g a`) and the keys after `Space` can't be remapped. Unknown action names, keys tun3s can't read, keys already taken and two overrides on one key are printed when tun3s starts and ignored; the alphabetically first override keeps a contested key.
+
+Since M7 every key is a named action, including `back` (`Esc`), `pane.next` / `pane.prev` (`Tab` / `Shift+Tab`), `cursor.up` … `cursor.right` (the arrows), `page.up`, `page.down`, `page.top`, `page.bottom`, `confirm` (`Enter`), `erase` (`Backspace`), `open.file` (`Ctrl+O`), `menubar` (`F10`) and `help.centre` (`F1`). An override of one of these named keys also works inside dialogs, the palette, the picker and the menus: a remapped `back` closes them as `Esc` does. Plain characters are never remapped inside dialogs, so you can still type them. The key bar, the menus, the palette and help show your keys.
+
+### Keyboards without Esc, Tab, arrows, F-keys or brackets
+
+Some keyboards, such as those on some phones, have no `Esc`, `Tab`, arrows, F-keys or `= [ ] { }`. Copy this into `config.yaml` and every action stays in reach:
+
+```yaml
+keymap:
+  back: ctrl+g          # Esc
+  pane.next: ctrl+w     # Tab
+  pane.prev: ctrl+b     # Shift+Tab
+  tab.prev: ","         # {
+  tab.next: "."         # }
+  table.set: s          # =
+  table.step.down: "("  # [
+  table.step.up: ")"    # ]
+  menubar: alt+m        # F10
+```
+
+Tables still move with `h j k l`, lists with `j k`, and the palette (`Ctrl+P`) reaches everything else. tun3s needs a terminal of at least 80×24 (ADR-0016).

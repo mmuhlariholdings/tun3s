@@ -18,7 +18,7 @@ func WithUI(load func() (app.UI, error), save func(app.UI) error) Option {
 // settings loads the workbench settings. A problem is a warning on stderr:
 // the workbench still opens, with the defaults for what it couldn't use.
 func (c *config) settings(cmd *cobra.Command) workbench.Settings {
-	st := workbench.Settings{SaveUI: c.saveUI}
+	st := workbench.Settings{SaveUI: c.saveUI, Host: c.host()}
 	if c.loadUI != nil {
 		ui, err := c.loadUI()
 		if err != nil {

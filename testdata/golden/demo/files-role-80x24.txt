@@ -1,0 +1,24 @@
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
+│ ╭ Open a file ─────────────────────────────────────────────────────────────╮ │
+│ │ ../../../testdata/fixtures                                               │ │
+│ │ › synthetic.bin▏                                             known types │ │
+│ │──────────────────────────────────────────────────────────────────────────│ │
+│ │ · synthetic.bin                                                     4 KB │ │
+│ │                                                                          │ │
+│ │           ╭ Open synthetic.bin ──────────────────────────────╮           │ │
+│ │           │ r  Edit it as the ROM                            │           │ │
+│ │           │ d  Read the ROM with it as the definition        │           │ │
+│ │           │                                                  │           │ │
+│ │           │ Enter or the letter · Esc back                   │           │ │
+│ │           ╰──────────────────────────────────────────────────╯           │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │ Enter open · Backspace up a folder · Tab all files · Esc close           │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Boost › Boost target                                      read-only demo
+ ↑↓ choose   Enter open   letter role   Esc back

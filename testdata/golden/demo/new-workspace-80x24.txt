@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Log  Learn  Help  no workspace open
+╭ Start ───────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ tun3s                                                                        │
+│ ╭ New workspace ───────────────────────────────────────────────────────────╮ │
+│ │ tun3s copies these files into the workspace; it never changes them.      │ │
+│ │                                                                          │ │
+│ │  Name          golf                                                      │ │
+│ │  Definition    Enter to choose a .xdf                                    │ │
+│ │  Stock ROM     Enter to choose the stock .bin                            │ │
+│ │  ROM to tune   the stock ROM · Enter to choose another                   │ │
+│ │  Logs          none · Enter adds one                                     │ │
+│ │                                                                          │ │
+│ │  Create workspace                                                        │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ START
+ ↑↓ field   Enter choose   BS clear   Esc cancel

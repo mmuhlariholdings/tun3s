@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 0 changed              checksum: delegated (MHD)
 ╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │

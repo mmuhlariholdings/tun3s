@@ -16,6 +16,15 @@ type welcome struct {
 	off      int // first change drawn: the list scrolls to keep sel in view
 	page     int // rows the list had when last drawn
 	rowsRect rect
+	launch   []launchItem // the launcher's choices, in place of changes
+}
+
+// n is the number of rows in the list.
+func (w *welcome) n() int {
+	if w.launch != nil {
+		return len(w.launch)
+	}
+	return len(w.changes)
 }
 
 func newWelcome(ds *Dataset) *welcome {
@@ -38,18 +47,22 @@ func (w *welcome) selected() *Param {
 func (w *welcome) handleKey(ev *tcell.EventKey) (open *Param, used bool) {
 	switch {
 	case ev.Key() == tcell.KeyUp || ev.Key() == tcell.KeyRune && ev.Rune() == 'k':
-		w.sel = clamp(w.sel-1, 0, len(w.changes)-1)
+		w.sel = clamp(w.sel-1, 0, w.n()-1)
 	case ev.Key() == tcell.KeyDown || ev.Key() == tcell.KeyRune && ev.Rune() == 'j':
-		w.sel = clamp(w.sel+1, 0, len(w.changes)-1)
+		w.sel = clamp(w.sel+1, 0, w.n()-1)
 	case ev.Key() == tcell.KeyPgUp:
-		w.sel = clamp(w.sel-max(1, w.page-1), 0, len(w.changes)-1)
+		w.sel = clamp(w.sel-max(1, w.page-1), 0, w.n()-1)
 	case ev.Key() == tcell.KeyPgDn:
-		w.sel = clamp(w.sel+max(1, w.page-1), 0, len(w.changes)-1)
+		w.sel = clamp(w.sel+max(1, w.page-1), 0, w.n()-1)
 	case ev.Key() == tcell.KeyHome:
 		w.sel = 0
 	case ev.Key() == tcell.KeyEnd:
-		w.sel = max(0, len(w.changes)-1)
+		w.sel = max(0, w.n()-1)
 	case ev.Key() == tcell.KeyEnter || ev.Key() == tcell.KeyRune && ev.Rune() == 'l':
+		if w.launch != nil && w.sel < len(w.launch) {
+			w.launch[w.sel].run()
+			return nil, true
+		}
 		return w.selected(), true
 	default:
 		return nil, false
@@ -76,6 +89,10 @@ func changeSummary(p *Param) string {
 
 func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 	if r.w < 20 || r.h < 4 {
+		return
+	}
+	if w.launch != nil {
+		w.drawLauncher(screen, r, focused)
 		return
 	}
 	y := r.y
@@ -168,6 +185,10 @@ func (w *welcome) click(x, y int) *Param {
 		return nil
 	}
 	w.sel = w.off + y - w.rowsRect.y
+	if w.launch != nil && w.sel < len(w.launch) {
+		w.launch[w.sel].run()
+		return nil
+	}
 	return w.selected()
 }
 

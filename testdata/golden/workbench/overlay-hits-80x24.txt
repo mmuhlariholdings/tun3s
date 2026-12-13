@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 0 changed              checksum: delegated (MHD)
 ╭ ▦ Embedded axes 8x8 ─────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock   ◆ hits                  0.0                  70.7 hPa │

@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin ● 0 changed  vs stock.bin                       checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 0 changed  0000000 import: synthetic.xdf                       checksum: delegated (MHD)
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock   ◆ hits                          ││ rpm       2000               │

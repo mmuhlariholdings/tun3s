@@ -189,6 +189,7 @@ type Dataset struct {
 	Params     []*Param
 
 	Demo       bool   // synthetic sample data (tun3s demo)
+	Launcher   bool   // no session yet: start a workspace or open files
 	ROMBytes   []byte // the ROM, for the hex view; nil in the demo
 	StockBytes []byte // the stock ROM; nil without one
 }
@@ -436,7 +437,7 @@ func (d *Dataset) hasLogs() bool {
 }
 
 // logOnly reports whether the session holds logs but no ROM (tun3s log FILE).
-func (d *Dataset) logOnly() bool { return d.ROM == "" }
+func (d *Dataset) logOnly() bool { return d.ROM == "" && d.Definition == "" && !d.Launcher }
 
 // LogDataset is a session with one imported log and nothing else.
 func LogDataset(f *datalog.Frame) *Dataset {

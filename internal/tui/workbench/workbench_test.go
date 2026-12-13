@@ -11,6 +11,9 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
+
+	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 )
 
 var update = flag.Bool("update", false, "rewrite golden snapshots")
@@ -47,11 +50,17 @@ func (hs *harness) press(keys string) *harness {
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
 		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV, "C-k": tcell.KeyCtrlK,
+		"C-o": tcell.KeyCtrlO, "C-a": tcell.KeyCtrlA, "C-g": tcell.KeyCtrlG, "C-w": tcell.KeyCtrlW, "C-b": tcell.KeyCtrlB, "C-d": tcell.KeyCtrlD, "F10": tcell.KeyF10,
 		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {
 		if keys[0] == '<' {
 			if end := strings.IndexByte(keys, '>'); end > 1 {
+				if name := keys[1:end]; strings.HasPrefix(name, "A-") && len(name) == 3 { // Alt+letter
+					hs.s.HandleKey(tcell.NewEventKey(tcell.KeyRune, rune(name[2]), tcell.ModAlt))
+					keys = keys[end+1:]
+					continue
+				}
 				if k, ok := special[keys[1:end]]; ok {
 					r := rune(0)
 					if k == tcell.KeyRune {
@@ -580,6 +589,13 @@ func TestGolden(t *testing.T) {
 		{"log-picker", "<Space>lc"},
 		{"log-zoom", "<Space>lzLLL++"},
 		{"log-only", ""},
+		{"files", "<C-o>"},
+		{"files-role", "<C-o>synthetic.bin<Enter>"},
+		{"launcher", ""},
+		{"menu-file", "<F10>"},
+		{"menu-edit", "<Enter><A-e>"},
+		{"menu-view", "<A-v>"},
+		{"new-workspace", "<Enter>golf<Enter>"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
@@ -589,6 +605,13 @@ func TestGolden(t *testing.T) {
 				hs := newHarness(t, size[0], size[1])
 				if v.name == "log-only" {
 					hs = newLogHarness(t, size[0], size[1])
+				}
+				if strings.HasPrefix(v.name, "files") {
+					hs.s.st.Host = &Host{ReadDir: fsx.ReadDir, Dir: fixtures}
+				}
+				if v.name == "launcher" || v.name == "new-workspace" {
+					hs.s = NewLauncherShell()
+					hs.s.Configure(Settings{Host: &Host{ReadDir: fsx.ReadDir, Dir: fixtures, Env: &app.Env{}}})
 				}
 				got := hs.press(v.keys).screen()
 				path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")

@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin  no stock ROM
+ tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin        checksum: not checked
 ╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │

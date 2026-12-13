@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+ tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
 ╭ Parameters ───────────── 1 ╮╭ ▦ Gear labels 1x8 ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / gear labels              ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      10.0                  80.0 % ││ x         1                  │

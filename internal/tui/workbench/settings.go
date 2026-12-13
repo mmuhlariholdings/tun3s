@@ -17,6 +17,7 @@ import (
 type Settings struct {
 	UI     app.UI
 	SaveUI func(app.UI) error // nil: the choice lasts for the session
+	Host   *Host              // opens files from disk; nil turns that off
 }
 
 // CheckSettings lists problems in the settings. The workbench ignores the
@@ -52,6 +53,14 @@ func (s *Shell) Configure(st Settings) {
 	s.st = st
 	applyTheme(st.UI.Theme, st.UI.Heatmap)
 	s.keys, _ = buildKeymap(st.UI.Keymap)
+	s.keysBack = map[string]string{}
+	for pressed, def := range s.keys {
+		ctx, k, _ := strings.Cut(pressed, "|")
+		s.keysBack[ctx+"|"+def] = k
+	}
+	if s.ds.Launcher {
+		s.buildLauncher()
+	}
 }
 
 // stepFor is the step of ] and [ for p: from config.yaml's steps by unit,

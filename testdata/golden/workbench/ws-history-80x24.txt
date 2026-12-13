@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 2 changed              checksum: delegated (MHD)
 ╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─ ◷ Revisions ─────────────────────╮
 │                                                                              │
 │ 5 revisions, newest first                                                    │

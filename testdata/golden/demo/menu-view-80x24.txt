@@ -1,0 +1,24 @@
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+╭ Para╭ ◂ View ▸ ────────────────────────────────────────────╮─────────────────╮
+│ / fi│ Filter the parameter list                          / │                 │
+│ Cate│ Show changed parameters only                 Space c │                 │
+│ ▾ Bo│ Group by category                            Space g │ · r3 · Stage 1… │
+│   ▦ │ Group by type                                Space k │                 │
+│   ▦ │ Start screen                                 Space s │                 │
+│   ▦ │ Close tab                                          x │ max +71 hPa     │
+│   ▦ │ Next tab                                           } │· max +0.020 λ   │
+│ ▾ Fu│ Previous tab                                       { │· max +1.0 °     │
+│   ▦ │ Toggle the parameter list                    Space n │pm               │
+│   ▦ │ Toggle the inspector                         Space i │Pa               │
+│   ▦ │ Zoom the focused pane                              z │                 │
+│   # │ Hex view                                     Space h │                 │
+│ ▾ Ig│ Show raw values                                      │                 │
+│   ▦ │ Split the main pane: two tabs side by side           │                 │
+│   ▦ │ Change theme                                 Space t │                 │
+│   ▦ ╰──────────────────────────────────────────────────────╯                 │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque             1/4 ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Boost › Boost target                                      read-only demo
+ ↑↓ choose   ←→ menus   Enter run   Esc close
