@@ -18,7 +18,6 @@ import (
 var (
 	ErrReadOnly = errors.New("read-only")
 	ErrLocked   = errors.New("locked")
-	ErrNoStock  = errors.New("no stock ROM to revert to")
 	ErrOriginal = errors.New("won't overwrite an original file")
 	ErrNoSaver  = errors.New("saving is not available in this build")
 )
@@ -290,19 +289,21 @@ func (s *Session) SetFlag(f *def.Flag, on bool) (EditResult, error) {
 }
 
 // Revert puts the selected cells of a scalar or table, or a flag's masked
-// bits, back to their bytes in the stock ROM.
+// bits, back to their bytes in the baseline: the stock ROM, or the ROM as
+// opened when there is none.
 func (s *Session) Revert(p def.Parameter, sel edit.Selection) (EditResult, error) {
 	if err := s.editable(p); err != nil {
 		return EditResult{}, err
 	}
-	if s.Stock == nil {
-		return EditResult{}, ErrNoStock
-	}
+	base := s.Baseline()
 	c := p.Base()
 	label := c.Title + " revert to stock"
+	if s.Stock == nil {
+		label = c.Title + " revert to the ROM as opened"
+	}
 	tx := s.Image.Begin(label)
 	if f, ok := p.(*def.Flag); ok {
-		stock, err := s.Stock.Read(f.Addr, f.Layout)
+		stock, err := base.Read(f.Addr, f.Layout)
 		if err != nil {
 			return EditResult{}, fmt.Errorf("%s: %w", c.Title, err)
 		}
@@ -325,7 +326,7 @@ func (s *Session) Revert(p def.Parameter, sel edit.Selection) (EditResult, error
 	}
 	for _, cell := range sel.Cells() {
 		a := addr(cell.Row, cell.Col)
-		raw, err := s.Stock.Read(a, l)
+		raw, err := base.Read(a, l)
 		if err != nil {
 			return EditResult{}, fmt.Errorf("%s: %w", c.Title, err)
 		}

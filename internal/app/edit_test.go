@@ -124,8 +124,18 @@ func TestEditTableAndRevert(t *testing.T) {
 	if r.Table.Values[0][0] != 10 || r.Table.Values[0][1] != 12 {
 		t.Errorf("after ×2: %v", r.Table.Values)
 	}
-	if _, err := s.Revert(tb, edit.Single(0, 0)); !errors.Is(err, ErrNoStock) {
-		t.Errorf("revert without stock: %v", err)
+	// Without a stock ROM, revert goes back to the ROM as opened.
+	if res, err := s.Revert(tb, edit.Single(0, 0)); err != nil || res.Changed != 1 || !strings.Contains(res.Label, "as opened") {
+		t.Errorf("revert without stock: %+v, %v", res, err)
+	}
+	if r, _ := s.Read(tb); r.Table.Values[0][0] != 5 {
+		t.Errorf("revert without stock should restore 5, got %v", r.Table.Values[0][0])
+	}
+	if base, _ := s.ReadBaseline(tb); base.Table.Values[0][1] != 6 {
+		t.Errorf("the baseline should be the ROM as opened: %v", base.Table.Values)
+	}
+	if _, err := s.Edit(tb, edit.Single(0, 0), edit.Multiply(2), false); err != nil {
+		t.Fatal(err)
 	}
 	stock := []byte{30, 140, 0, 0, 5, 6, 0, 0}
 	if err := s.OpenStock(Loaders{Bin: func(string) ([]byte, error) { return stock, nil }}, "stock.bin"); err != nil {
