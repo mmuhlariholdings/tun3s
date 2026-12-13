@@ -89,7 +89,7 @@ XDF is TunerPro's XML definition format. There is no formal public schema, so th
 
 `infra/xdf` reads XDFs with the interpretations below. Each ⚠ row in the table above is still unverified: these are the choices the loader makes until real files confirm or correct them (SPEC open question 9). `tun3s defcheck` reports anything it skips.
 
-- **XML.** The reader is lenient (a bare `&` is accepted) and decodes `ISO-8859-1` and `windows-1252` as well as UTF-8. A file with no encoding declaration that isn't valid UTF-8 is read as `windows-1252`: TunerPro writes it without a declaration (a degree sign arrives as the byte `0xB0`).
+- **XML.** The reader is lenient (a bare `&` is accepted) and decodes `ISO-8859-1` and `windows-1252` as well as UTF-8. A file with no encoding declaration that isn't valid UTF-8 is read as `windows-1252`: TunerPro writes it without a declaration (a degree sign arrives as the byte `0xB0`). A file with a NUL byte near the start, or that doesn't open with a tag, is refused as binary data (usually a ROM passed where the XDF belongs).
 - **Type flags** ⚠. `0x01` signed, `0x02` LSB-first, `0x04` column-major, `0x10000` float. When `mmedtypeflags` is present it decides all of these; when it is absent, the `DEFAULTS` `signed`, `lsbfirst` and `float` attributes apply. The element size falls back to `DEFAULTS datasizeinbits`, then 8.
 - **Addresses** ⚠. `mmedaddress + offset`, or `- offset` when `BASEOFFSET subtract="1"`.
 - **Categories** ⚠. `CATEGORYMEM category="N"` refers to the Nth header `CATEGORY` (1-based). A number with no matching category gives a `category` warning.

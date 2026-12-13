@@ -56,6 +56,9 @@ func Parse(r io.Reader, name string) (*def.Definition, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%w: %s: %w", ErrFormat, name, err)
 	}
+	if looksBinary(b) {
+		return nil, fmt.Errorf("%w: %s: it holds binary data, not XML: this looks like a ROM image, not a definition", ErrFormat, name)
+	}
 	if !utf8.Valid(b) && !declaresEncoding(b) {
 		// TunerPro writes Windows-1252 without saying so (a degree sign is
 		// the byte 0xB0). XML without a declaration must be UTF-8, so read
@@ -204,6 +207,17 @@ func charsetReader(label string, r io.Reader) (io.Reader, error) {
 var cp1252 = [32]rune{
 	'€', 0, '‚', 'ƒ', '„', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹', 'Œ', 0, 'Ž', 0,
 	0, '‘', '’', '“', '”', '•', '–', '—', '˜', '™', 'š', '›', 'œ', 0, 'ž', 'Ÿ',
+}
+
+// looksBinary reports whether b is not XML text at all: it has a NUL byte
+// near the start, or doesn't open with a tag.
+func looksBinary(b []byte) bool {
+	head := b[:min(len(b), 8192)]
+	if bytes.IndexByte(head, 0) >= 0 {
+		return true
+	}
+	t := bytes.TrimLeft(head, "\ufeff \t\r\n")
+	return len(t) > 0 && t[0] != '<'
 }
 
 // declaresEncoding reports whether the document opens with an XML
