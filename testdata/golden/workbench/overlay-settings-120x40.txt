@@ -20,18 +20,18 @@
 │                     │ To (s)           end                                                     │  u16 LE, row-major  │
 │                     │ Gear             ‹ any ›                                                 │  X*0.1              │
 │                     │ Min throttle     off                                                     │                     │
-│                     │ Steady (rpm/s)   off                                                     │                     │
-│                     │ Cells            ‹ nearest ›                                             │                     │
-│                     │                                                                          │                     │
-│                     │ ↑↓ field · ←→ choose · type numbers · Enter apply · Esc cancel           │                     │
-│                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                     │ Steady (rpm/s)   off                                                     │this?                │
+│                     │ Cells            ‹ nearest ›                                             │  Boost (a guess)    │
+│                     │                                                                          │the unit is a        │
+│                     │ ↑↓ field · ←→ choose · type numbers · Enter apply · Esc cancel           │ (hPa).              │
+│                     ╰──────────────────────────────────────────────────────────────────────────╯obably part of boost │
+│                            ││                                                        ││ control: the pressure the    │
+│                            ││                                                        ││ turbo builds, its targets    │
+│                            ││                                                        ││ and limits, or the wastegate │
+│                            ││                                                        ││ that controls it. It varies  │
+│                            ││                                                        ││ with rpm and load or pedal   │
+│                            ││                                                        ││ (%). Its values are in hPa.  │
+│                            ││                                                        ││ Read: Boost (Space a)        │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

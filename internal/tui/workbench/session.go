@@ -8,6 +8,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/codec"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
+	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
 	"github.com/mmuhlariholdings/tun3s/internal/core/expr"
 	"github.com/mmuhlariholdings/tun3s/internal/core/values"
 )
@@ -56,6 +57,8 @@ func fromParam(s *app.Session, dp def.Parameter) *Param {
 	if len(c.Categories) > 0 {
 		p.Category = c.Categories[0]
 	}
+	e := explain.Explain(s.Def, dp)
+	p.Explain = &e
 	if rs := dp.Ranges(); len(rs) > 0 {
 		p.Start, p.End = rs[0].Start, rs[0].End
 		for _, r := range rs {

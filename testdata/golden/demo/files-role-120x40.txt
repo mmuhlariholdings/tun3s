@@ -27,14 +27,14 @@
 │   ▦ Idle speed targe│                                                                          │d manifold pressure  │
 │   # Idle speed (warm│                                                                          │e speed and load.    │
 │   ⚑ Cold-start idle │ Enter open · Backspace up a folder · Tab all files · Esc close           │                     │
-│ ▾ Limits            ╰──────────────────────────────────────────────────────────────────────────╯                     │
-│   # Rev limiter          ● ││                                                        ││                              │
-│   # Rev limiter (launch)   ││                                                        ││                              │
-│   # Speed limiter          ││                                                        ││                              │
-│   # Boost cut threshold  ● ││                                                        ││                              │
-│   # Max coolant temp       ││                                                        ││                              │
-│   # Max intake air temp    ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
+│ ▾ Limits            ╰──────────────────────────────────────────────────────────────────────────╯this?                │
+│   # Rev limiter          ● ││                                                        ││ Family    Boost              │
+│   # Rev limiter (launch)   ││                                                        ││ It is probably part of boost │
+│   # Speed limiter          ││                                                        ││ control: the pressure the    │
+│   # Boost cut threshold  ● ││                                                        ││ turbo builds, its targets    │
+│   # Max coolant temp       ││                                                        ││ and limits, or the wastegate │
+│   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
+│   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  LIST  Boost › Boost target                                                                              read-only demo
  ↑↓ choose   Enter open   letter role   Esc back

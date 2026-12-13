@@ -22,16 +22,16 @@
 │   ▦ Torque limit (drive…   ││                                                        ││ Requested manifold pressure  │
 │   ▦ Torque request map     ││                                                        ││ by engine speed and load.    │
 │   # Throttle response    ● ││                                                        ││                              │
-│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
-│ ▾ Idle                   3 ││                                                        ││                              │
-│   ▦ Idle speed target      ││                                                        ││                              │
-│   # Idle speed (warm)      ││                                                        ││                              │
-│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│ ▾ Limits               3/8 ││                                                        ││                              │
-│   # Rev limiter          ● ││                                                        ││                              │
-│   # Rev limiter (launch)   ││                                                        ││                              │
-│   # Speed limiter          ││                                                        ││                              │
-│   # Boost cut threshold  ● ││                                                        ││                              │
+│   ⚑ Rev-matching on dow…   ││                                                        ││ What is this?                │
+│ ▾ Idle                   3 ││                                                        ││ Family    Boost              │
+│   ▦ Idle speed target      ││                                                        ││ It is probably part of boost │
+│   # Idle speed (warm)      ││                                                        ││ control: the pressure the    │
+│   ⚑ Cold-start idle rai…   ││                                                        ││ turbo builds, its targets    │
+│ ▾ Limits               3/8 ││                                                        ││ and limits, or the wastegate │
+│   # Rev limiter          ● ││                                                        ││ that controls it. It varies  │
+│   # Rev limiter (launch)   ││                                                        ││ with rpm and load or pedal   │
+│   # Speed limiter          ││                                                        ││ (%). Its values are in hPa.  │
+│   # Boost cut threshold  ● ││                                                        ││ Read: Boost (Space a)        │
 │   # Max coolant temp       ││                                                        ││                              │
 │   # Max intake air temp    ││                                                        ││                              │
 │   ⚑ Launch control       ● ││                                                        ││                              │

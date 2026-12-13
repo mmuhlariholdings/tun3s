@@ -27,14 +27,14 @@
 │   # Throttle response    ● ││                                                        ││ Requested manifold pressure  │
 │   # Knock sensitivity      ││                                                        ││ by engine speed and load.    │
 │   # Injector flow rate     ││                                                        ││                              │
-│ ▾ Flags                1/5 ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
-│   ⚑ Flat-foot shifting     ││                                                        ││                              │
-│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
-│   ⚑ Knock adaptation       ││                                                        ││                              │
-│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│ ▾ Logs                   1 ││                                                        ││                              │
-│   ∿ 3rd gear pull          ││                                                        ││                              │
+│ ▾ Flags                1/5 ││                                                        ││ What is this?                │
+│   ⚑ Launch control       ● ││                                                        ││ Family    Boost              │
+│   ⚑ Flat-foot shifting     ││                                                        ││ It is probably part of boost │
+│   ⚑ Rev-matching on dow…   ││                                                        ││ control: the pressure the    │
+│   ⚑ Knock adaptation       ││                                                        ││ turbo builds, its targets    │
+│   ⚑ Cold-start idle rai…   ││                                                        ││ and limits, or the wastegate │
+│ ▾ Logs                   1 ││                                                        ││ that controls it. It varies  │
+│   ∿ 3rd gear pull          ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  LIST  Tables › Boost target                                                                             read-only demo
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

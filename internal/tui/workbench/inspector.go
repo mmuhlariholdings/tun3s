@@ -215,6 +215,10 @@ func inspectParam(pn *pen, p *Param, preview bool) {
 	}
 	pn.gap()
 	inspectDefinition(pn, p)
+	if p.Desc != "" {
+		pn.gap()
+	}
+	inspectExplain(pn, p)
 }
 
 func inspectDefinition(pn *pen, p *Param) {

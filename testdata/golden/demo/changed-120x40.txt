@@ -27,14 +27,14 @@
 │                            ││                                                        ││ Requested manifold pressure  │
 │                            ││                                                        ││ by engine speed and load.    │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Boost              │
+│                            ││                                                        ││ It is probably part of boost │
+│                            ││                                                        ││ control: the pressure the    │
+│                            ││                                                        ││ turbo builds, its targets    │
+│                            ││                                                        ││ and limits, or the wastegate │
+│                            ││                                                        ││ that controls it. It varies  │
+│                            ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  LIST  Boost › Boost target                                                                              read-only demo
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

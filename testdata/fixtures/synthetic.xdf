@@ -12,6 +12,7 @@
     <CATEGORY index="0x1" name="Flags" />
     <CATEGORY index="0x2" name="Tables" />
     <CATEGORY index="0x3" name="Read-only" />
+    <CATEGORY index="0x4" name="Custom" />
   </XDFHEADER>
   <XDFCONSTANT uniqueid="0x1001" flags="0x0">
     <title>u8 raw</title>
@@ -277,6 +278,21 @@
       <EMBEDDEDDATA mmedaddress="0x910" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="4" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units></units>
       <decimalpl>1</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x5001" flags="0x0">
+    <title>Custom map 1</title>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>16</indexcount>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>1</indexcount>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x0" mmedelementsizebits="8" mmedtypeflags="0x00" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>0</decimalpl>
       <MATH equation="X"><VAR id="X" /></MATH>
     </XDFAXIS>
   </XDFTABLE>

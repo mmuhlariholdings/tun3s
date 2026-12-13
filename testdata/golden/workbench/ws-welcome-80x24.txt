@@ -1,5 +1,5 @@
  tun3s  ≡ Menu   working.bin ● 0 changed              checksum: delegated (MHD)
-╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
 │ ▾ Scalars              7 ││ working.bin compared with stock.bin · ####### i… │

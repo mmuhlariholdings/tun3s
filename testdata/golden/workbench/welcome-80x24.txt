@@ -1,5 +1,5 @@
  tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
-╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
 │ ▾ Scalars            1/7 ││ tune.bin compared with stock.bin                 │

@@ -101,7 +101,7 @@ func TestFromSession(t *testing.T) {
 	if ds.Vehicle != "tun3s synthetic fixture" || ds.ROM != "tune.bin" || ds.Stock != "stock.bin" || ds.Definition != "synthetic.xdf" {
 		t.Errorf("dataset = %+v", ds)
 	}
-	if len(ds.Params) != 17 || len(ds.ROMBytes) != 0x1000 || len(ds.StockBytes) != 0x1000 {
+	if len(ds.Params) != 18 || len(ds.ROMBytes) != 0x1000 || len(ds.StockBytes) != 0x1000 {
 		t.Fatalf("%d params, %d/%d bytes", len(ds.Params), len(ds.ROMBytes), len(ds.StockBytes))
 	}
 	sc := byID(ds, "xdf:0x1003")

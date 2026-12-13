@@ -46,7 +46,7 @@ func TestMenuBarKeys(t *testing.T) {
 	hs.wantScreen("Set to")
 
 	// Items that arrive later say so.
-	hs.press("<Esc><Esc><A-l><Down><Enter>")
+	hs.press("<Esc><Esc><A-l><Down><Down><Enter>")
 	hs.wantToast("arrives in M8")
 }
 

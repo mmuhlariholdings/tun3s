@@ -21,18 +21,18 @@
 │                            ││                                                        ││ Pedal position to torque     │
 │                            ││                                                        ││ request.                     │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Torque             │
+│                            ││                                                        ││ It probably belongs to the   │
+│                            ││                                                        ││ torque model: what torque is │
+│                            ││                                                        ││ requested, allowed or        │
+│                            ││                                                        ││ delivered. In torque-based   │
+│                            ││                                                        ││ ECUs, torque limits cap      │
+│                            ││                                                        ││ everything else. It varies   │
+│                            ││                                                        ││ with rpm and load or pedal   │
+│                            ││                                                        ││ (%). Its values are in %.    │
+│                            ││                                                        ││ Read: Torque-based engine    │
+│                            ││                                                        ││ management (Space a)         │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯

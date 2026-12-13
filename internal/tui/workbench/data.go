@@ -12,6 +12,7 @@ import (
 	"sort"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
+	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
 )
 
 // Kind is the kind of a parameter.
@@ -101,6 +102,8 @@ type Param struct {
 	Start, End       int64      // smallest byte range holding the parameter
 	Ranges           [][2]int64 // the exact byte ranges [start, end), for the hex view
 	Locked           bool       // edits are refused (FR-ED-5)
+
+	Explain *explain.Explanation // what it probably is; see explanation()
 }
 
 // HasRaw reports whether raw values are available.

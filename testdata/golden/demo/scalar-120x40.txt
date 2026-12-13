@@ -10,15 +10,15 @@
 │                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━┊●━━━━━━━━━━━━━━━━━━━━━━ 14000 ││                              │
 │                            ││                                                        ││ Fuel cut engine speed.       │
 │                            ││ Fuel cut engine speed.                                 ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Limiter            │
+│                            ││                                                        ││ It probably limits engine    │
+│                            ││                                                        ││ speed: a bound the ECU       │
+│                            ││                                                        ││ enforces to protect the      │
+│                            ││                                                        ││ engine or car. Know what it  │
+│                            ││                                                        ││ protects before changing it. │
+│                            ││                                                        ││ Its values are in rpm.       │
+│                            ││                                                        ││ Read: Limiters (Space a)     │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

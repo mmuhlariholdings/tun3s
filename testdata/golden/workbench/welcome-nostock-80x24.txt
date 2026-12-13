@@ -1,8 +1,8 @@
  tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin        checksum: not checked
-╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
-│ ▾ Scalars              7 ││ tune.bin · 17 parameters from synthetic.xdf · r… │
+│ ▾ Scalars              7 ││ tune.bin · 18 parameters from synthetic.xdf · r… │
 │   # u8 raw               ││                                                  │
 │   # s8 raw               ││ No stock ROM: open with --stock FILE to compare  │
 │   # u16 BE scaled        ││                                                  │

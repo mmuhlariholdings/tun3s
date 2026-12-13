@@ -9,16 +9,16 @@
 │                            ││ Raw      201 (stock 200)                               ││ Layout    u8                 │
 │                            ││                                                        ││ Equation  X                  │
 │                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━ 255 ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                     ╭ Save a revision ─────────────────────────────────────────────────────────╮                     │
-│                     │ › edit: u8 raw▏                                                          │                     │
-│                     │                                                                          │                     │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    unknown (a guess)  │
+│                            ││                                                        ││ tun3s can't tell what this   │
+│                            ││                                                        ││ is from its name, unit or    │
+│                            ││                                                        ││ category. Look for a         │
+│                     ╭ Save a revision ─────────────────────────────────────────────────────────╮ion in another       │
+│                     │ › edit: u8 raw▏                                                          │on for the same ECU, │
+│                     │                                                                          │re it with stock in  │
 │                     │ 1 parameter, 1 byte                                                      │                     │
-│                     │   u8 raw: 200 → 201                                                      │                     │
+│                     │   u8 raw: 200 → 201                                                      │ading a map (Space   │
 │                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

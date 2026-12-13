@@ -1,5 +1,5 @@
  tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
-╭ Parameters ──────────── 17 ╮╭ ⌗ u16 BE scaled hex ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 18 ╮╭ ⌗ u16 BE scaled hex ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ 0x000102–0x000104 · 2 bytes · 2 changed from stock     ││ Range     0.0 – 6553.5 hPa   │
 │ ▾ Scalars              1/7 ││                                                        ││                              │
@@ -9,22 +9,22 @@
 │   # u16 LE offset          ││ 0x0000F0  8E EF 48 BA BA 23 30 A5  ..H..#0.            ││ Layout    u16 BE             │
 │   # s16 LE percent         ││ 0x0000F8  14 82 70 CF F6 E1 9B F1  ..p.....            ││ Equation  X*0.1              │
 │   # u32 LE raw             ││ 0x000100  C8 9C 32 C8 00 C0 01 FF  ..2.....            ││                              │
-│   # float32 LE             ││ 0x000108  00 5E D0 B2 00 00 50 40  .^....P@            ││                              │
-│ ▾ Read-only              1 ││ 0x000110  8C 8B BA 1A 7E B1 16 4C  ....~..L            ││                              │
-│   # Non-monotonic          ││ 0x000118  7B 37 E4 4E A3 06 0A 67  {7.N...g            ││                              │
-│ ▾ Flags                1/3 ││ 0x000120  11 93 1D AA E0 CA 43 4C  ......CL            ││                              │
-│   ⚑ Mask 0x01              ││                                                        ││                              │
-│   ⚑ Mask 0x80            ● ││                                                        ││                              │
-│   ⚑ Mask 0x0100            ││                                                        ││                              │
-│ ▾ Tables               1/6 ││                                                        ││                              │
-│   ▦ Gear labels 1x8        ││                                                        ││                              │
-│   ▦ Embedded axes 8x8    ● ││                                                        ││                              │
-│   ▦ Column-major 16x12     ││                                                        ││                              │
+│   # float32 LE             ││ 0x000108  00 5E D0 B2 00 00 50 40  .^....P@            ││ What is this?                │
+│ ▾ Read-only              1 ││ 0x000110  8C 8B BA 1A 7E B1 16 4C  ....~..L            ││ Family    Boost (a guess)    │
+│   # Non-monotonic          ││ 0x000118  7B 37 E4 4E A3 06 0A 67  {7.N...g            ││ Because the unit is a        │
+│ ▾ Flags                1/3 ││ 0x000120  11 93 1D AA E0 CA 43 4C  ......CL            ││ pressure (hPa).              │
+│   ⚑ Mask 0x01              ││                                                        ││ It is probably part of boost │
+│   ⚑ Mask 0x80            ● ││                                                        ││ control: the pressure the    │
+│   ⚑ Mask 0x0100            ││                                                        ││ turbo builds, its targets    │
+│ ▾ Tables               1/6 ││                                                        ││ and limits, or the wastegate │
+│   ▦ Gear labels 1x8        ││                                                        ││ that controls it. Its values │
+│   ▦ Embedded axes 8x8    ● ││                                                        ││ are in hPa.                  │
+│   ▦ Column-major 16x12     ││                                                        ││ Read: Boost (Space a)        │
 │   ▦ Minor stride 10x10     ││                                                        ││                              │
 │   ▦ RPM breakpoints        ││                                                        ││                              │
 │   ▦ Linked axis 4x6        ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│ ▾ Custom                 1 ││                                                        ││                              │
+│   ▦ Custom map 1           ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

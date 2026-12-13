@@ -16,9 +16,9 @@
 │   ▦ Ignition timing m… ● ││         │ r  Revision history                  │ │
 │   ▦ Ignition timing c…   ││         │ e  Export ROM for flashing           │ │
 │   ▦ Knock retard limit   ││         │ l  Open a log                        │ │
-│   # Knock sensitivity    ││         │ t  Change theme                      │ │
-│   ⚑ Knock adaptation     ││         │ ?  Keys and help                     │ │
-│ ▾ Torque             1/4 ││         │ q  Quit                              │ │
-╰──────────────────────────╯╰─────────╰──────────────────────────────────────╯─╯
- SPACE  Boost › Boost target                                     read-only demo
+│   # Knock sensitivity    ││         │ a  What is this parameter?           │ │
+│   ⚑ Knock adaptation     ││         │ t  Change theme                      │ │
+│ ▾ Torque             1/4 ││         │ ?  Keys and help                     │ │
+╰──────────────────────────╯╰─────────│ q  Quit                              │─╯
+ SPACE  Boost › Boost target          ╰──────────────────────────────────────╯o
  key run the action   Esc cancel

@@ -9,17 +9,17 @@
 │                            ││ Raw      255 (stock 127)  (mask 0x80)                  ││ Layout    u8 bitmask         │
 │                            ││                                                        ││ Equation  -                  │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    unknown (a guess)  │
+│                            ││                                                        ││ tun3s can't tell what this   │
+│                            ││                                                        ││ is from its name, unit or    │
+│                            ││                                                        ││ category. Look for a         │
+│                            ││                                                        ││ description in another       │
+│                            ││                                                        ││ definition for the same ECU, │
+│                            ││                                                        ││ or compare it with stock in  │
+│                            ││                                                        ││ a log.                       │
+│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
