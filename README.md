@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots. Proposed next: opening files from the workbench (M7), a learning centre with training missions (M8) and opt-in AI explanations (M9); see `docs/SPEC.md` §10.
 
 ![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
