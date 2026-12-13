@@ -63,6 +63,13 @@ func TestWorkspaceCommands(t *testing.T) {
 	if code, out, _ := runWith(t, opts); code != 0 || !strings.Contains(out, "No workspace yet") {
 		t.Fatalf("bare tun3s without a workspace: %d %q", code, out)
 	}
+	launched := false
+	withLauncher := append(append([]Option{}, opts...), func(c *config) {
+		c.viewLauncher = func(*cobra.Command) error { launched = true; return nil }
+	})
+	if code, out, _ := runWith(t, withLauncher); code != 0 || !launched || strings.Contains(out, "No workspace yet") {
+		t.Errorf("bare tun3s in a terminal opens the launcher: %d %v %q", code, launched, out)
+	}
 	if code, _, errOut := runWith(t, opts, "ls"); code == 0 || !strings.Contains(errOut, "tun3s init NAME") {
 		t.Errorf("ls without a workspace: %d %q", code, errOut)
 	}

@@ -3,6 +3,8 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"io"
+	"os"
 
 	"github.com/spf13/cobra"
 
@@ -39,6 +41,13 @@ func openWorkspace(cmd *cobra.Command, cfg *config) error {
 	}
 	w, s, err := cfg.session(cmd)
 	if errors.Is(err, app.ErrNoWorkspace) && cfg.wsRef == "" {
+		view := cfg.viewLauncher
+		if view == nil && isTerminal(cmd.OutOrStdout()) {
+			view = func(cmd *cobra.Command) error { return workbench.RunLauncher(cmd.Context(), cfg.settings(cmd)) }
+		}
+		if view != nil {
+			return view(cmd)
+		}
 		fmt.Fprintln(cmd.OutOrStdout(), `No workspace yet. Create one and import your files:
 
   tun3s init NAME
@@ -105,4 +114,15 @@ a parameter's bytes, Esc steps back, ? lists every key and q quits.`,
 	f.register(cmd, "ROM image to open")
 	cmd.Flags().StringVar(&stock, "stock", "", "stock ROM to compare with (same size as --bin)")
 	return cmd
+}
+
+// isTerminal reports whether w is a terminal: the launcher is a full-screen
+// view, so piped output gets the text instead.
+func isTerminal(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	fi, err := f.Stat()
+	return err == nil && fi.Mode()&os.ModeCharDevice != 0
 }

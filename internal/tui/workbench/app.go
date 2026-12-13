@@ -45,6 +45,7 @@ const (
 	inputTheme      // the theme picker (Space t)
 	inputFiles      // the file picker (Ctrl+O)
 	inputConfirm    // unsaved changes: save, discard or cancel
+	inputNewWS      // the new-workspace form
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -135,6 +136,7 @@ type Shell struct {
 	pickDir     string       // the picker's last folder
 	paths       sessionPaths // the files this session was opened from
 	confirmNext func()       // what runs once unsaved changes are dealt with
+	nw          *newWS       // the new-workspace form, while open
 
 	root tview.Primitive
 
@@ -340,6 +342,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	case inputConfirm:
 		s.confirmKey(ev)
+		return
+	case inputNewWS:
+		s.toast = ""
+		s.newWSKey(ev)
 		return
 	case inputNone:
 	}
@@ -557,7 +563,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		case s.mainRect.contains(x, y):
 			switch t := s.activeTab(); {
 			case t == nil:
-				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, len(s.welcome.changes)-1)
+				s.welcome.sel = clamp(s.welcome.sel+wheel/3, 0, s.welcome.n()-1)
 			case t.ed != nil:
 				t.ed.row = clamp(t.ed.row+wheel, 0, t.p.Rows()-1)
 			case t.hx != nil:
@@ -660,6 +666,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawPicker(screen, body)
 	case inputConfirm:
 		s.drawConfirm(screen, body)
+	case inputNewWS:
+		s.drawNewWS(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -717,7 +725,11 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 	bar := fgbg(colDim, colBarBG)
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " tun3s ", fgbg(colTabFG, colAccent).Bold(true))
-	if s.ds.ROM == "" {
+	switch {
+	case s.ds.Launcher:
+		text(screen, x, r.y, "  no workspace open", bar)
+		return
+	case s.ds.logOnly():
 		s.drawLogTopBar(screen, r, x)
 		return
 	}
@@ -734,6 +746,9 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 	}
 	if s.ds.Stock == "" {
 		parts[2].s, parts[3].s = "", "  no stock ROM"
+	}
+	if s.ds.ROM == "" {
+		parts[1].s, parts[2].s, parts[3].s = "  no ROM: Ctrl+O opens one", "", ""
 	}
 	if s.ds.Revision == "" {
 		parts[4].s = ""
@@ -899,6 +914,8 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 	x++
 	right, rightSt := "read-only ", bar
 	switch {
+	case s.ds.Launcher:
+		right = ""
 	case s.ds.Demo:
 		right = "read-only demo "
 	case s.be != nil && s.be.dirty:
@@ -998,6 +1015,8 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"BS", "up a folder"}, {"Tab", "all files"}, {"Esc", "close"}}
 	case inputConfirm:
 		return [][2]string{{"w", "save first"}, {"d", "discard"}, {"Esc", "cancel"}}
+	case inputNewWS:
+		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"BS", "clear"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -1030,6 +1049,9 @@ func (s *Shell) keyHints() [][2]string {
 			hints = append([][2]string{{"j k", "scroll"}}, hints...)
 		}
 		return append(append(hints, [][2]string{{"z", "zoom"}}...), common...)
+	}
+	if s.ds.Launcher {
+		return [][2]string{{"↑↓", "choose"}, {"Enter", "open"}, {"^O", "open a file"}, {"Space", "menu"}, {"?", "keys"}, {"q", "quit"}}
 	}
 	return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"Tab", "list"}}, common...)
 }

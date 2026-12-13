@@ -12,6 +12,7 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 )
 
@@ -585,6 +586,8 @@ func TestGolden(t *testing.T) {
 		{"log-only", ""},
 		{"files", "<C-o>"},
 		{"files-role", "<C-o>synthetic.bin<Enter>"},
+		{"launcher", ""},
+		{"new-workspace", "<Enter>golf<Enter>"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
@@ -597,6 +600,10 @@ func TestGolden(t *testing.T) {
 				}
 				if strings.HasPrefix(v.name, "files") {
 					hs.s.st.Host = &Host{ReadDir: fsx.ReadDir, Dir: fixtures}
+				}
+				if v.name == "launcher" || v.name == "new-workspace" {
+					hs.s = NewLauncherShell()
+					hs.s.Configure(Settings{Host: &Host{ReadDir: fsx.ReadDir, Dir: fixtures, Env: &app.Env{}}})
 				}
 				got := hs.press(v.keys).screen()
 				path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")

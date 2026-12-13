@@ -199,6 +199,9 @@ func (pk *picker) items() []pickItem {
 
 func (s *Shell) closePicker() {
 	s.pk, s.input = nil, inputNone
+	if s.nw != nil {
+		s.input = inputNewWS // back to the form the picker was opened from
+	}
 }
 
 func (s *Shell) filesKey(ev *tcell.EventKey) {
@@ -481,6 +484,12 @@ func (s *Shell) openLogFile(path string) {
 	f, err := load(path)
 	if err != nil {
 		s.toastWarn("Can't read " + filepath.Base(path) + ": " + err.Error() + ".")
+		return
+	}
+	if s.ds.Launcher { // nothing else open: the log viewer
+		s.replaceWith(NewShell(LogDataset(f)))
+		s.open(s.ds.Params[0])
+		s.toastInfo("Opened " + filepath.Base(path) + ".")
 		return
 	}
 	p := &Param{

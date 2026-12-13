@@ -46,6 +46,7 @@ func init() {
 		{title: "Revision history", leader: 'r', run: func(s *Shell) { s.openRevisions() }},
 		{title: "Export ROM for flashing", leader: 'e', run: func(s *Shell) { s.export() }},
 		{title: "Workspaces: switch to another", keys: ":ws", run: func(s *Shell) { s.openWorkspaces() }},
+		{title: "New workspace: name it and choose its files", run: func(s *Shell) { s.newWorkspace() }},
 		{title: "Open a log", leader: 'l', run: func(s *Shell) { s.openLog() }},
 		{title: "Overlay a log on the table: settings", keys: "O", run: func(s *Shell) { s.openOverlaySettings() }},
 		{title: "Cycle the overlay: off, hits, dwell, value, deviation", keys: "o", run: func(s *Shell) { s.cycleOverlay() }},

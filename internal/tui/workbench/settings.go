@@ -53,6 +53,9 @@ func (s *Shell) Configure(st Settings) {
 	s.st = st
 	applyTheme(st.UI.Theme, st.UI.Heatmap)
 	s.keys, _ = buildKeymap(st.UI.Keymap)
+	if s.ds.Launcher {
+		s.buildLauncher()
+	}
 }
 
 // stepFor is the step of ] and [ for p: from config.yaml's steps by unit,

@@ -1,0 +1,40 @@
+ tun3s   no workspace open
+╭ Start ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                      │
+│ tun3s                                                                                                                │
+│ Your tunes, in your terminal. Nothing is open yet.                                                                   │
+│                                                                                                                      │
+│  + New workspace     name it, choose the definition and ROMs                                                         │
+│  ▤ Open files        Ctrl+O · a ROM and definition, or a log                                                         │
+│  ◇ Try the demo      synthetic data: nothing is written                                                              │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ START
+ ↑↓ choose   Enter open   ^O open a file   Space menu   ? keys   q quit
