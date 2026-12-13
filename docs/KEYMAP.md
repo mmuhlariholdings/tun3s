@@ -6,7 +6,7 @@ tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters a
 - **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
 
-The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`. *early* marks the log viewer, built ahead of M5 at the owner's request.
+The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in `tun3s open` (the demo is read-only and says so). *early* marks the log viewer, built ahead of M5 at the owner's request.
 
 ## Anywhere
 
@@ -21,7 +21,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `z` | Zoom the focused pane; `Esc` or `z` again restores | M2 |
 | `Esc` | Step back: leave zoom, then editor → list, then clear the filter | M2 |
 | `?` | Every key, as an overlay | M2 |
-| `q` / `Ctrl+C` | Quit (asks if there are unsaved changes) | M2 |
+| `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
 
 ## Space menu
@@ -37,7 +37,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space n` / `Space i` | Toggle the parameter list / the inspector | M2 |
 | `Space z` | Zoom the focused pane | M2 |
 | `Space h` | Hex view of the parameter | M2 |
-| `Space w` | Save a revision | M4 |
+| `Space w` | Save to the working ROM (`tune.bin` → `tune.working.bin`); revisions in M4 | M3 |
 | `Space r` | Revision history | M4 |
 | `Space e` | Export the ROM for flashing (shows the diff and checksum status first) | M4 |
 | `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
@@ -110,17 +110,29 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `+` / `-` | Add / subtract | M3 |
 | `*` | Multiply | M3 |
 | `%` | Change by percentage | M3 |
-| `]` / `[` | Step up / down (step = 1 display unit, or configured) | M3 |
-| `i` | Interpolate (prompts: rows / cols / both) | M3 |
+| `]` / `[` | Step up / down by one display unit (configurable steps in M6) | M3 |
+| `i` | Interpolate (one row or column goes straight along it; a block prompts: rows / cols / both) | M3 |
 | `S` | Smooth selection | M3 |
-| `y` / `p` | Copy / paste (also as TSV to the system clipboard) | M3 |
-| `r` | Revert selection to stock | M3 |
-| `!` (in an edit prompt) | Override the min/max clamp | M3 |
+| `y` / `p` | Copy / paste at the cursor (copy also puts TSV on the system clipboard where the terminal supports it) | M3 |
+| `r` | Revert selection to stock (without `--stock`: to the ROM as opened) | M3 |
+| `!` (in an edit prompt) | Clamp values outside min/max instead of refusing the edit | M3 |
+| `Esc` | Clear the selection, then back to the list | M3 |
 | `o` | Cycle overlay: off → hits → dwell → value → deviation | M5 |
 | `O` | Overlay settings (log, channels, filters) | M5 |
 | `P` | Toggle line plot (1D/2D tables) | M6 |
 
-Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value.
+Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. Locks last for the session until workspaces store them (M4).
+
+Every edit is one undo step. An edit that would take any value outside the parameter's limits changes nothing: the prompt stays open with a warning, and adding `!` clamps instead.
+
+## Scalar and flag cards
+
+| Key | Action | M |
+|---|---|---|
+| `=` `+` `-` `*` `%` | Edit a scalar through the value prompt (`!` clamps) | M3 |
+| `]` / `[` | Step a scalar up / down by one display unit | M3 |
+| `Enter` / `=` | Toggle a flag | M3 |
+| `r` | Revert to stock | M3 |
 
 ## Hex view
 
