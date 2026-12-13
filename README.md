@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots. Proposed next: opening files from the workbench (M7), a learning centre with training missions (M8) and opt-in AI explanations (M9); see `docs/SPEC.md` §10.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots. M7 is under review: opening files and starting workspaces from the workbench, a menu bar, and remapping every key. Next: a learning centre with training missions (M8) and opt-in AI explanations (M9); see `docs/SPEC.md` §10.
 
 ![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
@@ -210,6 +210,20 @@ Import a log into the workspace, then see which cells of a table the engine used
 
 In the workbench, `o` on a table cycles the overlay (off, hits, dwell, value, deviation) and `O` opens its settings: log, axis channels, value and target, filters. Cells show the figure, `·` where no sample fell, and an underline marks cells with samples; the inspector shows the focused cell's statistics. `/h:` lists only the tables the log has samples on.
 
+### Opening files from the workbench
+
+`Ctrl+O` opens a file picker in the workbench: type to filter, `Enter` to choose, then say what the file is: the ROM to edit, a stock ROM to compare with, the definition or a log. You can switch any of them without quitting, and unsaved edits are never dropped: a new definition keeps them, and a new ROM asks whether to save them first. In a workspace each file is imported first, so the original is never written.
+
+With no workspace yet, run `tun3s` on its own:
+
+```bash
+./bin/tun3s
+```
+
+It opens a launcher: start a new workspace (a short form: a name, then the definition, stock ROM, ROM to tune and any logs, chosen with the picker), open files, try the demo, or reopen a recent session. The palette's *new workspace* and the File menu start a workspace from anywhere.
+
+The menus at the top (`F10`, `Alt`+letter, or click; `≡ Menu` on narrow terminals) list every action with its key. See [docs/KEYMAP.md](docs/KEYMAP.md).
+
 ### Files outside a workspace
 
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:
@@ -275,7 +289,7 @@ To list every action you can remap, with its key:
 ./bin/tun3s keys
 ```
 
-Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. See *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md).
+Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. Every key can be remapped, `Esc`, `Tab`, the arrows and `F10` included, so tun3s works on keyboards without them: *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md) has a ready-made keymap.
 
 ### Log viewer
 

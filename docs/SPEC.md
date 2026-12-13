@@ -318,4 +318,11 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - Which "coming from" platforms matter most? The list in M8 is a first guess; each guide is a separate piece of work.
     - Missions use the existing demo car, grown into a training car with a matching synthetic log. Should there also be missions that run on the user's own files (read-only)?
     - Explaining a whole change set can be large (the owner's Stage 1 file changes 396 parameters). M9 sends a summary (names, units, cell counts, largest changes) and lets the user drill down, rather than every cell.
+16. *(M7)* Choices made, simplest first:
+    - The picker starts in the folder tun3s was started in, then reopens where the last file was picked. It shows only the extensions tun3s opens (Tab shows all) and hides dotfiles. Recent files are the files of the last ten sessions, kept in `state.yaml` under `recent`; there is no separate list of recent folders.
+    - Opening a file asks for its role, preselected by extension. Outside a workspace a ROM chosen before any definition waits for one. A new definition keeps the edits (they are bytes, not parameters); a new ROM asks to save or discard unsaved edits first. In a workspace every file is imported, so originals stay read-only and revisions keep working.
+    - The new-workspace flow is a single form rather than a sequence of screens. It asks for a workspace name (the vehicle is named later with `tun3s ws vehicle`, as with `tun3s init`), checks the definition and ROMs open together before creating anything, and keeps the default workspace folder.
+    - `tun3s` with no workspace opens the launcher only when stdout is a terminal; piped, it prints the old instructions.
+    - The menu bar shows full titles when the top bar has room for them and all of the state, else `≡ Menu`; at 120 columns that is usually `≡ Menu`. To make room the top bar drops, in order, the stock ROM's name, the vehicle and the revision. Edit and Table items send the same key the user would press. The Learn items show M8 until the help centre exists, and `F1` says so.
+    - Remaps of named keys apply in dialogs; remaps to plain characters don't, so typing still works. The edit keys' context (table) also covers scalar and flag cards.
 

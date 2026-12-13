@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -70,6 +71,31 @@ func TestLauncherNewWorkspace(t *testing.T) {
 	}
 	if logs := w.Logs(); len(logs) != 1 {
 		t.Fatalf("logs = %v", logs)
+	}
+	// The same workspace as tun3s init and import on the same files.
+	ref, err := app.Init(wsEnv(t), "golf", "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ref.ImportBin(filepath.Join(dir, "stock.bin"), true); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := ref.ImportXDF(filepath.Join(dir, "car.xdf")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ref.ImportBin(filepath.Join(dir, "tune.bin"), false); err != nil {
+		t.Fatal(err)
+	}
+	refEnv := wsEnv(t)
+	refEnv.LogLoader = logcsv.Load
+	if ref, err = app.OpenWorkspace(refEnv, ref.Dir); err == nil {
+		_, _, err = ref.ImportLog(filepath.Join(dir, "pull.csv"), "", nil)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := fmt.Sprintf("%+v", w.Config), fmt.Sprintf("%+v", ref.Config); got != want {
+		t.Errorf("workspace.yaml differs from init + import:\n got %s\nwant %s", got, want)
 	}
 	if len(rec.list) == 0 || rec.list[0].Workspace != "golf" {
 		t.Fatalf("recent = %+v", rec.list)
