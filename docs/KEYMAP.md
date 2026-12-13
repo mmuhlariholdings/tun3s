@@ -6,7 +6,7 @@ tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters a
 - **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
 
-The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action and can be remapped in `config.yaml`. The **M** column shows the milestone that delivers it; the demo (`tun3s demo`) already has the M2 keys.
+The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action and can be remapped in `config.yaml`. The **M** column shows the milestone that delivers it; the demo (`tun3s demo`) already has the M2 keys. *early* marks the log viewer, built ahead of M5 at the owner's request.
 
 ## Anywhere
 
@@ -40,7 +40,8 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space w` | Save a revision | M4 |
 | `Space r` | Revision history | M4 |
 | `Space e` | Export the ROM for flashing (shows the diff and checksum status first) | M4 |
-| `Space l` | Overlay a datalog | M5 |
+| `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
+| `Ctrl+P` *overlay* | Overlay a datalog on the open table | M5 |
 | `Space t` | Change theme | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
 
@@ -70,6 +71,26 @@ While the filter has focus, type to narrow the list, `↑ ↓` (`Ctrl+P` / `Ctrl
 | `!term` | Negate |
 
 You can combine them: `/c:boost m: target`.
+
+## Log viewer
+
+Opened with `Space l`, from a log in the parameter list, or with `tun3s log FILE.csv`. Logs are read-only.
+
+| Key | Action | M |
+|---|---|---|
+| `h` `l` / `←` `→` | Move the cursor one column; `H` `L` / `Shift+←` `Shift+→` move ten | early |
+| `g g` / `G` (`Home` / `End`) | Cursor to the start / end of the log | early |
+| `j` `k` / `↓` `↑` | Focus the next / previous channel | early |
+| `J` `K` | Move the focused channel down / up | early |
+| `+` (`=`) / `-` | Zoom in / out around the cursor | early |
+| `0` | Fit the whole log | early |
+| `PgUp` / `PgDn` | Pan by most of a window | early |
+| `1` / `2` (`m` toggles) | Stacked charts / one overlay chart | early |
+| `a` | Y scale: the visible window or the whole log | early |
+| `c` | Channel picker: type to search, `Space` shows or hides, `Esc` done | early |
+| `d` | Hide the focused channel | early |
+
+Mouse: click a chart to move the cursor, click the overview bar to jump, wheel to zoom.
 
 ## Table editor
 

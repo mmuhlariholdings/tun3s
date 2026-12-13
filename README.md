@@ -4,15 +4,96 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place, and the log viewer (`tun3s log`) arrived ahead of M5.
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It is laid out as a workbench, like the best modern terminal apps: a parameter tree, open tables as tabs, an inspector that explains whatever you are looking at, and a command palette that finds anything.
 
 It works with any vehicle that has an XDF definition: nothing in it is tied to a make, ECU or flash tool. It is an **editor and analyser, not a flasher**. You still flash with your usual tool, such as MHD (BMW) or DS1 (VAG).
 
+## Prerequisites
+
+tun3s runs in macOS and Linux terminals (ADR-0016). To build it from source you need:
+
+| Tool | Version | Needed for |
+|---|---|---|
+| [Go](https://go.dev/dl/) | 1.24.5 or later | building and testing (`make build`, `make test`) |
+| `git` | any recent | cloning; the build stamps the commit into `tun3s version` |
+| `make` | GNU Make or the macOS one | the build targets |
+| [golangci-lint](https://golangci-lint.run/) | v2.5.0 | `make lint` only (contributors) |
+
+You don't need a C compiler, a database or anything else: tun3s is a single static binary. Any terminal with 256 colours works; one with true colour (iTerm2, WezTerm, Kitty, Ghostty, Alacritty, GNOME Terminal, Windows Terminal) looks best.
+
+If your Go is 1.21 or later but older than 1.24.5, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
+
+### macOS
+
+```bash
+xcode-select --install
+```
+
+```bash
+brew install go golangci-lint
+```
+
+`xcode-select` installs `git` and `make`. Without Homebrew, use the Go installer from <https://go.dev/dl/>.
+
+### Debian and Ubuntu
+
+```bash
+sudo apt install -y git make
+```
+
+The `golang-go` package is often too old (Debian 12 ships Go 1.19), so install Go from go.dev. Use `arm64` instead of `amd64` on an ARM machine:
+
+```bash
+curl -LO https://go.dev/dl/go1.24.7.linux-amd64.tar.gz
+```
+
+```bash
+sudo tar -C /usr/local -xzf go1.24.7.linux-amd64.tar.gz
+```
+
+```bash
+echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> ~/.profile && . ~/.profile
+```
+
+If `/usr/local/go` already holds an older Go, remove that directory first: unpacking over it leaves a broken install. Alternatively, `sudo snap install go --classic` gives you a current Go.
+
+### Fedora and Arch
+
+```bash
+sudo dnf install -y golang git make
+```
+
+```bash
+sudo pacman -S --needed go git make
+```
+
+### golangci-lint (contributors)
+
+On Linux, or anywhere without Homebrew:
+
+```bash
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.5.0
+```
+
+`go install` puts binaries in `$(go env GOPATH)/bin`, usually `~/go/bin`; make sure that directory is on your `PATH`.
+
+### Check your setup
+
+```bash
+make doctor
+```
+
+It lists each tool with its version, or tells you what is missing.
+
 ## Usage
 
-tun3s runs in macOS and Linux terminals (ADR-0016). It needs Go 1.24 or later to build.
+Build `bin/tun3s` from a clone of the repository:
+
+```bash
+git clone https://github.com/mmuhlariholdings/tun3s.git && cd tun3s
+```
 
 ```bash
 make build
@@ -37,9 +118,26 @@ In the demo, try:
 - `Space` for a menu of every action, and `?` for every key
 - `/boost` to filter the list, `o` to group by category, type or changed, and `h` / `l` to fold groups
 - `Tab` to move between panes, `{` `}` to switch tabs, `x` to close one, `z` to zoom, Esc to step back and `q` to quit
+- `Space l` to open the sample datalog in the log viewer
 - the mouse: click parameters, tabs, modes and cells, and scroll with the wheel
 
 The terminal must be at least 80×24; 140×40 or larger shows every pane at full width.
+
+### Log viewer
+
+Open a datalog CSV from any logging tool as charts:
+
+```bash
+./bin/tun3s log pull.csv
+```
+
+tun3s works out the delimiter (comma, semicolon, tab or pipe), decimal commas, preamble lines, the header and units rows, and the time column (seconds, milliseconds or `hh:mm:ss`). It lists anything it guessed or skipped under *Import notes* in the inspector. To print the channels, ranges and notes without opening the viewer:
+
+```bash
+./bin/tun3s log --info pull.csv
+```
+
+In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log, `j` `k` pick a channel and `J` `K` reorder, `1` `2` switch between stacked charts and one overlay, `c` chooses channels by name and `a` switches the y scale between the visible window and the whole log. The inspector shows every channel at the cursor, and the min, max and mean of the focused channel across the window. In `tun3s demo`, `Space l` opens a synthetic 3rd-gear pull. Logs are opened read-only and are never written.
 
 Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
 
@@ -78,7 +176,7 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
 
 ## Website
 
-The home page is a single plain HTML page with a stylesheet in `website/`, styled like an old text-based car forum. It has no JavaScript, web fonts, images, trackers or third-party requests, and no build step. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
+The home page is a single plain HTML page with a stylesheet in `website/`, in the same dark, pane-based look as the terminal UI. Its screenshots in `website/img/` are WebP captures of `tun3s demo` on synthetic data. It has no JavaScript, web fonts, trackers or third-party requests, and no build step. To preview it, run `python3 -m http.server -d website`. Pushes to `main` that touch `website/` deploy it. Before the first deploy, enable Pages once under **Settings → Pages → Source: GitHub Actions**.
 
 ## Licence
 

@@ -1,5 +1,5 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
-╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Cha╭ Keys ──────────────────────────────────────────────────── Esc closes ╮· Boost · 8×8          │
 │ ▾ Boost               │  Anywhere                                                            │                       │

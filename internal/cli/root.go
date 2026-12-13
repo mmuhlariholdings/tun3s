@@ -24,7 +24,11 @@ or check whether a tune is safe for your engine. You are responsible for
 what you flash.`
 
 // newRoot builds the command tree. Kept separate from Execute for tests.
-func newRoot(info BuildInfo, stdout, stderr io.Writer) *cobra.Command {
+func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Command {
+	cfg := &config{view: viewLog}
+	for _, o := range opts {
+		o(cfg)
+	}
 	root := &cobra.Command{
 		Use:           "tun3s",
 		Short:         "Terminal-first editor for ECU calibration files (TunerPro XDF + .bin)",
@@ -38,12 +42,13 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer) *cobra.Command {
 	root.SetErr(stderr)
 	root.AddCommand(newVersionCmd(info))
 	root.AddCommand(newDemoCmd())
+	root.AddCommand(newLogCmd(cfg))
 	return root
 }
 
 // Execute runs the CLI and returns the process exit code.
-func Execute(ctx context.Context, info BuildInfo, args []string, stdout, stderr io.Writer) int {
-	root := newRoot(info, stdout, stderr)
+func Execute(ctx context.Context, info BuildInfo, args []string, stdout, stderr io.Writer, opts ...Option) int {
+	root := newRoot(info, stdout, stderr, opts...)
 	root.SetArgs(args)
 	if err := root.ExecuteContext(ctx); err != nil {
 		if !errors.Is(err, context.Canceled) {

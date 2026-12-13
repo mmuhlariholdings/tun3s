@@ -1,312 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>tun3s: your tunes, in your terminal</title>
-  <meta name="description" content="tun3s is a free, keyboard-driven calibration editor for the terminal. Open TunerPro XDF and .bin files, edit maps as heatmaps, diff against stock and overlay your datalogs, then flash with the tool you already use.">
-  <meta property="og:title" content="tun3s: your tunes, in your terminal">
-  <meta property="og:description" content="A keyboard-driven editor for TunerPro XDF + .bin calibrations. Heatmaps, diffs, datalog overlay. Free and open source.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#16191d">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tun3s: your tunes, in your terminal</title>
+<meta name="description" content="tun3s is a free, keyboard-first terminal workbench for ECU calibrations. Open TunerPro XDF and .bin files, read maps as heatmaps, diff against stock and plot your datalogs, then flash with the tool you already use.">
+<meta property="og:title" content="tun3s: your tunes, in your terminal">
+<meta property="og:description" content="A keyboard-first terminal workbench for TunerPro XDF + .bin calibrations, with heatmaps, diffs and a datalog viewer. Free and open source.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page">
 
-  <!-- Banner -->
-  <table class="banner" role="presentation">
-    <tr>
-      <td class="banner-logo">
-        <a href="#top" class="logo" id="top">tun<b>3</b>s</a>
-        <div class="banner-tag">your tunes, in your terminal</div>
-      </td>
-      <td class="banner-links">
-        <a href="#install">Download</a> ·
-        <a href="#faq">FAQ</a> ·
-        <a href="#community">Community</a> ·
-        <a href="https://github.com/mmuhlariholdings/tun3s">GitHub</a>
-      </td>
-    </tr>
-  </table>
+<header class="topbar" id="top">
+  <a class="brand" href="#top">tun3s</a>
+  <span class="tagline">your tunes, in your terminal</span>
+  <nav class="nav" aria-label="Sections">
+    <a href="#workbench">Workbench</a>
+    <a href="#logs">Log viewer</a>
+    <a href="#safety">Safety</a>
+    <a href="#install">Install</a>
+    <a href="#contribute">Contribute</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="https://github.com/mmuhlariholdings/tun3s">GitHub</a>
+  </nav>
+  <span class="status"><span class="dot">●</span> pre-alpha · MIT</span>
+</header>
 
-  <div class="navbar">
-    <span><a href="#top">Board index</a> » <a href="#tuners">Tuning</a> » tun3s</span>
-    <span class="navbar-right">Status: <b class="warn">pre-alpha</b> · MIT licensed · no cookies</span>
+<main>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">TunerPro XDF + .bin · macOS &amp; Linux</p>
+    <h1>Your tunes,<br>in your <span class="accent">terminal</span>.</h1>
+    <p class="lead">
+      tun3s is a keyboard-first workbench for people who tune their own cars. Every map is a heatmap,
+      every change shows against stock, and your datalogs plot right next to the tables. When you're done,
+      export a .bin and flash it with the tool you already trust.
+    </p>
+    <p class="actions">
+      <a class="key-btn primary" href="#install"><kbd>i</kbd> Install from source</a>
+      <a class="key-btn" href="#logs"><kbd>l</kbd> See the log viewer</a>
+      <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s"><kbd>g</kbd> GitHub</a>
+    </p>
+    <pre class="term" aria-label="Commands"><span class="pr">$</span> tun3s demo          <span class="c"># try the workbench</span>
+<span class="pr">$</span> tun3s log pull.csv  <span class="c"># plot a datalog</span></pre>
+  </div>
+  <figure class="pane shot hero-shot">
+    <figcaption class="pane-title active">▦ Boost target ●</figcaption>
+    <img src="img/workbench.webp" width="2070" height="1448" alt="The tun3s workbench: a parameter list grouped by category on the left, the boost target table as a colour heatmap in the middle with changed cells underlined, and an inspector on the right showing the selected cell, its stock value and the change of +51 hPa.">
+  </figure>
+</section>
+
+<!-- Key strip -->
+<div class="keystrip" aria-label="Some keys">
+  <span><kbd>Ctrl+P</kbd> find anything</span>
+  <span><kbd>Space</kbd> every action</span>
+  <span><kbd>1</kbd>–<kbd>4</kbd> value · Δ · Δ% · stock</span>
+  <span><kbd>hjkl</kbd> move</span>
+  <span><kbd>?</kbd> every key</span>
+</div>
+
+<!-- Workbench -->
+<section id="workbench" class="section">
+  <h2><span class="num">01</span> The workbench</h2>
+  <p class="intro">Three panes and nothing in your way: a parameter list on the left, the table or log you're working on in the middle, and an inspector on the right that explains whatever is under the cursor.</p>
+
+  <div class="grid3">
+    <div class="pane card">
+      <span class="pane-title">Parameters</span>
+      <p>Everything in your definition, grouped by category, type or <em>changed</em>. Type <code>/boost</code> to filter, or press <code>Ctrl+P</code> to jump anywhere.</p>
+    </div>
+    <div class="pane card focus">
+      <span class="pane-title active">Editor</span>
+      <p>Tables as heatmaps, coloured by their own range, so a step in a boost map stands out before you read a single number. Open several as tabs.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Inspector</span>
+      <p>The cell, its stock value and the change; the table's size and limits; the address, layout and equation from the XDF.</p>
+    </div>
   </div>
 
-  <!-- Board index -->
-  <table class="board">
-    <tr><th colspan="2">Forum</th><th class="hide-sm">Who it's for</th></tr>
-    <tr class="cat"><td colspan="3">Tuning with tun3s</td></tr>
-    <tr>
-      <td class="icon">■</td>
-      <td><a href="#tuners"><b>[Read first] What tun3s is, and why you might want it</b></a><br><span class="desc">The editor, a typical session, what it will and won't do.</span></td>
-      <td class="hide-sm">Tuners</td>
-    </tr>
-    <tr>
-      <td class="icon">■</td>
-      <td><a href="#install"><b>Download and install</b></a><br><span class="desc">macOS, Linux and building from source.</span></td>
-      <td class="hide-sm">Tuners</td>
-    </tr>
-    <tr>
-      <td class="icon">■</td>
-      <td><a href="#faq"><b>FAQ</b></a><br><span class="desc">Cars, TunerPro, flashing, checksums, privacy.</span></td>
-      <td class="hide-sm">Tuners</td>
-    </tr>
-    <tr class="cat"><td colspan="3">Development</td></tr>
-    <tr>
-      <td class="icon">□</td>
-      <td><a href="#community"><b>Vibe-coded, human-owned: how to contribute</b></a><br><span class="desc">The AI contribution policy in five rules.</span></td>
-      <td class="hide-sm">Contributors</td>
-    </tr>
-    <tr>
-      <td class="icon">□</td>
-      <td><a href="#roadmap"><b>Roadmap</b></a><br><span class="desc">Milestones M0 to M6 and where we are.</span></td>
-      <td class="hide-sm">Contributors</td>
-    </tr>
-  </table>
-
-  <!-- ===================== Thread: for tuners ===================== -->
-  <div class="thread-title" id="tuners">
-    <span class="sticky">Sticky:</span> tun3s: your tunes, in your terminal [read first]
+  <div class="split">
+    <figure class="pane shot">
+      <figcaption class="pane-title">Δ against stock</figcaption>
+      <img src="img/delta.webp" width="2070" height="1448" loading="lazy" alt="The boost target table in delta mode: unchanged cells are shown as dots and the four changed cells at 100% load show +47, +51, +53 and +52 hPa in red.">
+    </figure>
+    <div class="split-copy">
+      <h3>See exactly what you changed</h3>
+      <p>Press <code>2</code> and the table shows only the difference from stock; <code>3</code> shows it as a percentage. The navigator marks every changed parameter, and the start page lists them all with the largest change.</p>
+      <ul class="ticks">
+        <li>Value, Δ, Δ% and Stock modes on every table</li>
+        <li>Changed cells underlined in the heatmap</li>
+        <li>Diff any two saved revisions <span class="tag">M4</span></li>
+      </ul>
+    </div>
   </div>
 
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#tuners">#1</a> · <b>What it is</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <p class="big">A fast, keyboard-driven calibration editor for people who tune their own cars.</p>
-        <p>
-          tun3s opens your <b>TunerPro XDF + .bin</b> files and shows every table as a colour heatmap. You can edit maps, diff them against stock and
-          lay last night’s datalog over the table you’re working on. Then export a .bin and flash it with the tool you already use (MHD, DS1 or whatever you trust).
-        </p>
-        <p>Everything is a few keystrokes away. <code>Ctrl+P</code>, type <code>boost</code>, press <code>Enter</code>, and you’re editing the boost target. <code>Space</code> shows every action; <code>?</code> shows every key.</p>
+  <div class="split reverse">
+    <figure class="pane shot">
+      <figcaption class="pane-title">Find anything</figcaption>
+      <img src="img/find.webp" width="2070" height="1448" loading="lazy" alt="The Find anything palette open over the workbench, with 'ign' typed and Ignition timing main, Ignition timing cold and Rev-matching on downshift listed as matches.">
+    </figure>
+    <div class="split-copy">
+      <h3>Every action is a few keys away</h3>
+      <p><code>Ctrl+P</code> finds any parameter or command by a fragment of its name. <code>Space</code> opens a menu of every action, and <code>?</code> lists every key. The mouse works too: click tabs, modes and cells, and scroll with the wheel.</p>
+      <ul class="ticks">
+        <li>Fuzzy search across names, categories and commands</li>
+        <li>Works over SSH and in tmux</li>
+        <li>Every key can be remapped <span class="tag">M6</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <div class="shot">
-          <div class="shot-title">tun3s — m140i <span>illustrative mock-up of the planned UI</span></div>
-          <div class="shot-body">
-            <div class="t-head"><span class="t-brand">tun3s</span> ws:<b>m140i</b>  def:<b>b58.xdf</b>  img:<b>working.bin</b> <span class="warn">●</span>  <span class="ai">chk: delegated (MHD)</span></div>
-            <div class="t-crumb">tables › <b>Boost target</b><span class="ok">[value]  overlay: hits</span></div>
-            <table class="t-grid" aria-label="8 by 8 boost target table coloured from blue (low) to red (high), with outlined cells where the log hit">
-              <tr><th class="ax corner">rpm\load</th><th class="ax">20</th><th class="ax">40</th><th class="ax">60</th><th class="ax">80</th><th class="ax">100</th><th class="ax">120</th><th class="ax">140</th><th class="ax">160</th></tr>
-              <tr><th class="ax">1000</th><td style="background:#2646c8;color:#fff">1028</td><td style="background:#254cc8;color:#fff">1050</td><td style="background:#2452c8;color:#fff">1074</td><td style="background:#2259c8;color:#fff">1100</td><td style="background:#2161c8;color:#fff">1128</td><td style="background:#1f69c8;color:#fff">1158</td><td style="background:#1d71c8;color:#fff">1189</td><td style="background:#1c7ac8;color:#fff">1221</td></tr>
-              <tr><th class="ax">1500</th><td style="background:#254bc8;color:#fff">1048</td><td style="background:#2258c8;color:#fff">1096</td><td style="background:#1f67c8;color:#fff">1150</td><td style="background:#1c77c8;color:#fff">1209</td><td style="background:#1988c8;color:#fff">1273</td><td style="background:#159ac8;color:#fff">1339</td><td style="background:#17a2b9;color:#fff">1408</td><td style="background:#1ba5a1;color:#fff">1480</td></tr>
-              <tr><th class="ax">2000</th><td style="background:#2451c8;color:#fff">1067</td><td style="background:#2065c8;color:#fff">1142</td><td style="background:#1b7bc8;color:#fff">1226</td><td class="hit" style="background:#1694c8;color:#fff">1319</td><td style="background:#17a2b6;color:#fff">1417</td><td style="background:#1da794;color:#fff">1520</td><td style="background:#24ac70;color:#fff">1628</td><td style="background:#42b353;color:#111">1740</td></tr>
-              <tr><th class="ax">2500</th><td style="background:#2356c8;color:#fff">1086</td><td style="background:#1d71c8;color:#fff">1187</td><td style="background:#1790c8;color:#fff">1303</td><td style="background:#18a3b2;color:#fff">1428</td><td class="hit" style="background:#20a986;color:#fff">1561</td><td class="hit" style="background:#2cb059;color:#111">1702</td><td style="background:#81bd43;color:#111">1848</td><td style="background:#daca2c;color:#111">2000</td></tr>
-              <tr><th class="ax">3000</th><td style="background:#225bc8;color:#fff">1106</td><td style="background:#1b7dc8;color:#fff">1233</td><td style="background:#15a1c2;color:#fff">1379</td><td style="background:#1fa88e;color:#fff">1537</td><td style="background:#2eb058;color:#111">1706</td><td class="cur" style="background:#96c03e;color:#111">1883</td><td class="hit" style="background:#e9bb28;color:#111">2068</td><td style="background:#e16228;color:#fff">2259</td></tr>
-              <tr><th class="ax">3500</th><td style="background:#215dc8;color:#fff">1113</td><td style="background:#1a82c8;color:#fff">1252</td><td style="background:#17a2b8;color:#fff">1409</td><td style="background:#21aa80;color:#fff">1581</td><td style="background:#4fb550;color:#111">1763</td><td style="background:#c0c633;color:#111">1955</td><td class="hit" style="background:#e59328;color:#111">2155</td><td class="hit" style="background:#dc3228;color:#fff">2363</td></tr>
-              <tr><th class="ax">4000</th><td style="background:#225cc8;color:#fff">1108</td><td style="background:#1b7fc8;color:#fff">1238</td><td style="background:#16a1c0;color:#fff">1387</td><td style="background:#1fa88b;color:#fff">1548</td><td style="background:#36b156;color:#111">1720</td><td style="background:#a0c13b;color:#111">1901</td><td style="background:#e8b128;color:#111">2090</td><td class="hit" style="background:#df5628;color:#fff">2286</td></tr>
-              <tr><th class="ax">4500</th><td style="background:#2258c8;color:#fff">1093</td><td style="background:#1d75c8;color:#fff">1204</td><td style="background:#1697c8;color:#fff">1330</td><td style="background:#1aa5a5;color:#fff">1467</td><td style="background:#23ab75;color:#fff">1613</td><td style="background:#52b54f;color:#111">1767</td><td style="background:#afc437;color:#111">1927</td><td style="background:#e8af28;color:#111">2093</td></tr>
-            </table>
-            <div class="t-hints"><b>=</b>set <b>+</b>add <b>%</b>pct <b>i</b>interp <b>S</b>smooth <b>o</b>overlay <b>Tab</b>mode <b>u</b>undo</div>
-            <div class="t-prompt">/c:boost m:<span class="warn">▌</span></div>
-          </div>
-        </div>
+<!-- Log viewer -->
+<section id="logs" class="section">
+  <h2><span class="num">02</span> The log viewer <span class="new">new</span></h2>
+  <p class="intro">Open a CSV from whatever you log with and see the drive as charts, in the terminal, in about a second. Move a cursor through the pull and read every channel at that moment, the way you would in an online log viewer, but offline and private.</p>
 
-        <p class="buttons"><a class="button" href="#install">» Download tun3s</a> <a class="button" href="https://github.com/mmuhlariholdings/tun3s">» View on GitHub</a></p>
-        <div class="sig">Free &amp; open source (MIT) · macOS · Linux · no account, no cloud</div>
-      </td>
-    </tr>
-  </table>
+  <figure class="pane shot wide">
+    <figcaption class="pane-title active">∿ 3rd gear pull</figcaption>
+    <img src="img/log-viewer.webp" width="2408" height="1588" loading="lazy" alt="The tun3s log viewer showing a 75-second datalog as four stacked braille charts: engine speed, boost, accelerator pedal and lambda. A cursor at 0:50 reads each channel in the inspector, which also shows the minimum, maximum and mean engine speed in the visible window.">
+  </figure>
 
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#features" id="features">#2</a> · <b>What you can do with it</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <table class="list">
-          <tr><th>Feature</th><th>Details</th></tr>
-          <tr><td><b>Heatmap tables</b></td><td>Each table is coloured by its own range, so a step in a boost map or a hole in a timing table stands out before you read a number. There's a colour-blind-safe palette too.</td></tr>
-          <tr><td><b>Jump anywhere</b></td><td>A command palette and filters: by name, category, unit, modified-only or log-hit cells. Open tables as tabs, with an inspector beside them. Every key can be remapped.</td></tr>
-          <tr><td><b>Edit with intent</b></td><td>Set, add, percent, interpolate, smooth, copy and paste on any selection, or revert it to stock. If a value can't be stored exactly, you're told: <code>1.03 → stored 1.0312</code>.</td></tr>
-          <tr><td><b>Datalog overlay</b></td><td>Load a CSV log and see which cells the engine used, how long it stayed there, mean values and actual-vs-target deviation, filtered by gear, throttle or steady state.</td></tr>
-          <tr><td><b>Diff before you flash</b></td><td><code>:diff</code> lists every changed table against stock, with its largest change. Compare any two saved revisions.</td></tr>
-          <tr><td><b>Your XDFs as they are</b></td><td>Scalars, flags, 1D to 3D tables, linked axes and <code>MATH</code> scaling, in 8, 16 or 32 bits, either endianness, any stride. Nothing to convert.</td></tr>
-          <tr><td><b>Scriptable</b></td><td><code>tun3s get</code>, <code>set</code>, <code>diff</code> and <code>export</code> work from the command line on the same core.</td></tr>
-          <tr><td><b>Runs anywhere</b></td><td>A single binary for macOS and Linux. It works in any terminal, over SSH and in tmux.</td></tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#session" id="session">#3</a> · <b>A typical session</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <p>tun3s replaces the editing step and nothing else. Your files come in, a .bin goes out, and your flash tool does what it always has:</p>
-        <div class="codebox"><div class="codebox-label">Code:</div><pre>tun3s -w m140i         <span class="c">open your car's workspace (last bin + XDF load)</span>
-/boost  ⏎             <span class="c">filter to boost tables, open "Boost target" in a tab</span>
-␣ l  o                 <span class="c">overlay last night's log; cells hit in 3rd are outlined</span>
-v … % 3  S             <span class="c">select a block, add 3%, smooth the edges</span>
-␣ c  ␣ w  ␣ e          <span class="c">review changes, save a revision, export stage1_v8.bin</span></pre></div>
-        <p>Then flash <code>stage1_v8.bin</code> with MHD, DS1 or your usual tool, log a drive, and come back.</p>
-      </td>
-    </tr>
-  </table>
-
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#safety" id="safety">#4</a> · <b>Safety, and what it isn't</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <table class="cols" role="presentation">
-          <tr>
-            <td>
-              <p class="h ok">Built so you can't lose your stock file</p>
-              <ul>
-                <li>Originals are never written. Imported files are stored read-only and checked by SHA-256.</li>
-                <li>Every action can be undone, and every save is a git revision you can diff or roll back to.</li>
-                <li>Export shows a diff summary and the checksum status first, and refuses a size mismatch.</li>
-                <li>Out-of-range values are rejected unless you explicitly override.</li>
-              </ul>
-            </td>
-            <td>
-              <p class="h bad">What tun3s is not</p>
-              <ul>
-                <li><b>Not a flasher.</b> It never talks to an ECU or a car.</li>
-                <li><b>Not a checksum tool.</b> Your flash tool corrects checksums, and export reminds you.</li>
-                <li><b>Not a safety net.</b> It doesn't judge whether a tune is safe for your engine.</li>
-                <li><b>Not for defeating emissions equipment.</b> Follow the law where you drive.</li>
-              </ul>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#install" id="install">#5</a> · <b>Download and install</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <div class="notice"><b>Not released yet.</b> tun3s is in active development. <a href="https://github.com/mmuhlariholdings/tun3s">Watch the repository</a> to hear about the first release. These are the planned install routes.</div>
-        <p class="h">macOS &amp; Linux</p>
-        <p>Download the binary for your platform from <a href="https://github.com/mmuhlariholdings/tun3s/releases">GitHub Releases</a>, then:</p>
-        <div class="codebox"><div class="codebox-label">Code:</div><pre>chmod +x tun3s &amp;&amp; mv tun3s ~/.local/bin/
-tun3s init m140i</pre></div>
-        <p class="h">From source</p>
-        <p>With Go 1.23 or later:</p>
-        <div class="codebox"><div class="codebox-label">Code:</div><pre>go install github.com/mmuhlariholdings/tun3s/cmd/tun3s@latest</pre></div>
-      </td>
-    </tr>
-  </table>
-
-  <table class="post">
-    <tr>
-      <td class="author"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#faq" id="faq">#6</a> · <b>FAQ</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body faq">
-        <p><b>Q: Is it free?</b><br>A: Yes. It's MIT-licensed open source, with no accounts, subscriptions or paid tiers.</p>
-        <p><b>Q: Will it work with my car?</b><br>A: If there's an XDF definition for your ECU, yes. Nothing is tied to a make, ECU or flash tool. It's being developed on a B58 and a 2.5 TFSI, but those are test cars, not limits.</p>
-        <p><b>Q: Do I still need TunerPro?</b><br>A: No. tun3s reads the same XDF and .bin files directly and converts nothing, so you can keep using both.</p>
-        <p><b>Q: Does it flash my ECU or fix checksums?</b><br>A: No. Export a .bin and flash it with your usual tool, which also corrects the checksums. Every export shows the checksum status.</p>
-        <p><b>Q: Does anything leave my machine?</b><br>A: No. tun3s makes no network connections at all: no telemetry, no update checks, no cloud.</p>
-        <p><b>Q: What about Windows?</b><br>A: tun3s is built for macOS and Linux terminals. Windows Terminal may work, but it's best-effort.</p>
-      </td>
-    </tr>
-  </table>
-
-  <!-- ===================== Thread: community ===================== -->
-  <div class="thread-title thread-dev" id="community">
-    <span class="sticky">Development:</span> Vibe-coded, human-owned: building tun3s together
+  <div class="grid3 features">
+    <div class="pane card">
+      <span class="pane-title">Any logger</span>
+      <p>Comma, semicolon, tab or pipe delimiters; decimal commas; preamble lines; a separate units row; units in brackets. Time in seconds, milliseconds or <code>hh:mm:ss</code>, or none at all.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Read the pull</span>
+      <p>Stacked charts or one overlay. The cursor shows every channel's value at that instant; the inspector shows min, max and mean across the visible window.</p>
+    </div>
+    <div class="pane card">
+      <span class="pane-title">Fast to drive</span>
+      <p><code>h</code> <code>l</code> to move, <code>+</code> <code>-</code> to zoom, <code>0</code> to fit, <code>c</code> to pick channels by name, <code>J</code> <code>K</code> to reorder. No mouse needed, though clicks and the wheel work too.</p>
+    </div>
   </div>
 
-  <table class="post">
-    <tr>
-      <td class="author author-dev"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#community">#1</a> · <b>How this project is built</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <p>
-          tun3s is built with AI, and we say so openly. Coding agents write most of the code from a public
-          <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/docs/SPEC.md">spec</a>,
-          <a href="https://github.com/mmuhlariholdings/tun3s/tree/main/docs/adr">architecture decisions</a> and an
-          <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/AGENTS.md">instruction file</a> that every session reads.
-          People set the direction, review every change and own what ships. Bring your own agent, or none. The rules below keep review manageable:
-        </p>
-        <ol>
-          <li><b>Issue first.</b> Every PR closes an issue labelled <code>status: accepted</code>. Issues marked <code>agent-ready</code> can be handed straight to an AI agent.</li>
-          <li><b>Disclose.</b> Say whether AI helped, and add an <code>Assisted-by:</code> trailer.</li>
-          <li><b>Own it.</b> You've read every line, run the tests and signed off. You answer reviews yourself.</li>
-          <li><b>No unattended agents.</b> A human reviews every action before it's posted.</li>
-          <li><b>One title format.</b> <code>feat(core/codec): decode s16 tables</code>, so the PR list reads like a changelog.</li>
-        </ol>
-        <div class="codebox"><div class="codebox-label">Example commit:</div><pre>feat(core/codec): decode s16 LE with 16-bit stride
+  <div class="split">
+    <figure class="pane shot">
+      <figcaption class="pane-title">Overlay</figcaption>
+      <img src="img/log-overlay.webp" width="2070" height="1448" loading="lazy" alt="Overlay mode: engine speed, boost, pedal and lambda drawn on one chart, each scaled to its own range, with a legend showing each value at the cursor.">
+    </figure>
+    <div class="split-copy">
+      <h3>Check a log before you open the tune</h3>
+      <p><code>tun3s log --info</code> prints each channel with its range, the length and sample rate, and any notes about the import, such as text columns that were skipped. Good for a quick look from a script.</p>
+<pre class="term small"><span class="pr">$</span> tun3s log --info pull.csv
+pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
+  Engine speed        808 – 6904     rpm
+  Boost actual        1007 – 2268    hPa
+  Lambda actual       0.810 – 1.600  λ
+  Knock retard cyl 1  -2.2 – 0.0     °
+  <span class="dim">…</span></pre>
+      <p class="note">Logs are read-only and never leave your machine. Laying a log over a table to show which cells were hit is planned for <span class="tag">M5</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Session -->
+<section id="session" class="section">
+  <h2><span class="num">03</span> A typical session</h2>
+  <p class="intro">tun3s replaces the editing step and nothing else. Your files come in, a .bin goes out, and your flash tool does what it always has.</p>
+<pre class="term session"><span class="pr">$</span> tun3s -w m140i     <span class="c"># open your car's workspace</span>
+<span class="k">Ctrl+P</span> boost <span class="k">⏎</span>      <span class="c"># open "Boost target"</span>
+<span class="k">␣ l</span>                <span class="c"># open last night's log beside it</span>
+<span class="k">v</span> … <span class="k">%</span> 3 <span class="k">S</span>        <span class="c"># select a block, add 3%, smooth the edges</span>
+<span class="k">␣ c  ␣ w  ␣ e</span>      <span class="c"># review changes, save a revision, export</span></pre>
+  <p>Then flash the exported .bin with MHD, DS1 or your usual tool, log a drive, and come back.</p>
+</section>
+
+<!-- Safety -->
+<section id="safety" class="section">
+  <h2><span class="num">04</span> Safety, and what it isn't</h2>
+  <div class="grid2">
+    <div class="pane card ok">
+      <span class="pane-title">Built so you can't lose your stock file</span>
+      <ul>
+        <li>Originals are never written. Imported files are stored read-only and checked by SHA-256.</li>
+        <li>Every action can be undone, and every save is a git revision you can diff or roll back to.</li>
+        <li>Export shows a diff summary and the checksum status first, and refuses a size mismatch.</li>
+        <li>Out-of-range values are rejected unless you explicitly override.</li>
+      </ul>
+    </div>
+    <div class="pane card bad">
+      <span class="pane-title">What tun3s is not</span>
+      <ul>
+        <li><b>Not a flasher.</b> It never talks to an ECU or a car.</li>
+        <li><b>Not a checksum tool.</b> Your flash tool corrects checksums, and export reminds you.</li>
+        <li><b>Not a safety net.</b> It doesn't judge whether a tune is safe for your engine.</li>
+        <li><b>Not for defeating emissions equipment.</b> Follow the law where you drive.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Install -->
+<section id="install" class="section">
+  <h2><span class="num">05</span> Install</h2>
+  <div class="notice"><b>Not released yet.</b> tun3s is pre-alpha. You can build it and try the workbench demo and the log viewer today; <a href="https://github.com/mmuhlariholdings/tun3s">watch the repository</a> to hear about the first release.</div>
+
+  <div class="grid2">
+    <div class="pane card">
+      <span class="pane-title">You'll need</span>
+      <table class="kv">
+        <tr><th>Go</th><td>1.24.5 or later</td></tr>
+        <tr><th>git</th><td>any recent version</td></tr>
+        <tr><th>make</th><td>GNU make or BSD make</td></tr>
+        <tr><th>golangci-lint</th><td>v2.5.0, only to run <code>make lint</code></td></tr>
+      </table>
+      <p class="dim-p">On macOS: <code>xcode-select --install</code> and <code>brew install go</code>. On Linux, install Go from go.dev or your package manager. The <a href="https://github.com/mmuhlariholdings/tun3s#prerequisites">README</a> has steps for each system.</p>
+    </div>
+    <div class="pane card focus">
+      <span class="pane-title active">Build from source</span>
+<pre class="term flat"><span class="pr">$</span> git clone https://github.com/mmuhlariholdings/tun3s.git
+<span class="pr">$</span> cd tun3s
+<span class="pr">$</span> make doctor   <span class="c"># checks your tools</span>
+<span class="pr">$</span> make build
+<span class="pr">$</span> ./bin/tun3s demo</pre>
+      <p class="dim-p">Or, with Go installed: <code>go install github.com/mmuhlariholdings/tun3s/cmd/tun3s@latest</code>. Binaries for macOS and Linux will be on <a href="https://github.com/mmuhlariholdings/tun3s/releases">GitHub Releases</a> from the first release.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <h2><span class="num">06</span> FAQ</h2>
+  <div class="faq">
+    <details open><summary>Is it free?</summary><p>Yes. It's MIT-licensed open source, with no accounts, subscriptions or paid tiers.</p></details>
+    <details><summary>Will it work with my car?</summary><p>If there's an XDF definition for your ECU, yes. Nothing is tied to a make, ECU or flash tool. It's being developed on a B58 and a 2.5 TFSI, but those are test cars, not limits.</p></details>
+    <details><summary>Which loggers can the log viewer read?</summary><p>Any that can write a CSV or delimited text file. tun3s works out the delimiter, decimal separator, header and units rows and time column itself, so there's no profile to set up. If it guesses something, such as milliseconds, it tells you.</p></details>
+    <details><summary>Do I still need TunerPro?</summary><p>No. tun3s reads the same XDF and .bin files directly and converts nothing, so you can keep using both.</p></details>
+    <details><summary>Does it flash my ECU or fix checksums?</summary><p>No. Export a .bin and flash it with your usual tool, which also corrects the checksums. Every export shows the checksum status.</p></details>
+    <details><summary>Does anything leave my machine?</summary><p>No. tun3s makes no network connections at all: no telemetry, no update checks, no cloud. Your logs and tunes stay on your disk.</p></details>
+    <details><summary>What about Windows?</summary><p>tun3s is built for macOS and Linux terminals. Windows Terminal may work, but it's best-effort.</p></details>
+  </div>
+</section>
+
+<!-- Contribute -->
+<section id="contribute" class="section">
+  <h2><span class="num">07</span> Vibe-coded, human-owned</h2>
+  <p class="intro">
+    tun3s is built with AI, and we say so openly. Coding agents write most of the code from a public
+    <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/docs/SPEC.md">spec</a>,
+    <a href="https://github.com/mmuhlariholdings/tun3s/tree/main/docs/adr">architecture decisions</a> and an
+    <a href="https://github.com/mmuhlariholdings/tun3s/blob/main/AGENTS.md">instruction file</a> that every session reads.
+    People set the direction, review every change and own what ships. Bring your own agent, or none.
+  </p>
+  <div class="grid2">
+    <ol class="rules">
+      <li><b>Issue first.</b> Every PR closes an issue labelled <code>status: accepted</code>. Issues marked <code>agent-ready</code> can be handed straight to an agent.</li>
+      <li><b>Disclose.</b> Say whether AI helped, and add an <code>Assisted-by:</code> trailer.</li>
+      <li><b>Own it.</b> You've read every line, run the tests and signed off. You answer reviews yourself.</li>
+      <li><b>No unattended agents.</b> A human reviews every action before it's posted.</li>
+      <li><b>One title format.</b> <code>feat(core/codec): decode s16 tables</code>, so the PR list reads like a changelog.</li>
+    </ol>
+    <div class="pane card">
+      <span class="pane-title">Example commit</span>
+<pre class="term flat">feat(core/codec): decode s16 LE with 16-bit stride
 
 Adds minor-stride support for signed 16-bit tables,
 with fixture and property tests.
 
 Closes #42
 Assisted-by: Claude Code
-Signed-off-by: A. Human &lt;you@example.com&gt;</pre></div>
-        <p class="buttons">
-          <a class="button" href="https://github.com/mmuhlariholdings/tun3s/blob/main/AI_POLICY.md">» AI contribution policy</a>
-          <a class="button" href="https://github.com/mmuhlariholdings/tun3s/blob/main/CONTRIBUTING.md">» How to contribute</a>
-          <a class="button" href="https://github.com/mmuhlariholdings/tun3s/labels/agent-ready">» Agent-ready issues</a>
-        </p>
-      </td>
-    </tr>
-  </table>
-
-  <table class="post">
-    <tr>
-      <td class="author author-dev"><b>tun3s</b><span>maintainers</span></td>
-      <td class="post-head"><a href="#roadmap" id="roadmap">#2</a> · <b>Roadmap</b></td>
-    </tr>
-    <tr>
-      <td class="author-body"></td>
-      <td class="post-body">
-        <p>Built one milestone at a time. Each milestone has acceptance criteria in the spec.</p>
-        <table class="list">
-          <tr><th>#</th><th>Milestone</th><th>Status</th></tr>
-          <tr><td><b>M0</b></td><td>Skeleton: module, CI, builds for macOS and Linux</td><td class="warn">next</td></tr>
-          <tr><td><b>M1</b></td><td>Core read path: XDF parser, codecs, expressions; <code>ls</code>, <code>get</code>, <code>defcheck</code></td><td class="dim">planned</td></tr>
-          <tr><td><b>M2</b></td><td>Browsing: list views, fuzzy filter, describe, hex, read-only heatmaps</td><td class="dim">planned</td></tr>
-          <tr><td><b>M3</b></td><td>Editing: inverse scaling, undo and redo, every edit operation, locking</td><td class="dim">planned</td></tr>
-          <tr><td><b>M4</b></td><td>Workspaces, git revisions, diff and safe export</td><td class="dim">planned</td></tr>
-          <tr><td><b>M5</b></td><td>Datalog overlay: CSV import, mapping profiles, hits, dwell, deviation</td><td class="dim">planned</td></tr>
-          <tr><td><b>M6</b></td><td>Polish: split view, braille plots, themes, CSV table import and export</td><td class="dim">planned</td></tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-
-  <div class="navbar">
-    <span><a href="#top">↑ Back to top</a></span>
-    <span class="navbar-right"><a href="https://github.com/mmuhlariholdings/tun3s">github.com/mmuhlariholdings/tun3s</a></span>
+Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
+    </div>
   </div>
+  <p class="actions">
+    <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s/blob/main/AI_POLICY.md">AI contribution policy</a>
+    <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s/blob/main/CONTRIBUTING.md">How to contribute</a>
+    <a class="key-btn" href="https://github.com/mmuhlariholdings/tun3s/labels/agent-ready">Agent-ready issues</a>
+  </p>
+</section>
 
-  <div class="footer">
+<!-- Roadmap -->
+<section id="roadmap" class="section">
+  <h2><span class="num">08</span> Roadmap</h2>
+  <p class="intro">Built one milestone at a time. Each milestone has acceptance criteria in the spec.</p>
+  <ol class="roadmap">
+    <li class="done"><span class="m">M0</span><span class="what">Skeleton: module, CI, builds for macOS and Linux, and the workbench demo</span><span class="st">done</span></li>
+    <li class="done"><span class="m">Logs</span><span class="what">Log viewer: import CSVs from any logger, stacked and overlay charts, <code>tun3s log</code></span><span class="st">early</span></li>
+    <li class="next"><span class="m">M1</span><span class="what">Core read path: XDF parser, codecs, expressions; <code>ls</code>, <code>get</code>, <code>defcheck</code></span><span class="st">next</span></li>
+    <li><span class="m">M2</span><span class="what">Browsing on real files: the workbench on your XDF and bin, read-only</span><span class="st">planned</span></li>
+    <li><span class="m">M3</span><span class="what">Editing: inverse scaling, undo and redo, every edit operation, locking</span><span class="st">planned</span></li>
+    <li><span class="m">M4</span><span class="what">Workspaces, git revisions, diff and safe export</span><span class="st">planned</span></li>
+    <li><span class="m">M5</span><span class="what">Log overlay on tables: mapping profiles, hits, dwell, deviation</span><span class="st">planned</span></li>
+    <li><span class="m">M6</span><span class="what">Polish: split view, themes, remappable keys, CSV table import and export</span><span class="st">planned</span></li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="statusbar">
+    <span class="mode">TUN3S</span>
+    <span class="crumb">home › <a href="#top">top</a></span>
+    <span class="right">no cookies · no trackers · no JavaScript</span>
+  </div>
+  <div class="fine">
     <p><b>Disclaimer:</b> tun3s doesn't check whether a tune is safe for your engine. Changing ECU calibrations can damage engines, void warranties and break the law on public roads. You are responsible for what you flash.</p>
-    <p>tun3s is an independent project, not affiliated with or endorsed by TunerPro, MHD, DS1 or any vehicle maker. Names are used only to describe compatibility.</p>
-    <p>Plain HTML and CSS. No JavaScript, cookies, analytics or third-party requests. MIT licensed.</p>
+    <p>tun3s is an independent project, not affiliated with or endorsed by TunerPro, MHD, DS1 or any vehicle maker. Names are used only to describe compatibility. Screenshots show the built-in demo, with synthetic data.</p>
+    <p>Plain HTML and CSS. No JavaScript, cookies, analytics or third-party requests. MIT licensed. <a href="https://github.com/mmuhlariholdings/tun3s">github.com/mmuhlariholdings/tun3s</a></p>
   </div>
+</footer>
 
-</div>
 </body>
 </html>

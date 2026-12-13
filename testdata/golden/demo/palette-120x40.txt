@@ -1,5 +1,5 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
-╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter            ╭ Find anything ───────────────────────────────────────────────────────────╮rget                 │
 │  Category   Type   C│ › ign▏                                                                   │Boost · 8×8          │
 │ ▾ Boost             │──────────────────────────────────────────────────────────────────────────│                     │
@@ -16,11 +16,11 @@
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
-│   # Knock sensitivity      ││  Space   actions menu                                  ││ Max Δ     +71 hPa            │
-│   ⚑ Knock adaptation       ││  /       filter the parameter list                     ││ Limits    514 – 3545 hPa     │
-│ ▾ Torque              ●1 4 ││  Tab     switch between panes                          ││                              │
-│   ▦ Torque limit (drive…   ││  ?       every key                                     ││ Definition                   │
-│   ▦ Torque request map     ││                                                        ││ Address   0x040000           │
+│   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
+│   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
+│ ▾ Torque              ●1 4 ││  /       filter the parameter list                     ││                              │
+│   ▦ Torque limit (drive…   ││  Tab     switch between panes                          ││ Definition                   │
+│   ▦ Torque request map     ││  ?       every key                                     ││ Address   0x040000           │
 │   # Throttle response    ● ││                                                        ││ Layout    u16 LE, row-major  │
 │   ⚑ Rev-matching on dow…   ││                                                        ││ Equation  X*0.1              │
 │ ▾ Idle                   3 ││                                                        ││                              │

@@ -39,7 +39,8 @@ func init() {
 		{title: "Save a revision", leader: 'w', milestone: "M4"},
 		{title: "Revision history", leader: 'r', milestone: "M4"},
 		{title: "Export ROM for flashing", leader: 'e', milestone: "M4"},
-		{title: "Overlay a datalog", leader: 'l', milestone: "M5"},
+		{title: "Open a log", leader: 'l', run: func(s *Shell) { s.openLog() }},
+		{title: "Overlay a log on a table", milestone: "M5"},
 		{title: "Change theme", leader: 't', milestone: "M6"},
 		{title: "Keys and help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.Quit() }},
@@ -171,6 +172,9 @@ func (s *Shell) drawPalette(screen tcell.Screen, area rect) {
 		titleSt, rightSt := fgbg(colText, bg), fgbg(colDim, bg)
 		if it.p != nil {
 			icon, title, right = kindIcon(it.p.Kind), it.p.Name, it.p.Kind.String()+" · "+it.p.Category
+			if it.p.Kind == KindLog {
+				right = fmt.Sprintf("log · %d channels", len(it.p.Log.Channels))
+			}
 		} else {
 			icon, title, right = "›", it.act.title, it.act.keys
 			if it.act.milestone != "" {

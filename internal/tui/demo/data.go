@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"math"
 	"sort"
+
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 )
 
 // Kind is the kind of a parameter.
@@ -19,6 +21,7 @@ const (
 	KindTable Kind = iota
 	KindScalar
 	KindFlag
+	KindLog // a datalog, opened in the log viewer
 )
 
 func (k Kind) String() string {
@@ -27,6 +30,8 @@ func (k Kind) String() string {
 		return "table"
 	case KindScalar:
 		return "scalar"
+	case KindLog:
+		return "log"
 	default:
 		return "flag"
 	}
@@ -60,6 +65,8 @@ type Param struct {
 
 	Mask           uint32
 	StockOn, CurOn bool
+
+	Log *datalog.Frame // for KindLog
 }
 
 // Rows and Cols give a table's size.
@@ -359,6 +366,10 @@ func Sample() *Dataset {
 			p.Layout = "u8 bitmask"
 		}
 	}
+	ps = append(ps, &Param{
+		Name: "3rd gear pull", Category: "Logs", Kind: KindLog, Log: sampleLog(),
+		Desc: "Synthetic datalog: idle, a drive away, a full-throttle pull in 3rd and a coast back to idle.",
+	})
 	return &Dataset{
 		Vehicle:    "Demo car",
 		Definition: "demo.xdf",
@@ -368,4 +379,15 @@ func Sample() *Dataset {
 		Checksum:   "fixed by flash tool",
 		Params:     ps,
 	}
+}
+
+// logOnly reports whether the session holds logs but no ROM (tun3s log FILE).
+func (d *Dataset) logOnly() bool { return d.ROM == "" }
+
+// LogDataset is a session with one imported log and nothing else.
+func LogDataset(f *datalog.Frame) *Dataset {
+	return &Dataset{Params: []*Param{{
+		Name: f.Name, Category: "Logs", Kind: KindLog, Log: f,
+		Desc: "Imported datalog. tun3s only reads the file; it never changes it.",
+	}}}
 }

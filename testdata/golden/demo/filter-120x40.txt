@@ -16,11 +16,11 @@
 │                            ││ Getting around                                         ││ … 6 more rows                │
 │                            ││  Enter   open the selected change                      ││                              │
 │                            ││  Ctrl+P  find any parameter or command                 ││ Table                        │
-│                            ││  Space   actions menu                                  ││ Size      16×12              │
-│                            ││  /       filter the parameter list                     ││ Range     0.800 – 1.000 λ    │
-│                            ││  Tab     switch between panes                          ││ Changed   18 of 192 cells    │
-│                            ││  ?       every key                                     ││ Max Δ     +0.020 λ           │
-│                            ││                                                        ││ Limits    0.000 – 2.000 λ    │
+│                            ││  Space l open the sample datalog                       ││ Size      16×12              │
+│                            ││  Space   actions menu                                  ││ Range     0.800 – 1.000 λ    │
+│                            ││  /       filter the parameter list                     ││ Changed   18 of 192 cells    │
+│                            ││  Tab     switch between panes                          ││ Max Δ     +0.020 λ           │
+│                            ││  ?       every key                                     ││ Limits    0.000 – 2.000 λ    │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││ Definition                   │
 │                            ││                                                        ││ Address   0x040880           │

@@ -1,5 +1,5 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
-╭ Parameters ──────────── 28 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
 │ ▾ Boost               ●1 4 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
@@ -16,11 +16,11 @@
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        ╭ Space ───────────────────────────────╮ │
-│   # Knock sensitivity      ││  Space   actions menu                         │ f  Find a parameter or command       │ │
-│   ⚑ Knock adaptation       ││  /       filter the parameter list            │ /  Filter the parameter list         │ │
-│ ▾ Torque              ●1 4 ││  Tab     switch between panes                 │ c  Show changed parameters only      │ │
-│   ▦ Torque limit (drive…   ││  ?       every key                            │ g  Group by category                 │ │
-│   ▦ Torque request map     ││                                               │ k  Group by type                     │ │
+│   # Knock sensitivity      ││  Space l open the sample datalog              │ f  Find a parameter or command       │ │
+│   ⚑ Knock adaptation       ││  Space   actions menu                         │ /  Filter the parameter list         │ │
+│ ▾ Torque              ●1 4 ││  /       filter the parameter list            │ c  Show changed parameters only      │ │
+│   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ g  Group by category                 │ │
+│   ▦ Torque request map     ││  ?       every key                            │ k  Group by type                     │ │
 │   # Throttle response    ● ││                                               │ s  Start screen                      │ │
 │   ⚑ Rev-matching on dow…   ││                                               │ x  Close tab                         │ │
 │ ▾ Idle                   3 ││                                               │ n  Toggle the parameter list         │ │
@@ -30,7 +30,7 @@
 │ ▾ Limits              ●3 8 ││                                               │ w  Save a revision                M4 │ │
 │   # Rev limiter          ● ││                                               │ r  Revision history               M4 │ │
 │   # Rev limiter (launch)   ││                                               │ e  Export ROM for flashing        M4 │ │
-│   # Speed limiter          ││                                               │ l  Overlay a datalog              M5 │ │
+│   # Speed limiter          ││                                               │ l  Open a log                        │ │
 │   # Boost cut threshold  ● ││                                               │ t  Change theme                   M6 │ │
 │   # Max coolant temp       ││                                               │ ?  Keys and help                     │ │
 │   # Max intake air temp    ││                                               │ q  Quit                              │ │

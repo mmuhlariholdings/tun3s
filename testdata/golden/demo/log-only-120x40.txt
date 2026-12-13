@@ -1,0 +1,40 @@
+ tun3s   3rd-gear-pull.csv  14 channels · 1501 samples · 75.0 s                                  log viewer · read-only
+╭ Logs ─────────────────── 1 ╮╭ ∿ 3rd-gear-pull.csv ───────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Cursor  0:00.0               │
+│  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed       825 rpm │
+│ ▾ Logs                   1 ││                                                        ││ ● Boost actual      1010 hPa │
+│   ∿ 3rd-gear-pull.csv      ││ ● Engine speed  825 rpm                                ││ ● Accelerator pedal      0 % │
+│                            ││    7148 │                     ⢀⣶                       ││ ● Lambda actual      0.996 λ │
+│                            ││         │                    ⢀⡞⢸⡀                      ││                              │
+│                            ││         │                   ⢠⠞  ⠙⢦⡀                    ││ Window · Engine speed        │
+│                            ││         │                  ⣠⠏     ⠙⠦⣄                  ││ Min       808 rpm            │
+│                            ││         │    ⢀⡤⠞⢹⣀⡴⠚⣇⣀⡤⠤⠤⠴⠚⠁        ⠈⠙⠲⠤⣄⣀             ││ Max       6904 rpm           │
+│                            ││     564 ⠤⠤⠤⠤⠼⠉  ⠈⠁                       ⠈⠉⠉⠙⠒⠒⠒⠒⠲⠦⠤⠤⠤ ││ Mean      2122 rpm           │
+│                            ││ ● Boost actual  1010 hPa                               ││ Span      1:15.0             │
+│                            ││    2318 │                   ⣰⠒⠲⡄                       ││                              │
+│                            ││         │                   ⡇  ⢳                       ││ Log                          │
+│                            ││         │                   ⡇  ⢸                       ││ File      3rd-gear-pull.csv  │
+│                            ││         │                  ⢸⠁  ⢸                       ││ Samples   1501               │
+│                            ││         │                  ⢸   ⢸⣀                      ││ Length    75.0 s             │
+│                            ││     957 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠏    ⠸⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ ││ Rate      20 Hz              │
+│                            ││ ● Accelerator pedal  0 %                               ││ Channels  14                 │
+│                            ││     104 │                 ⢰⠒⠒⠒⠒⢲                       ││                              │
+│                            ││         │                 ⢸    ⢸                       ││                              │
+│                            ││         │                 ⢸    ⠘⢲                      ││                              │
+│                            ││         │                 ⣸     ⢸                      ││                              │
+│                            ││         │   ⢰⠚⠙⠦⣄⡴⠋⠓⢦⣠⠴⠋⠳⢤⡇     ⢸                      ││                              │
+│                            ││      -4 ⠤⠤⠤⠤⠼             ⠇     ⠈⠙⠒⠒⠒⠒⠒⠲⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ ││                              │
+│                            ││ ● Lambda actual  0.996 λ                               ││                              │
+│                            ││   1.632 │                 ⡆             ⢰⠒⠒⠒⠒⢲         ││                              │
+│                            ││         │                 ⡇             ⢸    ⢸         ││                              │
+│                            ││         │                 ⡇             ⢸    ⢸         ││                              │
+│                            ││         │                 ⡇             ⢸    ⢸         ││                              │
+│                            ││         │                 ⡇             ⢸    ⢸         ││                              │
+│                            ││         ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣇⣀   ⢠⣠⣀⣀⣀⣀⣀⣀⣀⣸    ⢸⣀⣀⣀⣀⣀⣀⣀⣀ ││                              │
+│                            ││         │                  ⢸   ⢸                       ││                              │
+│                            ││   0.778 │                  ⠘⠶⠶⠶⠾                       ││                              │
+│                            ││          0:00.0     ╵0:20       ╵0:40       ╵1:00      ││                              │
+│                            ││ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LOG  Logs › 3rd-gear-pull.csv › 0:00.0   Engine speed 825 rpm                                           read-only demo
+ h l cursor   + - zoom   0 fit   j k channel   c channels   1-2 view   z zoom   Esc list   Space menu   ? keys
