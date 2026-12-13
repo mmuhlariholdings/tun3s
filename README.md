@@ -4,7 +4,9 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M3 is in place: tun3s reads XDF definitions and ROMs, and edits them in the workbench (`tun3s open`) with undo, redo and a saved working copy. The log viewer (`tun3s log`) arrived ahead of M5.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots.
+
+![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It is laid out as a workbench, like the best modern terminal apps: a parameter tree, open tables as tabs, an inspector that explains whatever you are looking at, and a command palette that finds anything.
 
@@ -176,6 +178,21 @@ The same from the command line:
 
 tun3s doesn't correct checksums: flash with a tool that does (MHD, DS1 and the like), and tun3s shows the status as *delegated*.
 
+### Tables as CSV
+
+Edit a table in a spreadsheet and bring it back:
+
+```bash
+./bin/tun3s table "Boost target" --csv > boost.csv
+```
+
+```bash
+./bin/tun3s table "Boost target" --from-csv boost.csv -m "more boost in the midrange"
+```
+
+- `--csv` writes the axis units in the corner cell, the X axis across the top and each row with its Y axis value. Values have just enough decimals to store back exactly, so exporting and importing an untouched table changes nothing. It works on `--xdf` / `--bin` files too.
+- `--from-csv FILE` reads the same layout, with or without the axis row and column (when present they must match the table), separated by commas, semicolons or tabs (decimal commas with the last two). It saves a revision; `-m` sets its message and `--force` clamps values outside the limits instead of refusing them.
+
 ### Datalog overlay
 
 Import a log into the workspace, then see which cells of a table the engine used:
@@ -218,6 +235,8 @@ To edit, open a table and:
 - `u` undoes and `U` (or `Ctrl+R`) redoes, one step per edit
 - `Space w` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
 - `Ctrl+P` then *lock* locks the parameter against edits for the session
+- `P` shows a line plot of the cursor's row below the table (one-row tables show it already)
+- `Ctrl+P` then *split* shows two open tabs side by side; `Tab` moves between the halves
 
 Or try the workbench on built-in synthetic data, with no files at all:
 
@@ -236,6 +255,27 @@ In the workbench, try:
 - the mouse: click parameters, tabs, modes and cells, and scroll with the wheel
 
 The terminal must be at least 80×24; 140×40 or larger shows every pane at full width.
+
+### Themes, keys and steps
+
+`Space t` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
+
+```yaml
+theme: dark
+heatmap: viridis
+keymap:
+  table.plot: t
+steps:
+  hPa: 10
+```
+
+To list every action you can remap, with its key:
+
+```bash
+./bin/tun3s keys
+```
+
+Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. See *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md).
 
 ### Log viewer
 
@@ -274,7 +314,7 @@ Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (in a wo
 - `defcheck` checks the definition: layouts, equations, axes, links, overlaps and addresses outside the ROM (with `--bin`, or the XDF's declared size). It lists XDF elements and attributes tun3s doesn't understand yet, and parameters that are read-only because their equation can't be inverted. It exits 1 if it finds any errors.
 - All three take `--json` for scripts.
 
-Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
+Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots), `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`) and `make demo-gif` (render `docs/demo.gif` from `docs/demo.tape`; needs [vhs](https://github.com/charmbracelet/vhs), ttyd and ffmpeg).
 
 ## This pack
 
@@ -285,7 +325,7 @@ Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapsh
 | `docs/ARCHITECTURE.md` | Architecture overview with Mermaid diagrams (context, containers, components, data model, flows) |
 | `docs/XDF_NOTES.md` | Working notes on the XDF format, with what still needs verifying |
 | `docs/KEYMAP.md` | Default key bindings and command reference |
-| `docs/adr/` | Architecture decision records 0001–0016 |
+| `docs/adr/` | Architecture decision records 0001–0017 |
 | `AGENTS.md` | Instructions for any AI coding agent (points to `CLAUDE.md`) |
 | `AI_POLICY.md` | AI contribution policy: issue first, disclosure, human accountability |
 | `CONTRIBUTING.md`, `SECURITY.md` | How to contribute; how to report vulnerabilities |

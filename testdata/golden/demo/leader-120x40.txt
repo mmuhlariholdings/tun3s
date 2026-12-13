@@ -31,7 +31,7 @@
 │   # Rev limiter          ● ││                                               │ r  Revision history                  │ │
 │   # Rev limiter (launch)   ││                                               │ e  Export ROM for flashing           │ │
 │   # Speed limiter          ││                                               │ l  Open a log                        │ │
-│   # Boost cut threshold  ● ││                                               │ t  Change theme                   M6 │ │
+│   # Boost cut threshold  ● ││                                               │ t  Change theme                      │ │
 │   # Max coolant temp       ││                                               │ ?  Keys and help                     │ │
 │   # Max intake air temp    ││                                               │ q  Quit                              │ │
 │   ⚑ Launch control       ● ││                                               ╰──────────────────────────────────────╯ │

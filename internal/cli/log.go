@@ -24,6 +24,8 @@ type Option func(*config)
 type config struct {
 	loaders app.Loaders
 	loadLog LogLoader
+	loadUI  func() (app.UI, error)
+	saveUI  func(app.UI) error
 	// view shows a loaded log. Tests replace it so no terminal is needed.
 	view        func(cmd *cobra.Command, f *datalog.Frame) error
 	viewSession func(cmd *cobra.Command, s *app.Session) error
@@ -106,6 +108,8 @@ func printLogInfo(cmd *cobra.Command, f *datalog.Frame) {
 	}
 }
 
-func viewLog(cmd *cobra.Command, f *datalog.Frame) error {
-	return workbench.RunLog(cmd.Context(), f)
+func viewLog(cfg *config) func(*cobra.Command, *datalog.Frame) error {
+	return func(cmd *cobra.Command, f *datalog.Frame) error {
+		return workbench.RunLog(cmd.Context(), f, cfg.settings(cmd))
+	}
 }

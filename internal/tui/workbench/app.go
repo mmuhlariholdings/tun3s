@@ -42,6 +42,7 @@ const (
 	inputExport     // the export path, then its confirmation
 	inputWorkspaces // the workspace list (:ws)
 	inputOverlay    // the overlay settings (O)
+	inputTheme      // the theme picker (Space t)
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -114,6 +115,19 @@ type Shell struct {
 
 	ov ovState // the datalog overlay (overlay.go)
 
+	// Settings (settings.go).
+	st             Settings
+	keys           map[string]string // keymap overrides: pressed key → default key
+	themeWas       themeChoice       // the theme before Space t, for Esc
+	themeSel       int
+	coloursChecked bool
+
+	// Split view (split.go).
+	split      bool
+	splitOther *tab // the tab in the unfocused half
+	splitRight bool // the active tab is in the right half
+	splitRects [2]rect
+
 	root tview.Primitive
 
 	// Quit is called on q or Ctrl+C.
@@ -147,6 +161,10 @@ func (s *Shell) open(p *Param) {
 	s.nav.selectParam(p)
 	for i, t := range s.tabs {
 		if t.p == p && t.hx == nil {
+			if s.showingOther(t) {
+				s.switchHalf()
+				return
+			}
 			s.active = i
 			return
 		}
@@ -236,6 +254,9 @@ func (s *Shell) cycleTab(d int) {
 		return
 	}
 	s.active = (max(s.active, 0) + d + len(s.tabs)) % len(s.tabs)
+	if s.showingOther(s.tabs[s.active]) {
+		s.active = (s.active + d + len(s.tabs)) % len(s.tabs)
+	}
 	s.focus = focusMain
 }
 
@@ -302,12 +323,16 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.toast = ""
 		s.overlayKey(ev)
 		return
+	case inputTheme:
+		s.themeKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
 		lv.HandleKey(ev)
 		return
 	}
+	ev = s.remap(ev)
 	s.toast = ""
 	if (ev.Key() != tcell.KeyRune || ev.Rune() != 'q') && ev.Key() != tcell.KeyCtrlC {
 		s.quitArmed = false
@@ -323,11 +348,7 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.openPalette()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
-		if s.focus == focusNav {
-			s.focus = focusMain
-		} else {
-			s.focusNavPane()
-		}
+		s.tabKey(ev.Key() == tcell.KeyBacktab)
 		return
 	case tcell.KeyEscape:
 		s.escape()
@@ -498,7 +519,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		return
 	case inputLeader, inputFilter, inputPrompt, inputWorkspaces:
 		s.input = inputNone
-	case inputMessage, inputExport, inputOverlay:
+	case inputMessage, inputExport, inputOverlay, inputTheme:
 		return // finish or cancel these with the keyboard
 	case inputNone:
 	}
@@ -544,6 +565,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		}
 	case s.mainRect.contains(x, y):
 		s.focus = focusMain
+		if s.splitOK() && s.mainRect.w >= minSplitW {
+			s.clickSplit(x, y)
+		}
 		if t := s.activeTab(); t != nil {
 			if t.ed != nil {
 				t.ed.click(x, y)
@@ -572,6 +596,7 @@ func (f *frame) Draw(screen tcell.Screen) {
 
 func (s *Shell) draw(screen tcell.Screen, r rect) {
 	s.screen = screen
+	s.checkColours(screen)
 	fill(screen, r, fg(colText))
 	if r.w < minW || r.h < minH {
 		msg := fmt.Sprintf("tun3s needs at least %d×%d (this terminal is %d×%d)", minW, minH, r.w, r.h)
@@ -611,11 +636,20 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawWorkspaces(screen, body)
 	case inputOverlay:
 		s.drawOverlaySettings(screen, body)
+	case inputTheme:
+		s.drawThemes(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
 		}
 	}
+}
+
+func b2i(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }
 
 // layoutPanes splits the body into navigator, editor and inspector. Narrow
@@ -631,6 +665,15 @@ func (s *Shell) layoutPanes(body rect) {
 	editorOnly := body.w < splitW && s.focus == focusMain && s.activeTab() != nil
 	showNav := s.showNav && !editorOnly
 	showInsp := s.showInspector && inspW > 0
+	// A split needs room for two tabs: the inspector gives way, then the list.
+	if s.split && !s.zoom {
+		if showInsp && body.w-navW*b2i(showNav)-inspW < minSplitW {
+			showInsp = false
+		}
+		if showNav && body.w-navW < minSplitW && s.focus == focusMain {
+			showNav = false
+		}
+	}
 	if s.zoom {
 		showNav, showInsp = s.focus == focusNav, false
 	}
@@ -689,6 +732,10 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 
 func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	focused := s.focus == focusMain
+	if s.splitOK() && r.w >= minSplitW {
+		s.drawSplit(screen, r)
+		return
+	}
 	panel(screen, r, focused, colBG)
 	if len(s.tabs) == 0 {
 		st := fg(colDim)
@@ -700,13 +747,7 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	// Tab strip. Scroll it so the active tab is always visible.
 	labels := make([]string, len(s.tabs))
 	for i, t := range s.tabs {
-		labels[i] = " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
-		if t.hx != nil {
-			labels[i] = " ⌗ " + t.p.Name + " hex "
-		}
-		if t.p.Modified() && !t.cmp {
-			labels[i] += "● "
-		}
+		labels[i] = s.tabLabel(t)
 	}
 	avail := r.w - 6
 	first := 0
@@ -747,7 +788,24 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	in := r.inner()
 	in.y++ // breathing room under the tabs
 	in.h--
-	switch t := s.activeTab(); {
+	s.drawTab(screen, in, s.activeTab(), focused)
+}
+
+// tabLabel is a tab's title in the strip.
+func (s *Shell) tabLabel(t *tab) string {
+	label := " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
+	if t.hx != nil {
+		label = " ⌗ " + t.p.Name + " hex "
+	}
+	if t.p.Modified() && !t.cmp {
+		label += "● "
+	}
+	return label
+}
+
+// drawTab draws a tab's content, or the start screen for nil.
+func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
+	switch {
 	case t == nil:
 		s.welcome.draw(screen, in, focused)
 	case t.rv != nil:
@@ -786,6 +844,8 @@ func (s *Shell) statusMode() string {
 		return "WORKSPACES"
 	case inputOverlay:
 		return "OVERLAY"
+	case inputTheme:
+		return "THEME"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -907,6 +967,8 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"↑↓", "choose"}, {"Enter", "switch"}, {"Esc", "cancel"}}
 	case inputOverlay:
 		return [][2]string{{"↑↓", "field"}, {"←→", "choose"}, {"Enter", "apply"}, {"Esc", "cancel"}}
+	case inputTheme:
+		return [][2]string{{"↑↓", "preview"}, {"Enter", "keep"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {

@@ -8,7 +8,7 @@ DATE      ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS   := -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(DATE)
 PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64
 
-.PHONY: help doctor check-go build test cover lint fmt golden-update fixtures run demo build-all dist clean
+.PHONY: help doctor check-go build test cover lint fmt golden-update fixtures run demo demo-gif build-all dist clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -65,6 +65,10 @@ run: build ## Build and run tun3s
 
 demo: build ## Build and run the UI demo with sample data
 	./$(BIN) demo
+
+demo-gif: build ## Render docs/demo.gif from docs/demo.tape (needs vhs, ttyd and ffmpeg)
+	@command -v vhs >/dev/null 2>&1 || { echo "vhs is not installed: see https://github.com/charmbracelet/vhs"; exit 1; }
+	vhs docs/demo.tape
 
 build-all: check-go ## Cross-compile for macOS and Linux (ADR-0016)
 	@for p in $(PLATFORMS); do \

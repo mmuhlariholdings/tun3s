@@ -621,6 +621,7 @@ func (s *Shell) switchWorkspace(name string) {
 	}
 	n := NewWorkspaceShell(nw, ns, s.be.save)
 	n.Quit, n.root, n.screen = s.Quit, s.root, s.screen
+	n.st, n.keys, n.coloursChecked = s.st, s.keys, s.coloursChecked
 	*s = *n
 	s.nav.hits = s.hasHits // bound to s, not the discarded n
 	s.toastInfo("Switched to " + name + ".")

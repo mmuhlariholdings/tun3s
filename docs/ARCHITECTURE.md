@@ -133,9 +133,10 @@ tun3s/
     tui/
       workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
                     # palette, Space menu, help, toasts; Dataset view model built
-                    # from app.Session (FromSession) or synthetic (Sample, tun3s demo)
+                    # from app.Session (FromSession) or synthetic (Sample, tun3s demo);
+                    # also themes, the keymap translation layer, split view, plots
       logview/      # read-only log viewer: braille charts, cursor, picker
-      # planned as the workbench grows: keymap/ theme/ panes/ overlays/ widgets/
+      braille/      # braille canvas shared by the log viewer and table plots
     cli/            # cobra commands; infra comes in as options from main
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)
@@ -337,7 +338,7 @@ type Pane interface {
 }
 ```
 
-- **Keymap:** keys map to named actions; the Space menu and palette are generated from the same action registry, so every action has a name, a key and, until it is built, a milestone. Defaults are in KEYMAP.md and can be overridden in `config.yaml` (ADR-0017).
+- **Keymap:** keys map to named actions; the Space menu and palette are generated from the same action registry, so every action has a name, a key and, until it is built, a milestone. Defaults are in KEYMAP.md and can be overridden in `config.yaml` (ADR-0017). *(As built in M6: the panes still switch on default keys, and overrides are a translation layer in front of them. `keyActions` lists each remappable action with its context and default key; a pressed key that an override names is translated to that action's default key, and the default keeps working. `cli` reads `config.yaml` through `app.UI` and hands it to the shell as `workbench.Settings`.)*
 - **Mouse:** click and wheel events are routed by pane geometry from the last draw.
 - **Rendering:** the TableEditor uses a custom `widgets.HeatGrid` primitive that draws cells directly with `tcell.Screen.SetContent` for speed, with frozen axis headers and virtual scrolling.
 - **Minimum size:** 80×24 (ADR-0016). Below that, the shell shows a "terminal too small" notice instead of a broken layout.

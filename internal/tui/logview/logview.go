@@ -14,6 +14,7 @@ import (
 	"github.com/sahilm/fuzzy"
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/braille"
 )
 
 // Colours, matching the workbench theme.
@@ -760,9 +761,9 @@ func (v *View) drawStrip(screen tcell.Screen, b box, i int) {
 		return
 	}
 	v.gutterLabels(screen, b.x, plot, c, lo, hi, colDim)
-	cv := newCanvas(plot.w, plot.h)
+	cv := braille.New(plot.w, plot.h)
 	v.plot(cv, c, lo, hi, col)
-	cv.draw(screen, plot.x, plot.y, colBG)
+	cv.Draw(screen, plot.x, plot.y, colBG)
 }
 
 func (v *View) gutterLabels(screen tcell.Screen, x int, plot box, c *datalog.Channel, lo, hi float64, col tcell.Color) {
@@ -797,7 +798,7 @@ func (v *View) drawOverlay(screen tcell.Screen, a box) {
 		return
 	}
 	v.strips = append(v.strips, strip{plot: plot, idx: v.Focus})
-	cv := newCanvas(plot.w, plot.h)
+	cv := braille.New(plot.w, plot.h)
 	// Draw the focused channel last, so it sits on top.
 	order := make([]int, 0, len(v.Sel))
 	for i := range v.Sel {
@@ -812,7 +813,7 @@ func (v *View) drawOverlay(screen tcell.Screen, a box) {
 			v.plot(cv, c, lo, hi, Color(i))
 		}
 	}
-	cv.draw(screen, plot.x, plot.y, colBG)
+	cv.Draw(screen, plot.x, plot.y, colBG)
 	if c := v.Focused(); c != nil {
 		if lo, hi, ok := v.yRange(c); ok {
 			v.gutterLabels(screen, a.x, plot, c, lo, hi, Color(v.Focus))
@@ -821,8 +822,8 @@ func (v *View) drawOverlay(screen tcell.Screen, a box) {
 }
 
 // plot draws a channel's line over the visible window into the canvas.
-func (v *View) plot(cv *canvas, c *datalog.Channel, lo, hi float64, col tcell.Color) {
-	pw, ph := cv.w*2, cv.h*4
+func (v *View) plot(cv *braille.Canvas, c *datalog.Channel, lo, hi float64, col tcell.Color) {
+	pw, ph := cv.W*2, cv.H*4
 	env := c.Envelope(v.F, v.T0, v.windowEnd(), pw)
 	// Join samples across empty pixel columns, unless the log has a real gap.
 	maxGap := int(math.Ceil(v.step * 4 / ((v.T1 - v.T0) / float64(pw))))
@@ -855,7 +856,7 @@ func (v *View) plot(cv *canvas, c *datalog.Channel, lo, hi float64, col tcell.Co
 		if prev >= 0 {
 			top, bot = min(top, prev), max(bot, prev)
 		}
-		cv.vline(x, top, bot, col)
+		cv.VLine(x, top, bot, col)
 		prev = toY(b.Last)
 	}
 }

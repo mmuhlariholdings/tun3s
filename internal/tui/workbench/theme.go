@@ -1,43 +1,87 @@
 package workbench
 
 import (
+	"fmt"
 	"math"
 
 	"github.com/gdamore/tcell/v2"
 )
 
-// Colours. The background is the terminal's own (ColorDefault).
+// Colours of the current theme (applyTheme). The background is the
+// terminal's own (ColorDefault), so a light theme suits a light terminal.
 var (
-	colBG       = tcell.ColorDefault
-	colText     = tcell.NewRGBColor(0xd9, 0xdd, 0xe3)
-	colDim      = tcell.NewRGBColor(0x7d, 0x86, 0x93)
-	colAccent   = tcell.NewRGBColor(0xf2, 0xa9, 0x3b)
-	colInfo     = tcell.NewRGBColor(0x9d, 0xbc, 0xf0)
-	colOK       = tcell.NewRGBColor(0x7f, 0xcf, 0x8f)
-	colError    = tcell.NewRGBColor(0xf0, 0x7a, 0x7a)
-	colBorder   = tcell.NewRGBColor(0x4a, 0x7f, 0xb5)
-	colSelectBG = tcell.NewRGBColor(0x2d, 0x4a, 0x6e)
-	colHeaderBG = tcell.NewRGBColor(0x1e, 0x24, 0x2c)
-	colBarBG    = tcell.NewRGBColor(0x16, 0x1b, 0x22)
-	colPopupBG  = tcell.NewRGBColor(0x1b, 0x21, 0x29)
-	colQuiet    = tcell.NewRGBColor(0x3a, 0x42, 0x4e)
-	colSelectLo = tcell.NewRGBColor(0x23, 0x2b, 0x36)
-	colTabFG    = tcell.NewRGBColor(0x11, 0x11, 0x11)
+	colBG                                                = tcell.ColorDefault
+	colText, colDim, colAccent, colInfo, colOK, colError tcell.Color
+	colBorder, colSelectBG, colHeaderBG, colBarBG        tcell.Color
+	colPopupBG, colQuiet, colSelectLo, colTabFG          tcell.Color
+	colCursorFG, colCursorBG, colDeltaZero               tcell.Color
 )
 
-// Colour-tag strings for tview text.
-const (
-	tagText   = "[#d9dde3]"
-	tagDim    = "[#7d8693]"
-	tagAccent = "[#f2a93b]"
-	tagInfo   = "[#9dbcf0]"
-	tagOK     = "[#7fcf8f]"
-	tagBad    = "[#f07a6a]"
-	tagReset  = "[-]"
+// Colour-tag strings for tview text, set with the theme.
+var tagText, tagDim, tagAccent, tagInfo string
+
+type theme struct {
+	text, dim, accent, info, ok, err, border, selectBG, headerBG, barBG, popupBG, quiet, selectLo, tabFG, cursorFG, cursorBG, deltaZero int32
+}
+
+// themes are the workbench colours. Dark is the default.
+var themes = map[string]theme{
+	"dark": {
+		text: 0xd9dde3, dim: 0x7d8693, accent: 0xf2a93b, info: 0x9dbcf0, ok: 0x7fcf8f, err: 0xf07a7a,
+		border: 0x4a7fb5, selectBG: 0x2d4a6e, headerBG: 0x1e242c, barBG: 0x161b22, popupBG: 0x1b2129,
+		quiet: 0x3a424e, selectLo: 0x232b36, tabFG: 0x111111, cursorFG: 0x000000, cursorBG: 0xffffff, deltaZero: 0x262b33,
+	},
+	"light": {
+		text: 0x1f2328, dim: 0x5f6873, accent: 0xa04f00, info: 0x0b5cad, ok: 0x1a7f37, err: 0xc22a2a,
+		border: 0x3b6ea8, selectBG: 0xc8dcf3, headerBG: 0xe6eaef, barBG: 0xeef1f4, popupBG: 0xf6f8fa,
+		quiet: 0xc3c9d1, selectLo: 0xdde3ea, tabFG: 0xffffff, cursorFG: 0xffffff, cursorBG: 0x111111, deltaZero: 0xe3e7ec,
+	},
+}
+
+// Heatmap palettes (ADR-0009): thermal (default) runs blue → cyan → green →
+// yellow → red; viridis is colour-blind-safe; mono draws no background and
+// shows the value band by dim, plain or bold text.
+var heatmaps = map[string][][3]float64{
+	"thermal": {{38, 70, 200}, {20, 160, 200}, {40, 175, 90}, {235, 205, 40}, {220, 50, 40}},
+	"viridis": {{68, 1, 84}, {59, 82, 139}, {33, 145, 140}, {94, 201, 98}, {253, 231, 37}},
+	"mono":    nil,
+}
+
+// The current theme and heatmap.
+var (
+	themeName, heatName = "dark", "thermal"
+	heat                [][3]float64
 )
 
-// thermal is the default heatmap palette (ADR-0009): blue → cyan → green → yellow → red.
-var thermal = [][3]float64{{38, 70, 200}, {20, 160, 200}, {40, 175, 90}, {235, 205, 40}, {220, 50, 40}}
+// themeNames and heatNames list the choices, in the order Space t shows them.
+var (
+	themeNames = []string{"dark", "light"}
+	heatNames  = []string{"thermal", "viridis", "mono"}
+)
+
+func init() { applyTheme("dark", "thermal") }
+
+// applyTheme switches the colours. Unknown names keep the defaults; check
+// them first with checkUI.
+func applyTheme(name, heatmap string) {
+	th, ok := themes[name]
+	if !ok {
+		name, th = "dark", themes["dark"]
+	}
+	if _, ok := heatmaps[heatmap]; !ok {
+		heatmap = "thermal"
+	}
+	themeName, heatName, heat = name, heatmap, heatmaps[heatmap]
+	c := tcell.NewHexColor
+	colText, colDim, colAccent, colInfo, colOK, colError = c(th.text), c(th.dim), c(th.accent), c(th.info), c(th.ok), c(th.err)
+	colBorder, colSelectBG, colHeaderBG, colBarBG = c(th.border), c(th.selectBG), c(th.headerBG), c(th.barBG)
+	colPopupBG, colQuiet, colSelectLo, colTabFG = c(th.popupBG), c(th.quiet), c(th.selectLo), c(th.tabFG)
+	colCursorFG, colCursorBG, colDeltaZero = c(th.cursorFG), c(th.cursorBG), c(th.deltaZero)
+	tag := func(v int32) string { return fmt.Sprintf("[#%06x]", v) }
+	tagText, tagDim, tagAccent, tagInfo = tag(th.text), tag(th.dim), tag(th.accent), tag(th.info)
+}
+
+func monoHeat() bool { return heat == nil }
 
 func lerpStops(stops [][3]float64, t float64) [3]float64 {
 	t = math.Max(0, math.Min(1, t)) * float64(len(stops)-1)
@@ -57,18 +101,34 @@ func rgb(c [3]float64) tcell.Color {
 	return tcell.NewRGBColor(int32(c[0]), int32(c[1]), int32(c[2]))
 }
 
-// heatStyle returns the cell style for position t in 0..1 on the thermal scale,
+// heatStyle returns the cell style for position t in 0..1 on the heatmap,
 // with black or white text chosen by luminance.
 func heatStyle(t float64) tcell.Style {
-	c := lerpStops(thermal, t)
+	if monoHeat() {
+		switch {
+		case t < 1.0/3:
+			return fg(colDim)
+		case t < 2.0/3:
+			return fg(colText)
+		default:
+			return fg(colText).Bold(true)
+		}
+	}
+	c := lerpStops(heat, t)
 	return tcell.StyleDefault.Background(rgb(c)).Foreground(contrast(c))
 }
 
 // deltaStyle colours a change from stock: blue for lower, red for higher,
-// neutral for unchanged. t is in -1..1.
+// neutral for unchanged. t is in -1..1. In mono, changes are bold.
 func deltaStyle(t float64) tcell.Style {
 	if t == 0 {
-		return tcell.StyleDefault.Background(tcell.NewRGBColor(0x26, 0x2b, 0x33)).Foreground(colDim)
+		if monoHeat() {
+			return fg(colDim)
+		}
+		return tcell.StyleDefault.Background(colDeltaZero).Foreground(colDim)
+	}
+	if monoHeat() {
+		return fg(colText).Bold(true)
 	}
 	neutral := [3]float64{60, 66, 76}
 	end := [3]float64{220, 60, 45}
@@ -82,6 +142,16 @@ func deltaStyle(t float64) tcell.Style {
 		c[k] = neutral[k] + (end[k]-neutral[k])*t
 	}
 	return tcell.StyleDefault.Background(rgb(c)).Foreground(contrast(c))
+}
+
+// scaleCell is one cell of a colour scale bar at position t: a coloured
+// space, or in mono a shade character.
+func scaleCell(t float64, style func(float64) tcell.Style) (rune, tcell.Style) {
+	if monoHeat() {
+		shades := []rune("░▒▓█")
+		return shades[min(len(shades)-1, int(math.Max(0, t)*float64(len(shades))))], fg(colText)
+	}
+	return ' ', style(t)
 }
 
 func contrast(c [3]float64) tcell.Color {
