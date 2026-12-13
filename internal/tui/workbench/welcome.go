@@ -13,6 +13,8 @@ type welcome struct {
 	ds       *Dataset
 	changes  []*Param
 	sel      int
+	off      int // first change drawn: the list scrolls to keep sel in view
+	page     int // rows the list had when last drawn
 	rowsRect rect
 }
 
@@ -39,6 +41,14 @@ func (w *welcome) handleKey(ev *tcell.EventKey) (open *Param, used bool) {
 		w.sel = clamp(w.sel-1, 0, len(w.changes)-1)
 	case ev.Key() == tcell.KeyDown || ev.Key() == tcell.KeyRune && ev.Rune() == 'j':
 		w.sel = clamp(w.sel+1, 0, len(w.changes)-1)
+	case ev.Key() == tcell.KeyPgUp:
+		w.sel = clamp(w.sel-max(1, w.page-1), 0, len(w.changes)-1)
+	case ev.Key() == tcell.KeyPgDn:
+		w.sel = clamp(w.sel+max(1, w.page-1), 0, len(w.changes)-1)
+	case ev.Key() == tcell.KeyHome:
+		w.sel = 0
+	case ev.Key() == tcell.KeyEnd:
+		w.sel = max(0, len(w.changes)-1)
 	case ev.Key() == tcell.KeyEnter || ev.Key() == tcell.KeyRune && ev.Rune() == 'l':
 		return w.selected(), true
 	default:
@@ -86,7 +96,7 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 	putStr(screen, r.x, y+1, r.w, sub, fg(colDim), tview.AlignLeft)
 	y += 3
 
-	putStr(screen, r.x, y, r.w, heading, fg(colInfo).Bold(true), tview.AlignLeft)
+	headY := y
 	y++
 	// Summaries are the point of this list: the name column gives way first.
 	sumW := 0
@@ -94,11 +104,21 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 		sumW = max(sumW, textWidth(changeSummary(p)))
 	}
 	nameW := clamp(r.w-5-sumW, 14, 28)
-	w.rowsRect = rect{r.x, y, r.w, len(w.changes)}
-	for i, p := range w.changes {
-		if y >= r.y+r.h {
-			return
-		}
+	rows := min(len(w.changes), max(0, r.y+r.h-y))
+	w.page = rows
+	if w.sel < w.off {
+		w.off = w.sel
+	} else if w.sel >= w.off+rows {
+		w.off = w.sel - rows + 1
+	}
+	w.off = clamp(w.off, 0, max(0, len(w.changes)-rows))
+	if rows < len(w.changes) {
+		heading += fmt.Sprintf(" · showing %d–%d", w.off+1, w.off+rows)
+	}
+	putStr(screen, r.x, headY, r.w, heading, fg(colInfo).Bold(true), tview.AlignLeft)
+	w.rowsRect = rect{r.x, y, r.w, rows}
+	for i := w.off; i < w.off+rows; i++ {
+		p := w.changes[i]
 		bg := colBG
 		if i == w.sel {
 			bg = colSelectLo
@@ -111,6 +131,9 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 		putStr(screen, x, y, nameW-1, p.Name, fgbg(colText, bg), tview.AlignLeft)
 		putStr(screen, x+nameW, y, max(0, r.x+r.w-x-nameW), changeSummary(p), fgbg(colAccent, bg), tview.AlignLeft)
 		y++
+	}
+	if rows < len(w.changes) {
+		return // the list fills the pane: no room for tips
 	}
 	y++
 	tips := [][2]string{
@@ -144,7 +167,7 @@ func (w *welcome) click(x, y int) *Param {
 	if !w.rowsRect.contains(x, y) {
 		return nil
 	}
-	w.sel = y - w.rowsRect.y
+	w.sel = w.off + y - w.rowsRect.y
 	return w.selected()
 }
 
