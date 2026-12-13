@@ -19,5 +19,5 @@
 | [0015](0015-ai-friendly-contributions.md) | AI-friendly contributions, issue-first, human-accountable | Accepted |
 | [0016](0016-macos-and-linux-terminals-only.md) | Target macOS and Linux terminals only; drop Android | Accepted |
 | [0017](0017-workbench-ui.md) | Workbench UI: persistent panes, tabs, palette and contextual keys | Accepted |
-| [0018](0018-opt-in-ai-explanations.md) | Opt-in AI explanations over the network | Proposed |
-| [0019](0019-menu-bar.md) | A menu bar drawn from the action registry | Proposed |
+| [0018](0018-opt-in-ai-explanations.md) | Opt-in AI explanations over the network | Accepted |
+| [0019](0019-menu-bar.md) | A menu bar drawn from the action registry | Accepted |

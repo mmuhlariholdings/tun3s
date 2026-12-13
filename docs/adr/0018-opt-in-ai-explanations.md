@@ -1,6 +1,6 @@
 # ADR-0018: Opt-in AI explanations over the network
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-13
 - Amends: the "no network" rule in SPEC NFR-6, CLAUDE.md and SECURITY.md (ADR-0003 itself is unchanged)
 

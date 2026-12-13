@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-13
 - Supersedes: ADR-0010
+- Amended by: ADR-0019 (point 4: a menu bar is a third view of the same actions)
 
 ## Context
 ADR-0010 modelled the UI on k9s: resource lists reached by `:` commands, a drill-down stack with breadcrumbs, and hints in a header. The M0 demo built that model and showed where it stops fitting a calibration editor:

@@ -1,6 +1,6 @@
 # ADR-0019: A menu bar drawn from the action registry
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-13
 - Amends: ADR-0017 point 4
 

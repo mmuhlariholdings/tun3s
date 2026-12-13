@@ -23,9 +23,9 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `?` | Every key, as an overlay | M2 |
 | `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
-| `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log *(proposed)* | M7 |
-| `F10` / `Alt`+letter | Menu bar *(proposed, ADR-0019)* | M7 |
-| `F1` | Help centre: tuning fundamentals, guides and missions *(proposed)* | M8 |
+| `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log | M7 |
+| `F10` / `Alt`+letter | Menu bar (ADR-0019) | M7 |
+| `F1` | Help centre: tuning fundamentals, guides and missions | M8 |
 
 ## Space menu
 

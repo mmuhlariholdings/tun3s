@@ -154,7 +154,7 @@ The TUI is a workbench of persistent panes (ADR-0017). A **top bar** shows the v
 | NFR-3 | Ships as a single static binary with no runtime dependencies |
 | NFR-4 | Byte-exact round trip: load and export with no edits produces an identical SHA-256 |
 | NFR-5 | Writes are atomic: write to a temp file, fsync, then rename |
-| NFR-6 | No network access at runtime; no telemetry |
+| NFR-6 | No network access at runtime and no telemetry, except opt-in AI explanations the user configures and requests (ADR-0018) |
 | NFR-7 | Unit test coverage ≥ 80% for `core/*` packages; golden tests for every view |
 | NFR-8 | Works in 80×24; best at 120×40 or larger |
 | NFR-9 | Accessible colour: the heatmap has a colour-blind-safe palette option and a numbers-only mode |
@@ -219,12 +219,12 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - Split view, braille plots, themes, keymap overrides, CLI table CSV import and export, docs and a demo GIF (vhs).
 - **AC** *(the spec gave none; written in M6, see question 14)*: Each binding in KEYMAP.md marked M6 works. Golden snapshots of the split view, the plot and the themes pass at 80×24 and 120×40. For every fixture table, `tun3s table T --csv` then `tun3s table T --from-csv` saves nothing, and changing one cell in the CSV changes only that cell. A keymap override in `config.yaml` rebinds its action, and conflicts and unknown names are reported at startup. The four ADR-0016 targets build. `docs/demo.gif` is rendered from the committed `docs/demo.tape` on synthetic data.
 
-### M7 — Files and workspaces from the workbench *(proposed, after v0.1)*
+### M7 — Files and workspaces from the workbench
 - **File picker** (`Ctrl+O`, palette *Open file*): a keyboard-first browser of the disk, filtered by type (XDF, bin, CSV) with fuzzy search, recent files and recent folders. It opens a file in the role it fits: a ROM to edit, a stock ROM to compare against, a definition, or a log.
 - **Switch files in place:** change the ROM, stock ROM, definition or log of the open session without quitting. Unsaved edits are saved, kept as a revision or discarded first, never lost silently. Recent sessions are listed on the start screen.
 - **New workspace** (palette *New workspace*, `tun3s` with no arguments outside a workspace): a short flow that names the vehicle, then picks the definition, the stock ROM, the ROM to start from (stock by default) and any logs with the file picker, imports them (read-only, SHA-256 checked, as `tun3s init` and `import` do) and opens the result.
-- **Menu bar**, if ADR-0019 is accepted.
-- **AC:** From a running workbench, a user can open another bin, a different stock ROM, a different XDF and a log without quitting, and an unsaved edit is never lost on the way (integration test). The new-workspace flow produces the same workspace as `tun3s init` plus `import` on the same files. Originals are never opened for writing (test with read-only fixtures). Golden snapshots of the picker, the flow and (with ADR-0019) the menus pass at 80×24 and 120×40. Each M7 binding in KEYMAP.md works.
+- **Menu bar** (ADR-0019).
+- **AC:** From a running workbench, a user can open another bin, a different stock ROM, a different XDF and a log without quitting, and an unsaved edit is never lost on the way (integration test). The new-workspace flow produces the same workspace as `tun3s init` plus `import` on the same files. Originals are never opened for writing (test with read-only fixtures). Golden snapshots of the picker, the flow and the menus pass at 80×24 and 120×40. Each M7 binding in KEYMAP.md works.
 
 ### M8 — Learn: help centre, guides and missions *(proposed)*
 - **Help centre** (`F1`, palette *Learn*, the Learn menu): articles that take someone who has never tuned to the fundamentals, then to tuning in tun3s. Topics: what an ECU calibration is; reading a map (axes, units, interpolation); torque-based engine management; boost (targets, limits, wastegate control, boost by gear); fuelling and lambda; ignition timing and knock; limiters (rev, speed, torque); logging and reading logs; making a change safely and checking it with a log. Articles are Markdown embedded in the binary and also published in `docs/learn/`.
@@ -233,7 +233,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - **Missions (training mode):** game-style assignments on a synthetic *training car* that ships with tun3s, so nothing real is at risk. Each mission has a briefing, a goal checked by the program, hints, and a debrief explaining the concept. Examples: find and read a value; raise the rev limiter by 200 rpm; add 10 % boost only in 4th gear and up above 3000 rpm; pull 2° of timing where a log shows knock; smooth a stepped table; review and export a change set. Progress (missions done, best times, streaks) is stored in the config directory. Missions are data (YAML) so the community can add more.
 - **AC:** Every article and guide renders in the help centre at 80×24 and 120×40 (goldens for the index and one article). Every mission can be completed by a scripted key sequence in a test, and a wrong attempt is detected with a helpful hint. The offline explainer's heuristics are unit-tested on the synthetic fixtures, including one custom-template parameter. Nothing in M8 uses the network.
 
-### M9 — AI explanations *(proposed; needs ADR-0018 accepted)*
+### M9 — AI explanations *(planned; ADR-0018)*
 - `ai:` in `config.yaml` (enabled, provider, model; the key from `ANTHROPIC_API_KEY` or a 0600 key file), palette *Configure AI* to set it up, and *Test connection*.
 - *Explain this change* (one parameter), *Explain these changes* (the start screen's list, a diff between revisions, or a whole ROM against stock) and *What is this parameter?* with the model's help, each showing what will be sent first. `tun3s explain` does the same from the CLI.
 - With AI off, the same actions offer *Copy prompt*, which puts the same context on the clipboard for use in any chat app.
@@ -312,7 +312,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - The demo GIF is rendered with vhs from `docs/demo.tape` (`make demo-gif`), using `tun3s open` on the synthetic fixtures with a throwaway `TUN3S_HOME`.
     - Not built: pasting TSV from the system clipboard (it needs an asynchronous clipboard read in tcell), a typed `:action` runner, and remapping key sequences. Each can be its own issue.
 15. *(planning M7–M9, after the owner's feature requests)* Choices made, simplest first:
-    - The requests are grouped by dependency: files and workspaces first (M7), then learning, which needs no decisions (M8), then AI, which needs ADR-0018 (M9). The menu bar needs ADR-0019 and lands with M7 if accepted. Both ADRs are *Proposed*.
+    - The requests are grouped by dependency: files and workspaces first (M7), then learning, which needs no decisions (M8), then AI, which needs ADR-0018 (M9). The menu bar needs ADR-0019 and lands with M7. *(Both ADRs accepted by the owner on 2026-12-13, with the Claude Go SDK approved for M9; the order M7, M8, M9 stands.)*
     - The help centre and missions are offline and built on synthetic data. Is that the right order, or should AI come before learning?
     - Which "coming from" platforms matter most? The list in M8 is a first guess; each guide is a separate piece of work.
     - Missions use the existing demo car, grown into a training car with a matching synthetic log. Should there also be missions that run on the user's own files (read-only)?
