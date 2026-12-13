@@ -113,6 +113,7 @@ tun3s/
       codec/        # ElementLayout → read/write uint/int/float
       expr/         # lexer, parser, AST eval, inverse solver
       diff/
+      datalog/      # columnar log Frame, ranges, envelopes (log viewer)
       overlay/
       checksum/     # Provider interface + "delegated" no-op
     app/
@@ -125,11 +126,13 @@ tun3s/
       config/
     tui/
       workbench/ keymap/ theme/
+      logview/      # read-only log viewer: braille charts, cursor, picker
+      demo/         # M0 prototype on synthetic data (SPEC open question 5)
       panes/
         navigator/ tableeditor/ card/ inspector/ hex/ logs/ revisions/
       overlays/     # palette, space menu, help, confirm, toasts
       widgets/      # heatmap grid, braille plot, segmented control, range bar
-    cli/            # cobra commands
+    cli/            # cobra commands; infra comes in as options from main
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)
     golden/         # TUI snapshots
@@ -285,7 +288,7 @@ sequenceDiagram
 
 ## 7. Datalog overlay model
 
-1. Read the CSV into a columnar `Frame` (float64 columns, time column).
+1. Read the CSV into a columnar `Frame` (float64 columns, time column). This exists already: `infra/logcsv` reads the file into `core/datalog.Frame`, and `tui/logview` plots it (SPEC FR-LOG-7). The cli layer may not import infra, so `cmd/tun3s` passes `logcsv.Load` to `cli.Execute` as an option.
 2. Map columns to semantic channels through the profile.
 3. For the table, look up the axis channels in `axis_map`.
 4. **Cell assignment:** for each sample, find the breakpoint interval on each axis. Assign the sample to the **nearest breakpoint** (the default, which matches how most ECUs weight cells), or split it between neighbouring cells with bilinear weights (`overlay.mode: bilinear`).

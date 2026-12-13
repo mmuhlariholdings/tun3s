@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place, and the log viewer (`tun3s log`) arrived ahead of M5.
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It is laid out as a workbench, like the best modern terminal apps: a parameter tree, open tables as tabs, an inspector that explains whatever you are looking at, and a command palette that finds anything.
 
@@ -118,9 +118,26 @@ In the demo, try:
 - `Space` for a menu of every action, and `?` for every key
 - `/boost` to filter the list, `o` to group by category, type or changed, and `h` / `l` to fold groups
 - `Tab` to move between panes, `{` `}` to switch tabs, `x` to close one, `z` to zoom, Esc to step back and `q` to quit
+- `Space l` to open the sample datalog in the log viewer
 - the mouse: click parameters, tabs, modes and cells, and scroll with the wheel
 
 The terminal must be at least 80×24; 140×40 or larger shows every pane at full width.
+
+### Log viewer
+
+Open a datalog CSV from any logging tool as charts:
+
+```bash
+./bin/tun3s log pull.csv
+```
+
+tun3s works out the delimiter (comma, semicolon, tab or pipe), decimal commas, preamble lines, the header and units rows, and the time column (seconds, milliseconds or `hh:mm:ss`). It lists anything it guessed or skipped under *Import notes* in the inspector. To print the channels, ranges and notes without opening the viewer:
+
+```bash
+./bin/tun3s log --info pull.csv
+```
+
+In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log, `j` `k` pick a channel and `J` `K` reorder, `1` `2` switch between stacked charts and one overlay, `c` chooses channels by name and `a` switches the y scale between the visible window and the whole log. The inspector shows every channel at the cursor, and the min, max and mean of the focused channel across the window. In `tun3s demo`, `Space l` opens a synthetic 3rd-gear pull. Logs are opened read-only and are never written.
 
 Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
 

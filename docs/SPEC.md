@@ -131,6 +131,7 @@ The TUI is a workbench of persistent panes (ADR-0017). A **top bar** shows the v
 - **FR-LOG-4 (M)** Overlay modes (`o` cycles): **hits** (outline cells by sample count), **dwell** (time spent), **value** (mean of a chosen channel per cell, e.g. actual boost), **deviation** (actual − target).
 - **FR-LOG-5 (S)** Filters: time range, gear, minimum throttle, and steady-state-only (low d(rpm)/dt).
 - **FR-LOG-6 (C)** Suggest corrections: propose a cell adjustment from deviation (e.g. boost target or fuel trims), shown as a preview diff that is never applied automatically.
+- **FR-LOG-7 (S)** Log viewer: open a log on its own, read-only, as time-series charts. Stacked charts (one per channel) or one overlay chart; a cursor that reads every shown channel at one instant; min, max and mean over the visible window; zoom and pan; a channel picker. `tun3s log FILE.csv` opens it, and `--info` prints the channels, ranges and import notes instead. *Delivered ahead of M5 at the owner's request, together with the FR-LOG-1 importer; see Open question 8.*
 
 ### 6.7 CLI (headless)
 - **FR-CLI-1 (M)** `tun3s get <param> [--raw|--json]` prints a parameter.
@@ -211,7 +212,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - **AC:** A full scenario script (init → import → edit → save → diff → export) passes as an integration test. The exported file differs from the baseline only at the edited addresses.
 
 ### M5 — Datalog overlay
-- CSV import, mapping profiles, axis map, overlay modes, log filters.
+- CSV import (done early), mapping profiles, axis map, overlay modes, log filters.
 - **AC:** With a synthetic log of known samples, hit counts and mean values per cell match hand-calculated expectations, including the cell-boundary rules in ARCHITECTURE §7.
 
 ### M6 — Polish
@@ -226,3 +227,8 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 5. *(M0)* `tun3s demo` is a read-only prototype of the M2 workbench (ADR-0017). It runs on built-in synthetic data in `internal/tui/demo`, so the navigation can be tried before the core exists. It is not an ADR-0012 component, and it is replaced by the real views in M2. When M2 lands, delete the package, or keep it only if it is rebuilt on top of `app`.
 6. *(M0)* go.mod declares Go 1.24, because the pinned tview/tcell/cobra versions need it. CLAUDE.md says ≥ 1.23, and 1.24 meets that.
 7. *(M0 demo review)* The UI labels follow tuner vocabulary: Vehicle, Definition, ROM, Stock, Revision (§5). Is "Vehicle" the right word for a workspace, or would "Car" or "Project" read better? And should `:ws` get a matching alias such as `:car`?
+8. *(log viewer, ahead of M5)* At the owner's request, the CSV importer (FR-LOG-1) and a log viewer (FR-LOG-7) landed before M1. Choices made, simplest first:
+   - `core/datalog` holds the columnar `Frame` from ARCHITECTURE §7 (stdlib only); `infra/logcsv` reads files into it; `tui/logview` draws it with braille line plots (ADR-0009's renderer, used here ahead of M6 for logs only).
+   - The importer needs no profile: it detects the delimiter, decimal comma, preamble, header and units rows, and finds the time column by name (seconds, milliseconds, microseconds or `hh:mm:ss`). With no time unit and a median step of 5 or more it assumes milliseconds and says so. Mapping profiles (FR-LOG-2) remain M5. Check these rules against real MHD and DS1 logs (question 1).
+   - Until the M2 workbench exists, `tun3s log` opens the viewer in the demo shell (`internal/tui/demo`) with no ROM loaded, and the demo has a synthetic sample log under *Logs*.
+   - Overlaying a log on a table stays M5.
