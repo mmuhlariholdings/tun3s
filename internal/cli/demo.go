@@ -12,9 +12,9 @@ func newDemoCmd() *cobra.Command {
 		Long: `Open a prototype of the tun3s UI with synthetic sample data.
 
 Nothing is read from or written to disk. Use it to get a feel for the
-navigation: :tables, :scalars, :flags, :all, :cat, :diff, / to filter,
-Enter to open, Tab to switch display modes, Esc to go back, ? for help,
-and :q to quit.`,
+workbench: Ctrl+P finds anything, Space shows every action, / filters the
+list, Enter opens, Tab moves between panes, Esc steps back, ? lists every
+key and q quits. Space l opens a sample datalog in the log viewer.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			return demo.Run(cmd.Context())
