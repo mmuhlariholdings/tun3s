@@ -30,7 +30,13 @@ Try the terminal UI with built-in synthetic data. The demo is a read-only protot
 ./bin/tun3s demo
 ```
 
-In the demo, try `:scalars`, `:flags`, `:cat` and `:diff` to switch views, `/boost` to filter, Enter to open a table, `hjkl` to move, Tab to cycle value/Δ/Δ%/stock, `d` to describe, Esc to go back, `?` for help and `:q` to quit. The terminal must be at least 80×24; 120×40 or larger looks best.
+In the demo, try:
+
+- `1`–`6` to switch between Tables, Scalars, Flags, All, Diff and Categories
+- `:` to open the palette, then type part of a name (`:lambda`) and press Enter to jump straight to it
+- `/boost` to filter, `o` to organise the list by category, type or none, and Enter or Space to fold a group
+- Enter to open a table, `hjkl` to move, and Tab to cycle Value, Δ, Δ% and Stock
+- `p` to toggle the preview pane, `d` to describe, Esc to go back, `?` for help and `:q` to quit The terminal must be at least 80×24; 120×40 or larger looks best.
 
 Other targets: `make test`, `make lint`, `make golden-update` (rewrite UI snapshots) and `make build-all` (cross-compile for linux and darwin, amd64 and arm64, into `dist/`).
 

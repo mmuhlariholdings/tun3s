@@ -294,7 +294,7 @@ sequenceDiagram
 ## 8. TUI architecture
 
 - **Framework:** `rivo/tview` on `gdamore/tcell/v2`, the same stack as k9s (ADR-0002).
-- **AppShell:** a fixed layout with header (3 rows), main page stack, hint bar, prompt/flash line.
+- **AppShell:** a fixed layout: header (6 rows: session info and aligned hints), a tab bar of top-level views, the prompt, the main page stack, a breadcrumb/status line and a flash line. Help and the command palette draw as overlays.
 - **Router:** a stack of `View`s. `Push` on drill-down, `Pop` on Esc. A `:command` replaces the stack root. Breadcrumbs come from the stack.
 - **View interface:**
 

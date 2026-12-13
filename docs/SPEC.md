@@ -41,19 +41,21 @@ The output is a modified .bin, which you flash with your existing tool (MHD for 
 
 ## 5. Core concepts (domain glossary)
 
-| Term | Meaning | k9s analogue |
-|---|---|---|
-| **Workspace** | A car: its definitions, baseline bin, revisions, logs and settings | Context / cluster |
-| **Definition** | A parsed XDF describing parameters, addresses and scaling | CRD / API schema |
-| **Image** | An in-memory byte buffer of a .bin plus edit history | Cluster state |
-| **Baseline** | The image to compare against (usually stock) | — |
-| **Parameter** | A scalar, flag, or table (1D/2D/3D) defined by the definition | Resource kind |
-| **Category** | Grouping from the XDF (e.g. Boost, Fuel, Ignition) | Namespace |
-| **Axis** | Row or column breakpoints of a table; fixed labels or read from the bin | — |
-| **Scaling** | Raw ↔ engineering-unit conversion (XDF `MATH` equation) | — |
-| **Revision** | An immutable snapshot of an image, stored in the workspace's git repo | Rollout history |
-| **Log** | A datalog CSV plus a column mapping profile | Logs view |
-| **Overlay** | Log samples projected onto a table's axes | — |
+The UI uses the words tuners already use; the code and these docs keep the domain terms. The *UI label* column gives the word on screen.
+
+| Term | UI label | Meaning | k9s analogue |
+|---|---|---|---|
+| **Workspace** | Vehicle | A car: its definitions, baseline bin, revisions, logs and settings | Context / cluster |
+| **Definition** | Definition | A parsed XDF describing parameters, addresses and scaling | CRD / API schema |
+| **Image** | ROM | An in-memory byte buffer of a .bin plus edit history | Cluster state |
+| **Baseline** | Stock | The image to compare against (usually stock) | — |
+| **Parameter** | Parameter | A scalar, flag, or table (1D/2D/3D) defined by the definition | Resource kind |
+| **Category** | Category | Grouping from the XDF (e.g. Boost, Fuel, Ignition) | Namespace |
+| **Axis** | Axis | Row or column breakpoints of a table; fixed labels or read from the bin | — |
+| **Scaling** | Equation | Raw ↔ engineering-unit conversion (XDF `MATH` equation) | — |
+| **Revision** | Revision | An immutable snapshot of an image, stored in the workspace's git repo | Rollout history |
+| **Log** | Log | A datalog CSV plus a column mapping profile | Logs view |
+| **Overlay** | Overlay | Log samples projected onto a table's axes | — |
 
 ## 6. Functional requirements
 
@@ -81,7 +83,7 @@ IDs: `FR-<area>-<n>`. Priority: **M** = must (v1), **S** = should, **C** = could
 - **FR-EXP-3 (M)** Quantisation feedback: when an entered value cannot be represented exactly, show the value actually stored (e.g. `you typed 1.03 → stored 1.0312`).
 
 ### 6.4 Views (TUI)
-All views share a header with workspace, definition, image name, dirty state and checksum status, a hint bar for context keys, a breadcrumb trail, and a flash/status line.
+All views share a header with the vehicle, definition, ROM (with its changed count), stock ROM, current revision and checksum status, plus the hints for the current view with their descriptions aligned in columns. Below it, a tab bar shows the top-level views (keys `1`–`6`). A breadcrumb trail and a flash/status line sit at the bottom. Help and the command palette open as overlays, so they don't add navigation levels.
 
 | View | Command | Purpose |
 |---|---|---|
@@ -110,6 +112,10 @@ All views share a header with workspace, definition, image name, dirty state and
 - **FR-UI-10 (M)** Mouse support is optional (click to select, wheel to scroll); everything must also work from the keyboard alone.
 - ~~**FR-UI-11**~~ Dropped: no compact phone layout (ADR-0016). 80×24 is the minimum supported size.
 - ~~**FR-UI-12**~~ Dropped: plain-key alternatives to Ctrl and Esc are conveniences, not a requirement (ADR-0016).
+- **FR-UI-13 (S)** Lists can be organised by category, by type or not at all (`o`), with foldable groups, like TunerPro's parameter tree.
+- **FR-UI-14 (S)** In terminals at least 100 columns wide, lists show a preview pane for the selection (a compact heatmap, value and stock, or flag state); `p` toggles it.
+- **FR-UI-15 (S)** The `:` prompt is a palette: it lists matching commands and parameters, and choosing a parameter opens it directly, with its list as the root so Esc goes back to it.
+- **FR-UI-16 (M)** The table editor shows the display modes as tabs, a colour scale with its range for the current mode, axis names with their units, and an inspector for the focused cell (position, value, stock, change, changed-cell count, limits).
 
 ### 6.5 Editing, undo & revisions
 - **FR-ED-1 (M)** All edits go through a command layer that records undo and redo (`u` / `Ctrl+r`), grouped per user action.
@@ -220,3 +226,4 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 4. Is a "compare two cars" view useful, or only within a workspace?
 5. *(M0)* `tun3s demo` is a read-only prototype of the M2 shell. It runs on built-in synthetic data in `internal/tui/demo`, so the navigation can be tried before the core exists. It is not an ADR-0012 component, and it is replaced by the real views in M2. When M2 lands, delete the package, or keep it only if it is rebuilt on top of `app`.
 6. *(M0)* go.mod declares Go 1.24, because the pinned tview/tcell/cobra versions need it. CLAUDE.md says ≥ 1.23, and 1.24 meets that.
+7. *(M0 demo review)* The UI labels follow tuner vocabulary: Vehicle, Definition, ROM, Stock, Revision (§5). Is "Vehicle" the right word for a workspace, or would "Car" or "Project" read better? And should `:ws` get a matching alias such as `:car`?

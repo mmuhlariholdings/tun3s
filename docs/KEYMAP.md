@@ -2,15 +2,18 @@
 
 Following k9s: `:` for commands, `/` to filter, Enter to drill in, Esc to go back, `?` for help. Every binding maps to a named action and can be remapped in `config.yaml` (ADR-0010). The **M** column shows the milestone that delivers it.
 
+We also borrow from other terminal apps where it keeps navigation shallow: a tab bar with number keys (as in lazygit and btop), a command palette that also jumps to parameters, a preview pane (as in file managers such as ranger), and help as an overlay rather than another level. ADR-0010 asks for differences from k9s to be recorded here; these are additions, and the k9s keys all still work.
+
 ## Global
 
 | Key | Action | M |
 |---|---|---|
-| `:` | Command prompt (with autocomplete) | M2 |
+| `:` | Command palette: matching commands and parameters; Enter runs or opens the highlighted one, ↑ ↓ choose, Tab completes | M2 |
+| `1`–`6` | Tables, Scalars, Flags, All, Diff, Categories (resets the stack, like a `:` command) | M2 |
 | `/` | Filter current view | M2 |
 | `Esc` | Clear filter, close prompt, or pop view | M2 |
 | `Enter` | Drill into the selection | M2 |
-| `?` | Help for the current view | M2 |
+| `?` | Help for the current view, as an overlay (Esc or `?` closes it) | M2 |
 | `Ctrl+c` / `:q` | Quit (asks if there are unsaved changes) | M2 |
 | `d` | Describe the selected parameter | M2 |
 | `x` | Hex view of the selected parameter | M2 |
@@ -19,6 +22,15 @@ Following k9s: `:` for commands, `/` to filter, Enter to drill in, Esc to go bac
 | `w` | Save revision | M4 |
 | `X` | Export bin | M4 |
 | `Ctrl+w s` | Split view | M6 |
+
+## Lists
+
+| Key | Action | M |
+|---|---|---|
+| `o` | Organise by category → type → none (like TunerPro's parameter tree) | M2 |
+| `Enter` / `Space` on a group | Fold or unfold the group | M2 |
+| `h` / `l` | Fold the current group / unfold it | M2 |
+| `p` | Toggle the preview pane (needs at least 100 columns) | M2 |
 
 ## Alternative keys
 
