@@ -1,0 +1,19 @@
+# Generic column names seen in many loggers. Edit a copy in your config
+# directory's profiles/ folder to change it: a profile there with the same
+# name replaces this one.
+name: generic
+unverified: false
+channels:
+  rpm: [RPM, Engine speed, Engine RPM, Engine Speed (rpm), nmot]
+  load: [Load, Engine load, Load (Actual), Calculated load]
+  throttle: [Throttle, Throttle position, Accelerator pedal, Pedal, TPS]
+  boost_actual: [Boost, Boost (Actual), Boost pressure, MAP, Manifold pressure]
+  boost_target: [Boost target, Boost (Target), Boost setpoint, Boost request]
+  iat: [IAT, Intake air temperature, Intake temp, Charge air temperature]
+  afr: [AFR, Air fuel ratio]
+  lambda: [Lambda, Lambda actual]
+  gear: [Gear, Gear position]
+  speed: [Speed, Vehicle speed]
+  wgdc: [WGDC, Wastegate duty cycle, Wastegate]
+  timing_cyl[n]: ["Timing cyl {n}", "Ignition timing cyl {n}"]
+  knock_cyl[n]: ["Knock cyl {n}", "Knock retard cyl {n}"]
