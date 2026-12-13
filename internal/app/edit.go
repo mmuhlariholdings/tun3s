@@ -384,6 +384,13 @@ func (s *Session) Save(save Saver, path string) error {
 	return nil
 }
 
+// markSaved records that the ROM was written to path as it is now.
+func (s *Session) markSaved(path string) {
+	if s.Image != nil {
+		s.savedSHA, s.SavedPath = s.Image.SHA256(), path
+	}
+}
+
 func samePath(a, b string) bool {
 	aa, errA := filepath.Abs(a)
 	bb, errB := filepath.Abs(b)
