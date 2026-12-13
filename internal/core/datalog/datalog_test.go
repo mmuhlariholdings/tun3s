@@ -168,13 +168,14 @@ func TestSuggest(t *testing.T) {
 			{Name: "Ambient pressure", Values: []float64{1, 1}},
 			{Name: "Gear", Values: []float64{3, 3}},
 			{Name: "Throttle", Values: []float64{10, 90}},
+			{Name: "Boost target", Values: []float64{1, 22}},
 			{Name: "Boost actual", Values: []float64{1, 20}},
 			{Name: "Engine speed", Values: []float64{2000, 6000}},
 			{Name: "Empty", Values: []float64{nan, nan}},
 		},
 	}
 	got := f.Suggest(3)
-	want := []int{4, 3, 2} // rpm, boost, throttle: in priority order
+	want := []int{5, 4, 2} // rpm, measured boost, throttle: in priority order
 	if len(got) != len(want) {
 		t.Fatalf("Suggest = %v, want %v", got, want)
 	}

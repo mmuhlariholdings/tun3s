@@ -202,6 +202,39 @@ var suggestions = [][]string{
 	{"wgdc", "wastegate"},
 }
 
+// setpointWords mark channels that hold a request rather than a measurement.
+var setpointWords = []string{"target", "desired", "request", "setpoint", "spec", "limit"}
+
+// match returns the first usable channel whose name contains one of frags.
+// With measured set, channels named like a setpoint are skipped.
+func (f *Frame) match(frags []string, taken map[int]bool, measured bool) int {
+	for i, c := range f.Channels {
+		if taken[i] {
+			continue
+		}
+		if _, _, ok := c.Range(); !ok {
+			continue
+		}
+		name := strings.ToLower(c.Name) + " "
+		if measured && containsAny(name, setpointWords) {
+			continue
+		}
+		if containsAny(name, frags) {
+			return i
+		}
+	}
+	return -1
+}
+
+func containsAny(s string, subs []string) bool {
+	for _, sub := range subs {
+		if strings.Contains(s, sub) {
+			return true
+		}
+	}
+	return false
+}
+
 // Suggest picks up to n channels worth showing first: engine speed, boost,
 // throttle, mixture, timing and so on, by name. If names don't help, it picks
 // channels whose value changes. Channels with no values are never picked.
@@ -220,15 +253,11 @@ func (f *Frame) Suggest(n int) []int {
 		if len(out) == n {
 			return out
 		}
-	search:
-		for i, c := range f.Channels {
-			name := strings.ToLower(c.Name) + " "
-			for _, fr := range frags {
-				if _, ok := usable(i); ok && !taken[i] && strings.Contains(name, fr) {
-					pick(i)
-					break search
-				}
-			}
+		// Prefer what the engine did over what it was asked to do.
+		if i := f.match(frags, taken, true); i >= 0 {
+			pick(i)
+		} else if i := f.match(frags, taken, false); i >= 0 {
+			pick(i)
 		}
 	}
 	for _, wantChange := range []bool{true, false} {
