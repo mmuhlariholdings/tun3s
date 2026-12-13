@@ -37,6 +37,7 @@ func init() {
 		{title: "Zoom the focused pane", leader: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
 		{title: "Hex view", leader: 'h', run: func(s *Shell) { s.openHex() }},
 		{title: "Show raw values", run: func(s *Shell) { s.toggleRaw() }},
+		{title: "Split the main pane: two tabs side by side", run: func(s *Shell) { s.toggleSplit() }},
 		{title: "Save a revision, or the working ROM", leader: 'w', run: func(s *Shell) { s.save() }},
 		{title: "Undo", keys: "u", run: func(s *Shell) { s.undo(false) }},
 		{title: "Redo", keys: "U  Ctrl+R", run: func(s *Shell) { s.undo(true) }},

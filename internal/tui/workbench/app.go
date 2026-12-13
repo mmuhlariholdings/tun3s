@@ -122,6 +122,12 @@ type Shell struct {
 	themeSel       int
 	coloursChecked bool
 
+	// Split view (split.go).
+	split      bool
+	splitOther *tab // the tab in the unfocused half
+	splitRight bool // the active tab is in the right half
+	splitRects [2]rect
+
 	root tview.Primitive
 
 	// Quit is called on q or Ctrl+C.
@@ -155,6 +161,10 @@ func (s *Shell) open(p *Param) {
 	s.nav.selectParam(p)
 	for i, t := range s.tabs {
 		if t.p == p && t.hx == nil {
+			if s.showingOther(t) {
+				s.switchHalf()
+				return
+			}
 			s.active = i
 			return
 		}
@@ -244,6 +254,9 @@ func (s *Shell) cycleTab(d int) {
 		return
 	}
 	s.active = (max(s.active, 0) + d + len(s.tabs)) % len(s.tabs)
+	if s.showingOther(s.tabs[s.active]) {
+		s.active = (s.active + d + len(s.tabs)) % len(s.tabs)
+	}
 	s.focus = focusMain
 }
 
@@ -335,11 +348,7 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.openPalette()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
-		if s.focus == focusNav {
-			s.focus = focusMain
-		} else {
-			s.focusNavPane()
-		}
+		s.tabKey(ev.Key() == tcell.KeyBacktab)
 		return
 	case tcell.KeyEscape:
 		s.escape()
@@ -556,6 +565,9 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		}
 	case s.mainRect.contains(x, y):
 		s.focus = focusMain
+		if s.splitOK() && s.mainRect.w >= minSplitW {
+			s.clickSplit(x, y)
+		}
 		if t := s.activeTab(); t != nil {
 			if t.ed != nil {
 				t.ed.click(x, y)
@@ -633,6 +645,13 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 	}
 }
 
+func b2i(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
 // layoutPanes splits the body into navigator, editor and inspector. Narrow
 // terminals give an open editor the whole width; zoom shows only the focused pane.
 func (s *Shell) layoutPanes(body rect) {
@@ -646,6 +665,15 @@ func (s *Shell) layoutPanes(body rect) {
 	editorOnly := body.w < splitW && s.focus == focusMain && s.activeTab() != nil
 	showNav := s.showNav && !editorOnly
 	showInsp := s.showInspector && inspW > 0
+	// A split needs room for two tabs: the inspector gives way, then the list.
+	if s.split && !s.zoom {
+		if showInsp && body.w-navW*b2i(showNav)-inspW < minSplitW {
+			showInsp = false
+		}
+		if showNav && body.w-navW < minSplitW && s.focus == focusMain {
+			showNav = false
+		}
+	}
 	if s.zoom {
 		showNav, showInsp = s.focus == focusNav, false
 	}
@@ -704,6 +732,10 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 
 func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	focused := s.focus == focusMain
+	if s.splitOK() && r.w >= minSplitW {
+		s.drawSplit(screen, r)
+		return
+	}
 	panel(screen, r, focused, colBG)
 	if len(s.tabs) == 0 {
 		st := fg(colDim)
@@ -715,13 +747,7 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	// Tab strip. Scroll it so the active tab is always visible.
 	labels := make([]string, len(s.tabs))
 	for i, t := range s.tabs {
-		labels[i] = " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
-		if t.hx != nil {
-			labels[i] = " ⌗ " + t.p.Name + " hex "
-		}
-		if t.p.Modified() && !t.cmp {
-			labels[i] += "● "
-		}
+		labels[i] = s.tabLabel(t)
 	}
 	avail := r.w - 6
 	first := 0
@@ -762,7 +788,24 @@ func (s *Shell) drawMain(screen tcell.Screen, r rect) {
 	in := r.inner()
 	in.y++ // breathing room under the tabs
 	in.h--
-	switch t := s.activeTab(); {
+	s.drawTab(screen, in, s.activeTab(), focused)
+}
+
+// tabLabel is a tab's title in the strip.
+func (s *Shell) tabLabel(t *tab) string {
+	label := " " + kindIcon(t.p.Kind) + " " + t.p.Name + " "
+	if t.hx != nil {
+		label = " ⌗ " + t.p.Name + " hex "
+	}
+	if t.p.Modified() && !t.cmp {
+		label += "● "
+	}
+	return label
+}
+
+// drawTab draws a tab's content, or the start screen for nil.
+func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
+	switch {
 	case t == nil:
 		s.welcome.draw(screen, in, focused)
 	case t.rv != nil:
