@@ -18,6 +18,7 @@ var (
 	ErrNoImage      = errors.New("no ROM image loaded")
 	ErrNotFound     = errors.New("no parameter matches")
 	ErrNotAvailable = errors.New("not available in this build")
+	ErrSizeMismatch = errors.New("the stock ROM and the ROM differ in size")
 )
 
 // DefinitionLoader reads a definition file; infra/xdf.Load implements it.
@@ -36,8 +37,11 @@ type Loaders struct {
 type Session struct {
 	Def     *def.Definition
 	Image   *image.Image // nil when no bin was given
+	Stock   *image.Image // baseline to compare against; nil when none was given
 	DefPath string
 	BinPath string
+
+	StockPath string
 }
 
 // Open loads a definition and, if binPath isn't empty, a ROM image.
@@ -64,6 +68,26 @@ func Open(l Loaders, defPath, binPath string) (*Session, error) {
 		s.Image = image.New(b)
 	}
 	return s, nil
+}
+
+// OpenStock loads the baseline image to compare the ROM against. It must
+// be the same size as the ROM.
+func (s *Session) OpenStock(l Loaders, path string) error {
+	if s.Image == nil {
+		return ErrNoImage
+	}
+	if l.Bin == nil {
+		return fmt.Errorf("ROM loading: %w", ErrNotAvailable)
+	}
+	b, err := l.Bin(path)
+	if err != nil {
+		return err
+	}
+	if len(b) != s.Image.Len() {
+		return fmt.Errorf("%w: %s is %d bytes, %s is %d", ErrSizeMismatch, path, len(b), s.BinPath, s.Image.Len())
+	}
+	s.Stock, s.StockPath = image.New(b), path
+	return nil
 }
 
 // ListQuery filters List. A nil Kind matches every kind; Text matches
@@ -164,27 +188,37 @@ type Reading struct {
 	Analysis expr.Analysis
 }
 
-// Read reads a parameter from the image.
-func (s *Session) Read(p def.Parameter) (*Reading, error) {
-	if s.Image == nil {
+// Read reads a parameter from the ROM.
+func (s *Session) Read(p def.Parameter) (*Reading, error) { return s.read(s.Image, p) }
+
+// ReadStock reads a parameter from the stock ROM.
+func (s *Session) ReadStock(p def.Parameter) (*Reading, error) {
+	if s.Stock == nil {
+		return nil, fmt.Errorf("stock: %w", ErrNoImage)
+	}
+	return s.read(s.Stock, p)
+}
+
+func (s *Session) read(img *image.Image, p def.Parameter) (*Reading, error) {
+	if img == nil {
 		return nil, ErrNoImage
 	}
 	r := &Reading{Param: p}
 	switch p := p.(type) {
 	case *def.Scalar:
-		v, err := values.ReadScalar(s.Image, p)
+		v, err := values.ReadScalar(img, p)
 		if err != nil {
 			return nil, err
 		}
 		r.Scalar, r.Analysis = &v, p.Scale.Analyze(p.Layout)
 	case *def.Flag:
-		v, err := values.ReadFlag(s.Image, p)
+		v, err := values.ReadFlag(img, p)
 		if err != nil {
 			return nil, err
 		}
 		r.Flag = &v
 	case *def.Table:
-		v, err := values.ReadTable(s.Def, s.Image, p)
+		v, err := values.ReadTable(s.Def, img, p)
 		if err != nil {
 			return nil, err
 		}

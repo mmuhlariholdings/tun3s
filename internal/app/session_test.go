@@ -191,3 +191,43 @@ func TestCheck(t *testing.T) {
 		}
 	}
 }
+
+func TestStock(t *testing.T) {
+	s := open(t)
+	if _, err := s.ReadStock(s.Def.Lookup("xdf:0x1")); !errors.Is(err, ErrNoImage) {
+		t.Errorf("no stock: %v", err)
+	}
+	stock := []byte{20, 140, 0, 0, 5, 6, 0, 0}
+	l := Loaders{Bin: func(path string) ([]byte, error) {
+		switch path {
+		case "short.bin":
+			return stock[:4], nil
+		case "missing.bin":
+			return nil, errors.New("no such file")
+		}
+		return stock, nil
+	}}
+	if err := s.OpenStock(l, "short.bin"); !errors.Is(err, ErrSizeMismatch) || s.Stock != nil {
+		t.Errorf("short stock: %v", err)
+	}
+	if err := s.OpenStock(l, "missing.bin"); err == nil {
+		t.Error("missing stock opened")
+	}
+	if err := s.OpenStock(Loaders{}, "stock.bin"); !errors.Is(err, ErrNotAvailable) {
+		t.Errorf("no loader: %v", err)
+	}
+	if err := s.OpenStock(l, "stock.bin"); err != nil || s.StockPath != "stock.bin" {
+		t.Fatalf("stock: %v", err)
+	}
+	r, err := s.ReadStock(s.Def.Lookup("xdf:0x1"))
+	if err != nil || r.Scalar.Value != 200 {
+		t.Errorf("stock scalar = %+v, %v", r, err)
+	}
+	if r, _ := s.ReadStock(s.Def.Lookup("xdf:0x3")); r.Flag.Set {
+		t.Error("stock flag is set")
+	}
+	noBin, _ := Open(loaders(testDef(), nil), "test.xdf", "")
+	if err := noBin.OpenStock(l, "stock.bin"); !errors.Is(err, ErrNoImage) {
+		t.Errorf("stock without a ROM: %v", err)
+	}
+}
