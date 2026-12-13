@@ -351,13 +351,16 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
 
 ## Releasing
 
-Releases are made by pushing a tag from `main`:
+Releases are cut from `main`, in either of two ways:
+
+- **From GitHub:** open **Actions → Release → Run workflow**, keep the branch on `main`, type the version (`v0.1.0`, or `v0.1.0-rc.1` for a pre-release) and run it. The workflow tags the current `main` commit itself, so it works from a browser or phone with no clone. It refuses a version that isn't `vX.Y.Z` or `vX.Y.Z-suffix`, a run from another branch, and a tag that already exists.
+- **From a clone:** push a tag.
 
 ```bash
 git tag -a v0.1.0 -m "tun3s v0.1.0" && git push origin v0.1.0
 ```
 
-`.github/workflows/release.yml` runs the tests on Linux and macOS, runs `make dist` (the four ADR-0016 binaries, each in a `.tar.gz` with the licence and README, plus `SHA256SUMS`) and publishes a GitHub release with generated notes. A tag with a hyphen, such as `v0.1.0-rc.1`, is marked as a pre-release. `make dist VERSION=v0.1.0` builds the same files locally into `dist/`.
+Either way, `.github/workflows/release.yml` runs the tests on Linux and macOS, runs `make dist` (the four ADR-0016 binaries, each in a `.tar.gz` with the licence and README, plus `SHA256SUMS`) and publishes a GitHub release with generated notes. A version with a hyphen is marked as a pre-release. `make dist VERSION=v0.1.0` builds the same files locally into `dist/`.
 
 ## Website
 

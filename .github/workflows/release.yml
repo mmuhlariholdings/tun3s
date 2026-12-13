@@ -1,55 +1,112 @@
 name: Release
 
-# Pushing a tag such as v0.1.0 tests the tagged commit, builds tun3s for the
-# ADR-0016 targets (linux and darwin, amd64 and arm64) and publishes a GitHub
-# release with one .tar.gz per target and a SHA256SUMS file. A tag with a
-# hyphen (v0.1.0-rc.1) is marked as a pre-release.
+# Builds tun3s for the ADR-0016 targets (linux and darwin, amd64 and arm64)
+# and publishes a GitHub release with one .tar.gz per target and a
+# SHA256SUMS file. A version with a hyphen (v0.1.0-rc.1) is a pre-release.
+#
+# Two ways to start it:
+# - push a tag such as v0.1.0;
+# - Actions → Release → Run workflow on main, typing the version. This tags
+#   the current main commit itself, so no local clone is needed.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to tag and release from main, e.g. v0.1.0 or v0.1.0-rc.1"
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.version || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
+  # Works out the tag and the commit, and refuses a bad manual run before
+  # anything is built.
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      sha: ${{ steps.resolve.outputs.sha }}
+    steps:
+      - id: resolve
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ "$REF" != "refs/heads/main" ]; then
+              echo "::error::Run the release from main (this run is on $REF)."; exit 1
+            fi
+            if ! printf '%s' "$VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+              echo "::error::Version must look like v1.2.3 or v1.2.3-rc.1 (got '$VERSION')."; exit 1
+            fi
+            if gh api "repos/$REPO/git/ref/tags/$VERSION" >/dev/null 2>&1; then
+              echo "::error::Tag $VERSION already exists. Pick a new version."; exit 1
+            fi
+            tag="$VERSION"
+          else
+            tag="$REF_NAME"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag from $SHA"
+
   test:
+    needs: prepare
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
       - run: go test -race ./...
 
   release:
-    needs: test
+    needs: [prepare, test]
     runs-on: ubuntu-latest
     permissions:
-      contents: write # create the release and upload its files
+      contents: write # create the tag (manual runs), the release and its files
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ needs.prepare.outputs.sha }}
           fetch-depth: 0 # the build stamps the commit; release notes need history
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
       - name: Build and package
         env:
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.prepare.outputs.tag }}
         run: make dist VERSION="$TAG"
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
-          pre=""
-          case "$TAG" in *-*) pre="--prerelease" ;; esac
-          gh release create "$TAG" --verify-tag --generate-notes --title "tun3s $TAG" $pre \
-            dist/*.tar.gz dist/SHA256SUMS
+          flags=(--generate-notes --title "tun3s $TAG")
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            # Creates the tag on the tested commit.
+            flags+=(--target "$SHA")
+          else
+            flags+=(--verify-tag)
+          fi
+          gh release create "$TAG" "${flags[@]}" dist/*.tar.gz dist/SHA256SUMS
