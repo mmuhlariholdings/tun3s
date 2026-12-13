@@ -8,7 +8,7 @@ DATE      ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 LDFLAGS   := -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(DATE)
 PLATFORMS := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64
 
-.PHONY: help doctor check-go build test cover lint fmt golden-update fixtures run demo demo-gif build-all clean
+.PHONY: help doctor check-go build test cover lint fmt golden-update fixtures run demo demo-gif build-all dist clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -76,6 +76,16 @@ build-all: check-go ## Cross-compile for macOS and Linux (ADR-0016)
 		echo "building $$out"; \
 		CGO_ENABLED=0 GOOS=$$os GOARCH=$$arch $(GO) build -trimpath -ldflags '$(LDFLAGS)' -o $$out ./cmd/tun3s || exit 1; \
 	done
+
+dist: build-all ## Package the build-all binaries as .tar.gz with a SHA256SUMS file
+	@cd dist && files= && for p in $(PLATFORMS); do \
+		os=$${p%/*}; arch=$${p#*/}; name=tun3s-$(VERSION)-$$os-$$arch; \
+		mkdir -p stage/$$name && cp tun3s-$$os-$$arch stage/$$name/tun3s && cp ../LICENSE ../README.md stage/$$name/ && \
+		tar -C stage -czf $$name.tar.gz $$name || exit 1; \
+		files="$$files $$name.tar.gz"; \
+	done && \
+	if command -v sha256sum >/dev/null 2>&1; then sha256sum $$files; else shasum -a 256 $$files; fi > SHA256SUMS && \
+	cat SHA256SUMS
 
 clean: ## Remove build output
 	rm -rf bin dist coverage.out

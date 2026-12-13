@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { evaluate, titleProblems } = require('./pr-policy.js');
+const { evaluate, titleProblems, run } = require('./pr-policy.js');
 
 const template = fs.readFileSync(path.join(__dirname, '..', 'pull_request_template.md'), 'utf8');
 const filled = template
@@ -59,4 +59,29 @@ test('unsigned commits fail', () => {
 test('exempt skips everything except the title', () => {
   assert.deepStrictEqual(evaluate({ ...base, body: '', commits: [], labels: ['policy: exempt'] }), []);
   assert.strictEqual(evaluate({ ...base, title: 'stuff', labels: ['policy: exempt'] }).length, 1);
+});
+
+// A re-run reuses the event payload from when the run started, so run()
+// must check the PR as it is now: labels, title and body added later count.
+test('run reads the current PR, not the event payload', async () => {
+  const stale = { number: 7, title: 'Add thing', body: '', labels: [] };
+  const current = { ...stale, title: 'feat: add thing', labels: [{ name: 'policy: exempt' }] };
+  const github = {
+    paginate: async (fn) => fn(),
+    rest: {
+      pulls: {
+        get: async ({ pull_number }) => {
+          assert.strictEqual(pull_number, 7);
+          return { data: current };
+        },
+        listFiles: () => [{ filename: 'a.go', additions: 1, deletions: 0 }],
+        listCommits: () => [],
+      },
+      issues: { get: async () => assert.fail('no issue to read') },
+    },
+  };
+  const out = { failed: null };
+  const core = { setFailed: (m) => (out.failed = m), info: () => {} };
+  await run({ github, context: { payload: { pull_request: stale }, repo: { owner: 'o', repo: 'r' } }, core });
+  assert.strictEqual(out.failed, null);
 });

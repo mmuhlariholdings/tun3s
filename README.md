@@ -12,6 +12,20 @@ Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M
 
 It works with any vehicle that has an XDF definition: nothing in it is tied to a make, ECU or flash tool. It is an **editor and analyser, not a flasher**. You still flash with your usual tool, such as MHD (BMW) or DS1 (VAG).
 
+## Install a release
+
+Each [release](https://github.com/mmuhlariholdings/tun3s/releases) has a `.tar.gz` for macOS and Linux on amd64 and arm64, and a `SHA256SUMS` file. Download the archive for your machine and `SHA256SUMS` into one folder, then check and unpack it:
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+```bash
+tar -xzf tun3s-*-linux-amd64.tar.gz
+```
+
+On macOS, use `shasum -a 256 --ignore-missing -c SHA256SUMS` to check. The binaries aren't signed, so if you downloaded with a browser, clear the quarantine flag with `xattr -d com.apple.quarantine tun3s-*/tun3s`. Put `tun3s` somewhere on your `PATH`. To build from source instead, read on.
+
 ## Prerequisites
 
 tun3s runs in macOS and Linux terminals (ADR-0016). To build it from source you need:
@@ -334,6 +348,16 @@ Contributions with or without AI are welcome. In short:
 4. Open a PR titled `<type>(<scope>): <summary>` that says `Closes #N`, and fill in the AI disclosure. An automated check enforces this.
 
 Details: [CONTRIBUTING.md](CONTRIBUTING.md) and [AI_POLICY.md](AI_POLICY.md).
+
+## Releasing
+
+Releases are made by pushing a tag from `main`:
+
+```bash
+git tag -a v0.1.0 -m "tun3s v0.1.0" && git push origin v0.1.0
+```
+
+`.github/workflows/release.yml` runs the tests on Linux and macOS, runs `make dist` (the four ADR-0016 binaries, each in a `.tar.gz` with the licence and README, plus `SHA256SUMS`) and publishes a GitHub release with generated notes. A tag with a hyphen, such as `v0.1.0-rc.1`, is marked as a pre-release. `make dist VERSION=v0.1.0` builds the same files locally into `dist/`.
 
 ## Website
 
