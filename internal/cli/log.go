@@ -9,8 +9,8 @@ import (
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
-	"github.com/mmuhlariholdings/tun3s/internal/tui/demo"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/logview"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 )
 
 // LogLoader reads a datalog file. cmd/tun3s supplies infra/logcsv.Load, since
@@ -24,7 +24,8 @@ type config struct {
 	loaders app.Loaders
 	loadLog LogLoader
 	// view shows a loaded log. Tests replace it so no terminal is needed.
-	view func(cmd *cobra.Command, f *datalog.Frame) error
+	view        func(cmd *cobra.Command, f *datalog.Frame) error
+	viewSession func(cmd *cobra.Command, s *app.Session) error
 }
 
 // WithLogLoader sets how `tun3s log` reads files.
@@ -99,5 +100,5 @@ func printLogInfo(cmd *cobra.Command, f *datalog.Frame) {
 }
 
 func viewLog(cmd *cobra.Command, f *datalog.Frame) error {
-	return demo.RunLog(cmd.Context(), f)
+	return workbench.RunLog(cmd.Context(), f)
 }

@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"math"
@@ -14,6 +14,7 @@ var (
 	colAccent   = tcell.NewRGBColor(0xf2, 0xa9, 0x3b)
 	colInfo     = tcell.NewRGBColor(0x9d, 0xbc, 0xf0)
 	colOK       = tcell.NewRGBColor(0x7f, 0xcf, 0x8f)
+	colError    = tcell.NewRGBColor(0xf0, 0x7a, 0x7a)
 	colBorder   = tcell.NewRGBColor(0x4a, 0x7f, 0xb5)
 	colSelectBG = tcell.NewRGBColor(0x2d, 0x4a, 0x6e)
 	colHeaderBG = tcell.NewRGBColor(0x1e, 0x24, 0x2c)

@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M0 (project skeleton and UI demo) is in place, and the log viewer (`tun3s log`) arrived ahead of M5.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M2 is in place: tun3s reads XDF definitions and ROMs, and browses them read-only in the workbench (`tun3s open`). The log viewer (`tun3s log`) arrived ahead of M5.
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It is laid out as a workbench, like the best modern terminal apps: a parameter tree, open tables as tabs, an inspector that explains whatever you are looking at, and a command palette that finds anything.
 
@@ -105,13 +105,27 @@ Print the version and build details:
 ./bin/tun3s version
 ```
 
-Try the terminal UI with built-in synthetic data. The demo is a read-only prototype of the navigation; nothing is read from or written to disk:
+Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change. Every file is opened read-only:
+
+```bash
+./bin/tun3s open --xdf car.xdf --bin tune.bin --stock stock.bin
+```
+
+To try it on the synthetic files in the repository:
+
+```bash
+./bin/tun3s open --xdf testdata/fixtures/synthetic.xdf --bin testdata/fixtures/synthetic.bin
+```
+
+`Space h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
+
+Or try the workbench on built-in synthetic data, with no files at all:
 
 ```bash
 ./bin/tun3s demo
 ```
 
-In the demo, try:
+In the workbench, try:
 
 - `↑ ↓` and Enter to open a parameter from the list, then `hjkl` to move around the table and `1`–`4` (or `m`) for Value, Δ, Δ% and Stock
 - `Ctrl+P` (or `:`) to find anything: type part of a name, such as `lambda`, and press Enter

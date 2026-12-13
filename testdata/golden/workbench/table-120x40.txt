@@ -1,0 +1,40 @@
+ tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / embedded                 ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock     0.0                  70.7 hPa ││ rpm       3000               │
+│ ▾ Tables                 1 ││                                                        ││ %         50                 │
+│   ▦ Embedded axes 8x8    ● ││        % →                                             ││ Value     41.4 hPa           │
+│                            ││ rpm ↓     10    20    30    40    50    60    70     › ││ Stock     40.4 hPa           │
+│                            ││  1000    0.0   0.1   0.2   0.3   0.4   0.5   0.6       ││ Raw       414 (stock 404)    │
+│                            ││  1500   10.0  10.1  10.2  10.3  10.4  10.5  10.6       ││ Change    +1.0 hPa  +2.5%    │
+│                            ││  2000   20.0  20.1  20.2  20.3  20.4  20.5  20.6       ││                              │
+│                            ││  2500   30.0  30.1  30.2  30.3  30.4  30.5  30.6       ││ Table                        │
+│                            ││  3000   40.0  40.1  40.2  40.3  41.4  41.5  40.6       ││ Size      8×8                │
+│                            ││  3500   50.0  50.1  50.2  50.3  50.4  50.5  50.6       ││ Range     0.0 – 70.7 hPa     │
+│                            ││  4000   60.0  60.1  60.2  60.3  60.4  60.5  60.6       ││ Changed   2 of 64 cells      │
+│                            ││  4500   70.0  70.1  70.2  70.3  70.4  70.5  70.6       ││ Max Δ     +1.0 hPa           │
+│                            ││                                                        ││ Limits    0.0 – 6553.5 hPa   │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ ID        xdf:0x3002         │
+│                            ││                                                        ││ Address   0x000400           │
+│                            ││                                                        ││ Layout    u16 LE, row-major  │
+│                            ││                                                        ││ Equation  X*0.1              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ TABLE  Tables › Embedded axes 8x8 › rpm 3000 · % 50   41.4 hPa   Δ +1.0 hPa  +2.5%                           read-only
+ hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

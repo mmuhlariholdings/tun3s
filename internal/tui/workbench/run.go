@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"context"
@@ -6,10 +6,11 @@ import (
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
 
+	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 )
 
-// Run starts the demo TUI and blocks until the user quits or ctx is cancelled.
+// Run starts the workbench on the demo data and blocks until the user quits or ctx is cancelled.
 func Run(ctx context.Context) error { return run(ctx, NewShell(Sample())) }
 
 // RunLog opens an imported log in the log viewer.
@@ -44,4 +45,9 @@ func run(ctx context.Context, s *Shell) error {
 		}
 	}()
 	return app.Run()
+}
+
+// RunSession opens the workbench on a session's definition and ROM.
+func RunSession(ctx context.Context, s *app.Session) error {
+	return run(ctx, NewShell(FromSession(s)))
 }

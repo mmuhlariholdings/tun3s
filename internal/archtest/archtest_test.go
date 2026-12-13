@@ -47,7 +47,7 @@ func TestRulesAllowValidImports(t *testing.T) {
 		{ImportPath: m + "app", Imports: []string{m + "core/codec", "log/slog"}},
 		{ImportPath: m + "infra/xdf", Imports: []string{m + "core/definition", m + "app", "encoding/xml"}},
 		{ImportPath: m + "tui/shell", Imports: []string{m + "app", m + "core/definition", "github.com/rivo/tview"}},
-		{ImportPath: m + "cli", Imports: []string{m + "app", m + "tui/demo", "github.com/spf13/cobra"}},
+		{ImportPath: m + "cli", Imports: []string{m + "app", m + "tui/workbench", "github.com/spf13/cobra"}},
 	}
 	if got := Violations(pkgs); len(got) != 0 {
 		t.Errorf("unexpected violations:\n%s", strings.Join(got, "\n"))

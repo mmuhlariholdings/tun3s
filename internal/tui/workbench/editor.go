@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"fmt"
@@ -9,7 +9,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-// Display modes (FR-UI-6). Raw values need the real codec (M1).
+// Display modes (FR-UI-6). Raw values are a separate switch (tableEditor.raw).
 const (
 	modeValue = iota
 	modeDelta
@@ -26,6 +26,7 @@ type tableEditor struct {
 	row, col       int
 	rowOff, colOff int
 	mode           int
+	raw            bool // show the stored integers instead of engineering values
 	pendingG       bool
 
 	// Set while drawing, for mouse hits.
@@ -36,6 +37,30 @@ type tableEditor struct {
 }
 
 func newTableEditor(p *Param) *tableEditor { return &tableEditor{p: p} }
+
+// cur and stock are a cell's values as shown: engineering or raw.
+func (e *tableEditor) cur(r, c int) float64 {
+	if e.raw {
+		return e.p.CurRawGrid[r][c]
+	}
+	return e.p.Cur[r][c]
+}
+
+func (e *tableEditor) stock(r, c int) float64 {
+	if e.raw {
+		return e.p.StockRawGrid[r][c]
+	}
+	return e.p.Stock[r][c]
+}
+
+// format formats a value as shown: with the parameter's decimals, or as the
+// stored number in raw mode.
+func (e *tableEditor) format(v float64) string {
+	if e.raw {
+		return trimFloat(v)
+	}
+	return e.p.Format(v)
+}
 
 // editKeys are the M3 edit operations; the demo explains instead of editing.
 const editKeys = "=+-*%[]iSyprvVuU"
@@ -104,22 +129,22 @@ func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 
 // cellText returns the text shown for a cell in the current mode.
 func (e *tableEditor) cellText(r, c int) string {
-	cur, stock := e.p.Cur[r][c], e.p.Stock[r][c]
+	cur, stock := e.cur(r, c), e.stock(r, c)
 	switch e.mode {
 	case modeDelta:
 		if cur == stock {
 			return "·"
 		}
-		return signed(e.p.Format(cur - stock))
+		return signed(e.format(cur - stock))
 	case modeDeltaPct:
 		if cur == stock || stock == 0 {
 			return "·"
 		}
 		return signed(fmt.Sprintf("%.1f", (cur-stock)/math.Abs(stock)*100)) + "%"
 	case modeStock:
-		return e.p.Format(stock)
+		return e.format(stock)
 	default:
-		return e.p.Format(cur)
+		return e.format(cur)
 	}
 }
 
@@ -140,7 +165,7 @@ func trimFloat(v float64) string {
 // cellStyle colours a cell: thermal by value, or diverging by change in the Δ
 // modes. Changed cells are also underlined, so colour is never the only cue.
 func (e *tableEditor) cellStyle(r, c int, g gridLayout) tcell.Style {
-	cur, stock := e.p.Cur[r][c], e.p.Stock[r][c]
+	cur, stock := e.cur(r, c), e.stock(r, c)
 	var st tcell.Style
 	switch e.mode {
 	case modeDelta, modeDeltaPct:
@@ -198,10 +223,10 @@ func (e *tableEditor) layout(w, gridH int) gridLayout {
 	g := gridLayout{oneD: rows == 1 && p.Y.Name == "", lo: math.Inf(1), hi: math.Inf(-1)}
 	for r := range rows {
 		for c := range cols {
-			for _, v := range []float64{p.Cur[r][c], p.Stock[r][c]} {
+			for _, v := range []float64{e.cur(r, c), e.stock(r, c)} {
 				g.lo, g.hi = math.Min(g.lo, v), math.Max(g.hi, v)
 			}
-			g.maxAbs = math.Max(g.maxAbs, math.Abs(p.Cur[r][c]-p.Stock[r][c]))
+			g.maxAbs = math.Max(g.maxAbs, math.Abs(e.cur(r, c)-e.stock(r, c)))
 		}
 	}
 	g.xCaption = axisCaption(p.X, "→")
@@ -210,19 +235,19 @@ func (e *tableEditor) layout(w, gridH int) gridLayout {
 	}
 	g.labelW = textWidth(g.yCaption)
 	if !g.oneD {
-		for _, v := range p.Y.Values {
-			g.labelW = max(g.labelW, len(trimFloat(v)))
+		for i := range p.Y.Len() {
+			g.labelW = max(g.labelW, textWidth(p.Y.Label(i)))
 		}
 	}
 	g.labelW += 2
 	g.cellW = 5
 	for r := range rows {
 		for c := range cols {
-			g.cellW = max(g.cellW, textWidth(p.Format(p.Cur[r][c]))+2, textWidth(p.Format(p.Stock[r][c]))+2)
+			g.cellW = max(g.cellW, textWidth(e.format(e.cur(r, c)))+2, textWidth(e.format(e.stock(r, c)))+2)
 		}
 	}
-	for _, v := range p.X.Values {
-		g.cellW = max(g.cellW, len(trimFloat(v))+2)
+	for i := range p.X.Len() {
+		g.cellW = max(g.cellW, textWidth(p.X.Label(i))+2)
 	}
 	if e.mode == modeDeltaPct || e.mode == modeDelta {
 		g.cellW = max(g.cellW, 8)
@@ -272,14 +297,18 @@ func (e *tableEditor) drawToolbar(screen tcell.Screen, r rect, g gridLayout) {
 	if unit == "-" {
 		unit = ""
 	}
+	if e.raw {
+		x = text(screen, x+1, r.y, " raw ", fgbg(colTabFG, colInfo).Bold(true))
+		unit = ""
+	}
 	var loL, hiL string
 	style := heatStyle
 	switch e.mode {
 	case modeDelta, modeDeltaPct:
-		loL, hiL = "−"+e.p.Format(g.maxAbs), "+"+e.p.Format(g.maxAbs)
+		loL, hiL = "−"+e.format(g.maxAbs), "+"+e.format(g.maxAbs)
 		style = func(t float64) tcell.Style { return deltaStyle(t*2 - 1) }
 	default:
-		loL, hiL = e.p.Format(g.lo), e.p.Format(g.hi)
+		loL, hiL = e.format(g.lo), e.format(g.hi)
 	}
 	const barW = 16
 	total := textWidth(loL) + 1 + barW + 1 + textWidth(hiL) + 1 + textWidth(unit)
@@ -307,18 +336,18 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 		if c == e.col {
 			st = st.Underline(true)
 		}
-		lbl := trimFloat(p.X.Values[c])
-		text(screen, x+g.cellW-1-len(lbl), y0, lbl, st)
+		lbl := p.X.Label(c)
+		text(screen, x+g.cellW-1-textWidth(lbl), y0, lbl, st)
 	}
 	for r := e.rowOff; r < min(rows, e.rowOff+g.visRows); r++ {
 		y := e.gridY + r - e.rowOff
 		if !g.oneD {
-			lbl := trimFloat(p.Y.Values[r])
+			lbl := p.Y.Label(r)
 			st := axisSt
 			if r == e.row {
 				st = st.Underline(true)
 			}
-			text(screen, x0+g.labelW-2-len(lbl), y, lbl, st)
+			text(screen, x0+g.labelW-2-textWidth(lbl), y, lbl, st)
 		}
 		for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
 			x := e.gridX + (c-e.colOff)*(g.cellW+colGap)
@@ -361,9 +390,9 @@ func (e *tableEditor) click(x, y int) {
 // where describes the focused cell by its axis breakpoints.
 func (e *tableEditor) where() string {
 	p := e.p
-	s := fmt.Sprintf("%s %s", p.X.Name, trimFloat(p.X.Values[e.col]))
+	s := fmt.Sprintf("%s %s", p.X.Name, p.X.Label(e.col))
 	if p.Rows() > 1 || p.Y.Name != "" {
-		s = fmt.Sprintf("%s %s · %s", p.Y.Name, trimFloat(p.Y.Values[e.row]), s)
+		s = fmt.Sprintf("%s %s · %s", p.Y.Name, p.Y.Label(e.row), s)
 	}
 	return s
 }
@@ -408,6 +437,10 @@ func drawCard(screen tcell.Screen, r rect, p *Param) {
 		} else {
 			field(screen, r.x, y+4, r.w, 9, "Change", "unchanged", fg(colDim))
 		}
+		if p.HasRaw() {
+			field(screen, r.x, y+5, r.w, 9, "Raw", rawText(p.CurRaw, p.StockRaw), fg(colDim))
+			y++
+		}
 		drawRangeBar(screen, r.x, y+6, min(r.w, 60), p)
 		y += 8
 	case KindFlag:
@@ -426,6 +459,10 @@ func drawCard(screen tcell.Screen, r rect, p *Param) {
 		} else {
 			field(screen, r.x, y+4, r.w, 9, "Change", "unchanged", fg(colDim))
 		}
+		if p.HasRaw() {
+			field(screen, r.x, y+5, r.w, 9, "Raw", rawText(p.CurRaw, p.StockRaw)+fmt.Sprintf("  (mask 0x%X)", p.Mask), fg(colDim))
+			y++
+		}
 		y += 6
 	}
 	for _, l := range wrap(p.Desc, min(r.w, 60)) {
@@ -434,6 +471,17 @@ func drawCard(screen tcell.Screen, r rect, p *Param) {
 		}
 		putStr(screen, r.x, y, r.w, l, fg(colDim), tview.AlignLeft)
 		y++
+	}
+	if p.ReadOnly != "" {
+		y++
+		for _, l := range wrap("Read-only: "+p.ReadOnly+".", min(r.w, 60)) {
+			if y >= r.y+r.h {
+				return
+			}
+			putStr(screen, r.x, y, r.w, l, fg(colAccent), tview.AlignLeft)
+			y++
+		}
+		return
 	}
 	if y+1 < r.y+r.h {
 		putStr(screen, r.x, y+1, r.w, "Editing arrives in M3.", fg(colQuiet), tview.AlignLeft)
@@ -464,4 +512,12 @@ func drawRangeBar(screen tcell.Screen, x, y, w int, p *Param) {
 	screen.SetContent(cx+pos(p.StockVal), y, '┊', nil, fg(colDim))
 	screen.SetContent(cx+pos(p.CurVal), y, '●', nil, fg(colAccent))
 	text(screen, cx+barW+1, y, hi, fg(colDim))
+}
+
+// rawText is a raw value, with stock's when it differs: "13000 (stock 12345)".
+func rawText(cur, stock float64) string {
+	if cur == stock {
+		return trimFloat(cur)
+	}
+	return trimFloat(cur) + " (stock " + trimFloat(stock) + ")"
 }

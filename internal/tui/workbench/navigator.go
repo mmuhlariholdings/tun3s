@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"fmt"
@@ -347,13 +347,14 @@ func (n *navigator) drawItem(screen tcell.Screen, x, y, w int, it navItem, sel, 
 		}
 		cx := text(screen, x+1, y, arrow, fgbg(colDim, bg))
 		text(screen, cx, y, it.group, fgbg(colAccent, bg).Bold(true))
-		right := fmt.Sprint(it.count)
-		rx := x + w - 1 - textWidth(right)
-		text(screen, rx, y, right, fgbg(colDim, bg))
+		// The count is a badge: amber when the group holds changes, so its
+		// last digit lines up with the ● on changed parameter rows.
+		badge := fmt.Sprintf(" %d ", it.count)
+		badgeSt := fgbg(colDim, bg)
 		if it.modified > 0 {
-			mark := fmt.Sprintf("●%d", it.modified)
-			text(screen, rx-1-textWidth(mark), y, mark, fgbg(colAccent, bg))
+			badgeSt = fgbg(colTabFG, colAccent).Bold(true)
 		}
+		text(screen, x+w-textWidth(badge), y, badge, badgeSt)
 		return
 	}
 	cx := text(screen, x+3, y, kindIcon(it.p.Kind)+" ", fgbg(colInfo, bg))

@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"fmt"
@@ -15,7 +15,7 @@ type action struct {
 	title     string
 	leader    rune   // key in the Space menu, or 0
 	keys      string // direct shortcut, shown in the palette
-	milestone string // set when the feature isn't in the demo yet
+	milestone string // set when the feature isn't built yet
 	run       func(s *Shell)
 }
 
@@ -35,7 +35,8 @@ func init() {
 		{title: "Toggle the parameter list", leader: 'n', run: func(s *Shell) { s.toggleNav() }},
 		{title: "Toggle the inspector", leader: 'i', run: func(s *Shell) { s.showInspector = !s.showInspector }},
 		{title: "Zoom the focused pane", leader: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
-		{title: "Hex view", leader: 'h', milestone: "M2"},
+		{title: "Hex view", leader: 'h', run: func(s *Shell) { s.openHex() }},
+		{title: "Show raw values", run: func(s *Shell) { s.toggleRaw() }},
 		{title: "Save a revision", leader: 'w', milestone: "M4"},
 		{title: "Revision history", leader: 'r', milestone: "M4"},
 		{title: "Export ROM for flashing", leader: 'e', milestone: "M4"},
@@ -49,7 +50,7 @@ func init() {
 
 func (s *Shell) runAction(a action) {
 	if a.milestone != "" {
-		s.toastWarn(fmt.Sprintf("%s arrives in %s. Not in the demo yet.", a.title, a.milestone))
+		s.toastWarn(fmt.Sprintf("%s arrives in %s.", a.title, a.milestone))
 		return
 	}
 	a.run(s)

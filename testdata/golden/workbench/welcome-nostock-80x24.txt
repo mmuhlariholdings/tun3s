@@ -1,0 +1,24 @@
+ tun3s   tun3s synthetic fixture  tune.bin  no stock ROM
+╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ tun3s synthetic fixture                          │
+│ ▾ Scalars              7 ││ tune.bin · 17 parameters from synthetic.xdf · r… │
+│   # u8 raw               ││                                                  │
+│   # s8 raw               ││ No stock ROM: open with --stock FILE to compare  │
+│   # u16 BE scaled        ││                                                  │
+│   # u16 LE offset        ││ Getting around                                   │
+│   # s16 LE percent       ││  Enter   open the selected parameter             │
+│   # u32 LE raw           ││  Ctrl+P  find any parameter or command           │
+│   # float32 LE           ││  Space   actions menu                            │
+│ ▾ Read-only            1 ││  /       filter the parameter list               │
+│   # Non-monotonic        ││  Tab     switch between panes                    │
+│ ▾ Flags                3 ││  ?       every key                               │
+│   ⚑ Mask 0x01            ││                                                  │
+│   ⚑ Mask 0x80            ││                                                  │
+│   ⚑ Mask 0x0100          ││                                                  │
+│ ▾ Tables               6 ││                                                  │
+│   ▦ Gear labels 1x8      ││                                                  │
+│   ▦ Embedded axes 8x8    ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Scalars › u8 raw                                               read-only
+ ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

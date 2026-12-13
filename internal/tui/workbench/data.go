@@ -1,9 +1,10 @@
-// Package demo is a throwaway prototype of the tun3s TUI, run with `tun3s demo`.
+// Package workbench is the tun3s TUI (ADR-0017): a navigator, tabs of open
+// parameters and an inspector, drawn on tcell inside one tview primitive.
 //
-// It uses synthetic, in-memory sample data so the workbench design (ADR-0017) can be
-// tried before the real core (M1) and views (M2) exist. Nothing here reads files.
-// The real implementation replaces this package piece by piece; keep it self-contained.
-package demo
+// It draws a Dataset, a view model of parameters with their current and stock
+// values. FromSession builds one from an app.Session (tun3s open); Sample builds
+// a synthetic one for tun3s demo, so the workbench can be tried without files.
+package workbench
 
 import (
 	"fmt"
@@ -37,16 +38,33 @@ func (k Kind) String() string {
 	}
 }
 
-// Axis is a table axis with fixed breakpoints.
+// Axis is a table axis with fixed breakpoints. Labels, when set, replace the
+// numbers as the text shown for each breakpoint.
 type Axis struct {
 	Name   string
 	Unit   string
 	Values []float64
+	Labels []string
+}
+
+// Len is the number of breakpoints.
+func (a Axis) Len() int { return max(len(a.Values), len(a.Labels)) }
+
+// Label is the text for breakpoint i.
+func (a Axis) Label(i int) string {
+	if i < len(a.Labels) {
+		return a.Labels[i]
+	}
+	if i < len(a.Values) {
+		return trimFloat(a.Values[i])
+	}
+	return ""
 }
 
 // Param is one sample parameter. Tables use X, Y, Stock and Cur; scalars use
 // StockVal and CurVal; flags use StockOn and CurOn.
 type Param struct {
+	ID       string // definition ID; empty in the demo
 	Name     string
 	Category string
 	Kind     Kind
@@ -67,6 +85,23 @@ type Param struct {
 	StockOn, CurOn bool
 
 	Log *datalog.Frame // for KindLog
+
+	// Read from a real ROM (FromSession); zero in the demo.
+	ReadOnly         string      // why the value can't be written, or ""
+	Err              string      // why the parameter couldn't be read, or ""
+	CurRaw, StockRaw float64     // raw scalar value, or a flag's raw element
+	CurRawGrid       [][]float64 // raw table cells
+	StockRawGrid     [][]float64
+	Start, End       int64      // smallest byte range holding the parameter
+	Ranges           [][2]int64 // the exact byte ranges [start, end), for the hex view
+}
+
+// HasRaw reports whether raw values are available.
+func (p *Param) HasRaw() bool {
+	if p.Kind == KindTable {
+		return p.CurRawGrid != nil
+	}
+	return p.ID != "" && p.Err == ""
 }
 
 // Rows and Cols give a table's size.
@@ -148,6 +183,10 @@ type Dataset struct {
 	Revision   string
 	Checksum   string
 	Params     []*Param
+
+	Demo       bool   // synthetic sample data (tun3s demo)
+	ROMBytes   []byte // the ROM, for the hex view; nil in the demo
+	StockBytes []byte // the stock ROM; nil without one
 }
 
 // Categories returns the sorted category names.
@@ -371,6 +410,7 @@ func Sample() *Dataset {
 		Desc: "Synthetic datalog: idle, a drive away, a full-throttle pull in 3rd and a coast back to idle.",
 	})
 	return &Dataset{
+		Demo:       true,
 		Vehicle:    "Demo car",
 		Definition: "demo.xdf",
 		ROM:        "tune.bin",
@@ -379,6 +419,16 @@ func Sample() *Dataset {
 		Checksum:   "fixed by flash tool",
 		Params:     ps,
 	}
+}
+
+// hasLogs reports whether the dataset holds a datalog.
+func (d *Dataset) hasLogs() bool {
+	for _, p := range d.Params {
+		if p.Kind == KindLog {
+			return true
+		}
+	}
+	return false
 }
 
 // logOnly reports whether the session holds logs but no ROM (tun3s log FILE).

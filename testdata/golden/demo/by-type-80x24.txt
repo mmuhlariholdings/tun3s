@@ -2,7 +2,7 @@
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
-│ ▾ Tables           ●3 13 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│ ▾ Tables              13 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
 │   ▦ Boost target       ● ││                                                  │
 │   ▦ Boost limit by ge…   ││ 7 changes from stock                             │
 │   ▦ Wastegate duty ba…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
@@ -16,7 +16,7 @@
 │   ▦ Torque limit (dri…   ││                                                  │
 │   ▦ Torque request map   ││                                                  │
 │   ▦ Idle speed target    ││                                                  │
-│ ▾ Scalars          ●3 10 ││                                                  │
+│ ▾ Scalars             10 ││                                                  │
 │   # Rev limiter        ● ││                                                  │
 │   # Rev limiter (laun…   ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯

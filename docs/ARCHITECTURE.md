@@ -126,13 +126,11 @@ tun3s/
       fsx/          # read-only file loads, AtomicWrite
       config/
     tui/
-      workbench/ keymap/ theme/
+      workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
+                    # palette, Space menu, help, toasts; Dataset view model built
+                    # from app.Session (FromSession) or synthetic (Sample, tun3s demo)
       logview/      # read-only log viewer: braille charts, cursor, picker
-      demo/         # M0 prototype on synthetic data (SPEC open question 5)
-      panes/
-        navigator/ tableeditor/ card/ inspector/ hex/ logs/ revisions/
-      overlays/     # palette, space menu, help, confirm, toasts
-      widgets/      # heatmap grid, braille plot, segmented control, range bar
+      # planned as the workbench grows: keymap/ theme/ panes/ overlays/ widgets/
     cli/            # cobra commands; infra comes in as options from main
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)

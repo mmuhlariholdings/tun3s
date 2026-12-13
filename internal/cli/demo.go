@@ -1,7 +1,7 @@
 package cli
 
 import (
-	"github.com/mmuhlariholdings/tun3s/internal/tui/demo"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 	"github.com/spf13/cobra"
 )
 
@@ -17,7 +17,7 @@ list, Enter opens, Tab moves between panes, Esc steps back, ? lists every
 key and q quits. Space l opens a sample datalog in the log viewer.`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return demo.Run(cmd.Context())
+			return workbench.Run(cmd.Context())
 		},
 	}
 }

@@ -6,7 +6,7 @@ tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters a
 - **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
 
-The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action and can be remapped in `config.yaml`. The **M** column shows the milestone that delivers it; the demo (`tun3s demo`) already has the M2 keys. *early* marks the log viewer, built ahead of M5 at the owner's request.
+The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action; remapping them in `config.yaml` arrives with keymap overrides in M6. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`. *early* marks the log viewer, built ahead of M5 at the owner's request.
 
 ## Anywhere
 
@@ -120,7 +120,17 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `O` | Overlay settings (log, channels, filters) | M5 |
 | `P` | Toggle line plot (1D/2D tables) | M6 |
 
-Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6.
+Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value.
+
+## Hex view
+
+Opened with `Space h` for the selected or open parameter. It shows the parameter's bytes with four rows of neighbours on each side: the parameter's bytes are bright, and bytes that differ from stock are amber and underlined.
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓` | Scroll | M2 |
+| `PgUp PgDn` | Page | M2 |
+| `g g` / `G` (`Home` / `End`) | Top / bottom | M2 |
 
 ## Mouse
 

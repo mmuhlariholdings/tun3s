@@ -1,4 +1,4 @@
-package demo
+package workbench
 
 import (
 	"fmt"
@@ -99,11 +99,14 @@ func inspectCell(pn *pen, e *tableEditor) {
 	unit := unitSuffix(p)
 	pn.heading("Cell")
 	if p.Rows() > 1 || p.Y.Name != "" {
-		pn.kv(p.Y.Name, trimFloat(p.Y.Values[e.row])+axisUnit(p.Y), fg(colText))
+		pn.kv(p.Y.Name, p.Y.Label(e.row)+axisUnit(p.Y), fg(colText))
 	}
-	pn.kv(p.X.Name, trimFloat(p.X.Values[e.col])+axisUnit(p.X), fg(colText))
+	pn.kv(p.X.Name, p.X.Label(e.col)+axisUnit(p.X), fg(colText))
 	pn.kv("Value", p.Format(cur)+unit, fg(colText).Bold(true))
 	pn.kv("Stock", p.Format(stock)+unit, fg(colText))
+	if p.CurRawGrid != nil {
+		pn.kv("Raw", rawText(p.CurRawGrid[e.row][e.col], p.StockRawGrid[e.row][e.col]), fg(colDim))
+	}
 	if ch := changeText(p, cur, stock); ch != "" {
 		pn.kv("Change", ch, fg(colAccent).Bold(true))
 	} else {
@@ -143,6 +146,13 @@ func inspectParam(pn *pen, p *Param, preview bool) {
 		}
 		pn.line(meta, fg(colDim))
 		pn.gap()
+	}
+	if p.Err != "" {
+		pn.heading("Can't read")
+		pn.wrapped(p.Err, fg(colError))
+		pn.gap()
+		inspectDefinition(pn, p)
+		return
 	}
 	switch p.Kind {
 	case KindTable:
@@ -190,16 +200,27 @@ func inspectParam(pn *pen, p *Param, preview bool) {
 		if p.Kind == KindFlag {
 			pn.kv("Mask", fmt.Sprintf("0x%02X", p.Mask), fg(colText))
 		} else {
-			pn.kv("Range", p.Format(p.Min)+" – "+p.Format(p.Max)+unit, fg(colText))
+			pn.kv("Range", limitsText(p), fg(colText))
 		}
 	} else {
-		pn.kv("Limits", p.Format(p.Min)+" – "+p.Format(p.Max)+unit, fg(colText))
+		pn.kv("Limits", limitsText(p), fg(colText))
 	}
 	pn.gap()
+	inspectDefinition(pn, p)
+}
+
+func inspectDefinition(pn *pen, p *Param) {
 	pn.heading("Definition")
+	if p.ID != "" {
+		pn.kv("ID", p.ID, fg(colText))
+	}
 	pn.kv("Address", fmt.Sprintf("0x%06X", p.Addr), fg(colText))
 	pn.kv("Layout", p.Layout, fg(colText))
 	pn.kv("Equation", p.Equation, fg(colText))
+	if p.ReadOnly != "" {
+		pn.kv("Writable", "no", fg(colAccent))
+		pn.wrapped(p.ReadOnly, fg(colDim))
+	}
 	pn.gap()
 	pn.wrapped(p.Desc, fg(colDim))
 }
@@ -322,4 +343,12 @@ func inspectFrame(pn *pen, f *datalog.Frame) {
 			pn.wrapped("· "+w, fg(colDim))
 		}
 	}
+}
+
+// limitsText is "lo – hi unit", or "none" when the parameter has no limits.
+func limitsText(p *Param) string {
+	if p.Max <= p.Min {
+		return "none"
+	}
+	return p.Format(p.Min) + " – " + p.Format(p.Max) + unitSuffix(p)
 }

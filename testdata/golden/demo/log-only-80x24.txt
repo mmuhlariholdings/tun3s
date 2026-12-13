@@ -20,5 +20,5 @@
 │          0:00.0           ╵0:20             ╵0:40             ╵1:00          │
 │ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- LOG  Logs › 3rd-gear-pull.csv › 0:00.0   Engine speed 825 rpm   read-only demo
+ LOG  Logs › 3rd-gear-pull.csv › 0:00.0   Engine speed 825 rpm        read-only
  h l cursor   + - zoom   0 fit   j k channel   c channels   1-2 view   z zoom
