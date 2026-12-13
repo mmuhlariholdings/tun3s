@@ -13,6 +13,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/core/values"
 	infracfg "github.com/mmuhlariholdings/tun3s/internal/infra/config"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/gitstore"
@@ -190,13 +191,13 @@ func TestParseCSV(t *testing.T) {
 		"1;2,5\r\n3;4\n": "[[1 2.5] [3 4]]",
 		"1\t2,5\n\n":     "[[1 2.5]]",
 	} {
-		got, err := parseCSV(in)
+		got, err := readTableCSV(in, &values.Table{})
 		if err != nil || strings.TrimSpace(strings.ReplaceAll(sprint(got), "\n", "")) != want {
 			t.Errorf("parseCSV(%q) = %v %v", in, got, err)
 		}
 	}
 	for _, in := range []string{"", "1,x", "1,2\n3"} {
-		if _, err := parseCSV(in); err == nil {
+		if _, err := readTableCSV(in, &values.Table{}); err == nil {
 			t.Errorf("parseCSV(%q) accepted", in)
 		}
 	}

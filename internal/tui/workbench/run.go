@@ -11,16 +11,17 @@ import (
 )
 
 // Run starts the workbench on the demo data and blocks until the user quits or ctx is cancelled.
-func Run(ctx context.Context) error { return run(ctx, NewShell(Sample())) }
+func Run(ctx context.Context, st Settings) error { return run(ctx, NewShell(Sample()), st) }
 
 // RunLog opens an imported log in the log viewer.
-func RunLog(ctx context.Context, f *datalog.Frame) error {
+func RunLog(ctx context.Context, f *datalog.Frame, st Settings) error {
 	s := NewShell(LogDataset(f))
 	s.open(s.ds.Params[0])
-	return run(ctx, s)
+	return run(ctx, s, st)
 }
 
-func run(ctx context.Context, s *Shell) error {
+func run(ctx context.Context, s *Shell, st Settings) error {
+	s.Configure(st)
 	app := tview.NewApplication()
 	s.Quit = app.Stop
 	app.SetRoot(s.Root(), true)
@@ -49,12 +50,12 @@ func run(ctx context.Context, s *Shell) error {
 
 // RunSession opens the workbench on a session's definition and ROM, to edit
 // it. save writes the working ROM; nil makes saving report an error.
-func RunSession(ctx context.Context, s *app.Session, save app.Saver) error {
-	return run(ctx, NewSessionShell(s, save))
+func RunSession(ctx context.Context, s *app.Session, save app.Saver, st Settings) error {
+	return run(ctx, NewSessionShell(s, save), st)
 }
 
 // RunWorkspace opens the workbench on a workspace's session: saving makes
 // a revision, and the revisions and export views are available.
-func RunWorkspace(ctx context.Context, w *app.Workspace, s *app.Session, save app.Saver) error {
-	return run(ctx, NewWorkspaceShell(w, s, save))
+func RunWorkspace(ctx context.Context, w *app.Workspace, s *app.Session, save app.Saver, st Settings) error {
+	return run(ctx, NewWorkspaceShell(w, s, save), st)
 }

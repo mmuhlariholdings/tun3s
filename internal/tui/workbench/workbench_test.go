@@ -46,7 +46,7 @@ func (hs *harness) press(keys string) *harness {
 		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
-		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV,
+		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV, "C-k": tcell.KeyCtrlK,
 		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {
@@ -354,8 +354,8 @@ func TestPalette(t *testing.T) {
 
 func TestPaletteLaterMilestone(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press(":theme<Enter>")
-	hs.wantScreen("M6")
+	hs.s.runAction(action{title: "Teleport", milestone: "M9"})
+	hs.wantScreen("Teleport arrives in M9")
 	hs.press(":overlay<Enter>")
 	hs.wantScreen("needs a workspace")
 	hs.press(":export<Enter>")
@@ -572,6 +572,7 @@ func TestGolden(t *testing.T) {
 		{"changed", "oo"},
 		{"palette", ":ign"},
 		{"leader", "<Space>"},
+		{"theme", "<Space>tjjj"},
 		{"help", "?"},
 		{"zoom", "<Enter>z"},
 		{"log", "<Space>l"},
@@ -584,6 +585,7 @@ func TestGolden(t *testing.T) {
 		for _, v := range views {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {
+				resetTheme(t) // the theme view previews another theme
 				hs := newHarness(t, size[0], size[1])
 				if v.name == "log-only" {
 					hs = newLogHarness(t, size[0], size[1])

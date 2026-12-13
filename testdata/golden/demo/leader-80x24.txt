@@ -15,7 +15,7 @@
 │ ▾ Ignition           1/5 ││         │ r  Revision history                  │ │
 │   ▦ Ignition timing m… ● ││         │ e  Export ROM for flashing           │ │
 │   ▦ Ignition timing c…   ││         │ l  Open a log                        │ │
-│   ▦ Knock retard limit   ││         │ t  Change theme                   M6 │ │
+│   ▦ Knock retard limit   ││         │ t  Change theme                      │ │
 │   # Knock sensitivity    ││         │ ?  Keys and help                     │ │
 │   ⚑ Knock adaptation     ││         │ q  Quit                              │ │
 │ ▾ Torque             1/4 ││         ╰──────────────────────────────────────╯ │

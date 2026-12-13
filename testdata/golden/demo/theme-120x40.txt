@@ -1,0 +1,40 @@
+ tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
+╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Boost target                 │
+│  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
+│ ▾ Boost                1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│   ▦ Boost target         ● ││                                                        ││                              │
+│   ▦ Boost limit by gear    ││ 7 changes from stock                                   ││                              │
+│   ▦ Wastegate duty base    ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
+│   ▦ Wastegate P gain       ││  ▦ Lambda target         18/192 cells · max +0.020 λ   ││         • • • •              │
+│ ▾ Fuel                 1/4 ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││         • • • •              │
+│   ▦ Lambda target        ● ││  # Rev limiter           6800 → 7000 rpm               ││         • • • •              │
+│   ▦ Injector dead time     ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
+│   ▦ Fuel pressure target   ││  # Throttle response     0.35 → 0.25                   ││                              │
+│   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
+│ ▾ Ignition          ╭ Theme ───────────────────────────────────────────────────────────────────╮                     │
+│   ▦ Ignition timing │   dark   · thermal  blue to red                                          │  8×8                │
+│   ▦ Ignition timing │   dark   · viridis  colour-blind-safe                                    │  1028 – 2434 hPa    │
+│   ▦ Knock retard lim│   dark   · mono     no colour: dim, plain, bold                          │  16 of 64 cells     │
+│   # Knock sensitivit│ › light  · thermal  blue to red                                          │  +71 hPa            │
+│   ⚑ Knock adaptation│   light  · viridis  colour-blind-safe                                    │  514 – 3545 hPa     │
+│ ▾ Torque            │   light  · mono     no colour: dim, plain, bold                          │                     │
+│   ▦ Torque limit (dr│                                                                          │on                   │
+│   ▦ Torque request m│ ↑↓ preview · Enter keep · Esc cancel                                     │  0x040000           │
+│   # Throttle respons╰──────────────────────────────────────────────────────────────────────────╯  u16 LE, row-major  │
+│   ⚑ Rev-matching on dow…   ││                                                        ││ Equation  X*0.1              │
+│ ▾ Idle                   3 ││                                                        ││                              │
+│   ▦ Idle speed target      ││                                                        ││ Requested manifold pressure  │
+│   # Idle speed (warm)      ││                                                        ││ by engine speed and load.    │
+│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
+│ ▾ Limits               3/8 ││                                                        ││                              │
+│   # Rev limiter          ● ││                                                        ││                              │
+│   # Rev limiter (launch)   ││                                                        ││                              │
+│   # Speed limiter          ││                                                        ││                              │
+│   # Boost cut threshold  ● ││                                                        ││                              │
+│   # Max coolant temp       ││                                                        ││                              │
+│   # Max intake air temp    ││                                                        ││                              │
+│   ⚑ Launch control       ● ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ THEME  Boost › Boost target                                                                             read-only demo
+ ↑↓ preview   Enter keep   Esc cancel

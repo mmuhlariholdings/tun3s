@@ -44,7 +44,8 @@ func options() []cli.Option {
 	// Without a home directory (or TUN3S_HOME) there is nowhere to keep
 	// workspaces; the commands that need one then say so.
 	if paths, err := config.Default(); err == nil {
-		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)))
+		reg := config.Registry{P: paths}
+		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI))
 	}
 	return opts
 }

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"math"
-	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -190,7 +189,8 @@ revision (FR-CLI-2).
 
 A scalar takes a number in engineering units, a flag on or off, and a table
 @FILE.csv: rows of values separated by commas, semicolons or tabs, written
-from the top-left cell (a smaller block changes only those cells). A value
+from the top-left cell (a smaller block changes only those cells), or the
+axes-and-values layout tun3s table prints. A value
 outside the parameter's limits is refused unless --force clamps it.`,
 		Example: `  tun3s set "Rev limiter" 7200
   tun3s set "Launch control" on
@@ -238,13 +238,9 @@ func setValue(s *app.Session, p def.Parameter, arg string, force bool) (app.Edit
 		if !strings.HasPrefix(arg, "@") {
 			return app.EditResult{}, fmt.Errorf("%s is a table: give @FILE.csv", p.Title)
 		}
-		b, err := os.ReadFile(arg[1:]) //nolint:gosec // a file the user names, opened read-only
+		block, err := readTableFile(arg[1:], s, p)
 		if err != nil {
 			return app.EditResult{}, err
-		}
-		block, err := parseCSV(string(b))
-		if err != nil {
-			return app.EditResult{}, fmt.Errorf("%s: %w", arg[1:], err)
 		}
 		if len(block) > p.Data.Rows || len(block[0]) > p.Data.Cols {
 			return app.EditResult{}, fmt.Errorf("%s is %d×%d, larger than %s (%d×%d)", arg[1:], len(block), len(block[0]), p.Title, p.Data.Rows, p.Data.Cols)
@@ -257,44 +253,6 @@ func setValue(s *app.Session, p def.Parameter, arg string, force bool) (app.Edit
 		}
 		return s.Edit(p, edit.Single(0, 0), edit.Set(v), force)
 	}
-}
-
-// parseCSV reads a block of numbers separated by commas, semicolons or
-// tabs. With semicolons or tabs, a comma is a decimal comma.
-func parseCSV(s string) ([][]float64, error) {
-	sep := ","
-	switch {
-	case strings.Contains(s, "\t"):
-		sep = "\t"
-	case strings.Contains(s, ";"):
-		sep = ";"
-	}
-	var out [][]float64
-	for i, line := range strings.Split(strings.ReplaceAll(s, "\r\n", "\n"), "\n") {
-		if strings.TrimSpace(line) == "" {
-			continue
-		}
-		var row []float64
-		for _, f := range strings.Split(line, sep) {
-			f = strings.TrimSpace(f)
-			if sep != "," {
-				f = strings.ReplaceAll(f, ",", ".")
-			}
-			v, err := strconv.ParseFloat(f, 64)
-			if err != nil {
-				return nil, fmt.Errorf("line %d: %q isn't a number", i+1, f)
-			}
-			row = append(row, v)
-		}
-		if len(out) > 0 && len(row) != len(out[0]) {
-			return nil, fmt.Errorf("line %d has %d values, the first has %d", i+1, len(row), len(out[0]))
-		}
-		out = append(out, row)
-	}
-	if len(out) == 0 {
-		return nil, errors.New("no values")
-	}
-	return out, nil
 }
 
 // --- diff ------------------------------------------------------------------------

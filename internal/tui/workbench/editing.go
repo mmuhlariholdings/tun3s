@@ -119,7 +119,7 @@ func (s *Shell) editKey(ev *tcell.EventKey) bool {
 		if r == '[' {
 			n = -1
 		}
-		s.apply(p, sel, edit.Step(n, math.Pow(10, -float64(max(0, p.Decimals)))), false)
+		s.apply(p, sel, edit.Step(n, s.stepFor(p)), false)
 	case 'i':
 		switch {
 		case sel.Rows() == 1 && sel.Cols() > 1:

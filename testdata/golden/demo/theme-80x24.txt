@@ -1,0 +1,24 @@
+ tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ Demo car                                         │
+│ ▾ Boost              1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│   ▦ Boost target       ● ││                                                  │
+│ ╭ Theme ───────────────────────────────────────────────────────────────────╮ │
+│ │   dark   · thermal  blue to red                                          │ │
+│ │   dark   · viridis  colour-blind-safe                                    │ │
+│ │   dark   · mono     no colour: dim, plain, bold                          │ │
+│ │ › light  · thermal  blue to red                                          │ │
+│ │   light  · viridis  colour-blind-safe                                    │ │
+│ │   light  · mono     no colour: dim, plain, bold                          │ │
+│ │                                                                          │ │
+│ │ ↑↓ preview · Enter keep · Esc cancel                                     │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│   ▦ Ignition timing c…   ││                                                  │
+│   ▦ Knock retard limit   ││                                                  │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque             1/4 ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ THEME  Boost › Boost target                                     read-only demo
+ ↑↓ preview   Enter keep   Esc cancel

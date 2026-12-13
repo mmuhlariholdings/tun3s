@@ -217,6 +217,7 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 
 ### M6 — Polish
 - Split view, braille plots, themes, keymap overrides, CLI table CSV import and export, docs and a demo GIF (vhs).
+- **AC** *(the spec gave none; written in M6, see question 14)*: Each binding in KEYMAP.md marked M6 works. Golden snapshots of the split view, the plot and the themes pass at 80×24 and 120×40. For every fixture table, `tun3s table T --csv` then `tun3s table T --from-csv` saves nothing, and changing one cell in the CSV changes only that cell. A keymap override in `config.yaml` rebinds its action, and conflicts and unknown names are reported at startup. The four ADR-0016 targets build. `docs/demo.gif` is rendered from the committed `docs/demo.tape` on synthetic data.
 
 ## 11. Open questions
 
@@ -250,9 +251,9 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - Without `--stock`, the baseline is the ROM as opened (`Session.Baseline`), so edits show as changes and `r` reverts to it. This replaces the M2 rule above.
     - Locks (FR-ED-5) live in the session only; M4 stores them in the workspace config. *(Done in M4.)* Locking is the palette action *Lock or unlock the parameter*.
     - Limits are the definition's min/max intersected with the range the layout can store (the inverter's range). An edit with any value outside them is refused as a whole; `!` in the prompt clamps each value. Raw values that can't hold the exact value round to the nearest stored value (ADR-0008); the toast counts these as *quantised*.
-    - `]` / `[` step by one display unit (10^-decimals); configurable steps wait for config in M6.
+    - `]` / `[` step by one display unit (10^-decimals); configurable steps wait for config in M6. *(Done in M6: `steps:` in `config.yaml`.)*
     - `i` on a single row or column interpolates along it without asking; a block prompts for rows, columns or both (bilinear from the four corners). `S` is a 3×3 mean, clipped at the edges, over the original values.
-    - `y` copies into the workbench and, as TSV, to the system clipboard through the terminal (OSC 52 where tcell supports it). `p` pastes the workbench copy at the selection's top-left, clipped at the grid; pasting TSV from the system clipboard needs an asynchronous clipboard read and is left for M6. `core/edit` already parses TSV (decimal comma too) for that and for CSV import.
+    - `y` copies into the workbench and, as TSV, to the system clipboard through the terminal (OSC 52 where tcell supports it). `p` pastes the workbench copy at the selection's top-left, clipped at the grid; pasting TSV from the system clipboard needs an asynchronous clipboard read and is left for M6 *(still open after M6, see question 14)*. `core/edit` already parses TSV (decimal comma too) for that and for CSV import.
     - Edits use engineering values. They are refused while a table shows raw values, so `=` never means two things.
     - `q` with unsaved changes warns once; a second `q` (or `Ctrl+C`) quits without saving. Any other key disarms it.
     - Flags toggle with `Enter` or `=`, and `r` restores only their masked bits.
@@ -280,3 +281,13 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - Hits use the underline (ADR-0009) rather than an outline: a terminal cell has no border to draw. Bold marks cells with at least half the busiest cell's hits.
     - Filters are AND-ed. Steady state is a maximum rpm rate in rpm/s over the steps before and after a sample; minimum throttle and gear need those channels mapped, otherwise the overlay says which is missing.
     - `Space l` still opens logs given to `tun3s log`; workspace logs are chosen in `O`. Showing a workspace log in the log viewer, and FR-LOG-6 correction suggestions, are left for later issues.
+14. *(M6)* Choices made for the polish milestone, simplest first:
+    - The spec gave M6 no acceptance criteria, so M6 wrote the ones in §10.
+    - A theme is the chrome (`dark` or `light`) plus a heatmap palette (`thermal`, `viridis` or `mono`, ADR-0009). `Space t` previews the six pairs and Enter saves `theme:` and `heatmap:` to `config.yaml`, keeping its other keys. In a terminal with fewer than 256 colours the heatmap falls back to `mono` (dim, plain and bold, with ░▒▓█ in the scale) and says so once.
+    - Keymap overrides (ADR-0017 §8) map an action name to a key under `keymap:` in `config.yaml`; `tun3s keys` lists the actions, their contexts and their keys. A key is one character, `space` or `ctrl+LETTER`; multi-key sequences, function keys and the leader keys after `Space` are not remappable yet. An override adds a key and the default keeps working, so an override may not take another action's default where both are live; a list or table action may take a global key within its own context. Unknown actions, bad keys, taken keys and two overrides on one key in overlapping contexts are reported on stderr at startup and ignored, and the alphabetically first override keeps a contested key.
+    - `steps:` maps a unit to the `]` / `[` step (`hPa: 10`, matched case-insensitively); other units keep one display unit.
+    - Split view is the palette action *split*: the other half shows the tab you were on before, `Tab` / `Shift+Tab` move list → left → right, and `{` `}` change the focused half's tab. It needs two tabs and 60 columns for the main pane; the inspector, then the list, give way to make room. Running *split* again, or closing down to one tab, ends it.
+    - The plot is a braille line of one row below the grid, stock dim and current in the accent colour, with the cursor's column marked. One-row tables show it by default; `P` toggles it, and in a table with rows it follows the cursor's row. It steps aside when the pane is too short.
+    - `tun3s table T --csv` writes the corner cell (`Y unit \ X unit`), the X labels, then each row with its Y label. Values use the fewest decimals that store back to the same raw value, so the round trip is exact. `--from-csv FILE` takes the same layout, with or without the header and label column (checked against the table's axes when present), detects comma, semicolon or tab, and saves one revision. It needs a workspace; `--csv` also works on `--xdf` / `--bin`.
+    - The demo GIF is rendered with vhs from `docs/demo.tape` (`make demo-gif`), using `tun3s open` on the synthetic fixtures with a throwaway `TUN3S_HOME`.
+    - Not built: pasting TSV from the system clipboard (it needs an asynchronous clipboard read in tcell), a typed `:action` runner, and remapping key sequences. Each can be its own issue.

@@ -25,7 +25,8 @@ what you flash.`
 
 // newRoot builds the command tree. Kept separate from Execute for tests.
 func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Command {
-	cfg := &config{view: viewLog}
+	cfg := &config{}
+	cfg.view = viewLog(cfg)
 	for _, o := range opts {
 		o(cfg)
 	}
@@ -46,10 +47,10 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Co
 		root.SetIn(cfg.stdin)
 	}
 	root.AddCommand(newVersionCmd(info))
-	root.AddCommand(newDemoCmd())
+	root.AddCommand(newDemoCmd(cfg))
 	root.AddCommand(newLogCmd(cfg))
 	root.AddCommand(newOpenCmd(cfg), newLsCmd(cfg), newGetCmd(cfg), newDefcheckCmd(cfg))
-	root.AddCommand(newInitCmd(cfg), newImportCmd(cfg), newSetCmd(cfg), newDiffCmd(cfg), newExportCmd(cfg), newRevisionsCmd(cfg), newWsCmd(cfg), newOverlayCmd(cfg))
+	root.AddCommand(newInitCmd(cfg), newImportCmd(cfg), newSetCmd(cfg), newDiffCmd(cfg), newExportCmd(cfg), newRevisionsCmd(cfg), newWsCmd(cfg), newOverlayCmd(cfg), newTableCmd(cfg), newKeysCmd(cfg))
 	return root
 }
 
