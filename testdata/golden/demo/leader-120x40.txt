@@ -27,7 +27,7 @@
 │   ▦ Idle speed target      ││                                               │ i  Toggle the inspector              │ │
 │   # Idle speed (warm)      ││                                               │ z  Zoom the focused pane             │ │
 │   ⚑ Cold-start idle rai…   ││                                               │ h  Hex view                          │ │
-│ ▾ Limits               3/8 ││                                               │ w  Save a revision                M4 │ │
+│ ▾ Limits               3/8 ││                                               │ w  Save to the working ROM           │ │
 │   # Rev limiter          ● ││                                               │ r  Revision history               M4 │ │
 │   # Rev limiter (launch)   ││                                               │ e  Export ROM for flashing        M4 │ │
 │   # Speed limiter          ││                                               │ l  Open a log                        │ │

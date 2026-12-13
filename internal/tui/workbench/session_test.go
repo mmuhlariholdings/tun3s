@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"os"
@@ -138,8 +139,8 @@ func TestFromSession(t *testing.T) {
 
 func TestFromSessionNoStock(t *testing.T) {
 	ds := FromSession(openFixtures(t, false))
-	if ds.Stock != "" || ds.StockBytes != nil {
-		t.Errorf("stock = %q", ds.Stock)
+	if ds.Stock != "" || !bytes.Equal(ds.StockBytes, ds.ROMBytes) {
+		t.Errorf("without a stock ROM the baseline is the ROM as opened; stock = %q", ds.Stock)
 	}
 	for _, p := range ds.Params {
 		if p.Modified() {
@@ -192,7 +193,11 @@ func TestAutoDecimals(t *testing.T) {
 func newFixtureHarness(t *testing.T, w, h int, withStock bool) *harness {
 	t.Helper()
 	hs := newHarness(t, w, h)
-	hs.s = NewShell(FromSession(openFixtures(t, withStock)))
+	hs.saved = map[string][]byte{}
+	hs.s = NewSessionShell(openFixtures(t, withStock), func(p string, b []byte) error {
+		hs.saved[p] = b
+		return nil
+	})
 	hs.s.Quit = func() { hs.quits++ }
 	return hs
 }
@@ -215,6 +220,10 @@ func TestGoldenSession(t *testing.T) {
 		{"hex", "/embedded<Enter><Space>h", true},
 		{"hex-scalar", "/u16 be<Esc><Space>h", true},
 		{"raw", "/embedded<Enter>:raw<Enter>", true},
+		{"select", "/embedded<Enter>jjlvjjll", true},
+		{"prompt", "/embedded<Enter>vjl*1.05", true},
+		{"edited", "/embedded<Enter>vjl*1.05<Enter>", true},
+		{"interpolate", "/embedded<Enter>vjjlli", true},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {

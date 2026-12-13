@@ -11,7 +11,7 @@
 │                                                                              │
 │ Fuel cut engine speed.                                                       │
 │                                                                              │
-│ Editing arrives in M3.                                                       │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

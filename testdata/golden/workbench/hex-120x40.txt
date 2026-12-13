@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HEX  Tables › Embedded axes 8x8                                                                              read-only
+ HEX  Tables › Embedded axes 8x8                                                                                  saved
  j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

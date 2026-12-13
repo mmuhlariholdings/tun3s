@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Tables › Linked axis 4x6 › y 1 · x 1000   0.0                                                         read-only
- hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit
+ TABLE  Tables › Linked axis 4x6 › y 1 · x 1000   0.0                                                             saved
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   z zoom   Space menu   ^P find   ? keys

@@ -30,8 +30,13 @@ func run() int {
 	return cli.Execute(ctx, buildInfo(), os.Args[1:], os.Stdout, os.Stderr,
 		cli.WithLogLoader(logcsv.Load),
 		cli.WithDefinitionLoader(xdf.Load),
-		cli.WithBinLoader(fsx.ReadBin))
+		cli.WithBinLoader(fsx.ReadBin),
+		cli.WithSaver(saveWorking))
 }
+
+// saveWorking writes the working ROM atomically; it is never one of the
+// opened files (app.Session.Save refuses those).
+func saveWorking(path string, data []byte) error { return fsx.AtomicWrite(path, data, 0o644) }
 
 // buildInfo fills in the commit and date from the Go toolchain's VCS stamp
 // when they weren't set with -ldflags (for example, after `go install`).

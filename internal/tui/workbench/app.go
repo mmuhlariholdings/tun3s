@@ -35,6 +35,7 @@ const (
 	inputPalette
 	inputLeader
 	inputHelp
+	inputPrompt // the value prompt of an edit
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -69,6 +70,12 @@ type Shell struct {
 	// Geometry from the last draw, for mouse hits.
 	navRect, mainRect, inspRect rect
 	tabRects                    []rect
+
+	be        *backend // nil when read-only
+	prompt    prompt
+	clip      [][]float64  // the last copied cells
+	screen    tcell.Screen // from the last draw, for the system clipboard
+	quitArmed bool         // q was pressed once with unsaved changes
 
 	root tview.Primitive
 
@@ -238,6 +245,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputFilter:
 		s.filterKey(ev)
 		return
+	case inputPrompt:
+		s.toast = ""
+		s.promptKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -245,9 +256,15 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	}
 	s.toast = ""
+	if (ev.Key() != tcell.KeyRune || ev.Rune() != 'q') && ev.Key() != tcell.KeyCtrlC {
+		s.quitArmed = false
+	}
 	switch ev.Key() {
 	case tcell.KeyCtrlC:
-		s.Quit()
+		s.quit()
+		return
+	case tcell.KeyCtrlR:
+		s.undo(true)
 		return
 	case tcell.KeyCtrlP:
 		s.openPalette()
@@ -277,7 +294,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 			s.openHelp()
 			return
 		case 'q':
-			s.Quit()
+			s.quit()
+			return
+		case 'u', 'U':
+			s.undo(ev.Rune() == 'U')
 			return
 		case '{':
 			s.cycleTab(-1)
@@ -301,6 +321,9 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 			return
 		}
 	} else if t := s.activeTab(); t != nil {
+		if s.editKey(ev) {
+			return
+		}
 		var used bool
 		var msg string
 		switch {
@@ -327,7 +350,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 
 // escape steps back: editor → list → clear filter.
 func (s *Shell) escape() {
+	t := s.activeTab()
 	switch {
+	case s.focus == focusMain && t != nil && t.ed != nil && t.ed.selecting:
+		t.ed.selecting = false
 	case s.zoom:
 		s.zoom = false
 	case s.focus == focusMain:
@@ -402,7 +428,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			s.input = inputNone
 		}
 		return
-	case inputLeader, inputFilter:
+	case inputLeader, inputFilter, inputPrompt:
 		s.input = inputNone
 	case inputNone:
 	}
@@ -475,6 +501,7 @@ func (f *frame) Draw(screen tcell.Screen) {
 }
 
 func (s *Shell) draw(screen tcell.Screen, r rect) {
+	s.screen = screen
 	fill(screen, r, fg(colText))
 	if r.w < minW || r.h < minH {
 		msg := fmt.Sprintf("tun3s needs at least %d×%d (this terminal is %d×%d)", minW, minH, r.w, r.h)
@@ -504,6 +531,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawPalette(screen, body)
 	case inputHelp:
 		s.drawHelp(screen, body)
+	case inputPrompt:
+		s.drawPrompt(screen, s.mainRect)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -665,6 +694,8 @@ func (s *Shell) statusMode() string {
 		return "SPACE"
 	case inputHelp:
 		return "HELP"
+	case inputPrompt:
+		return "EDIT"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -687,9 +718,14 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " "+s.statusMode()+" ", fgbg(colTabFG, colInfo).Bold(true))
 	x++
-	right := "read-only "
-	if s.ds.Demo {
+	right, rightSt := "read-only ", bar
+	switch {
+	case s.ds.Demo:
 		right = "read-only demo "
+	case s.be != nil && s.be.dirty:
+		right, rightSt = "● unsaved ", fgbg(colAccent, colBarBG)
+	case s.be != nil:
+		right = "saved "
 	}
 	limit := r.x + r.w - textWidth(right) - 1
 	put := func(str string, st tcell.Style) {
@@ -708,6 +744,9 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 			e := t.ed
 			cur, stock := t.p.Cur[e.row][e.col], t.p.Stock[e.row][e.col]
 			sep()
+			if sel := e.selection(); e.selecting {
+				put(fmt.Sprintf("%d×%d selected · ", sel.Rows(), sel.Cols()), fgbg(colInfo, colBarBG).Bold(true))
+			}
 			put(e.where(), fgbg(colInfo, colBarBG))
 			put("   "+t.p.Format(cur)+unitSuffix(t.p), fgbg(colText, colBarBG).Bold(true))
 			if ch := changeText(t.p, cur, stock); ch != "" {
@@ -737,7 +776,7 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 			}
 		}
 	}
-	text(screen, r.x+r.w-textWidth(right), r.y, right, bar)
+	text(screen, r.x+r.w-textWidth(right), r.y, right, rightSt)
 }
 
 // keyHints are the most useful keys right now, most important first.
@@ -752,6 +791,11 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"key", "run the action"}, {"Esc", "cancel"}}
 	case inputHelp:
 		return [][2]string{{"j k", "scroll"}, {"Esc", "close"}}
+	case inputPrompt:
+		if s.prompt.op == 'i' {
+			return [][2]string{{"r", "rows"}, {"c", "columns"}, {"b", "both"}, {"Esc", "cancel"}}
+		}
+		return [][2]string{{"type", "a number"}, {"Enter", "apply"}, {"!", "clamp to the limits"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -766,8 +810,14 @@ func (s *Shell) keyHints() [][2]string {
 		}
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
 		switch {
+		case t.ed != nil && s.be != nil:
+			hints = [][2]string{{"hjkl", "move"}, {"v", "select"}, {"= + - * %", "edit"}, {"u", "undo"}, {"1-4", "mode"}, {"Esc", "list"}}
 		case t.ed != nil:
 			hints = append([][2]string{{"hjkl", "move"}, {"1-4", "mode"}}, hints...)
+		case s.be != nil && t.p.Kind == KindScalar:
+			hints = [][2]string{{"= + - * %", "edit"}, {"] [", "step"}, {"r", "revert"}, {"u", "undo"}, {"Esc", "list"}}
+		case s.be != nil && t.p.Kind == KindFlag:
+			hints = [][2]string{{"Enter", "toggle"}, {"r", "revert"}, {"u", "undo"}, {"Esc", "list"}}
 		case t.hx != nil:
 			hints = append([][2]string{{"j k", "scroll"}}, hints...)
 		}

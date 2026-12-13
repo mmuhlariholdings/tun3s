@@ -20,5 +20,5 @@
 │   ▦ Gear labels 1x8      ││                                                  │
 │   ▦ Embedded axes 8x8  ● ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Scalars › u8 raw                                               read-only
+ LIST  Scalars › u8 raw                                                   saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

@@ -9,7 +9,7 @@
 │ Raw      255 (stock 127)  (mask 0x80)                                        │
 │                                                                              │
 │                                                                              │
-│ Editing arrives in M3.                                                       │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- FLAG  Flags › Mask 0x80                                              read-only
- Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys
+ FLAG  Flags › Mask 0x80                                                  saved
+ Enter toggle   r revert   u undo   Esc list   z zoom   Space menu   ^P find

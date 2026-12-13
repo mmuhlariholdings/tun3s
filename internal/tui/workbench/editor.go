@@ -7,6 +7,8 @@ import (
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
+
+	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
 )
 
 // Display modes (FR-UI-6). Raw values are a separate switch (tableEditor.raw).
@@ -28,6 +30,10 @@ type tableEditor struct {
 	mode           int
 	raw            bool // show the stored integers instead of engineering values
 	pendingG       bool
+
+	// A range selection runs from the anchor to the cursor.
+	selecting        bool
+	anchorR, anchorC int
 
 	// Set while drawing, for mouse hits.
 	g         gridLayout
@@ -62,14 +68,36 @@ func (e *tableEditor) format(v float64) string {
 	return e.p.Format(v)
 }
 
-// editKeys are the M3 edit operations; the demo explains instead of editing.
-const editKeys = "=+-*%[]iSyprvVuU"
+// selection is the selected range, or the cell under the cursor.
+func (e *tableEditor) selection() edit.Selection {
+	if !e.selecting {
+		return edit.Single(e.row, e.col)
+	}
+	return edit.Rect(e.anchorR, e.anchorC, e.row, e.col)
+}
+
+// selectFrom starts a selection at r, c, unless one is already running.
+func (e *tableEditor) selectFrom(r, c int) {
+	if !e.selecting {
+		e.selecting, e.anchorR, e.anchorC = true, r, c
+	}
+}
 
 func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 	rows, cols := e.p.Rows(), e.p.Cols()
 	g := e.pendingG
 	e.pendingG = false
+	if ev.Modifiers()&tcell.ModShift != 0 {
+		switch ev.Key() {
+		case tcell.KeyLeft, tcell.KeyRight, tcell.KeyUp, tcell.KeyDown:
+			e.selectFrom(e.row, e.col)
+		default:
+		}
+	}
 	switch ev.Key() {
+	case tcell.KeyCtrlV:
+		e.selecting, e.anchorR, e.anchorC = true, 0, e.col
+		e.row = rows - 1
 	case tcell.KeyLeft:
 		e.col--
 	case tcell.KeyRight:
@@ -108,14 +136,24 @@ func (e *tableEditor) handleKey(ev *tcell.EventKey) (used bool, msg string) {
 			} else {
 				e.pendingG = true
 			}
+		case r == 'a' && g:
+			e.selecting, e.anchorR, e.anchorC = true, 0, 0
+			e.row, e.col = rows-1, cols-1
+		case r == 'v':
+			if e.selecting {
+				e.selecting = false
+			} else {
+				e.selectFrom(e.row, e.col)
+			}
+		case r == 'V':
+			e.selecting, e.anchorR, e.anchorC = true, e.row, 0
+			e.col = cols - 1
 		case r == 'm':
 			e.mode = (e.mode + 1) % modeCount
 		case r == 'M':
 			e.mode = (e.mode + modeCount - 1) % modeCount
 		case r >= '1' && r <= '4':
 			e.mode = int(r - '1')
-		case strings.ContainsRune(editKeys, r):
-			return true, fmt.Sprintf("Editing (%c) arrives in M3. The demo is read-only.", r)
 		default:
 			return false, ""
 		}
@@ -301,6 +339,9 @@ func (e *tableEditor) drawToolbar(screen tcell.Screen, r rect, g gridLayout) {
 		x = text(screen, x+1, r.y, " raw ", fgbg(colTabFG, colInfo).Bold(true))
 		unit = ""
 	}
+	if e.p.Locked {
+		x = text(screen, x+1, r.y, " locked ", fgbg(colTabFG, colAccent).Bold(true))
+	}
 	var loL, hiL string
 	style := heatStyle
 	switch e.mode {
@@ -328,6 +369,7 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 	p := e.p
 	rows, cols := p.Rows(), p.Cols()
 	axisSt := fg(colAccent).Bold(true)
+	sel := e.selection()
 	putStr(screen, x0, y0, g.labelW, g.yCaption, fg(colDim), tview.AlignLeft)
 	e.gridX, e.gridY = x0+g.labelW, y0+1
 	for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
@@ -352,6 +394,9 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 		for c := e.colOff; c < min(cols, e.colOff+g.visCols); c++ {
 			x := e.gridX + (c-e.colOff)*(g.cellW+colGap)
 			cs := e.cellStyle(r, c, g)
+			if e.selecting && sel.Contains(r, c) {
+				cs = cs.Background(colSelectBG).Foreground(colText)
+			}
 			if r == e.row && c == e.col {
 				cs = fgbg(tcell.ColorBlack, tcell.ColorWhite).Bold(true)
 			}
@@ -483,8 +528,8 @@ func drawCard(screen tcell.Screen, r rect, p *Param) {
 		}
 		return
 	}
-	if y+1 < r.y+r.h {
-		putStr(screen, r.x, y+1, r.w, "Editing arrives in M3.", fg(colQuiet), tview.AlignLeft)
+	if p.Locked && y+1 < r.y+r.h {
+		putStr(screen, r.x, y+1, r.w, "Locked: edits are refused until you unlock it (Ctrl+P, lock).", fg(colAccent), tview.AlignLeft)
 	}
 }
 
