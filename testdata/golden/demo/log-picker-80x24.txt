@@ -1,4 +1,4 @@
- tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
 ╭ ∿ 3rd gear pull ─────────────────────────────────────────────────────────────╮
 │       ╭─ Channels ───────────────────────────────────────── 4 shown ─╮       │
 │  Stack│ › search channels                                            │· 1:15 │

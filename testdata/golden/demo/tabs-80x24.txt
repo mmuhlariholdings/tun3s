@@ -1,4 +1,4 @@
- tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
 ╭ ▦ Boost target ● ─ ▦ Boost limit by gear ─ ▦ Torque request map ─────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                            0.0                  100.0 % │

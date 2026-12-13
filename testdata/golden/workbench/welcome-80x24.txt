@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed    checksum: not checked
+ tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
 ╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │

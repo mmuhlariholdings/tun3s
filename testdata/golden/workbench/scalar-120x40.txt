@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                              checksum: not checked
+ tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
 ╭ Parameters ───────────── 1 ╮╭ # u16 BE scaled ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │

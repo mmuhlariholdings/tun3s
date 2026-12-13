@@ -1,0 +1,24 @@
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+╭ ▦ Bo╭ ◂ Edit ▸ ──────────────────────────────────────────────╮───────────────╮
+│     │ Undo                                                 u │               │
+│  Val│ Redo                                         U  Ctrl+R │      2434 hPa │
+│     │ Lock or unlock the parameter                           │               │
+│     │ Set the selected values                              = │               │
+│ rpm │ Add to the selected values                           + │               │
+│  100│ Subtract from the selected values                    - │               │
+│  150│ Multiply the selected values                         * │               │
+│  200│ Change the selected values by a percentage           % │               │
+│  250│ Step up                                              ] │               │
+│  300│ Step down                                            [ │               │
+│  350│ Copy cells                                           y │               │
+│  400│ Paste cells                                          p │               │
+│  450│ Revert to stock                                      r │               │
+│     ╰────────────────────────────────────────────────────────╯               │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa     read-only demo
+ ↑↓ choose   ←→ menus   Enter run   Esc close

@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  tune.bin ● 3 changed    checksum: not checked
+ tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
 ╭ ⌗ u16 BE scaled hex ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │ 0x000102–0x000104 · 2 bytes · 2 changed from stock                           │

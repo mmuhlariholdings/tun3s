@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin         checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 1 changed              checksum: delegated (MHD)
 ╭ # u8 raw ● ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Value                                                                        │

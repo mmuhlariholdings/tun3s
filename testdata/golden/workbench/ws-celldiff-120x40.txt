@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin ● 2 changed  vs stock.bin  ####### boost        checksum: delegated (MHD)
+ tun3s  ≡ Menu   tun3s synthetic fixture  working.bin ● 2 changed  ####### boost              checksum: delegated (MHD)
 ╭ Parameters ───────────── 1 ╮╭‹  ▦ Embedded axes 8x8 #######→####### ─────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    −1.0                  +1.0 hPa ││ rpm       1000               │

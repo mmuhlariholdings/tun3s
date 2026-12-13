@@ -1,4 +1,4 @@
- tun3s   tun3s synthetic fixture  working.bin ● 1 changed  vs stock.bin                       checksum: delegated (MHD)
+ tun3s  ≡ Menu   working.bin ● 1 changed  ####### import: synthetic.xdf                       checksum: delegated (MHD)
 ╭ Parameters ───────────── 1 ╮╭ # u8 raw ● ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u8 raw                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 255            │

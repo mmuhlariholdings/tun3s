@@ -1,23 +1,23 @@
- tun3s   Demo car  tune.bin ● 7 changed           checksum: fixed by flash tool
+ tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮   │
 │ Ca│  Anywhere                                                            │   │
 │ ▾ │    Ctrl+P  :       find a parameter or command                       │1… │
 │   │    Space           actions menu                                      │   │
+│   │    F10  Alt+letter menu bar: File, Edit, View …                      │   │
+│   │    Ctrl+O          open a file                                       │   │
 │   │    /               filter the parameter list                         │   │
-│   │    Tab  Shift+Tab  next / previous pane                              │   │
+│ ▾ │    Tab  Shift+Tab  next / previous pane                              │   │
 │   │    {  }            previous / next open tab                          │   │
-│ ▾ │    x               close the tab                                     │   │
+│   │    x               close the tab                                     │   │
 │   │    z               zoom the focused pane                             │   │
 │   │    Esc             back: opening tab, list, clear filter             │   │
-│   │    q  Ctrl+C       quit                                              │   │
+│ ▾ │    q  Ctrl+C       quit                                              │   │
 │   │                                                                      │   │
-│ ▾ │  Parameter list                                                      │   │
+│   │  Parameter list                                                      │   │
 │   │    j k  ↑ ↓        move                                              │   │
 │   │    g  G            top / bottom                                      │   │
 │   │    Enter  l  →     open, or unfold a group                           │   │
-│   │    h  ←            fold the group                                    │   │
-│   │    o               group by category, type or changed                │   │
 │ ▾ ╰──────────────────────────────────────────────────────────────────────╯   │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  HELP  Boost › Boost target                                      read-only demo
