@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭ ▦ Lambda target ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / lambda                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    0.800                  1.000 λ ││ rpm       6800               │
-│ ▾ Fuel                ●1 1 ││                                                        ││ load      180 %              │
+│ ▾ Fuel                   1 ││                                                        ││ load      180 %              │
 │   ▦ Lambda target        ● ││        load (%) →                                      ││ Value     0.800 λ            │
 │                            ││ rpm ↓ ‹    80    100    120    140    160    180       ││ Stock     0.820 λ            │
 │                            ││   800   1.000  1.000  1.000  1.000  1.000  1.000       ││ Change    -0.020 λ  -2.4%    │

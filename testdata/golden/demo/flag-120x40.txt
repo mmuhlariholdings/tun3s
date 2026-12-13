@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Launch control ● ────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / launch control           ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x01               │
-│ ▾ Limits              ●1 1 ││   On    Off                                            ││                              │
+│ ▾ Limits                 1 ││   On    Off                                            ││                              │
 │   ⚑ Launch control       ● ││                                                        ││ Definition                   │
 │                            ││ Stock    off                                           ││ Address   0x0430E0           │
 │                            ││ Change   off → on                                      ││ Layout    u8 bitmask         │

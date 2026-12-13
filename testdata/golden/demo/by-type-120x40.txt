@@ -2,7 +2,7 @@
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
-│ ▾ Tables             ●3 13 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│ ▾ Tables                13 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
 │   ▦ Boost target         ● ││                                                        ││                              │
 │   ▦ Boost limit by gear    ││ 7 changes from stock                                   ││                              │
 │   ▦ Wastegate duty base    ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
@@ -16,7 +16,7 @@
 │   ▦ Torque limit (drive…   ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Torque request map     ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Idle speed target      ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
-│ ▾ Scalars            ●3 10 ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
+│ ▾ Scalars               10 ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
 │   # Rev limiter          ● ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
 │   # Rev limiter (launch)   ││  /       filter the parameter list                     ││                              │
 │   # Speed limiter          ││  Tab     switch between panes                          ││ Definition                   │
@@ -27,7 +27,7 @@
 │   # Throttle response    ● ││                                                        ││ Requested manifold pressure  │
 │   # Knock sensitivity      ││                                                        ││ by engine speed and load.    │
 │   # Injector flow rate     ││                                                        ││                              │
-│ ▾ Flags               ●1 5 ││                                                        ││                              │
+│ ▾ Flags                  5 ││                                                        ││                              │
 │   ⚑ Launch control       ● ││                                                        ││                              │
 │   ⚑ Flat-foot shifting     ││                                                        ││                              │
 │   ⚑ Rev-matching on dow…   ││                                                        ││                              │

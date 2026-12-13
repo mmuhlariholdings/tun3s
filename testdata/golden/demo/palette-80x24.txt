@@ -7,18 +7,18 @@
 │  │ ▦ Ignition timing cold                                table · Ignition │  │
 │  │ ⚑ Rev-matching on downshift                              flag · Torque │  │
 │  ╰────────────────────────────────────────────────────────────────────────╯  │
-│ ▾ Fuel              ●1 4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│ ▾ Fuel                 4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
 │   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
 │   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
 │   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
 │   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
-│ ▾ Ignition          ●1 5 ││                                                  │
+│ ▾ Ignition             5 ││                                                  │
 │   ▦ Ignition timing m… ● ││                                                  │
 │   ▦ Ignition timing c…   ││                                                  │
 │   ▦ Knock retard limit   ││                                                  │
 │   # Knock sensitivity    ││                                                  │
 │   ⚑ Knock adaptation     ││                                                  │
-│ ▾ Torque            ●1 4 ││                                                  │
+│ ▾ Torque               4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  FIND  Boost › Boost target                                      read-only demo
  type to search   ↑↓ choose   Enter go   Esc close
