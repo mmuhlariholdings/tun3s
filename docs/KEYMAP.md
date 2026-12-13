@@ -42,7 +42,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Space e` | Export the ROM for flashing: asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. Refused while there are unsaved edits | M4 |
 | `Ctrl+P` *ws* (`:ws`) | List workspaces and switch to another (refused while there are unsaved edits) | M4 |
 | `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
-| `Ctrl+P` *overlay* | Overlay a datalog on the open table | M5 |
+| `Ctrl+P` *overlay* | Overlay settings for the open table (the same as `O`); *cycle the overlay* is `o` | M5 |
 | `Space t` | Change theme | M6 |
 | `Space ?` / `Space q` | Help / quit | M2 |
 
@@ -80,7 +80,7 @@ While the filter has focus, type to narrow the list, `↑ ↓` (`Ctrl+P` / `Ctrl
 | `c:` | Category |
 | `u:` | Unit |
 | `m:` | Changed from stock only |
-| `h:` | Has log hits only (M5) |
+| `h:` | Tables the overlay log has samples on (M5; needs a workspace with a log). Unmapped tables use the channels guessed from their axis units |
 | `k:` | Kind (`table`, `scalar`, `flag`) |
 | `!term` | Negate |
 
@@ -131,11 +131,13 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 | `r` | Revert selection to stock (without `--stock`: to the ROM as opened) | M3 |
 | `!` (in an edit prompt) | Clamp values outside min/max instead of refusing the edit | M3 |
 | `Esc` | Clear the selection, then back to the list | M3 |
-| `o` | Cycle overlay: off → hits → dwell → value → deviation | M5 |
-| `O` | Overlay settings (log, channels, filters) | M5 |
+| `o` | Cycle the datalog overlay: off → hits → dwell → value → deviation. Value and deviation are skipped until `O` names their channels. The first time on a table with no axis map, it opens `O` with the channels guessed from the axis units | M5 |
+| `O` | Overlay settings: log, X/Y axis channels, value and target channels, time range, gear, minimum throttle, steady state (max rpm/s), nearest or bilinear cells. `↑↓` field, `←→` choose, type numbers, `Enter` applies, `Esc` cancels. The axis map and cell assignment go into `workspace.yaml` and the next revision; the rest lasts for the session | M5 |
 | `P` | Toggle line plot (1D/2D tables) | M6 |
 
 Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
+
+With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: `tun3s import log FILE.csv`.
 
 Every edit is one undo step. An edit that would take any value outside the parameter's limits changes nothing: the prompt stays open with a warning, and adding `!` clamps instead.
 

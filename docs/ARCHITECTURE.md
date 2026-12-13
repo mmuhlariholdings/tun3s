@@ -307,9 +307,15 @@ sequenceDiagram
 1. Read the CSV into a columnar `Frame` (float64 columns, time column). This exists already: `infra/logcsv` reads the file into `core/datalog.Frame`, and `tui/logview` plots it (SPEC FR-LOG-7). The cli layer may not import infra, so `cmd/tun3s` passes `logcsv.Load` to `cli.Execute` as an option.
 2. Map columns to semantic channels through the profile.
 3. For the table, look up the axis channels in `axis_map`.
-4. **Cell assignment:** for each sample, find the breakpoint interval on each axis. Assign the sample to the **nearest breakpoint** (the default, which matches how most ECUs weight cells), or split it between neighbouring cells with bilinear weights (`overlay.mode: bilinear`).
-5. Accumulate per cell: count, dwell seconds, and sum and sum-of-squares of the chosen value channel.
-6. Render: hits are an outline whose intensity follows the count; value and deviation replace the cell text, with the heatmap still showing the table value; a side panel shows stats for the focused cell.
+4. **Cell assignment:** for each sample, find the breakpoint interval on each axis. Assign the sample to the **nearest breakpoint** (the default, which matches how most ECUs weight cells), or split it between neighbouring cells with bilinear weights (`overlay_assign: bilinear` in `workspace.yaml`). The boundary rules, which `core/overlay` tests by hand-calculated samples:
+   - Axes must be finite and strictly monotonic, ascending or descending. A table with one row and an index Y axis is 1D: only X is used.
+   - A sample exactly halfway between two breakpoints goes to the **later** one (the higher index).
+   - A sample outside the axis range goes to the edge cell with full weight and is counted as *clamped*; it is not dropped.
+   - A sample with no axis value (NaN, an empty CSV field) is counted as *missing* and left out.
+   - Bilinear splits a sample between the four (two in 1D) surrounding cells by its position in the interval; a clamped axis gives weight 1 to the edge.
+5. Accumulate per cell: hits (weights), dwell seconds, and sum and sum-of-squares of the chosen value channel and of value − target. Dwell is the time to the next sample (`t[i+1] − t[i]`); the last sample takes the step before it, and a log of one sample has no dwell. A sample without a value is counted in hits and dwell but left out of the mean.
+6. **Filters** run before binning: time range `[from, to]`, gear (compared after rounding), minimum throttle, and steady state, which keeps a sample only when the rpm rate of change over the step before **and** the step after is at most the limit (rpm/s). A filter whose channel the log lacks is an error rather than a silent no-op.
+7. Render: cells show the mode's figure (hits, dwell, mean, deviation) or `·`; the heatmap still shows the table value; an underline marks cells with samples, bold where dense (ADR-0009); the inspector shows stats for the focused cell. `tun3s overlay` prints the same grid, or JSON.
 
 ## 8. TUI architecture
 
