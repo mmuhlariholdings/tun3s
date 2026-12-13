@@ -7,11 +7,12 @@ import (
 )
 
 // query is a parsed `/` filter (KEYMAP.md, "Filter prefixes"):
-// c:<category> u:<unit> k:<kind> m: (modified only) !<term> (negate), and free
+// c:<category> u:<unit> k:<kind> m: (modified only) h: (has log hits only)
+// !<term> (negate), and free
 // text matched fuzzily against the name.
 type query struct {
 	category, unit, kind string
-	modified             bool
+	modified, hits       bool
 	not                  []string
 	text                 string
 }
@@ -30,6 +31,8 @@ func parseQuery(s string) query {
 			q.kind = lower[2:]
 		case lower == "m:":
 			q.modified = true
+		case lower == "h:":
+			q.hits = true
 		case strings.HasPrefix(lower, "!") && len(lower) > 1:
 			q.not = append(q.not, lower[1:])
 		default:
@@ -40,7 +43,7 @@ func parseQuery(s string) query {
 	return q
 }
 
-func (q query) keep(p *Param) bool {
+func (q query) keep(p *Param, hits func(*Param) bool) bool {
 	if q.category != "" && !strings.HasPrefix(strings.ToLower(p.Category), q.category) {
 		return false
 	}
@@ -51,6 +54,9 @@ func (q query) keep(p *Param) bool {
 		return false
 	}
 	if q.modified && !p.Modified() {
+		return false
+	}
+	if q.hits && (hits == nil || !hits(p)) {
 		return false
 	}
 	for _, n := range q.not {
@@ -67,11 +73,11 @@ func (p paramNames) String(i int) string { return p[i].Name }
 func (p paramNames) Len() int            { return len(p) }
 
 // apply filters params, keeping their order unless free text is given, in
-// which case the best fuzzy matches come first.
-func (q query) apply(params []*Param) []*Param {
+// which case the best fuzzy matches come first. hits answers h:.
+func (q query) apply(params []*Param, hits func(*Param) bool) []*Param {
 	var kept []*Param
 	for _, p := range params {
-		if q.keep(p) {
+		if q.keep(p, hits) {
 			kept = append(kept, p)
 		}
 	}

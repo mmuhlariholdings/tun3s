@@ -54,7 +54,13 @@ func tuned(t *testing.T, dir string) string {
 
 func newWorkspace(t *testing.T) (*app.Workspace, app.Env) {
 	t.Helper()
+	return newWorkspaceWith(t, func(*app.Env) {})
+}
+
+func newWorkspaceWith(t *testing.T, opt func(*app.Env)) (*app.Workspace, app.Env) {
+	t.Helper()
 	e, _ := env(t)
+	opt(&e)
 	w, err := app.Init(e, "golf", "", "mhd")
 	if err != nil {
 		t.Fatal(err)

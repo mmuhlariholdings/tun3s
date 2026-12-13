@@ -354,8 +354,10 @@ func TestPalette(t *testing.T) {
 
 func TestPaletteLaterMilestone(t *testing.T) {
 	hs := newHarness(t, 120, 40)
+	hs.press(":theme<Enter>")
+	hs.wantScreen("M6")
 	hs.press(":overlay<Enter>")
-	hs.wantScreen("M5")
+	hs.wantScreen("needs a workspace")
 	hs.press(":export<Enter>")
 	hs.wantScreen("needs a workspace")
 }

@@ -55,6 +55,7 @@ func workspaceEnv(paths config.Paths) app.Env {
 		Repos:    app.Repos{Init: gitstore.Init, Open: gitstore.Open},
 		Registry: config.Registry{P: paths},
 		Codec:    config.Codec,
+		Profiles: config.Registry{P: paths}.Profiles,
 	}
 }
 

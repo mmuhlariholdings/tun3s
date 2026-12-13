@@ -1,0 +1,18 @@
+# MHD (BMW) logs. UNVERIFIED: these column names are a starting point and
+# haven't been checked against real MHD logs (SPEC open question 1).
+name: mhd
+unverified: true
+channels:
+  rpm: [RPM, Engine speed]
+  load: [Load (Actual), Load]
+  throttle: [Accel. Pedal, Accelerator pedal, Throttle angle, Throttle]
+  boost_actual: [Boost (Pre-Throttle), Boost, Boost (Actual)]
+  boost_target: [Boost Target, Boost (Target)]
+  iat: [IAT, Intake temp]
+  lambda: [Lambda Actual Bank 1, Lambda Actual, Lambda]
+  afr: [AFR]
+  gear: [Gear]
+  speed: [Vehicle Speed, Speed]
+  wgdc: [WGDC, Wastegate Position, WGDC After PID]
+  timing_cyl[n]: ["Timing Cyl. {n}", "Timing Cyl {n}"]
+  knock_cyl[n]: ["Knock Cyl. {n}", "Knock Cyl {n}", "Ignition Timing Corr. Cyl. {n}"]

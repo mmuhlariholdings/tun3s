@@ -34,6 +34,9 @@ func withWorkspaceView(v func(*cobra.Command, *app.Workspace, *app.Session) erro
 func (c *config) wsEnv() app.Env {
 	e := c.env
 	e.Loaders = c.loaders
+	if c.loadLog != nil && e.LogLoader == nil {
+		e.LogLoader = app.LogLoader(c.loadLog)
+	}
 	return e
 }
 
@@ -48,6 +51,16 @@ func (c *config) workspace(cmd *cobra.Command) (*app.Workspace, error) {
 		fmt.Fprintf(cmd.ErrOrStderr(), "warning: %s matches no revision: it was changed outside tun3s (SPEC §9.4)\n", w.Path(w.Config.Working))
 	}
 	return w, nil
+}
+
+// importWorkspace is workspace for the import commands: with no workspace
+// yet, it says to create one, since imports always copy into one.
+func (c *config) importWorkspace(cmd *cobra.Command) (*app.Workspace, error) {
+	w, err := c.workspace(cmd)
+	if errors.Is(err, app.ErrNoWorkspace) && c.wsRef == "" {
+		return nil, fmt.Errorf("%w: imports copy files into a workspace; create one first with tun3s init NAME", app.ErrNoWorkspace)
+	}
+	return w, err
 }
 
 func (c *config) session(cmd *cobra.Command) (*app.Workspace, *app.Session, error) {
@@ -105,7 +118,7 @@ func setVehicle(w *app.Workspace, vehicle string) error { return w.SetVehicle(ve
 
 func newImportCmd(cfg *config) *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "import bin|xdf FILE",
+		Use:   "import bin|xdf|log FILE",
 		Short: "Copy a ROM or definition into the workspace",
 		Long: `Copy a file into the workspace and commit it. The copy is read-only and its
 SHA-256 is recorded in workspace.yaml; the file you import is only read.
@@ -113,7 +126,8 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
   import bin FILE --as stock   the stock ROM: the baseline every change is
                                compared with and reverted to
   import bin FILE              your current ROM: it becomes the working ROM
-  import xdf FILE              the definition, checked against the ROM`,
+  import xdf FILE              the definition, checked against the ROM
+  import log FILE              a datalog CSV, for overlays`,
 		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error { return cmd.Help() },
 	}
@@ -126,7 +140,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 			if as != "" && as != "stock" && as != "working" {
 				return fmt.Errorf("--as %q: use stock or working", as)
 			}
-			w, err := cfg.workspace(cmd)
+			w, err := cfg.importWorkspace(cmd)
 			if err != nil {
 				return err
 			}
@@ -144,7 +158,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 		Short: "Import the definition (TunerPro XDF)",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			w, err := cfg.workspace(cmd)
+			w, err := cfg.importWorkspace(cmd)
 			if err != nil {
 				return err
 			}
@@ -159,7 +173,7 @@ SHA-256 is recorded in workspace.yaml; the file you import is only read.
 			return nil
 		},
 	}
-	cmd.AddCommand(bin, xdfCmd)
+	cmd.AddCommand(bin, xdfCmd, newImportLogCmd(cfg))
 	return cmd
 }
 

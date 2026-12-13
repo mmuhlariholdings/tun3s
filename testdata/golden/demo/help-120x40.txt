@@ -26,14 +26,14 @@
 │ ▾ Idle                │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │                       │
 │   ▦ Idle speed target │    v  Shift+arrows select a range                                    │ted manifold pressure  │
 │   # Idle speed (warm) │    V  Ctrl+V  ga   select the row / column / all                     │ine speed and load.    │
-│   ⚑ Cold-start idle ra│                                                                      │                       │
-│ ▾ Limits              │  Editing                                                             │                       │
-│   # Rev limiter       │    = + - * %       set, add, subtract, multiply, change by %         │                       │
-│   # Rev limiter (launc│    !               in the prompt: clamp to the limits                │                       │
-│   # Speed limiter     │    ] [             step up / down one display unit                   │                       │
-│   # Boost cut threshol│    i  S            interpolate / smooth the selection                │                       │
-│   # Max coolant temp  │    y  p            copy / paste cells                                │                       │
-│   # Max intake air tem│    r               revert to stock                                   │                       │
+│   ⚑ Cold-start idle ra│    o               overlay: off, hits, dwell, value, deviation       │                       │
+│ ▾ Limits              │    O               overlay settings: log, channels, filters          │                       │
+│   # Rev limiter       │                                                                      │                       │
+│   # Rev limiter (launc│  Editing                                                             │                       │
+│   # Speed limiter     │    = + - * %       set, add, subtract, multiply, change by %         │                       │
+│   # Boost cut threshol│    !               in the prompt: clamp to the limits                │                       │
+│   # Max coolant temp  │    ] [             step up / down one display unit                   │                       │
+│   # Max intake air tem│    i  S            interpolate / smooth the selection                │                       │
 │   ⚑ Launch control    ╰──────────────────────────────────────────────────────────────────────╯                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  HELP  Boost › Boost target                                                                              read-only demo

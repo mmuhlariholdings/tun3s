@@ -28,11 +28,13 @@ var (
 func wsOpts(t *testing.T, extra ...Option) []Option {
 	t.Helper()
 	home := t.TempDir()
+	reg := infracfg.Registry{P: infracfg.Paths{Config: home, State: filepath.Join(home, "state"), Workspaces: filepath.Join(home, "workspaces")}}
 	env := app.Env{
 		Files:    fsx.Files{},
 		Repos:    app.Repos{Init: gitstore.Init, Open: gitstore.Open},
-		Registry: infracfg.Registry{P: infracfg.Paths{Config: home, State: filepath.Join(home, "state"), Workspaces: filepath.Join(home, "workspaces")}},
+		Registry: reg,
 		Codec:    infracfg.Codec,
+		Profiles: reg.Profiles,
 	}
 	return append([]Option{WithDefinitionLoader(xdf.Load), WithBinLoader(fsx.ReadBin), WithWorkspaces(env)}, extra...)
 }
@@ -156,6 +158,13 @@ func TestWorkspaceCommands(t *testing.T) {
 
 func TestImportRefusals(t *testing.T) {
 	opts := wsOpts(t)
+	// No workspace yet: every import says to create one, not to use open.
+	for _, args := range [][]string{{"import", "bin", fixBin}, {"import", "xdf", fixXDF}, {"import", "log", "pull.csv"}} {
+		code, _, errOut := runWith(t, opts, args...)
+		if code == 0 || !strings.Contains(errOut, "create one first with tun3s init NAME") || strings.Contains(errOut, "tun3s open") {
+			t.Errorf("%v without a workspace: %d %q", args, code, errOut)
+		}
+	}
 	newWS(t, opts)
 	short := filepath.Join(t.TempDir(), "short.bin")
 	if err := os.WriteFile(short, []byte{1, 2, 3}, 0o644); err != nil {

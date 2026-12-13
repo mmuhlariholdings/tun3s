@@ -41,6 +41,7 @@ const (
 	inputMessage    // a revision's message (Space w in a workspace)
 	inputExport     // the export path, then its confirmation
 	inputWorkspaces // the workspace list (:ws)
+	inputOverlay    // the overlay settings (O)
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -111,6 +112,8 @@ type Shell struct {
 	wsNames   []string        // the workspace list
 	wsSel     int
 
+	ov ovState // the datalog overlay (overlay.go)
+
 	root tview.Primitive
 
 	// Quit is called on q or Ctrl+C.
@@ -124,6 +127,7 @@ func NewShell(ds *Dataset) *Shell {
 		showNav: true, showInspector: true, Quit: func() {},
 	}
 	s.root = &frame{Box: tview.NewBox(), s: s}
+	s.nav.hits = s.hasHits
 	return s
 }
 
@@ -294,6 +298,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputWorkspaces:
 		s.workspacesKey(ev)
 		return
+	case inputOverlay:
+		s.toast = ""
+		s.overlayKey(ev)
+		return
 	case inputNone:
 	}
 	if lv := s.picker(); lv != nil {
@@ -366,6 +374,14 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 			return
 		}
 	} else if t := s.activeTab(); t != nil {
+		if ev.Key() == tcell.KeyRune && ev.Rune() == 'o' && t.ed != nil {
+			s.cycleOverlay()
+			return
+		}
+		if ev.Key() == tcell.KeyRune && ev.Rune() == 'O' && t.lv == nil {
+			s.openOverlaySettings()
+			return
+		}
 		if s.editKey(ev) {
 			return
 		}
@@ -482,7 +498,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 		return
 	case inputLeader, inputFilter, inputPrompt, inputWorkspaces:
 		s.input = inputNone
-	case inputMessage, inputExport:
+	case inputMessage, inputExport, inputOverlay:
 		return // finish or cancel these with the keyboard
 	case inputNone:
 	}
@@ -593,6 +609,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawExport(screen, body)
 	case inputWorkspaces:
 		s.drawWorkspaces(screen, body)
+	case inputOverlay:
+		s.drawOverlaySettings(screen, body)
 	case inputNone, inputFilter:
 		if lv := s.picker(); lv != nil {
 			lv.DrawPicker(screen, body.x, body.y, body.w, body.h)
@@ -766,6 +784,8 @@ func (s *Shell) statusMode() string {
 		return "EXPORT"
 	case inputWorkspaces:
 		return "WORKSPACES"
+	case inputOverlay:
+		return "OVERLAY"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -825,6 +845,9 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 				put(fmt.Sprintf("%d×%d selected · ", sel.Rows(), sel.Cols()), fgbg(colInfo, colBarBG).Bold(true))
 			}
 			put(e.where(), fgbg(colInfo, colBarBG))
+			if ov := e.ovSummary(); ov != "" {
+				put("   ◆ "+ov, fgbg(colOK, colBarBG).Bold(true))
+			}
 			put("   "+t.p.Format(cur)+unitSuffix(t.p), fgbg(colText, colBarBG).Bold(true))
 			if ch := changeText(t.p, cur, stock); ch != "" {
 				put("   Δ "+ch, fgbg(colAccent, colBarBG))
@@ -861,7 +884,7 @@ func (s *Shell) keyHints() [][2]string {
 	common := [][2]string{{"Space", "menu"}, {"^P", "find"}, {"?", "keys"}, {"q", "quit"}}
 	switch s.input {
 	case inputFilter:
-		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"Esc", "clear"}, {"c: u: k: m: !", "prefixes"}}
+		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"Esc", "clear"}, {"c: u: k: m: h:", "prefixes"}}
 	case inputPalette:
 		return [][2]string{{"type", "to search"}, {"↑↓", "choose"}, {"Enter", "go"}, {"Esc", "close"}}
 	case inputLeader:
@@ -882,6 +905,8 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"type", "a path"}, {"Enter", "review"}, {"Ctrl+U", "clear"}, {"Esc", "cancel"}}
 	case inputWorkspaces:
 		return [][2]string{{"↑↓", "choose"}, {"Enter", "switch"}, {"Esc", "cancel"}}
+	case inputOverlay:
+		return [][2]string{{"↑↓", "field"}, {"←→", "choose"}, {"Enter", "apply"}, {"Esc", "cancel"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -903,7 +928,7 @@ func (s *Shell) keyHints() [][2]string {
 		case t.cmp:
 			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"Esc", "back"}, {"x", "close"}}
 		case t.ed != nil && s.be != nil:
-			hints = [][2]string{{"hjkl", "move"}, {"v", "select"}, {"= + - * %", "edit"}, {"u", "undo"}, {"1-4", "mode"}, {"Esc", "list"}}
+			hints = [][2]string{{"hjkl", "move"}, {"v", "select"}, {"= + - * %", "edit"}, {"u", "undo"}, {"1-4", "mode"}, {"Esc", "list"}, {"o O", "overlay"}}
 		case t.ed != nil:
 			hints = append([][2]string{{"hjkl", "move"}, {"1-4", "mode"}}, hints...)
 		case s.be != nil && t.p.Kind == KindScalar:

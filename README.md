@@ -162,6 +162,23 @@ The same from the command line:
 
 tun3s doesn't correct checksums: flash with a tool that does (MHD, DS1 and the like), and tun3s shows the status as *delegated*.
 
+### Datalog overlay
+
+Import a log into the workspace, then see which cells of a table the engine used:
+
+```bash
+./bin/tun3s import log pull.csv
+```
+
+```bash
+./bin/tun3s overlay "Boost target" --value boost_actual --target boost_target
+```
+
+- `import log` copies the log in read-only and prints how its columns map to channels (`rpm`, `load`, `boost_actual`, `gear` …) and which it couldn't find. `--profile generic|mhd|ds1` picks a mapping (the MHD and DS1 ones are unverified starters: check them against your logs), `--map boost_target="Boost Setpoint"` maps a column yourself, and your own profiles go in `profiles/` in the config directory.
+- `overlay TABLE` prints the table's grid with samples per cell (`--mode hits`), seconds (`dwell`), the mean of `--value` (`value`) or `--value` minus `--target` (`deviation`). The axes come from the workspace's axis map, or are guessed from the axis units with a note; `--x load --y rpm --remember` stores them. Filters: `--from`/`--to` seconds, `--gear 3`, `--min-throttle 80`, `--steady 300` (rpm/s). `--bilinear` splits samples between neighbouring cells, and `--json` prints per-cell hits, dwell, mean, standard deviation and deviation.
+
+In the workbench, `o` on a table cycles the overlay (off, hits, dwell, value, deviation) and `O` opens its settings: log, axis channels, value and target, filters. Cells show the figure, `·` where no sample fell, and an underline marks cells with samples; the inspector shows the focused cell's statistics. `/h:` lists only the tables the log has samples on.
+
 ### Files outside a workspace
 
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:

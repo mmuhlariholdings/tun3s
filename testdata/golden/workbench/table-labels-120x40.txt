@@ -37,4 +37,4 @@
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  TABLE  Tables › Gear labels 1x8 › x 1   10.0 %                                                                   saved
- hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   z zoom   Space menu   ^P find   ? keys
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   o O overlay   z zoom   Space menu   ^P find

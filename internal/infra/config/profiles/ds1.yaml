@@ -1,0 +1,18 @@
+# DS1 (VAG) logs. UNVERIFIED: these column names are a starting point and
+# haven't been checked against real DS1 logs (SPEC open question 1).
+name: ds1
+unverified: true
+channels:
+  rpm: [Engine Speed, RPM]
+  load: [Engine Load, Load]
+  throttle: [Accelerator Position, Throttle Position, Pedal Position]
+  boost_actual: [Boost Pressure (Actual), Boost Pressure, MAP]
+  boost_target: [Boost Pressure (Target), Boost Target]
+  iat: [Intake Air Temperature, IAT]
+  lambda: [Lambda (Actual), Lambda]
+  afr: [AFR]
+  gear: [Gear, Current Gear]
+  speed: [Vehicle Speed]
+  wgdc: [Wastegate Duty, WGDC]
+  timing_cyl[n]: ["Ignition Timing Cyl {n}", "Timing Cyl {n}"]
+  knock_cyl[n]: ["Knock Retard Cyl {n}", "Knock Cyl {n}"]
