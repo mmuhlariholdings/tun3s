@@ -230,3 +230,18 @@ func TestOpenFilesUnavailable(t *testing.T) {
 		t.Fatalf("input %v, toast %q", hs.s.input, hs.s.toast)
 	}
 }
+
+// TestPickerLongRecentFolder keeps a recent file's name visible when its
+// folder is long, as macOS temporary folders are.
+func TestPickerLongRecentFolder(t *testing.T) {
+	dir := fileDir(t)
+	deep := filepath.Join(dir, strings.Repeat("a-very-long-folder-name-", 4))
+	if err := os.MkdirAll(deep, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	hs := newHarness(t, 120, 40)
+	rec := withHost(hs, dir, map[string][]byte{})
+	rec.list = []app.RecentSession{{Def: filepath.Join(deep, "car.xdf"), ROM: filepath.Join(deep, "tune.bin")}}
+	hs.press("<C-o>")
+	hs.wantScreen("★ tune.bin", "★ car.xdf", "…")
+}

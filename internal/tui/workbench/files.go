@@ -688,9 +688,14 @@ func (s *Shell) drawPicker(screen tcell.Screen, area rect) {
 		if it.dir && !it.up {
 			label += "/"
 		}
+		// A long folder is cut from the left, so the name always has room.
+		if max := list.w/2 - 1; textWidth(right) > max {
+			rs := []rune(right)
+			right = "…" + string(rs[len(rs)-max+1:])
+		}
 		cx := text(screen, list.x+1, y, icon+" ", fgbg(colInfo, bg))
 		putStr(screen, cx, y, list.w-4-textWidth(right)-2, label, fgbg(colText, bg), tview.AlignLeft)
-		if right != "" && textWidth(right) < list.w/2 {
+		if right != "" {
 			text(screen, list.x+list.w-1-textWidth(right), y, right, fgbg(colDim, bg))
 		}
 	}
