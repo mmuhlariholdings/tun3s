@@ -109,7 +109,8 @@ tun3s/
   internal/
     core/
       definition/   # domain types, validation
-      image/        # Image, Patch, History (undo/redo)
+      image/        # Image, Patch, PatchSet, Tx, History (undo/redo)
+      edit/         # Selection and edit operations: target values for cells
       values/       # decode scalars, flags, tables and axes from an image
       codec/        # ElementLayout → read/write uint/int/float
       expr/         # lexer, parser, AST eval, inverse solver
@@ -261,6 +262,8 @@ sequenceDiagram
   CB-->>TE: Result{changed, quantised[], rejected[]}
   TE->>TE: re-render heatmap, flash "38 cells ×1.03 (4 quantised)"
 ```
+
+**As built in M3.** The command layer is `app.Session.Edit(param, selection, op, force)`, with `SetFlag`, `Revert`, `Undo`, `Redo`, `Lock` and `Save` beside it; there is no separate `CommandBus` type yet. `core/edit` turns an operation (`Set`, `Add`, `Multiply`, `Percent`, `Step`, `Interpolate`, `Smooth`, `Paste`, `Revert`) and a `Selection` into target values, with no knowledge of bytes. `Session.Edit` checks every target against the limits (definition min/max intersected with the inverter's range) and refuses the whole edit unless `force` clamps. It then converts each target with the parameter's cached `expr.Inverter` and writes it through an `image.Tx`. `Tx.Commit` turns the writes into one `PatchSet` (contiguous runs merged, unchanged bytes skipped), which `History` keeps as one undo step. The workbench re-reads only the parameters whose bytes changed, plus tables whose axis links to one of them, and updates them in place so tabs and the list keep their state. Saving goes through an `app.Saver` that `cmd/tun3s` injects (`fsx.AtomicWrite`), so `tui` never imports `infra`.
 
 ### 6.2 Save revision and export
 

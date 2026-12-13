@@ -20,5 +20,5 @@
 │ 0x000490  E8 03 DC 05 D0 07 C4 09 B8 0B AC 0D A0 0F 94 11  ................  │
 │ 0x0004A0  42 1B 86 83 28 14 F1 11 B4 92 E3 E1 33 FE AD 1F  B...(.......3...⌄ │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- HEX  Tables › Embedded axes 8x8                                      read-only
+ HEX  Tables › Embedded axes 8x8                                          saved
  j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find

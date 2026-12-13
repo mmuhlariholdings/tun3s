@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M2 is in place: tun3s reads XDF definitions and ROMs, and browses them read-only in the workbench (`tun3s open`). The log viewer (`tun3s log`) arrived ahead of M5.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **pre-alpha**. M3 is in place: tun3s reads XDF definitions and ROMs, and edits them in the workbench (`tun3s open`) with undo, redo and a saved working copy. The log viewer (`tun3s log`) arrived ahead of M5.
 
 `tun3s` (pronounced "tunes") is a keyboard-driven terminal UI for browsing, editing, diffing and analysing ECU calibration files. It reads the same definition files (XDF) and binaries (.bin) that TunerPro uses. It is laid out as a workbench, like the best modern terminal apps: a parameter tree, open tables as tabs, an inspector that explains whatever you are looking at, and a command palette that finds anything.
 
@@ -105,7 +105,7 @@ Print the version and build details:
 ./bin/tun3s version
 ```
 
-Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change. Every file is opened read-only:
+Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:
 
 ```bash
 ./bin/tun3s open --xdf car.xdf --bin tune.bin --stock stock.bin
@@ -118,6 +118,16 @@ To try it on the synthetic files in the repository:
 ```
 
 `Space h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
+
+To edit, open a table and:
+
+- select cells with `v` and the movement keys (or `Shift+arrows`); `V` selects the row, `Ctrl+V` the column and `g a` everything
+- press `=`, `+`, `-`, `*` or `%`, type a number and press Enter; a value outside the parameter's limits is refused, and adding `!` clamps it instead
+- `]` / `[` step by one display unit, `i` interpolates, `S` smooths, `y` / `p` copy and paste, and `r` reverts to stock
+- on a scalar card the same edit keys work; on a flag, Enter toggles it
+- `u` undoes and `U` (or `Ctrl+R`) redoes, one step per edit
+- `Space w` saves the ROM to `tune.working.bin` next to `tune.bin`; `q` warns once if there are unsaved changes
+- `Ctrl+P` then *lock* locks the parameter against edits for the session
 
 Or try the workbench on built-in synthetic data, with no files at all:
 
@@ -155,7 +165,7 @@ In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log,
 
 ### Read a definition and a ROM
 
-Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (workspaces replace these flags in M4). Both files are opened read-only. The repository ships a synthetic pair to try it on:
+Point tun3s at a TunerPro XDF with `--xdf` and a ROM image with `--bin` (workspaces replace these flags in M4). Both files are opened read-only (the workbench saves edits to a separate working copy). The repository ships a synthetic pair to try it on:
 
 ```bash
 ./bin/tun3s ls --xdf testdata/fixtures/synthetic.xdf

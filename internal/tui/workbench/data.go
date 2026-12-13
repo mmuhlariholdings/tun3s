@@ -94,6 +94,7 @@ type Param struct {
 	StockRawGrid     [][]float64
 	Start, End       int64      // smallest byte range holding the parameter
 	Ranges           [][2]int64 // the exact byte ranges [start, end), for the hex view
+	Locked           bool       // edits are refused (FR-ED-5)
 }
 
 // HasRaw reports whether raw values are available.

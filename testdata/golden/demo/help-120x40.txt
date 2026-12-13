@@ -1,40 +1,40 @@
  tun3s   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost                 checksum: fixed by flash tool
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
-│ / filter                   ││                                                        ││ Boost target                 │
-│  Category   Type   Cha╭ Keys ──────────────────────────────────────────────────── Esc closes ╮· Boost · 8×8          │
-│ ▾ Boost               │  Anywhere                                                            │                       │
-│   ▦ Boost target      │    Ctrl+P  :       find a parameter or command                       │                       │
-│   ▦ Boost limit by gea│    Space           actions menu                                      │                       │
-│   ▦ Wastegate duty bas│    /               filter the parameter list                         │                       │
-│   ▦ Wastegate P gain  │    Tab  Shift+Tab  next / previous pane                              │  • • • •              │
-│ ▾ Fuel                │    {  }            previous / next open tab                          │  • • • •              │
-│   ▦ Lambda target     │    x               close the tab                                     │  • • • •              │
-│   ▦ Injector dead time│    z               zoom the focused pane                             │  • • • •              │
-│   ▦ Fuel pressure targ│    Esc             back to the list, or clear the filter             │                       │
-│   # Injector flow rate│    q  Ctrl+C       quit                                              │                       │
-│ ▾ Ignition            │                                                                      │                       │
-│   ▦ Ignition timing ma│  Parameter list                                                      │    8×8                │
-│   ▦ Ignition timing co│    j k  ↑ ↓        move                                              │    1028 – 2434 hPa    │
-│   ▦ Knock retard limit│    g  G            top / bottom                                      │d   16 of 64 cells     │
-│   # Knock sensitivity │    Enter  l  →     open, or unfold a group                           │    +71 hPa            │
-│   ⚑ Knock adaptation  │    h  ←            fold the group                                    │    514 – 3545 hPa     │
-│ ▾ Torque              │    o               group by category, type or changed                │                       │
-│   ▦ Torque limit (driv│                                                                      │tion                   │
-│   ▦ Torque request map│  Table                                                               │s   0x040000           │
-│   # Throttle response │    h j k l  ←↓↑→   move the cursor                                   │    u16 LE, row-major  │
-│   ⚑ Rev-matching on do│    H L  Home End   start / end of the row                            │on  X*0.1              │
-│ ▾ Idle                │    gg  G           first / last row                                  │                       │
-│   ▦ Idle speed target │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │ted manifold pressure  │
-│   # Idle speed (warm) │    = + - * % i S   edits (arrive in M3)                              │ine speed and load.    │
+│ / filter              ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮target                 │
+│  Category   Type   Cha│  Anywhere                                                            │· Boost · 8×8          │
+│ ▾ Boost               │    Ctrl+P  :       find a parameter or command                       │                       │
+│   ▦ Boost target      │    Space           actions menu                                      │                       │
+│   ▦ Boost limit by gea│    /               filter the parameter list                         │                       │
+│   ▦ Wastegate duty bas│    Tab  Shift+Tab  next / previous pane                              │                       │
+│   ▦ Wastegate P gain  │    {  }            previous / next open tab                          │  • • • •              │
+│ ▾ Fuel                │    x               close the tab                                     │  • • • •              │
+│   ▦ Lambda target     │    z               zoom the focused pane                             │  • • • •              │
+│   ▦ Injector dead time│    Esc             back to the list, or clear the filter             │  • • • •              │
+│   ▦ Fuel pressure targ│    q  Ctrl+C       quit                                              │                       │
+│   # Injector flow rate│                                                                      │                       │
+│ ▾ Ignition            │  Parameter list                                                      │                       │
+│   ▦ Ignition timing ma│    j k  ↑ ↓        move                                              │    8×8                │
+│   ▦ Ignition timing co│    g  G            top / bottom                                      │    1028 – 2434 hPa    │
+│   ▦ Knock retard limit│    Enter  l  →     open, or unfold a group                           │d   16 of 64 cells     │
+│   # Knock sensitivity │    h  ←            fold the group                                    │    +71 hPa            │
+│   ⚑ Knock adaptation  │    o               group by category, type or changed                │    514 – 3545 hPa     │
+│ ▾ Torque              │                                                                      │                       │
+│   ▦ Torque limit (driv│  Table                                                               │tion                   │
+│   ▦ Torque request map│    h j k l  ←↓↑→   move the cursor                                   │s   0x040000           │
+│   # Throttle response │    H L  Home End   start / end of the row                            │    u16 LE, row-major  │
+│   ⚑ Rev-matching on do│    gg  G           first / last row                                  │on  X*0.1              │
+│ ▾ Idle                │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │                       │
+│   ▦ Idle speed target │    v  Shift+arrows select a range                                    │ted manifold pressure  │
+│   # Idle speed (warm) │    V  Ctrl+V  ga   select the row / column / all                     │ine speed and load.    │
 │   ⚑ Cold-start idle ra│                                                                      │                       │
-│ ▾ Limits              │  Mouse                                                               │                       │
-│   # Rev limiter       │    click           focus a pane, pick a row, cell, tab or mode       │                       │
-│   # Rev limiter (launc│    wheel           scroll the list or the table                      │                       │
-│   # Speed limiter     │                                                                      │                       │
-│   # Boost cut threshol│  Changed cells are underlined, so colour is never the only cue.      │                       │
-│   # Max coolant temp  ╰──────────────────────────────────────────────────────────────────────╯                       │
-│   # Max intake air temp    ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
+│ ▾ Limits              │  Editing                                                             │                       │
+│   # Rev limiter       │    = + - * %       set, add, subtract, multiply, change by %         │                       │
+│   # Rev limiter (launc│    !               in the prompt: clamp to the limits                │                       │
+│   # Speed limiter     │    ] [             step up / down one display unit                   │                       │
+│   # Boost cut threshol│    i  S            interpolate / smooth the selection                │                       │
+│   # Max coolant temp  │    y  p            copy / paste cells                                │                       │
+│   # Max intake air tem│    r               revert to stock                                   │                       │
+│   ⚑ Launch control    ╰──────────────────────────────────────────────────────────────────────╯                       │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  HELP  Boost › Boost target                                                                              read-only demo
  j k scroll   Esc close

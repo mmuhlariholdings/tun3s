@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 2 ╮╭ # Rev limiter ● ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / rev limiter              ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 14000 rpm      │
-│ ▾ Limits                 2 ││ 7000 rpm                                               ││                              │
+│ ▾ Limits               1/2 ││ 7000 rpm                                               ││                              │
 │   # Rev limiter          ● ││                                                        ││ Definition                   │
 │   # Rev limiter (launch)   ││ Stock    6800 rpm                                      ││ Address   0x041BA0           │
 │                            ││ Change   +200 rpm  +2.9%                               ││ Layout    u16 BE             │
@@ -11,7 +11,7 @@
 │                            ││                                                        ││ Fuel cut engine speed.       │
 │                            ││ Fuel cut engine speed.                                 ││                              │
 │                            ││                                                        ││                              │
-│                            ││ Editing arrives in M3.                                 ││                              │
+│                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

@@ -2,23 +2,23 @@
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
-│ ▾ Boost                  4 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
+│ ▾ Boost                1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1 boost  ││                              │
 │   ▦ Boost target         ● ││                                                        ││                              │
 │   ▦ Boost limit by gear    ││ 7 changes from stock                                   ││                              │
 │   ▦ Wastegate duty base    ││  ▦ Boost target          16/64 cells · max +71 hPa     ││                              │
 │   ▦ Wastegate P gain       ││  ▦ Lambda target         18/192 cells · max +0.020 λ   ││         • • • •              │
-│ ▾ Fuel                   4 ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││         • • • •              │
+│ ▾ Fuel                 1/4 ││  ▦ Ignition timing main  24/192 cells · max +1.0 °     ││         • • • •              │
 │   ▦ Lambda target        ● ││  # Rev limiter           6800 → 7000 rpm               ││         • • • •              │
 │   ▦ Injector dead time     ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
 │   ▦ Fuel pressure target   ││  # Throttle response     0.35 → 0.25                   ││                              │
 │   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
-│ ▾ Ignition               5 ││                                                        ││ Table                        │
+│ ▾ Ignition             1/5 ││                                                        ││ Table                        │
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
 │   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
 │   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
-│ ▾ Torque                 4 ││  /       filter the parameter list                     ││                              │
+│ ▾ Torque               1/4 ││  /       filter the parameter list                     ││                              │
 │   ▦ Torque limit (drive…   ││  Tab     switch between panes                          ││ Definition                   │
 │   ▦ Torque request map     ││  ?       every key                                     ││ Address   0x040000           │
 │   # Throttle response    ● ││                                                        ││ Layout    u16 LE, row-major  │
@@ -27,7 +27,7 @@
 │   ▦ Idle speed target      ││                                                        ││ Requested manifold pressure  │
 │   # Idle speed (warm)      ││                                                        ││ by engine speed and load.    │
 │   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│ ▾ Limits                 8 ││                                                        ││                              │
+│ ▾ Limits               3/8 ││                                                        ││                              │
 │   # Rev limiter          ● ││                                                        ││                              │
 │   # Rev limiter (launch)   ││                                                        ││                              │
 │   # Speed limiter          ││                                                        ││                              │

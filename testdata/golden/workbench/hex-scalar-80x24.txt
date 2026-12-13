@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- HEX  Scalars › u16 BE scaled                                         read-only
- j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find
+ HEX  Scalars › u16 BE scaled                                             saved
+ = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom

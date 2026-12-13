@@ -37,14 +37,18 @@ func init() {
 		{title: "Zoom the focused pane", leader: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
 		{title: "Hex view", leader: 'h', run: func(s *Shell) { s.openHex() }},
 		{title: "Show raw values", run: func(s *Shell) { s.toggleRaw() }},
-		{title: "Save a revision", leader: 'w', milestone: "M4"},
+		{title: "Save to the working ROM", leader: 'w', run: func(s *Shell) { s.save() }},
+		{title: "Undo", keys: "u", run: func(s *Shell) { s.undo(false) }},
+		{title: "Redo", keys: "U  Ctrl+R", run: func(s *Shell) { s.undo(true) }},
+		{title: "Lock or unlock the parameter", run: func(s *Shell) { s.toggleLock() }},
+		{title: "Save a revision", milestone: "M4"},
 		{title: "Revision history", leader: 'r', milestone: "M4"},
 		{title: "Export ROM for flashing", leader: 'e', milestone: "M4"},
 		{title: "Open a log", leader: 'l', run: func(s *Shell) { s.openLog() }},
 		{title: "Overlay a log on a table", milestone: "M5"},
 		{title: "Change theme", leader: 't', milestone: "M6"},
 		{title: "Keys and help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
-		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.Quit() }},
+		{title: "Quit", leader: 'q', keys: "q", run: func(s *Shell) { s.quit() }},
 	}
 }
 
@@ -267,7 +271,19 @@ var helpSections = []struct {
 		{"H L  Home End", "start / end of the row"},
 		{"gg  G", "first / last row"},
 		{"1 2 3 4  m", "show Value, Δ, Δ%, Stock (m cycles)"},
-		{"= + - * % i S", "edits (arrive in M3)"},
+		{"v  Shift+arrows", "select a range"},
+		{"V  Ctrl+V  ga", "select the row / column / all"},
+	}},
+	{"Editing", [][2]string{
+		{"= + - * %", "set, add, subtract, multiply, change by %"},
+		{"!", "in the prompt: clamp to the limits"},
+		{"] [", "step up / down one display unit"},
+		{"i  S", "interpolate / smooth the selection"},
+		{"y  p", "copy / paste cells"},
+		{"r", "revert to stock"},
+		{"Enter", "toggle a flag"},
+		{"u  U  Ctrl+R", "undo / redo"},
+		{"Space w", "save to the working ROM"},
 	}},
 	{"Mouse", [][2]string{
 		{"click", "focus a pane, pick a row, cell, tab or mode"},
@@ -300,7 +316,8 @@ func (s *Shell) helpKey(ev *tcell.EventKey) {
 	case ev.Key() == tcell.KeyUp, ev.Key() == tcell.KeyRune && ev.Rune() == 'k':
 		s.helpOff = max(0, s.helpOff-1)
 	case ev.Key() == tcell.KeyCtrlC:
-		s.Quit()
+		s.input = inputNone
+		s.quit()
 	}
 }
 

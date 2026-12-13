@@ -2,6 +2,7 @@ package definition
 
 import (
 	"errors"
+	"math"
 	"strings"
 	"testing"
 
@@ -111,6 +112,19 @@ func TestScaling(t *testing.T) {
 	}
 	if NewScaling("X/2.55").Analyze(s16le).Shape != expr.Linear {
 		t.Error("X/2.55 should be linear")
+	}
+	inv, err := s.Inverter(u8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw, stored, err := inv.Invert(12.34); err != nil || raw != 123 || math.Abs(stored-12.3) > 1e-12 {
+		t.Errorf("Invert = %v, %v, %v", raw, stored, err)
+	}
+	if _, err := bad.Inverter(u8); !errors.Is(err, expr.ErrNotInvertible) {
+		t.Errorf("bad equation inverter: %v", err)
+	}
+	if _, err := ro.Inverter(u8); !errors.Is(err, expr.ErrNotInvertible) {
+		t.Errorf("non-monotonic inverter: %v", err)
 	}
 }
 

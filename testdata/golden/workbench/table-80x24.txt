@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Tables › Embedded axes 8x8 › rpm 3000 · % 50   41.4 hPa   Δ…  read-only
- hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu
+ TABLE  Tables › Embedded axes 8x8 › rpm 3000 · % 50   41.4 hPa   Δ +1.0… saved
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list

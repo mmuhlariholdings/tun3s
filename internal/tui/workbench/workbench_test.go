@@ -20,6 +20,7 @@ type harness struct {
 	s     *Shell
 	sim   tcell.SimulationScreen
 	quits int
+	saved map[string][]byte // what the saver wrote, by path
 }
 
 func newHarness(t *testing.T, w, h int) *harness {
@@ -37,13 +38,16 @@ func newHarness(t *testing.T, w, h int) *harness {
 
 // press sends keys. Plain characters are typed as runes; <Enter>, <Esc>,
 // <Tab>, <BTab>, <BS>, <Space>, <Up>, <Down>, <Left>, <Right>, <Home>, <End>,
-// <PgUp>, <PgDn>, <C-c>, <C-n> and <C-p> are special keys.
+// <PgUp>, <PgDn>, <C-c>, <C-n>, <C-p>, <C-r>, <C-v> and <S-Left>, <S-Right>,
+// <S-Up>, <S-Down> are special keys.
 func (hs *harness) press(keys string) *harness {
 	special := map[string]tcell.Key{
 		"Enter": tcell.KeyEnter, "Esc": tcell.KeyEscape, "Tab": tcell.KeyTab, "BTab": tcell.KeyBacktab,
 		"BS": tcell.KeyBackspace2, "Space": tcell.KeyRune, "Up": tcell.KeyUp, "Down": tcell.KeyDown, "Left": tcell.KeyLeft,
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
+		"C-r": tcell.KeyCtrlR, "C-v": tcell.KeyCtrlV,
+		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {
 		if keys[0] == '<' {
@@ -53,7 +57,11 @@ func (hs *harness) press(keys string) *harness {
 					if k == tcell.KeyRune {
 						r = ' '
 					}
-					hs.s.HandleKey(tcell.NewEventKey(k, r, tcell.ModNone))
+					mod := tcell.ModNone
+					if strings.HasPrefix(keys, "<S-") {
+						mod = tcell.ModShift
+					}
+					hs.s.HandleKey(tcell.NewEventKey(k, r, mod))
 					keys = keys[end+1:]
 					continue
 				}
@@ -373,7 +381,9 @@ func TestLeaderMenu(t *testing.T) {
 func TestHelp(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press("?")
-	hs.wantScreen("Anywhere", "Table", "Mouse")
+	hs.wantScreen("Anywhere", "Table")
+	hs.press("jjjjjjjjjjjjjjjjjjjj")
+	hs.wantScreen("Editing", "Mouse")
 	hs.press("<Esc>")
 	hs.noScreen("Anywhere")
 }
@@ -410,9 +420,9 @@ func TestEditorModesAndStatus(t *testing.T) {
 func TestEditorIsReadOnly(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press("<Enter>+")
-	hs.wantScreen("arrives in M3")
+	hs.wantScreen("read-only")
 	hs.press("j")
-	hs.noScreen("arrives in M3")
+	hs.noScreen("Open a ROM")
 }
 
 func TestScalarCard(t *testing.T) {

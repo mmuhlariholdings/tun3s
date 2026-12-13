@@ -20,5 +20,5 @@
 │                                                       ╭─────────────────────╮│
 │                                                       │ Showing raw values. ││
 ╰───────────────────────────────────────────────────────╰─────────────────────╯╯
- TABLE  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa        read-only
- hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu
+ TABLE  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa            saved
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list

@@ -26,6 +26,7 @@ type config struct {
 	// view shows a loaded log. Tests replace it so no terminal is needed.
 	view        func(cmd *cobra.Command, f *datalog.Frame) error
 	viewSession func(cmd *cobra.Command, s *app.Session) error
+	save        app.Saver
 }
 
 // WithLogLoader sets how `tun3s log` reads files.

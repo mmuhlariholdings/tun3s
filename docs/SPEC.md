@@ -238,10 +238,21 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
    - Decoded values live in `core/values`, which reads a definition against a `core/image` image. The element layout type is `codec.Layout`, and `definition.Layout` is an alias for it, so codec doesn't depend on definition.
    - `get` matches PARAM by ID, then exact title, then a part of a title that matches only one parameter; anything else is an error that lists the matches.
 10. *(M2)* Choices made for the workbench on real files, simplest first:
-    - `tun3s open --xdf FILE --bin FILE [--stock FILE]` (FR-WS-5) opens the workbench until workspaces exist. `--stock` is the baseline; it must be the same size as the ROM. Without it, stock equals the ROM, so nothing shows as changed and the start screen says how to compare.
+    - `tun3s open --xdf FILE --bin FILE [--stock FILE]` (FR-WS-5) opens the workbench until workspaces exist. `--stock` is the baseline; it must be the same size as the ROM. Without it, stock equals the ROM, so nothing shows as changed and the start screen says how to compare. *(Changed in M3: without `--stock` the baseline is the ROM as opened, so this session's edits show as changes and `r` reverts to it.)*
     - A parameter that can't be read (for example, an address past the end of the ROM) stays in the list. Its inspector shows why, and opening it shows a toast instead of a tab.
     - Parameters with no category go in an *Uncategorized* group. A table axis is named by its unit, or `x` / `y` without one; a one-row table with an index Y axis is drawn as 1D.
     - With no `decimalpl`, values use the fewest decimals (up to 3) that show them exactly. Limits come from the definition's min/max, or else from sampling the equation across the raw range (so a non-monotonic equation gets its true range); floats with no min/max have none.
     - Raw values are a per-tab switch on tables (palette: *Show raw values*); scalar and flag cards always show the raw value. The hex view shows four rows of neighbours each side, 16 bytes a row, or 8 when the pane is narrow.
     - The top bar shows the XDF title where a workspace will show the vehicle, no revision, and "checksum: not checked" (ADR-0007; export arrives in M4).
     - The workbench tests open the synthetic fixtures through `infra/xdf` and `infra/fsx`, like `tun3s open`. Test code may import infra; `internal/archtest` checks only the packages themselves.
+11. *(M3)* Choices made for editing, simplest first:
+    - Until revisions exist (M4), `Space w` saves the whole ROM to a working copy next to it: `tune.bin` → `tune.working.bin`, through `fsx.AtomicWrite`. `app.Session.Save` refuses the XDF, the ROM it opened and the stock ROM. Reopen the working copy with `tun3s open --bin tune.working.bin` to keep going. M4 replaces this with revisions in the workspace.
+    - Without `--stock`, the baseline is the ROM as opened (`Session.Baseline`), so edits show as changes and `r` reverts to it. This replaces the M2 rule above.
+    - Locks (FR-ED-5) live in the session only; M4 stores them in the workspace config. Locking is the palette action *Lock or unlock the parameter*.
+    - Limits are the definition's min/max intersected with the range the layout can store (the inverter's range). An edit with any value outside them is refused as a whole; `!` in the prompt clamps each value. Raw values that can't hold the exact value round to the nearest stored value (ADR-0008); the toast counts these as *quantised*.
+    - `]` / `[` step by one display unit (10^-decimals); configurable steps wait for config in M6.
+    - `i` on a single row or column interpolates along it without asking; a block prompts for rows, columns or both (bilinear from the four corners). `S` is a 3×3 mean, clipped at the edges, over the original values.
+    - `y` copies into the workbench and, as TSV, to the system clipboard through the terminal (OSC 52 where tcell supports it). `p` pastes the workbench copy at the selection's top-left, clipped at the grid; pasting TSV from the system clipboard needs an asynchronous clipboard read and is left for M6. `core/edit` already parses TSV (decimal comma too) for that and for CSV import.
+    - Edits use engineering values. They are refused while a table shows raw values, so `=` never means two things.
+    - `q` with unsaved changes warns once; a second `q` (or `Ctrl+C`) quits without saving. Any other key disarms it.
+    - Flags toggle with `Enter` or `=`, and `r` restores only their masked bits.

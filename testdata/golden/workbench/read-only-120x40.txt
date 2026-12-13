@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SCALAR  Read-only › Non-monotonic                                                                            read-only
- Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit
+ SCALAR  Read-only › Non-monotonic                                                                                saved
+ = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom   Space menu   ^P find   ? keys   q quit

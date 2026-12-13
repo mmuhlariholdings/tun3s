@@ -47,7 +47,8 @@ func run(ctx context.Context, s *Shell) error {
 	return app.Run()
 }
 
-// RunSession opens the workbench on a session's definition and ROM.
-func RunSession(ctx context.Context, s *app.Session) error {
-	return run(ctx, NewShell(FromSession(s)))
+// RunSession opens the workbench on a session's definition and ROM, to edit
+// it. save writes the working ROM; nil makes saving report an error.
+func RunSession(ctx context.Context, s *app.Session, save app.Saver) error {
+	return run(ctx, NewSessionShell(s, save))
 }

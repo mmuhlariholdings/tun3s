@@ -16,9 +16,10 @@ import (
 const uncategorized = "Uncategorized"
 
 // FromSession builds a dataset from an open session: every parameter of the
-// definition with its values in the ROM and, when the session has one, in the
-// stock ROM. Without a stock ROM, stock equals the ROM, so nothing shows as
-// changed. A parameter that can't be read keeps its error in Param.Err.
+// definition with its values in the ROM and in the baseline. The baseline is
+// the stock ROM or, without one, the ROM as opened, so only this session's
+// edits show as changed. A parameter that can't be read keeps its error in
+// Param.Err.
 func FromSession(s *app.Session) *Dataset {
 	d := &Dataset{
 		Vehicle:    s.Def.Title,
@@ -31,10 +32,10 @@ func FromSession(s *app.Session) *Dataset {
 	if s.Image != nil {
 		d.ROM = filepath.Base(s.BinPath)
 		d.ROMBytes = s.Image.Bytes()
+		d.StockBytes = s.Baseline().Bytes()
 	}
 	if s.Stock != nil {
 		d.Stock = filepath.Base(s.StockPath)
-		d.StockBytes = s.Stock.Bytes()
 	}
 	for _, p := range s.Def.Params {
 		d.Params = append(d.Params, fromParam(s, p))
@@ -84,12 +85,10 @@ func fromParam(s *app.Session, dp def.Parameter) *Param {
 		p.Err = err.Error()
 		return p
 	}
-	stock := cur
-	if s.Stock != nil {
-		if stock, err = s.ReadStock(dp); err != nil {
-			p.Err = "stock: " + err.Error()
-			return p
-		}
+	stock, err := s.ReadBaseline(dp)
+	if err != nil {
+		p.Err = "stock: " + err.Error()
+		return p
 	}
 	if !cur.Analysis.Writable() && p.Kind != KindFlag {
 		p.ReadOnly = readOnlyReason(cur.Analysis)

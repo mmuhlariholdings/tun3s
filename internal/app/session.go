@@ -42,6 +42,13 @@ type Session struct {
 	BinPath string
 
 	StockPath string
+	SavedPath string // where Save last wrote the ROM
+
+	opened    *image.Image // the ROM as loaded: the baseline without a stock ROM
+	history   image.History
+	locked    map[def.ID]bool
+	inverters map[def.ID]*expr.Inverter
+	savedSHA  string // the ROM as loaded or last saved, for Dirty
 }
 
 // Open loads a definition and, if binPath isn't empty, a ROM image.
@@ -65,7 +72,8 @@ func Open(l Loaders, defPath, binPath string) (*Session, error) {
 		if err != nil {
 			return nil, err
 		}
-		s.Image = image.New(b)
+		s.Image, s.opened = image.New(b), image.New(b)
+		s.savedSHA = s.Image.SHA256()
 	}
 	return s, nil
 }
@@ -197,6 +205,20 @@ func (s *Session) ReadStock(p def.Parameter) (*Reading, error) {
 		return nil, fmt.Errorf("stock: %w", ErrNoImage)
 	}
 	return s.read(s.Stock, p)
+}
+
+// Baseline is what edits are compared with and reverted to: the stock ROM,
+// or else the ROM as it was opened. It is nil without a ROM.
+func (s *Session) Baseline() *image.Image {
+	if s.Stock != nil {
+		return s.Stock
+	}
+	return s.opened
+}
+
+// ReadBaseline reads a parameter from the baseline.
+func (s *Session) ReadBaseline(p def.Parameter) (*Reading, error) {
+	return s.read(s.Baseline(), p)
 }
 
 func (s *Session) read(img *image.Image, p def.Parameter) (*Reading, error) {

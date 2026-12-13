@@ -4,18 +4,18 @@
 │  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed       825 rpm │
 │   ▦ Wastegate duty base    ││                                                        ││ ● Boost actual      1010 hPa │
 │   ▦ Wastegate P gain       ││ ● Engine speed  825 rpm                                ││ ● Accelerator pedal      0 % │
-│ ▾ Fuel                   4 ││    7148 │                     ⢀⣶                       ││ ● Lambda actual      0.996 λ │
+│ ▾ Fuel                 1/4 ││    7148 │                     ⢀⣶                       ││ ● Lambda actual      0.996 λ │
 │   ▦ Lambda target        ● ││         │                    ⢀⡞⢸⡀                      ││                              │
 │   ▦ Injector dead time     ││         │                   ⢠⠞  ⠙⢦⡀                    ││ Window · Engine speed        │
 │   ▦ Fuel pressure target   ││         │                  ⣠⠏     ⠙⠦⣄                  ││ Min       808 rpm            │
 │   # Injector flow rate     ││         │    ⢀⡤⠞⢹⣀⡴⠚⣇⣀⡤⠤⠤⠴⠚⠁        ⠈⠙⠲⠤⣄⣀             ││ Max       6904 rpm           │
-│ ▾ Ignition               5 ││     564 ⠤⠤⠤⠤⠼⠉  ⠈⠁                       ⠈⠉⠉⠙⠒⠒⠒⠒⠲⠦⠤⠤⠤ ││ Mean      2122 rpm           │
+│ ▾ Ignition             1/5 ││     564 ⠤⠤⠤⠤⠼⠉  ⠈⠁                       ⠈⠉⠉⠙⠒⠒⠒⠒⠲⠦⠤⠤⠤ ││ Mean      2122 rpm           │
 │   ▦ Ignition timing main ● ││ ● Boost actual  1010 hPa                               ││ Span      1:15.0             │
 │   ▦ Ignition timing cold   ││    2318 │                   ⣰⠒⠲⡄                       ││                              │
 │   ▦ Knock retard limit     ││         │                   ⡇  ⢳                       ││ Log                          │
 │   # Knock sensitivity      ││         │                   ⡇  ⢸                       ││ File      3rd-gear-pull.csv  │
 │   ⚑ Knock adaptation       ││         │                  ⢸⠁  ⢸                       ││ Samples   1501               │
-│ ▾ Torque                 4 ││         │                  ⢸   ⢸⣀                      ││ Length    75.0 s             │
+│ ▾ Torque               1/4 ││         │                  ⢸   ⢸⣀                      ││ Length    75.0 s             │
 │   ▦ Torque limit (drive…   ││     957 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠏    ⠸⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ ││ Rate      20 Hz              │
 │   ▦ Torque request map     ││ ● Accelerator pedal  0 %                               ││ Channels  14                 │
 │   # Throttle response    ● ││     104 │                 ⢰⠒⠒⠒⠒⢲                       ││                              │
@@ -24,7 +24,7 @@
 │   ▦ Idle speed target      ││         │                 ⣸     ⢸                      ││                              │
 │   # Idle speed (warm)      ││         │   ⢰⠚⠙⠦⣄⡴⠋⠓⢦⣠⠴⠋⠳⢤⡇     ⢸                      ││                              │
 │   ⚑ Cold-start idle rai…   ││      -4 ⠤⠤⠤⠤⠼             ⠇     ⠈⠙⠒⠒⠒⠒⠒⠲⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ ││                              │
-│ ▾ Limits                 8 ││ ● Lambda actual  0.996 λ                               ││                              │
+│ ▾ Limits               3/8 ││ ● Lambda actual  0.996 λ                               ││                              │
 │   # Rev limiter          ● ││   1.632 │                 ⡆             ⢰⠒⠒⠒⠒⢲         ││                              │
 │   # Rev limiter (launch)   ││         │                 ⡇             ⢸    ⢸         ││                              │
 │   # Speed limiter          ││         │                 ⡇             ⢸    ⢸         ││                              │

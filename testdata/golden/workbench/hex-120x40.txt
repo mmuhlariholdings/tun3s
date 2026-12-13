@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭‹  ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Table                        │
 │  Category   Type   Changed ││ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock   ││ Size      8×8                │
-│ ▾ Tables                 1 ││                                                        ││ Range     0.0 – 70.7 hPa     │
+│ ▾ Tables               1/1 ││                                                        ││ Range     0.0 – 70.7 hPa     │
 │   ▦ Embedded axes 8x8    ● ││ offset    00 01 02 03 04 05 06 07                      ││ Changed   2 of 64 cells      │
 │                            ││ 0x0003E0  83 E8 9D 67 AF BA EF C3  ...g....            ││ Max Δ     +1.0 hPa           │
 │                            ││ 0x0003E8  B2 0F 45 0F F6 CD 13 C7  ..E.....            ││ Limits    0.0 – 6553.5 hPa   │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HEX  Tables › Embedded axes 8x8                                                                              read-only
+ HEX  Tables › Embedded axes 8x8                                                                                  saved
  j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

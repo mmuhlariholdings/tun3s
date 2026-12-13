@@ -1,5 +1,5 @@
-// Package image holds a ROM image in memory (ADR-0005). In M1 it is
-// read-only; patches and undo history arrive with editing in M3.
+// Package image holds a ROM image in memory (ADR-0005). It changes only
+// through patch sets, which History records for undo and redo.
 package image
 
 import (

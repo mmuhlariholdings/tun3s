@@ -2,7 +2,7 @@
 ╭ Parameters ───────────── 1 ╮╭ # u16 BE scaled ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
-│ ▾ Scalars                1 ││ 1300.0 hPa                                             ││                              │
+│ ▾ Scalars              1/1 ││ 1300.0 hPa                                             ││                              │
 │   # u16 BE scaled        ● ││                                                        ││ Definition                   │
 │                            ││ Stock    1234.5 hPa                                    ││ ID        xdf:0x1003         │
 │                            ││ Change   +65.5 hPa  +5.3%                              ││ Address   0x000102           │
@@ -11,7 +11,7 @@
 │                            ││ 0.0 ━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6553.5 ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
-│                            ││ Editing arrives in M3.                                 ││                              │
+│                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SCALAR  Scalars › u16 BE scaled                                                                              read-only
- Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit
+ SCALAR  Scalars › u16 BE scaled                                                                                  saved
+ = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom   Space menu   ^P find   ? keys   q quit

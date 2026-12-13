@@ -11,7 +11,7 @@
 │ 0.0 ━━━━━━━━━┊●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6553.5                 │
 │                                                                              │
 │                                                                              │
-│ Editing arrives in M3.                                                       │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- SCALAR  Scalars › u16 BE scaled                                      read-only
- Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys
+ SCALAR  Scalars › u16 BE scaled                                          saved
+ = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom

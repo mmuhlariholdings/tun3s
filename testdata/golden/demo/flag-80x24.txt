@@ -9,7 +9,7 @@
 │                                                                              │
 │ Enable launch control.                                                       │
 │                                                                              │
-│ Editing arrives in M3.                                                       │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
