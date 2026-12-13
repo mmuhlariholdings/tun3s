@@ -372,6 +372,21 @@ func TestRowCountOnlyVector(t *testing.T) {
 	}
 }
 
+// A ROM image passed where an XDF belongs says what it looks like, rather
+// than reporting an XML error about a NUL character.
+func TestBinaryIsNotXML(t *testing.T) {
+	for name, src := range map[string]string{
+		"nul":      "\x00\x01\x02\x03<XDFFORMAT>",
+		"nul late": "\xff\xfe\x10\x20" + strings.Repeat("\x00", 8),
+		"no tag":   "\x80\x81\x82 not xml at all",
+	} {
+		_, err := Parse(strings.NewReader(src), "tune.bin")
+		if !errors.Is(err, ErrFormat) || !strings.Contains(err.Error(), "looks like a ROM image") {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
 func TestLooseXML(t *testing.T) {
 	// TunerPro files sometimes carry bare ampersands.
 	src := `<XDFFORMAT><XDFHEADER><deftitle>A & B</deftitle></XDFHEADER></XDFFORMAT>`
