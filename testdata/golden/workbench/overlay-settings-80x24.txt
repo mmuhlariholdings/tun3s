@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 0 changed              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ─────────────────────────────────────────────────────────╮
 │                                                                              │
 │ ╭ Overlay · Embedded axes 8x8 ─────────────────────────────────────────────╮ │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa          saved
+ OVERLAY  Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa working.bin ● 0 · saved
  ↑↓ field   ←→ choose   Enter apply   Esc cancel

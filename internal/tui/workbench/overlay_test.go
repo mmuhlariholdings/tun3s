@@ -175,6 +175,7 @@ func TestGoldenOverlay(t *testing.T) {
 				hs, _ := newOverlayHarness(t, size[0], size[1], true)
 				// Commits are timestamped, so the revision's hash changes per run.
 				got := regexp.MustCompile(`\b[0-9a-f]{7} import:`).ReplaceAllString(hs.press(v.keys).screen(), "0000000 import:")
+				got = regexp.MustCompile(`(· )[0-9a-f]{7}\b`).ReplaceAllString(got, "${1}0000000") // the status line's revision hash
 				golden(t, filepath.Join("..", "..", "..", "testdata", "golden", "workbench", name+".txt"), got)
 			})
 		}

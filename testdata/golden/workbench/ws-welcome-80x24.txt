@@ -1,5 +1,5 @@
- tun3s  ≡ Menu   working.bin ● 0 changed              checksum: delegated (MHD)
-╭ Parameters ────────── 17 ╮╭ Start ───────────────────────────────────────────╮
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
 │ ▾ Scalars              7 ││ working.bin compared with stock.bin · ####### i… │
@@ -20,5 +20,5 @@
 │   ▦ Gear labels 1x8      ││                                                  │
 │   ▦ Embedded axes 8x8    ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Scalars › u8 raw                                                   saved
+ LIST  Scalars › u8 raw                         working.bin ● 0 changed · saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ▦ Lambda target ● ───────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                          0.800                  1.000 λ │
@@ -20,5 +20,5 @@
 │  6400   1.000  1.000  1.000  1.000  0.994  0.953  0.875  0.823  0.800        │
 │  6800   1.000  1.000  1.000  1.000  0.994  0.953  0.875  0.823  0.800        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Fuel › Lambda target › rpm 6800 · load 180   0.800 λ  …  read-only demo
+ TABLE  Lambda target › rpm 6800 · load 180   0.… tune.bin ● 7 · read-only demo
  hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu

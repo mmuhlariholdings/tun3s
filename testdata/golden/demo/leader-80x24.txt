@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ──╭ Space ───────────────────────────────╮─╮
 │ / filter                 ││         │ f  Find a parameter or command       │ │
 │ Category  Type  Changed  ││ Demo car│ o  Open a file                       │ │
@@ -16,9 +16,9 @@
 │   ▦ Ignition timing m… ● ││         │ r  Revision history                  │ │
 │   ▦ Ignition timing c…   ││         │ e  Export ROM for flashing           │ │
 │   ▦ Knock retard limit   ││         │ l  Open a log                        │ │
-│   # Knock sensitivity    ││         │ t  Change theme                      │ │
-│   ⚑ Knock adaptation     ││         │ ?  Keys and help                     │ │
-│ ▾ Torque             1/4 ││         │ q  Quit                              │ │
-╰──────────────────────────╯╰─────────╰──────────────────────────────────────╯─╯
- SPACE  Boost › Boost target                                     read-only demo
- key run the action   Esc cancel
+│   # Knock sensitivity    ││         │ a  What is this parameter?           │ │
+│   ⚑ Knock adaptation     ││         │ m  Check the mission                 │ │
+│ ▾ Torque             1/4 ││         │ t  Change theme                      │ │
+╰──────────────────────────╯╰─────────│ ?  Keys and help                     │─╯
+ SPACE  Boost › Boost target          │ q  Quit                              │o
+ key run the action   Esc cancel      ╰──────────────────────────────────────╯

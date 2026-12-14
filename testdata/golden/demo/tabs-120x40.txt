@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ───────────── 1 ╮╭‹  ▦ Boost limit by gear ─ ▦ Torque request map ────────╮╭ Inspector ───────────────────╮
 │ / torque req               ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      0.0                  100.0 % ││ rpm       1000               │
@@ -21,20 +21,20 @@
 │                            ││                                                        ││ Pedal position to torque     │
 │                            ││                                                        ││ request.                     │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Torque             │
+│                            ││                                                        ││ It probably belongs to the   │
+│                            ││                                                        ││ torque model: what torque is │
+│                            ││                                                        ││ requested, allowed or        │
+│                            ││                                                        ││ delivered. In torque-based   │
+│                            ││                                                        ││ ECUs, torque limits cap      │
+│                            ││                                                        ││ everything else. It varies   │
+│                            ││                                                        ││ with rpm and load or pedal   │
+│                            ││                                                        ││ (%). Its values are in %.    │
+│                            ││                                                        ││ Read: Torque-based engine    │
+│                            ││                                                        ││ management (Space a)         │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Torque › Torque request map › rpm 1000 · pedal 0   0.0 %                                         read-only demo
+ TABLE  Torque › Torque request map › rpm 1000 · pedal 0   0.0 %                  tune.bin ● 7 changed · read-only demo
  hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

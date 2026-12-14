@@ -25,10 +25,14 @@ import (
 
 func main() {
 	out := flag.String("out", "testdata/fixtures", "output directory")
+	train := flag.String("training", "training/car", "output directory for the training car")
 	flag.Parse()
 	files, err := generate()
 	if err == nil {
 		err = write(*out, files)
+	}
+	if err == nil {
+		err = write(*train, generateTraining())
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "fixturegen:", err)
@@ -102,6 +106,7 @@ func generate() (map[string][]byte, error) {
 	g.scalars()
 	g.flags()
 	g.tables()
+	g.custom()
 	g.xml.WriteString("</XDFFORMAT>\n")
 
 	exp, err := json.MarshalIndent(g.want, "", "  ")
@@ -131,6 +136,7 @@ func (g *gen) header() {
     <CATEGORY index="0x1" name="Flags" />
     <CATEGORY index="0x2" name="Tables" />
     <CATEGORY index="0x3" name="Read-only" />
+    <CATEGORY index="0x4" name="Custom" />
   </XDFHEADER>
 `, binSize)
 }
@@ -447,4 +453,36 @@ func logCSV() []byte {
 		fmt.Fprintf(&b, "%.1f,%d,%d,%d,%d\n", t, rpm, load, boost, gear)
 	}
 	return []byte(b.String())
+}
+
+// custom adds a template entry at address 0, as definitions that
+// ship "Custom map" placeholders do: it writes no bytes of its own, so its
+// expected values are read back from the finished image.
+func (g *gen) custom() {
+	const id, addr, cols = 0x5001, 0x0, 16
+	p := Param{ID: fmt.Sprintf("xdf:0x%x", id), Title: "Custom map 1", Kind: "table", Rows: 1, Cols: cols}
+	var raws []float64
+	for c := range cols {
+		raws = append(raws, float64(g.bin[addr+c]))
+		p.X = append(p.X, fmt.Sprint(c))
+	}
+	p.Y = []string{"0"}
+	p.RawGrid, p.Values = [][]float64{raws}, [][]float64{raws}
+	g.want.Params = append(g.want.Params, p)
+	fmt.Fprintf(&g.xml, `  <XDFTABLE uniqueid="0x%X" flags="0x0">
+    <title>Custom map 1</title>
+    <CATEGORYMEM index="0" category="5" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <indexcount>%d</indexcount>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <indexcount>1</indexcount>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA %s mmedrowcount="1" mmedcolcount="%d" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>0</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+`, id, cols, embeddedAttrs(addr, layout{bits: 8}), cols)
 }

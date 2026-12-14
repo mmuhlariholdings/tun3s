@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+╭ Parameters ──────────── 29 ╮╭ ? Help centre ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Help centre                  │
+│  Category   Type   Changed ││ Boost                                                  ││ Articles are also in         │
+│ ▾ Boost                1/4 ││ Fundamentals · 4 of 10                            50%  ││ docs/learn/ in the           │
+│   ▦ Boost target         ● ││                                                        ││ repository, to read in a     │
+│   ▦ Boost limit by gear    ││ A turbocharger forces more air into the engine than it ││ browser.                     │
+│   ▦ Wastegate duty base    ││ would breathe on its own. More air allows more fuel,   ││                              │
+│   ▦ Wastegate P gain       ││ and more fuel makes more power. Boost is the pressure  ││ Next      n                  │
+│ ▾ Fuel                 1/4 ││ the turbo builds in the intake.                        ││ Previous  p                  │
+│   ▦ Lambda target        ● ││                                                        ││ Contents  Esc                │
+│   ▦ Injector dead time     ││ Absolute and relative pressure                         ││                              │
+│   ▦ Fuel pressure target   ││                                                        ││                              │
+│   # Injector flow rate     ││ • Absolute pressure includes the atmosphere. At sea    ││                              │
+│ ▾ Ignition             1/5 ││   level the atmosphere is about 1013 hPa, so an        ││                              │
+│   ▦ Ignition timing main ● ││   absolute target of 2000 hPa is about 1 bar (14.5     ││                              │
+│   ▦ Ignition timing cold   ││   psi) of boost.                                       ││                              │
+│   ▦ Knock retard limit     ││ • Relative or gauge pressure is measured above the     ││                              │
+│   # Knock sensitivity      ││   atmosphere: 1000 hPa relative is about the same      ││                              │
+│   ⚑ Knock adaptation       ││   boost as 2013 hPa absolute at sea level.             ││                              │
+│ ▾ Torque               1/4 ││                                                        ││                              │
+│   ▦ Torque limit (drive…   ││ Check which a table uses before changing it: the unit, ││                              │
+│   ▦ Torque request map     ││ the description and the stock values usually tell you  ││                              │
+│   # Throttle response    ● ││ (a table that never goes below about 1000 hPa is       ││                              │
+│   ⚑ Rev-matching on dow…   ││ absolute).                                             ││                              │
+│ ▾ Idle                   3 ││                                                        ││                              │
+│   ▦ Idle speed target      ││ The parts of boost control                             ││                              │
+│   # Idle speed (warm)      ││                                                        ││                              │
+│   ⚑ Cold-start idle rai…   ││ • Targets: what pressure to aim for, usually by rpm    ││                              │
+│ ▾ Limits               3/8 ││   and requested load or torque.                        ││                              │
+│   # Rev limiter          ● ││ • Limits: maximum pressure by rpm, by gear, by intake  ││                              │
+│   # Rev limiter (launch)   ││   temperature, by altitude. The lowest applicable      ││                              │
+│   # Speed limiter          ││   limit wins.                                          ││                              │
+│   # Boost cut threshold  ● ││ • Wastegate control: the wastegate lets exhaust gas    ││                              │
+│   # Max coolant temp       ││   bypass the turbine. Closing it makes more boost. The ││                              │
+│   # Max intake air temp    ││   ECU drives it with a duty cycle (percent) from a     ││                              │
+│   ⚑ Launch control       ● ││   base or pilot table, then corrects it with a PID     ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LEARN  Learn › Help centre  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
+ j k scroll   PgDn page   n p next / previous   Esc contents   x close   z zoom   Space menu   ^P find   ? keys

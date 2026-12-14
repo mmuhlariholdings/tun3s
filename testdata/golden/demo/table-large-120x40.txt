@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ───────────── 1 ╮╭ ▦ Lambda target ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / lambda                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    0.800                  1.000 λ ││ rpm       6800               │
@@ -22,19 +22,19 @@
 │                            ││  6400   1.000  0.994  0.953  0.875  0.823  0.800       ││ Target lambda by engine      │
 │                            ││  6800   1.000  0.994  0.953  0.875  0.823  0.800       ││ speed and load.              │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Fuelling           │
+│                            ││                                                        ││ It is probably part of       │
+│                            ││                                                        ││ fuelling: the mixture the    │
+│                            ││                                                        ││ engine aims for (lambda), or │
+│                            ││                                                        ││ how the ECU delivers fuel    │
+│                            ││                                                        ││ through the injectors. It    │
+│                            ││                                                        ││ varies with rpm and load or  │
+│                            ││                                                        ││ pedal (%). Its values are in │
+│                            ││                                                        ││ λ.                           │
+│                            ││                                                        ││ Read: Fuelling and lambda    │
+│                            ││                                                        ││ (Space a)                    │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Fuel › Lambda target › rpm 6800 · load 180   0.800 λ   Δ -0.020 λ  -2.4%                         read-only demo
+ TABLE  Fuel › Lambda target › rpm 6800 · load 180   0.800 λ   Δ -0.020 λ  -2.4%  tune.bin ● 7 changed · read-only demo
  hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

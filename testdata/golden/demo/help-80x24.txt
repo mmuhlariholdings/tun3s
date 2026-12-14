@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮   │
 │ Ca│  Anywhere                                                            │   │
@@ -20,5 +20,5 @@
 │   │    Enter  l  →     open, or unfold a group                           │   │
 │ ▾ ╰──────────────────────────────────────────────────────────────────────╯   │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- HELP  Boost › Boost target                                      read-only demo
+ HELP  Boost › Boost target               tune.bin ● 7 changed · read-only demo
  j k scroll   Esc close

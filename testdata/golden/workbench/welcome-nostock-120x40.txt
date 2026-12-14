@@ -1,8 +1,8 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin  no stock ROM                                  checksum: not checked
-╭ Parameters ──────────── 17 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+╭ Parameters ──────────── 18 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ u8 raw                       │
 │  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
-│ ▾ Scalars                7 ││ tune.bin · 17 parameters from synthetic.xdf · read-on… ││                              │
+│ ▾ Scalars                7 ││ tune.bin · 18 parameters from synthetic.xdf · read-on… ││                              │
 │   # u8 raw                 ││                                                        ││ Value     200                │
 │   # s8 raw                 ││ No stock ROM: open with --stock FILE to compare        ││ Stock     200                │
 │   # u16 BE scaled          ││                                                        ││                              │
@@ -15,17 +15,17 @@
 │ ▾ Flags                  3 ││  ?       every key                                     ││ Layout    u8                 │
 │   ⚑ Mask 0x01              ││                                                        ││ Equation  X                  │
 │   ⚑ Mask 0x80              ││                                                        ││                              │
-│   ⚑ Mask 0x0100            ││                                                        ││                              │
-│ ▾ Tables                 6 ││                                                        ││                              │
-│   ▦ Gear labels 1x8        ││                                                        ││                              │
-│   ▦ Embedded axes 8x8      ││                                                        ││                              │
-│   ▦ Column-major 16x12     ││                                                        ││                              │
-│   ▦ Minor stride 10x10     ││                                                        ││                              │
-│   ▦ RPM breakpoints        ││                                                        ││                              │
-│   ▦ Linked axis 4x6        ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│   ⚑ Mask 0x0100            ││                                                        ││ What is this?                │
+│ ▾ Tables                 6 ││                                                        ││ Family    unknown (a guess)  │
+│   ▦ Gear labels 1x8        ││                                                        ││ tun3s can't tell what this   │
+│   ▦ Embedded axes 8x8      ││                                                        ││ is from its name, unit or    │
+│   ▦ Column-major 16x12     ││                                                        ││ category. Look for a         │
+│   ▦ Minor stride 10x10     ││                                                        ││ description in another       │
+│   ▦ RPM breakpoints        ││                                                        ││ definition for the same ECU, │
+│   ▦ Linked axis 4x6        ││                                                        ││ or compare it with stock in  │
+│ ▾ Custom                 1 ││                                                        ││ a log.                       │
+│   ▦ Custom map 1           ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Scalars › u8 raw                                                                                           saved
+ LIST  Scalars › u8 raw                             tune.bin ● 0 changed · no stock ROM · checksum: not checked · saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

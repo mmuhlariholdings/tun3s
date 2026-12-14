@@ -1,0 +1,18 @@
+id: find-a-value
+title: Find the speed limiter
+briefing: |
+  Welcome to the training car. Nothing here is real, so nothing can break.
+
+  Your first job is to **find a value**. The owner wants to know what the car's speed limiter is set to. Find the parameter called *Speed limiter* and open it.
+
+  When you think you're done, press `Space m` to check.
+hints:
+  - "`Ctrl+P` searches every parameter and command by name: type *speed*."
+  - "`Enter` opens what the search found. You can also browse the list on the left: the limiters are in the *Limiters* category."
+debrief: |
+  The speed limiter is **250 km/h**. The card shows the value, the stock value beside it, and the inspector on the right explains what the parameter is.
+
+  `Ctrl+P` is the fastest way round any definition, however large: you rarely need to scroll the list.
+goal:
+  kind: open
+  param: Speed limiter

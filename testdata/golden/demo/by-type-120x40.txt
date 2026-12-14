@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
@@ -27,14 +27,14 @@
 │   # Throttle response    ● ││                                                        ││ Requested manifold pressure  │
 │   # Knock sensitivity      ││                                                        ││ by engine speed and load.    │
 │   # Injector flow rate     ││                                                        ││                              │
-│ ▾ Flags                1/5 ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
-│   ⚑ Flat-foot shifting     ││                                                        ││                              │
-│   ⚑ Rev-matching on dow…   ││                                                        ││                              │
-│   ⚑ Knock adaptation       ││                                                        ││                              │
-│   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│ ▾ Logs                   1 ││                                                        ││                              │
-│   ∿ 3rd gear pull          ││                                                        ││                              │
+│ ▾ Flags                1/5 ││                                                        ││ What is this?                │
+│   ⚑ Launch control       ● ││                                                        ││ Family    Boost              │
+│   ⚑ Flat-foot shifting     ││                                                        ││ It is probably part of boost │
+│   ⚑ Rev-matching on dow…   ││                                                        ││ control: the pressure the    │
+│   ⚑ Knock adaptation       ││                                                        ││ turbo builds, its targets    │
+│   ⚑ Cold-start idle rai…   ││                                                        ││ and limits, or the wastegate │
+│ ▾ Logs                   1 ││                                                        ││ that controls it. It varies  │
+│   ∿ 3rd gear pull          ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Tables › Boost target                                                                             read-only demo
+ LIST  Tables › Boost target                 tune.bin ● 7 changed · r3 · checksum: fixed by flash tool · read-only demo
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

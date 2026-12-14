@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                  ╭─ Channels ───────────────────────────────────────── 4 shown ─╮rsor  0:00.0               │
 │  Category   Type   Changed│ › search channels                                            │Engine speed       825 rpm │
@@ -36,5 +36,5 @@
 │ ▾ Logs                   1 ││          0:00.0     ╵0:20       ╵0:40       ╵1:00      ││                              │
 │   ∿ 3rd gear pull          ││ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- CHANNELS  Logs › 3rd gear pull › 0:00.0   Engine speed 825 rpm                                          read-only demo
+ CHANNELS  Logs › 3rd gear pull › 0:00.0   Engine speed 825 rpm                   tune.bin ● 7 changed · read-only demo
  type to search   ↑↓ move   Space show/hide   Esc done

@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/core/mission"
 	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 )
 
@@ -18,6 +19,33 @@ func WithRecent(get func() ([]app.RecentSession, error), add func(app.RecentSess
 	return func(c *config) { c.recent, c.addRecent = get, add }
 }
 
+// Training is the training car and its missions (M8); main wires them from
+// infra.
+type Training struct {
+	Car          func() (def, rom, log string, err error) // the car's files, on disk
+	Missions     func() ([]mission.Mission, error)
+	Progress     func() (mission.Progress, error)
+	SaveProgress func(mission.Progress) error
+}
+
+// WithTraining offers the missions on the training car.
+func WithTraining(t Training) Option { return func(c *config) { c.training = t } }
+
+func (c *config) loadTraining() (*workbench.Training, error) {
+	def, rom, log, err := c.training.Car()
+	if err != nil {
+		return nil, err
+	}
+	ms, err := c.training.Missions()
+	if err != nil {
+		return nil, err
+	}
+	return &workbench.Training{
+		Def: def, ROM: rom, Log: log, Missions: ms,
+		Progress: c.training.Progress, SaveProgress: c.training.SaveProgress,
+	}, nil
+}
+
 // host is what the workbench needs to open files from disk.
 func (c *config) host() *workbench.Host {
 	h := &workbench.Host{
@@ -29,6 +57,9 @@ func (c *config) host() *workbench.Host {
 	}
 	if c.loadLog != nil {
 		h.LoadLog = c.loadLog
+	}
+	if c.training.Car != nil && c.training.Missions != nil {
+		h.Training = c.loadTraining
 	}
 	if c.env.Files != nil {
 		env := c.wsEnv()

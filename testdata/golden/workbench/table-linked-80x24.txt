@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Linked axis 4x6 ───────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                              0.0                  35.0  │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Tables › Linked axis 4x6 › y 1 · x 1000   0.0                     saved
+ TABLE  Tables › Linked axis 4x6 › y 1 · x 1000   0.0      tune.bin ● 3 · saved
  hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list

@@ -139,46 +139,21 @@ func (s *Shell) menuClick(x, y int) {
 	s.closeMenu()
 }
 
-// menuTitleAt is the menu whose title is at x, y on the top bar, or -1. The
-// collapsed bar's ≡ Menu opens File.
+// menuTitleAt is the menu whose title is at x, y on the top bar, or -1.
 func (s *Shell) menuTitleAt(x, y int) int {
 	for i, r := range s.menuHits {
 		if r.contains(x, y) {
-			if len(s.menuHits) == 1 {
-				if s.mb != nil {
-					return s.mb.menu
-				}
-				return 0
-			}
 			return i
 		}
 	}
 	return -1
 }
 
-// menuTitlesWidth is the room the full titles take on the top bar.
-func menuTitlesWidth() int {
-	w := 1
-	for _, m := range menus {
-		w += textWidth(m.name) + 2
-	}
-	return w
-}
-
-// drawMenuTitles draws the titles at x on the top bar: all of them when
-// full, else ≡ Menu. It returns where the state may start.
-func (s *Shell) drawMenuTitles(screen tcell.Screen, x, y int, full bool) int {
+// drawMenuTitles draws every menu title at x on the top bar. It returns
+// where the bar's title may start.
+func (s *Shell) drawMenuTitles(screen tcell.Screen, x, y int) int {
 	bar := fgbg(colText, colBarBG)
 	s.menuHits = s.menuHits[:0]
-	if !full {
-		label := " ≡ Menu "
-		st := bar
-		if s.mb != nil {
-			st = fgbg(colTabFG, colInfo).Bold(true)
-		}
-		s.menuHits = append(s.menuHits, rect{x, y, textWidth(label), 1})
-		return text(screen, x, y, label, st)
-	}
 	for i, m := range menus {
 		st, hot := bar, fgbg(colAccent, colBarBG).Underline(true)
 		if s.mb != nil && s.mb.menu == i {
@@ -220,8 +195,6 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 	x := area.x
 	if mb.menu < len(s.menuHits) {
 		x = s.menuHits[mb.menu].x - 1
-	} else if len(s.menuHits) == 1 {
-		x = s.menuHits[0].x - 1
 	}
 	titleW, keyW := 0, 0
 	for _, a := range mb.items {
@@ -233,11 +206,7 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 	x = clamp(x, area.x, area.x+area.w-w)
 	r := rect{x, area.y, w, h}
 	panel(screen, r, true, colPopupBG)
-	title := menus[mb.menu].name
-	if len(s.menuHits) == 1 {
-		title = "◂ " + title + " ▸"
-	}
-	panelTitle(screen, r.x+1, r.y, title, fgbg(colText, colPopupBG).Bold(true))
+	panelTitle(screen, r.x+1, r.y, menus[mb.menu].name, fgbg(colText, colPopupBG).Bold(true))
 	mb.drop = rect{r.x + 1, r.y + 1, r.w - 2, h - 2}
 	for i, a := range mb.items {
 		y := r.y + 1 + i

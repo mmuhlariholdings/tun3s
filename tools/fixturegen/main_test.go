@@ -26,6 +26,20 @@ func TestFixturesUpToDate(t *testing.T) {
 	}
 }
 
+func TestTrainingCarUpToDate(t *testing.T) {
+	dir := filepath.Join("..", "..", "training", "car")
+	for name, want := range generateTraining() {
+		got, err := os.ReadFile(filepath.Join(dir, name))
+		if err != nil {
+			t.Errorf("%s: %v (run make fixtures)", name, err)
+			continue
+		}
+		if !bytes.Equal(got, want) {
+			t.Errorf("%s is stale: run make fixtures and commit the result", name)
+		}
+	}
+}
+
 func TestDeterministic(t *testing.T) {
 	a, _ := generate()
 	b, _ := generate()

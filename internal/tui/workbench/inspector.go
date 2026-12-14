@@ -70,6 +70,14 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				inspectLogView(pn, t.lv)
 				return
 			}
+			if t.lc != nil {
+				inspectLearn(pn, t.lc)
+				return
+			}
+			if t.mv != nil {
+				inspectMissions(pn, s.ms, t.mv)
+				return
+			}
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
 				pn.gap()
@@ -211,6 +219,10 @@ func inspectParam(pn *pen, p *Param, preview bool) {
 	}
 	pn.gap()
 	inspectDefinition(pn, p)
+	if p.Desc != "" {
+		pn.gap()
+	}
+	inspectExplain(pn, p)
 }
 
 func inspectDefinition(pn *pen, p *Param) {

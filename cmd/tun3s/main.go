@@ -9,11 +9,13 @@ import (
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/cli"
+	"github.com/mmuhlariholdings/tun3s/internal/core/mission"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/config"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/gitstore"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/logcsv"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/xdf"
+	"github.com/mmuhlariholdings/tun3s/training"
 )
 
 // Set at build time with -ldflags "-X main.version=… -X main.commit=… -X main.date=…".
@@ -46,9 +48,35 @@ func options() []cli.Option {
 	// workspaces; the commands that need one then say so.
 	if paths, err := config.Default(); err == nil {
 		reg := config.Registry{P: paths}
-		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI), cli.WithRecent(reg.Recent, reg.AddRecent))
+		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI), cli.WithRecent(reg.Recent, reg.AddRecent),
+			cli.WithTraining(trainingCar(reg)))
 	}
 	return opts
+}
+
+// trainingCar offers the missions (M8): the embedded car is copied into the
+// state directory for the loaders, and the player's own missions follow
+// the shipped ones.
+func trainingCar(reg config.Registry) cli.Training {
+	return cli.Training{
+		Car: func() (string, string, string, error) {
+			p, err := reg.TrainingCar(training.Files, training.XDF, training.Bin, training.Log)
+			if err != nil {
+				return "", "", "", err
+			}
+			return p[0], p[1], p[2], nil
+		},
+		Missions: func() ([]mission.Mission, error) {
+			ms, err := config.LoadMissions(training.Files, "missions")
+			if err != nil {
+				return nil, err
+			}
+			user, err := reg.UserMissions()
+			return append(ms, user...), err
+		},
+		Progress:     reg.Progress,
+		SaveProgress: reg.SaveProgress,
+	}
 }
 
 func workspaceEnv(paths config.Paths) app.Env {

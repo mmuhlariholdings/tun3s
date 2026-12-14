@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 0 changed  0000000 import: synthetic.xdf                       checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock     0.0                  70.7 hPa ││ rpm       1000               │
@@ -20,21 +20,21 @@
 │                     │ To (s)           end                                                     │  u16 LE, row-major  │
 │                     │ Gear             ‹ any ›                                                 │  X*0.1              │
 │                     │ Min throttle     off                                                     │                     │
-│                     │ Steady (rpm/s)   off                                                     │                     │
-│                     │ Cells            ‹ nearest ›                                             │                     │
-│                     │                                                                          │                     │
-│                     │ ↑↓ field · ←→ choose · type numbers · Enter apply · Esc cancel           │                     │
-│                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                     │ Steady (rpm/s)   off                                                     │this?                │
+│                     │ Cells            ‹ nearest ›                                             │  Boost (a guess)    │
+│                     │                                                                          │the unit is a        │
+│                     │ ↑↓ field · ←→ choose · type numbers · Enter apply · Esc cancel           │ (hPa).              │
+│                     ╰──────────────────────────────────────────────────────────────────────────╯obably part of boost │
+│                            ││                                                        ││ control: the pressure the    │
+│                            ││                                                        ││ turbo builds, its targets    │
+│                            ││                                                        ││ and limits, or the wastegate │
+│                            ││                                                        ││ that controls it. It varies  │
+│                            ││                                                        ││ with rpm and load or pedal   │
+│                            ││                                                        ││ (%). Its values are in hPa.  │
+│                            ││                                                        ││ Read: Boost (Space a)        │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa                                                  saved
+ OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa                        working.bin ● 0 changed · saved
  ↑↓ field   ←→ choose   Enter apply   Esc cancel

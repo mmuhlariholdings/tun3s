@@ -328,7 +328,7 @@ func (s *Shell) keyCtx() string {
 	if s.focus == focusNav {
 		return ctxList
 	}
-	if t := s.activeTab(); t != nil && (t.ed != nil || t.hx == nil && t.p.Kind != KindLog) {
+	if t := s.activeTab(); t != nil && (t.ed != nil || t.hx == nil && t.p.Kind <= KindFlag) {
 		return ctxTable // the edit keys work on scalars and flags too
 	}
 	return ""

@@ -57,8 +57,8 @@ fmt: ## Format code with gofumpt
 golden-update: check-go ## Rewrite TUI golden snapshots after an intended UI change
 	$(GO) test ./internal/tui/... -update
 
-fixtures: check-go ## Regenerate the synthetic fixtures in testdata/fixtures
-	$(GO) run ./tools/fixturegen -out testdata/fixtures
+fixtures: check-go ## Regenerate the synthetic fixtures and the training car
+	$(GO) run ./tools/fixturegen -out testdata/fixtures -training training/car
 
 run: build ## Build and run tun3s
 	./$(BIN)

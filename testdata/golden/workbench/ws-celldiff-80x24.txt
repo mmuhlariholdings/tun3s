@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 2 changed              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭‹  ◷ ####### → ####### ─ ▦ Embedded axes 8x8 #######→####### ─────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                          −1.0                  +1.0 hPa │
@@ -20,5 +20,5 @@
 │                                │ Δ shows ####### minus #######; Stock shows ││
 │                                │ #######.                                   ││
 ╰────────────────────────────────╰────────────────────────────────────────────╯╯
- COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10 …  saved
+ COMPARE  Embedded axes 8x8 #######→####### › rpm 1000… working.bin ● 2 · saved
  hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find

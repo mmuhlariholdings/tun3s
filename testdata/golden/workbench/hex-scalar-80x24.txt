@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ⌗ u16 BE scaled hex ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │ 0x000102–0x000104 · 2 bytes · 2 changed from stock                           │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- HEX  Scalars › u16 BE scaled                                             saved
+ HEX  Scalars › u16 BE scaled                      tune.bin ● 3 changed · saved
  = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom

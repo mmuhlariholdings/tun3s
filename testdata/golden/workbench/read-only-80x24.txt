@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ # Non-monotonic ─────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Value                                                                        │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- SCALAR  Read-only › Non-monotonic                                        saved
+ SCALAR  Read-only › Non-monotonic                 tune.bin ● 3 changed · saved
  = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom

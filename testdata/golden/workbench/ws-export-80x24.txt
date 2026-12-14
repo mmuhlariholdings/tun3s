@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 2 changed              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ───────────────────────────────────╮
 │                                                                              │
 │ Value                                                                        │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- EXPORT  Scalars › u16 BE scaled                                          saved
+ EXPORT  Scalars › u16 BE scaled                working.bin ● 2 changed · saved
  y export   f export and tag   Esc cancel

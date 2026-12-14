@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 1 changed  ####### import: synthetic.xdf                       checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # u8 raw ● ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u8 raw                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 255            │
@@ -9,16 +9,16 @@
 │                            ││ Raw      201 (stock 200)                               ││ Layout    u8                 │
 │                            ││                                                        ││ Equation  X                  │
 │                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●━━━━━━━━━━ 255 ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                     ╭ Save a revision ─────────────────────────────────────────────────────────╮                     │
-│                     │ › edit: u8 raw▏                                                          │                     │
-│                     │                                                                          │                     │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    unknown (a guess)  │
+│                            ││                                                        ││ tun3s can't tell what this   │
+│                            ││                                                        ││ is from its name, unit or    │
+│                            ││                                                        ││ category. Look for a         │
+│                     ╭ Save a revision ─────────────────────────────────────────────────────────╮ion in another       │
+│                     │ › edit: u8 raw▏                                                          │on for the same ECU, │
+│                     │                                                                          │re it with stock in  │
 │                     │ 1 parameter, 1 byte                                                      │                     │
-│                     │   u8 raw: 200 → 201                                                      │                     │
+│                     │   u8 raw: 200 → 201                                                      │ading a map (Space   │
 │                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SAVE  Scalars › u8 raw                                                                                       ● unsaved
+ SAVE  Scalars › u8 raw                       working.bin ● 1 changed · ####### · checksum: delegated (MHD) · ● unsaved
  type the message   Enter save the revision   Ctrl+U clear   Esc cancel

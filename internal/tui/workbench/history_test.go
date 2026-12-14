@@ -83,7 +83,7 @@ func TestWorkspaceSaveRevision(t *testing.T) {
 	if err != nil || head.Message != "more revs" || !strings.Contains(head.Body, "200 → 201") {
 		t.Fatalf("head: %+v %v", head, err)
 	}
-	hs.wantScreen(head.Short()+" more revs", "saved")
+	hs.wantScreen("● 1 changed · "+head.Short()+" more revs", "saved")
 	if hs.s.be.dirty {
 		t.Error("still dirty after saving")
 	}

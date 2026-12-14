@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ───────────── 2 ╮╭ # Rev limiter ● ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / rev limiter              ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 14000 rpm      │
@@ -10,15 +10,15 @@
 │                            ││ 0 ━━━━━━━━━━━━━━━━━━━━━━┊●━━━━━━━━━━━━━━━━━━━━━━ 14000 ││                              │
 │                            ││                                                        ││ Fuel cut engine speed.       │
 │                            ││ Fuel cut engine speed.                                 ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Limiter            │
+│                            ││                                                        ││ It probably limits engine    │
+│                            ││                                                        ││ speed: a bound the ECU       │
+│                            ││                                                        ││ enforces to protect the      │
+│                            ││                                                        ││ engine or car. Know what it  │
+│                            ││                                                        ││ protects before changing it. │
+│                            ││                                                        ││ Its values are in rpm.       │
+│                            ││                                                        ││ Read: Limiters (Space a)     │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SCALAR  Limits › Rev limiter                                                                            read-only demo
+ SCALAR  Limits › Rev limiter                tune.bin ● 7 changed · r3 · checksum: fixed by flash tool · read-only demo
  Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

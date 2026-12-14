@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock   raw                           0                  707  │
@@ -20,5 +20,5 @@
 │                                                       ╭─────────────────────╮│
 │                                                       │ Showing raw values. ││
 ╰───────────────────────────────────────────────────────╰─────────────────────╯╯
- TABLE  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa            saved
+ TABLE  Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa      tune.bin ● 3 · saved
  hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list

@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
@@ -12,29 +12,29 @@
 │   ▦ Injector dead time     ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
 │   ▦ Fuel pressure target   ││  # Throttle response     0.35 → 0.25                   ││                              │
 │   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
-│ ▾ Ignition             1/5 ││                                                        ││ Table                        │
-│   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
-│   ▦ Ignition timing cold   ││  Enter   open the selected change             ╭ Space ───────────────────────────────╮ │
-│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        │ f  Find a parameter or command       │ │
-│   # Knock sensitivity      ││  Space l open the sample datalog              │ o  Open a file                       │ │
-│   ⚑ Knock adaptation       ││  Space   actions menu                         │ /  Filter the parameter list         │ │
-│ ▾ Torque               1/4 ││  /       filter the parameter list            │ c  Show changed parameters only      │ │
-│   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ g  Group by category                 │ │
-│   ▦ Torque request map     ││  ?       every key                            │ k  Group by type                     │ │
-│   # Throttle response    ● ││                                               │ s  Start screen                      │ │
-│   ⚑ Rev-matching on dow…   ││                                               │ x  Close tab                         │ │
-│ ▾ Idle                   3 ││                                               │ n  Toggle the parameter list         │ │
-│   ▦ Idle speed target      ││                                               │ i  Toggle the inspector              │ │
-│   # Idle speed (warm)      ││                                               │ z  Zoom the focused pane             │ │
-│   ⚑ Cold-start idle rai…   ││                                               │ h  Hex view                          │ │
-│ ▾ Limits               3/8 ││                                               │ w  Save a revision, or the worki…    │ │
-│   # Rev limiter          ● ││                                               │ r  Revision history                  │ │
-│   # Rev limiter (launch)   ││                                               │ e  Export ROM for flashing           │ │
-│   # Speed limiter          ││                                               │ l  Open a log                        │ │
+│ ▾ Ignition             1/5 ││                                               ╭ Space ───────────────────────────────╮ │
+│   ▦ Ignition timing main ● ││ Getting around                                │ f  Find a parameter or command       │ │
+│   ▦ Ignition timing cold   ││  Enter   open the selected change             │ o  Open a file                       │ │
+│   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command        │ /  Filter the parameter list         │ │
+│   # Knock sensitivity      ││  Space l open the sample datalog              │ c  Show changed parameters only      │ │
+│   ⚑ Knock adaptation       ││  Space   actions menu                         │ g  Group by category                 │ │
+│ ▾ Torque               1/4 ││  /       filter the parameter list            │ k  Group by type                     │ │
+│   ▦ Torque limit (drive…   ││  Tab     switch between panes                 │ s  Start screen                      │ │
+│   ▦ Torque request map     ││  ?       every key                            │ x  Close tab                         │ │
+│   # Throttle response    ● ││                                               │ n  Toggle the parameter list         │ │
+│   ⚑ Rev-matching on dow…   ││                                               │ i  Toggle the inspector              │ │
+│ ▾ Idle                   3 ││                                               │ z  Zoom the focused pane             │ │
+│   ▦ Idle speed target      ││                                               │ h  Hex view                          │ │
+│   # Idle speed (warm)      ││                                               │ w  Save a revision, or the worki…    │ │
+│   ⚑ Cold-start idle rai…   ││                                               │ r  Revision history                  │ │
+│ ▾ Limits               3/8 ││                                               │ e  Export ROM for flashing           │ │
+│   # Rev limiter          ● ││                                               │ l  Open a log                        │ │
+│   # Rev limiter (launch)   ││                                               │ a  What is this parameter?           │ │
+│   # Speed limiter          ││                                               │ m  Check the mission                 │ │
 │   # Boost cut threshold  ● ││                                               │ t  Change theme                      │ │
 │   # Max coolant temp       ││                                               │ ?  Keys and help                     │ │
 │   # Max intake air temp    ││                                               │ q  Quit                              │ │
 │   ⚑ Launch control       ● ││                                               ╰──────────────────────────────────────╯ │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SPACE  Boost › Boost target                                                                             read-only demo
+ SPACE  Boost › Boost target                 tune.bin ● 7 changed · r3 · checksum: fixed by flash tool · read-only demo
  key run the action   Esc cancel

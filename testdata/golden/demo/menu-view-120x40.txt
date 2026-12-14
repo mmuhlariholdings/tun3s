@@ -1,21 +1,21 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
-╭ Para╭ ◂ View ▸ ────────────────────────────────────────────╮─────────────────────────╮╭ Inspector ───────────────────╮
-│ / fi│ Filter the parameter list                          / │                         ││ Boost target                 │
-│  Cat│ Show changed parameters only                 Space c │                         ││ table · Boost · 8×8          │
-│ ▾ Bo│ Group by category                            Space g │in · r3 · Stage 1 boost  ││                              │
-│   ▦ │ Group by type                                Space k │                         ││                              │
-│   ▦ │ Start screen                                 Space s │                         ││                              │
-│   ▦ │ Close tab                                          x │ cells · max +71 hPa     ││                              │
-│   ▦ │ Next tab                                           } │2 cells · max +0.020 λ   ││         • • • •              │
-│ ▾ Fu│ Previous tab                                       { │2 cells · max +1.0 °     ││         • • • •              │
-│   ▦ │ Toggle the parameter list                    Space n │→ 7000 rpm               ││         • • • •              │
-│   ▦ │ Toggle the inspector                         Space i │→ 2700 hPa               ││         • • • •              │
-│   ▦ │ Zoom the focused pane                              z │→ 0.25                   ││                              │
-│   # │ Hex view                                     Space h │ on                      ││                              │
-│ ▾ Ig│ Show raw values                                      │                         ││ Table                        │
-│   ▦ │ Split the main pane: two tabs side by side           │                         ││ Size      8×8                │
-│   ▦ │ Change theme                                 Space t │nge                      ││ Range     1028 – 2434 hPa    │
-│   ▦ ╰──────────────────────────────────────────────────────╯ command                 ││ Changed   16 of 64 cells     │
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+╭ Parameters ─────╭ View ────────────────────────────────────────────────╮─────────────╮╭ Inspector ───────────────────╮
+│ / filter        │ Filter the parameter list                          / │             ││ Boost target                 │
+│  Category   Type│ Show changed parameters only                 Space c │             ││ table · Boost · 8×8          │
+│ ▾ Boost         │ Group by category                            Space g │age 1 boost  ││                              │
+│   ▦ Boost target│ Group by type                                Space k │             ││                              │
+│   ▦ Boost limit │ Start screen                                 Space s │             ││                              │
+│   ▦ Wastegate du│ Close tab                                          x │ +71 hPa     ││                              │
+│   ▦ Wastegate P │ Next tab                                           } │x +0.020 λ   ││         • • • •              │
+│ ▾ Fuel          │ Previous tab                                       { │x +1.0 °     ││         • • • •              │
+│   ▦ Lambda targe│ Toggle the parameter list                    Space n │             ││         • • • •              │
+│   ▦ Injector dea│ Toggle the inspector                         Space i │             ││         • • • •              │
+│   ▦ Fuel pressur│ Zoom the focused pane                              z │             ││                              │
+│   # Injector flo│ Hex view                                     Space h │             ││                              │
+│ ▾ Ignition      │ Show raw values                                      │             ││ Table                        │
+│   ▦ Ignition tim│ Split the main pane: two tabs side by side           │             ││ Size      8×8                │
+│   ▦ Ignition tim│ Change theme                                 Space t │             ││ Range     1028 – 2434 hPa    │
+│   ▦ Knock retard╰──────────────────────────────────────────────────────╯             ││ Changed   16 of 64 cells     │
 │   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
 │   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
 │ ▾ Torque               1/4 ││  /       filter the parameter list                     ││                              │
@@ -27,14 +27,14 @@
 │   ▦ Idle speed target      ││                                                        ││ Requested manifold pressure  │
 │   # Idle speed (warm)      ││                                                        ││ by engine speed and load.    │
 │   ⚑ Cold-start idle rai…   ││                                                        ││                              │
-│ ▾ Limits               3/8 ││                                                        ││                              │
-│   # Rev limiter          ● ││                                                        ││                              │
-│   # Rev limiter (launch)   ││                                                        ││                              │
-│   # Speed limiter          ││                                                        ││                              │
-│   # Boost cut threshold  ● ││                                                        ││                              │
-│   # Max coolant temp       ││                                                        ││                              │
-│   # Max intake air temp    ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
+│ ▾ Limits               3/8 ││                                                        ││ What is this?                │
+│   # Rev limiter          ● ││                                                        ││ Family    Boost              │
+│   # Rev limiter (launch)   ││                                                        ││ It is probably part of boost │
+│   # Speed limiter          ││                                                        ││ control: the pressure the    │
+│   # Boost cut threshold  ● ││                                                        ││ turbo builds, its targets    │
+│   # Max coolant temp       ││                                                        ││ and limits, or the wastegate │
+│   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
+│   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Boost › Boost target                                                                              read-only demo
+ LIST  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  ↑↓ choose   ←→ menus   Enter run   Esc close

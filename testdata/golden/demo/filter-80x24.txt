@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ─────────── 4 ╮╭ Start ───────────────────────────────────────────╮
 │ / c:fuel▏                ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
@@ -20,5 +20,5 @@
 │                          ││                                                  │
 │                          ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- FILTER  Fuel › Lambda target   4 matches                        read-only demo
+ FILTER  Fuel › Lambda target   4 matches         tune.bin ● 7 · read-only demo
  type to filter   ↑↓ move   Enter open   Esc clear   c: u: k: m: h: prefixes

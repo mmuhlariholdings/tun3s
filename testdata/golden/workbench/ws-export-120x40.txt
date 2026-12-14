@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  working.bin ● 2 changed  ####### boost              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
@@ -9,17 +9,17 @@
 │                            ││ Raw      13000 (stock 12345)                           ││ Layout    u16 BE             │
 │                            ││                                                        ││ Equation  X*0.1              │
 │                            ││ 0.0 ━━━━━━━━●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6553.5 ││                              │
-│                            ││                                                        ││                              │
-│                     ╭ Export tun3s synthetic fixture ──────────────────────────────────────────╮                     │
-│                     │ To         /tmp/out.bin                                                  │                     │
-│                     │ Revision   #######  boost                                                │                     │
-│                     │ Size       4096 bytes, same as stock                                     │                     │
-│                     │ Checksums  delegated (MHD): flash with a tool that corrects them         │                     │
-│                     │                                                                          │                     │
-│                     │ Changes from stock: 2 parameters, 6 bytes                                │                     │
-│                     │   u16 BE scaled: 1234.5 → 1300.0 hPa                                     │                     │
-│                     │   Embedded axes 8x8: 4 of 64 cells, max Δ 1.0 hPa                        │                     │
-│                     │                                                                          │                     │
+│                            ││                                                        ││ What is this?                │
+│                     ╭ Export tun3s synthetic fixture ──────────────────────────────────────────╮  Boost (a guess)    │
+│                     │ To         /tmp/out.bin                                                  │the unit is a        │
+│                     │ Revision   #######  boost                                                │ (hPa).              │
+│                     │ Size       4096 bytes, same as stock                                     │obably part of boost │
+│                     │ Checksums  delegated (MHD): flash with a tool that corrects them         │ the pressure the    │
+│                     │                                                                          │ilds, its targets    │
+│                     │ Changes from stock: 2 parameters, 6 bytes                                │ts, or the wastegate │
+│                     │   u16 BE scaled: 1234.5 → 1300.0 hPa                                     │trols it. Its values │
+│                     │   Embedded axes 8x8: 4 of 64 cells, max Δ 1.0 hPa                        │Pa.                  │
+│                     │                                                                          │ost (Space a)        │
 │                     │ tun3s doesn't check whether a tune is safe for your engine.              │                     │
 │                     │                                                                          │                     │
 │                     │ y export   f export and tag flashed-2026-12-13   Esc cancel              │                     │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- EXPORT  Scalars › u16 BE scaled                                                                                  saved
+ EXPORT  Scalars › u16 BE scaled            working.bin ● 2 changed · ####### boost · checksum: delegated (MHD) · saved
  y export   f export and tag   Esc cancel

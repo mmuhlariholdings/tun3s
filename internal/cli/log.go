@@ -42,6 +42,10 @@ type config struct {
 	// viewLauncher opens the workbench with nothing open, for tun3s with no
 	// workspace yet. nil: only when stdout is a terminal.
 	viewLauncher func(cmd *cobra.Command) error
+	// viewNewWorkspace opens the workbench on the new-workspace form, for
+	// tun3s init with no NAME. nil: only when stdout is a terminal.
+	viewNewWorkspace func(cmd *cobra.Command) error
+	training         Training
 }
 
 // WithLogLoader sets how `tun3s log` reads files.

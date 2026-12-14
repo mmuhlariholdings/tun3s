@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  working.bin ● 2 changed  ####### boost              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ▦ Embedded axes 8x8 #######→####### ─────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    −1.0                  +1.0 hPa ││ rpm       1000               │
@@ -23,18 +23,18 @@
 │                            ││                                                        ││ Writable  no                 │
 │                            ││                                                        ││ it compares two revisions    │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Boost (a guess)    │
+│                            ││                                                        ││ Because the unit is a        │
+│                            ││                                                        ││ pressure (hPa).              │
+│                            ││                                                        ││ It is probably part of boost │
+│                            ││                                                        ││ control: the pressure the    │
+│                            ││                                                        ││ turbo builds, its targets    │
+│                            ││                                                        ││ and limits, or the wastegate │
+│                            ││                                                        ││ that controls it. It varies  │
 │                            ││                                          ╭────────────────────────────────────────────╮│
 │                            ││                                          │ Δ shows ####### minus #######; Stock shows ││
 │                            ││                                          │ #######.                                   ││
 ╰────────────────────────────╯╰──────────────────────────────────────────╰────────────────────────────────────────────╯╯
- COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10   1.0 hPa   Δ +1.0 hPa                     saved
+ COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10   1.0 hPa   Δ +1.0 hPa   working.bin ● 2 · saved
  hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit

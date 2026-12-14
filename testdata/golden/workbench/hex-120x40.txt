@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Table                        │
 │  Category   Type   Changed ││ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock   ││ Size      8×8                │
@@ -13,18 +13,18 @@
 │                            ││ 0x000410  64 00 65 00 66 00 67 00  d.e.f.g.            ││ Layout    u16 LE, row-major  │
 │                            ││ 0x000418  68 00 69 00 6A 00 6B 00  h.i.j.k.            ││ Equation  X*0.1              │
 │                            ││ 0x000420  C8 00 C9 00 CA 00 CB 00  ........            ││                              │
-│                            ││ 0x000428  CC 00 CD 00 CE 00 CF 00  ........            ││                              │
-│                            ││ 0x000430  2C 01 2D 01 2E 01 2F 01  ,.-.../.            ││                              │
-│                            ││ 0x000438  30 01 31 01 32 01 33 01  0.1.2.3.            ││                              │
-│                            ││ 0x000440  90 01 91 01 92 01 93 01  ........            ││                              │
-│                            ││ 0x000448  9E 01 9F 01 96 01 97 01  ........            ││                              │
-│                            ││ 0x000450  F4 01 F5 01 F6 01 F7 01  ........            ││                              │
-│                            ││ 0x000458  F8 01 F9 01 FA 01 FB 01  ........            ││                              │
-│                            ││ 0x000460  58 02 59 02 5A 02 5B 02  X.Y.Z.[.            ││                              │
-│                            ││ 0x000468  5C 02 5D 02 5E 02 5F 02  \.].^._.            ││                              │
-│                            ││ 0x000470  BC 02 BD 02 BE 02 BF 02  ........            ││                              │
-│                            ││ 0x000478  C0 02 C1 02 C2 02 C3 02  ........            ││                              │
-│                            ││ 0x000480  E8 03 D0 07 B8 0B A0 0F  ........            ││                              │
+│                            ││ 0x000428  CC 00 CD 00 CE 00 CF 00  ........            ││ What is this?                │
+│                            ││ 0x000430  2C 01 2D 01 2E 01 2F 01  ,.-.../.            ││ Family    Boost (a guess)    │
+│                            ││ 0x000438  30 01 31 01 32 01 33 01  0.1.2.3.            ││ Because the unit is a        │
+│                            ││ 0x000440  90 01 91 01 92 01 93 01  ........            ││ pressure (hPa).              │
+│                            ││ 0x000448  9E 01 9F 01 96 01 97 01  ........            ││ It is probably part of boost │
+│                            ││ 0x000450  F4 01 F5 01 F6 01 F7 01  ........            ││ control: the pressure the    │
+│                            ││ 0x000458  F8 01 F9 01 FA 01 FB 01  ........            ││ turbo builds, its targets    │
+│                            ││ 0x000460  58 02 59 02 5A 02 5B 02  X.Y.Z.[.            ││ and limits, or the wastegate │
+│                            ││ 0x000468  5C 02 5D 02 5E 02 5F 02  \.].^._.            ││ that controls it. It varies  │
+│                            ││ 0x000470  BC 02 BD 02 BE 02 BF 02  ........            ││ with rpm and load or pedal   │
+│                            ││ 0x000478  C0 02 C1 02 C2 02 C3 02  ........            ││ (%). Its values are in hPa.  │
+│                            ││ 0x000480  E8 03 D0 07 B8 0B A0 0F  ........            ││ Read: Boost (Space a)        │
 │                            ││ 0x000488  88 13 70 17 58 1B 40 1F  ..p.X.@.            ││                              │
 │                            ││ 0x000490  E8 03 DC 05 D0 07 C4 09  ........            ││                              │
 │                            ││ 0x000498  B8 0B AC 0D A0 0F 94 11  ........            ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HEX  Tables › Embedded axes 8x8                                                                                  saved
+ HEX  Tables › Embedded axes 8x8                    tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

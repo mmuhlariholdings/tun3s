@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter              ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮target                 │
 │  Category   Type   Cha│  Anywhere                                                            │· Boost · 8×8          │
@@ -27,14 +27,14 @@
 │   ▦ Idle speed target │    gg  G           first / last row                                  │ted manifold pressure  │
 │   # Idle speed (warm) │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │ine speed and load.    │
 │   ⚑ Cold-start idle ra│    v  Shift+arrows select a range                                    │                       │
-│ ▾ Limits              │    V  Ctrl+V  ga   select the row / column / all                     │                       │
-│   # Rev limiter       │    o               overlay: off, hits, dwell, value, deviation       │                       │
-│   # Rev limiter (launc│    O               overlay settings: log, channels, filters          │                       │
-│   # Speed limiter     │                                                                      │                       │
-│   # Boost cut threshol│  Editing                                                             │                       │
-│   # Max coolant temp  │    = + - * %       set, add, subtract, multiply, change by %         │                       │
-│   # Max intake air tem│    !               in the prompt: clamp to the limits                │                       │
-│   ⚑ Launch control    ╰──────────────────────────────────────────────────────────────────────╯                       │
+│ ▾ Limits              │    V  Ctrl+V  ga   select the row / column / all                     │s this?                │
+│   # Rev limiter       │    o               overlay: off, hits, dwell, value, deviation       │    Boost              │
+│   # Rev limiter (launc│    O               overlay settings: log, channels, filters          │probably part of boost │
+│   # Speed limiter     │                                                                      │l: the pressure the    │
+│   # Boost cut threshol│  Editing                                                             │builds, its targets    │
+│   # Max coolant temp  │    = + - * %       set, add, subtract, multiply, change by %         │mits, or the wastegate │
+│   # Max intake air tem│    !               in the prompt: clamp to the limits                │ontrols it. It varies  │
+│   ⚑ Launch control    ╰──────────────────────────────────────────────────────────────────────╯pm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HELP  Boost › Boost target                                                                              read-only demo
+ HELP  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  j k scroll   Esc close

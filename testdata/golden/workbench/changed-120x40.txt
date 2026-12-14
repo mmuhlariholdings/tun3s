@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 3 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ u16 BE scaled                │
 │  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
@@ -16,17 +16,17 @@
 │                            ││  /       filter the parameter list                     ││ Layout    u16 BE             │
 │                            ││  Tab     switch between panes                          ││ Equation  X*0.1              │
 │                            ││  ?       every key                                     ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Boost (a guess)    │
+│                            ││                                                        ││ Because the unit is a        │
+│                            ││                                                        ││ pressure (hPa).              │
+│                            ││                                                        ││ It is probably part of boost │
+│                            ││                                                        ││ control: the pressure the    │
+│                            ││                                                        ││ turbo builds, its targets    │
+│                            ││                                                        ││ and limits, or the wastegate │
+│                            ││                                                        ││ that controls it. Its values │
+│                            ││                                                        ││ are in hPa.                  │
+│                            ││                                                        ││ Read: Boost (Space a)        │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Scalars › u16 BE scaled                                                                                    saved
+ LIST  Scalars › u16 BE scaled                      tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit

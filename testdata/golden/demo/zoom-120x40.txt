@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ ▦ Boost target ● ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │                                                                                                                      │
 │  Value  Δ  Δ%  Stock                                                                  1028                  2434 hPa │
@@ -36,5 +36,5 @@
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
- TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa                                             read-only demo
+ TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa                      tune.bin ● 7 changed · read-only demo
  hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

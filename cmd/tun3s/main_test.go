@@ -30,7 +30,7 @@ func tun3s(t *testing.T, args ...string) (int, string, string) {
 
 func TestFixtureCommands(t *testing.T) {
 	code, out, errOut := tun3s(t, "ls", "--xdf", xdfPath)
-	if code != 0 || strings.Count(out, "xdf:0x") != 17 {
+	if code != 0 || strings.Count(out, "xdf:0x") != 18 {
 		t.Fatalf("ls: %d %q\n%s", code, errOut, out)
 	}
 	for q, want := range map[string]string{

@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Launch control ● ────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / launch control           ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x01               │
@@ -10,17 +10,17 @@
 │                            ││ Enable launch control.                                 ││                              │
 │                            ││                                                        ││ Enable launch control.       │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    unknown            │
+│                            ││                                                        ││ tun3s can't tell what this   │
+│                            ││                                                        ││ is from its name, unit or    │
+│                            ││                                                        ││ category. Look for a         │
+│                            ││                                                        ││ description in another       │
+│                            ││                                                        ││ definition for the same ECU, │
+│                            ││                                                        ││ or compare it with stock in  │
+│                            ││                                                        ││ a log.                       │
+│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- FLAG  Limits › Launch control                                                                           read-only demo
+ FLAG  Limits › Launch control               tune.bin ● 7 changed · r3 · checksum: fixed by flash tool · read-only demo
  Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

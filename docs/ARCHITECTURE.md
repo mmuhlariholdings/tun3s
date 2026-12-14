@@ -67,6 +67,8 @@ flowchart LR
     diff[diff<br/>param- and cell-level]
     ovl[overlay<br/>binning, stats]
     chk[checksum<br/>Provider interface]
+    expl[explain<br/>offline guess, custom flag]
+    mis[mission<br/>goal checks, progress]
   end
   subgraph app
     sess[Session<br/>workspace + def + image + baseline]
@@ -118,6 +120,8 @@ tun3s/
       datalog/      # columnar log Frame, ranges, envelopes (log viewer)
       overlay/
       checksum/     # Provider interface + "delegated" no-op
+      explain/      # offline "what is this?": family guess, custom-template flag (M8)
+      mission/      # mission goals, the checker and its hints, progress (M8)
     app/
       session.go    # Session: definition + ROM + baseline, reads
       edit.go       # edit commands, undo/redo, locks, working-copy save
@@ -129,7 +133,8 @@ tun3s/
       logcsv/
       gitstore/     # app.Repo on go-git: commit, log, read, tag; never checks out
       fsx/          # read-only file loads, AtomicWrite, read-only imports
-      config/       # XDG paths, config.yaml registry, state.yaml, YAML codec
+      config/       # XDG paths, config.yaml registry, state.yaml, YAML codec;
+                    # mission YAML, progress.yaml, the training car's copy (M8)
     tui/
       workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
                     # palette, Space menu, help, toasts; Dataset view model built
@@ -137,12 +142,14 @@ tun3s/
                     # also themes, the keymap translation layer, split view, plots
       logview/      # read-only log viewer: braille charts, cursor, picker
       braille/      # braille canvas shared by the log viewer and table plots
+      markdown/     # renders help-centre Markdown into styled lines (M8)
     cli/            # cobra commands; infra comes in as options from main
+  docs/             # also package docs: embeds learn/ and guides/ for the help centre
+  training/         # package training: embeds the training car (generated) and missions
   testdata/
     fixtures/       # synthetic xdf + bin pairs (generated)
     golden/         # TUI snapshots
-  tools/fixturegen/ # generates synthetic fixtures deterministically
-  docs/
+  tools/fixturegen/ # generates synthetic fixtures and the training car deterministically
 ```
 
 ## 5. Domain model
@@ -321,7 +328,7 @@ sequenceDiagram
 ## 8. TUI architecture
 
 - **Framework:** `rivo/tview` on `gdamore/tcell/v2` (ADR-0002). The workbench is one tview primitive that draws on tcell directly, so layout and interaction aren't limited by tview's widgets.
-- **Workbench** (ADR-0017): a top bar (vehicle, ROM, changes, stock, revision, checksum), three panes (navigator, main, inspector), a status line with a mode pill, and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
+- **Workbench** (ADR-0017): a top bar (menus, vehicle), three panes (navigator, main, inspector), a status line with a mode pill on the left and the file state (ROM, changes, stock, revision, checksum, saved) on the right (ADR-0021), and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
 - **Focus and tabs:** focus is either the navigator or the main pane; `Tab` switches and `Esc` steps back towards the list. The main pane holds the start screen or a list of open tabs, each with its own pane state (cursor, display mode, scroll). There is no view stack and no breadcrumb trail: the status line shows the location instead. A tab opened from inside another (a diff from the revision history, a cell diff from a diff) remembers that tab, and `Esc` returns to it while it is open, so drilling down never leaves you stranded at the list.
 - **Overlays:** the palette, Space menu, help, confirmations and toasts draw over the panes and capture input until closed. An `inputMode` decides who gets keys: overlay first, then the global keys, then the focused pane.
 - **Pane interface:**

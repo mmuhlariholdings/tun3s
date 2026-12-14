@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
@@ -20,5 +20,5 @@
 │   # Rev limiter        ● ││                                                  │
 │   # Rev limiter (laun…   ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Tables › Boost target                                     read-only demo
+ LIST  Tables › Boost target              tune.bin ● 7 changed · read-only demo
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

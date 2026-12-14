@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ∿ 3rd gear pull ─────────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Stacked  Overlay                                                0:28 – 0:47 │
@@ -20,5 +20,5 @@
 │               ╵0:30             ╵0:35  0:37.5      ╵0:40             ╵0:45   │
 │ log     ─────────────────────────━━━━━━━━┃━━━━━━━━━───────────────────────── │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- LOG  Logs › 3rd gear pull › 0:37.5   Engine speed 6219 rpm      read-only demo
+ LOG  3rd gear pull › 0:37.5   Engine speed 6219… tune.bin ● 7 · read-only demo
  h l cursor   + - zoom   0 fit   j k channel   c channels   1-2 view   z zoom

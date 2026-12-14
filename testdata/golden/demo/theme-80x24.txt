@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
@@ -20,5 +20,5 @@
 │   ⚑ Knock adaptation     ││                                                  │
 │ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- THEME  Boost › Boost target                                     read-only demo
+ THEME  Boost › Boost target              tune.bin ● 7 changed · read-only demo
  ↑↓ preview   Enter keep   Esc cancel

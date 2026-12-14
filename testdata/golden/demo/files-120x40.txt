@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
@@ -27,14 +27,14 @@
 │   ▦ Idle speed targe│                                                                          │d manifold pressure  │
 │   # Idle speed (warm│                                                                          │e speed and load.    │
 │   ⚑ Cold-start idle │ Enter open · Backspace up a folder · Tab all files · Esc close           │                     │
-│ ▾ Limits            ╰──────────────────────────────────────────────────────────────────────────╯                     │
-│   # Rev limiter          ● ││                                                        ││                              │
-│   # Rev limiter (launch)   ││                                                        ││                              │
-│   # Speed limiter          ││                                                        ││                              │
-│   # Boost cut threshold  ● ││                                                        ││                              │
-│   # Max coolant temp       ││                                                        ││                              │
-│   # Max intake air temp    ││                                                        ││                              │
-│   ⚑ Launch control       ● ││                                                        ││                              │
+│ ▾ Limits            ╰──────────────────────────────────────────────────────────────────────────╯this?                │
+│   # Rev limiter          ● ││                                                        ││ Family    Boost              │
+│   # Rev limiter (launch)   ││                                                        ││ It is probably part of boost │
+│   # Speed limiter          ││                                                        ││ control: the pressure the    │
+│   # Boost cut threshold  ● ││                                                        ││ turbo builds, its targets    │
+│   # Max coolant temp       ││                                                        ││ and limits, or the wastegate │
+│   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
+│   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Boost › Boost target                                                                              read-only demo
+ LIST  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  type to filter   ↑↓ move   Enter open   BS up a folder   Tab all files   Esc close

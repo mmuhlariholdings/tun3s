@@ -106,6 +106,19 @@ func TestLauncherNewWorkspace(t *testing.T) {
 }
 
 // TestNewWorkspaceBadFiles creates nothing when the files don't go together.
+// TestInitOpensForm is tun3s init with no NAME: the launcher opens on the
+// new-workspace form, and Esc leaves it for the launcher.
+func TestInitOpensForm(t *testing.T) {
+	hs := launcherHarness(t, fileDir(t), &recents{})
+	hs.s.newWorkspace()
+	if hs.s.input != inputNewWS {
+		t.Fatal("the new-workspace form isn't open")
+	}
+	hs.wantScreen("New workspace")
+	hs.press("<Esc>")
+	hs.wantScreen("Nothing is open yet")
+}
+
 func TestNewWorkspaceBadFiles(t *testing.T) {
 	dir := fileDir(t)
 	hs := launcherHarness(t, dir, &recents{})

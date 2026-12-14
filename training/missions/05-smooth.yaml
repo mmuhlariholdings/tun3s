@@ -1,0 +1,17 @@
+id: smooth
+title: Smooth a stepped table
+briefing: |
+  The training car's *Torque limit* jumps by 100 Nm between 3500 and 4000 rpm. A step like that makes the car surge.
+
+  Smooth it so that **no step is bigger than 25 Nm**, keeping the first and last values where they are. Press `Space m` to check.
+hints:
+  - "Open *Torque limit* and press `P` to see it as a line."
+  - "`V` selects the whole row."
+  - "`i` interpolates: it draws a straight line from the first selected cell to the last."
+debrief: |
+  The limit now rises evenly from 280 to 420 Nm. Interpolation (`i`) and smoothing (`S`) both work on any selection; interpolation keeps the ends, smoothing averages each cell with its neighbours.
+goal:
+  kind: smooth
+  param: Torque limit
+  max_step: 25
+  keep_ends: true

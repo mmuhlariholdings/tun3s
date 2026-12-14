@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ⚑ Mask 0x80 ● ───────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ State                                                                        │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- FLAG  Flags › Mask 0x80                                                  saved
+ FLAG  Flags › Mask 0x80   tune.bin ● 3 changed · checksum: not checked · saved
  Enter toggle   r revert   u undo   Esc list   z zoom   Space menu   ^P find

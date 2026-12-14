@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help  no workspace open
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                     no workspace open
 ╭ Start ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │                                                                                                                      │
 │ tun3s                                                                                                                │

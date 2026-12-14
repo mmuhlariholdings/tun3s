@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+╭ ? Help centre ───────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Help centre                                                                  │
+│ Tuning from the ground up, then tuning in tun3s. Everything here works offl… │
+│                                                                              │
+│ Fundamentals                                                                 │
+│   What an ECU calibration is           The engine control unit (ECU) is a s… │
+│   Reading a map                        Most of tuning is reading and changi… │
+│   Torque-based engine management       Older ECUs translated the accelerato… │
+│   Boost                                A turbocharger forces more air into…  │
+│   Fuelling and lambda                  Petrol burns completely at about 14.… │
+│   Ignition timing and knock            The spark plug fires before the pist… │
+│   Limiters                             Limiters keep the engine and car ins… │
+│   Logging and reading logs             A tune is a guess until a log confir… │
+│   Making a change safely               Every change follows the same loop:…  │
+│   Your first session in tun3s          This walks through tuning in tun3s f… │
+│ Coming from …                                                                │
+│   Coming from TunerPro                 TunerPro users will feel at home: tu… │
+│   Coming from WinOLS                   WinOLS is built around finding maps…  │
+│   Coming from ECUFlash                 ECUFlash reads, edits and writes ROM… │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ LEARN  Learn › Help centre               tune.bin ● 7 changed · read-only demo
+ ↑↓ choose   Enter read   Esc list   x close   z zoom   Space menu   ^P find

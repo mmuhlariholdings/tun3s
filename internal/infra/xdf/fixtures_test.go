@@ -13,6 +13,7 @@ import (
 
 	"github.com/mmuhlariholdings/tun3s/internal/core/codec"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
+	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
 	"github.com/mmuhlariholdings/tun3s/internal/core/image"
 	"github.com/mmuhlariholdings/tun3s/internal/core/values"
 )
@@ -210,5 +211,33 @@ func TestRealFixtures(t *testing.T) {
 		t.Logf("%s: %d scalars, %d flags, %d tables; %d errors, %d warnings; %d unknown items",
 			filepath.Base(p), d.Count(def.KindScalar), d.Count(def.KindFlag), d.Count(def.KindTable),
 			def.CountSeverity(ds, def.Error), def.CountSeverity(ds, def.Warning), len(d.Unknown))
+	}
+}
+
+// TestExplainFixtures runs the offline explainer on the synthetic
+// definition (SPEC M8): the custom-template entry is flagged, the normal
+// parameters are not, and unit clues decide where names say nothing.
+func TestExplainFixtures(t *testing.T) {
+	d, _, _ := loadFixture(t)
+	got := map[string]explain.Explanation{}
+	for _, p := range d.Params {
+		got[p.Base().Title] = explain.Explain(d, p)
+	}
+	if e := got["Custom map 1"]; !e.Custom || len(e.CustomReasons) < 2 {
+		t.Errorf("Custom map 1 not flagged on name and address: %+v", e)
+	}
+	for title, e := range got {
+		if title != "Custom map 1" && e.Custom {
+			t.Errorf("%s flagged as custom: %v", title, e.CustomReasons)
+		}
+		if !e.Guess {
+			t.Errorf("%s: not a guess, but the fixture has no descriptions", title)
+		}
+	}
+	if e := got["u16 BE scaled"]; e.Family != explain.Boost {
+		t.Errorf("u16 BE scaled (hPa) = %q, want boost from its unit", e.Family)
+	}
+	if e := got["u8 raw"]; e.Family != explain.Unknown || e.Article == "" {
+		t.Errorf("u8 raw = %+v, want unknown with an article to read", e)
 	}
 }

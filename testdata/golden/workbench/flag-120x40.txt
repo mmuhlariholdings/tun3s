@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Mask 0x80 ● ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / mask 0x80                ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x80               │
@@ -9,17 +9,17 @@
 │                            ││ Raw      255 (stock 127)  (mask 0x80)                  ││ Layout    u8 bitmask         │
 │                            ││                                                        ││ Equation  -                  │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
-│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    unknown (a guess)  │
+│                            ││                                                        ││ tun3s can't tell what this   │
+│                            ││                                                        ││ is from its name, unit or    │
+│                            ││                                                        ││ category. Look for a         │
+│                            ││                                                        ││ description in another       │
+│                            ││                                                        ││ definition for the same ECU, │
+│                            ││                                                        ││ or compare it with stock in  │
+│                            ││                                                        ││ a log.                       │
+│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- FLAG  Flags › Mask 0x80                                                                                          saved
+ FLAG  Flags › Mask 0x80                            tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  Enter toggle   r revert   u undo   Esc list   z zoom   Space menu   ^P find   ? keys   q quit

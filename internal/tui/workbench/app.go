@@ -2,6 +2,7 @@ package workbench
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
@@ -56,6 +57,8 @@ type tab struct {
 	lv *logview.View // for logs
 	hx *hexView      // the parameter's bytes (Space h)
 	rv *revView      // the revision history (Space r)
+	lc *learnView    // the help centre (F1)
+	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
@@ -135,12 +138,13 @@ type Shell struct {
 
 	// Files (files.go).
 	pk          *picker
-	pickDir     string       // the picker's last folder
-	paths       sessionPaths // the files this session was opened from
-	confirmNext func()       // what runs once unsaved changes are dealt with
-	nw          *newWS       // the new-workspace form, while open
-	mb          *menuState   // the open menu
-	menuHits    []rect       // menu titles on the top bar, for clicks
+	pickDir     string        // the picker's last folder
+	paths       sessionPaths  // the files this session was opened from
+	confirmNext func()        // what runs once unsaved changes are dealt with
+	nw          *newWS        // the new-workspace form, while open
+	mb          *menuState    // the open menu
+	ms          *missionState // the training mode, once started (missions.go)
+	menuHits    []rect        // menu titles on the top bar, for clicks
 
 	root tview.Primitive
 
@@ -392,7 +396,7 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 		s.openFiles()
 		return
 	case tcell.KeyF1:
-		s.runAction(action{title: "The help centre", milestone: "M8"})
+		s.openLearn()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -458,6 +462,10 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 		switch {
 		case t.rv != nil:
 			used = s.revKey(t.rv, ev)
+		case t.lc != nil:
+			used = s.learnKey(t.lc, ev)
+		case t.mv != nil:
+			used = s.missionKey(t.mv, ev)
 		case t.df != nil:
 			used = s.diffKey(t.df, ev)
 		case t.ed != nil:
@@ -490,6 +498,8 @@ func (s *Shell) escape() {
 		t.ed.selecting = false
 	case s.zoom:
 		s.zoom = false
+	case s.focus == focusMain && t != nil && t.lc != nil && t.lc.back():
+	case s.focus == focusMain && t != nil && t.mv != nil && t.mv.back(s.ms):
 	case s.focus == focusMain && s.opener(t) >= 0:
 		s.active = s.opener(t)
 	case s.focus == focusMain:
@@ -606,6 +616,12 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 				t.hx.clampOff()
 			case t.lv != nil:
 				t.lv.Wheel(x, y, wheel/3)
+			case t.lc != nil && t.lc.open >= 0:
+				t.lc.scroll = max(0, t.lc.scroll+wheel)
+			case t.lc != nil:
+				t.lc.sel = clamp(t.lc.sel+wheel/3, 0, len(t.lc.articles)-1)
+			case t.mv != nil:
+				t.mv.scroll = max(0, t.mv.scroll+wheel)
 			}
 		}
 		return
@@ -633,6 +649,12 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			}
 			if t.lv != nil {
 				t.lv.Click(x, y)
+			}
+			if t.lc != nil {
+				t.lc.click(x, y)
+			}
+			if t.mv != nil {
+				t.mv.click(s.ms, x, y, s.startMission)
 			}
 		} else if p := s.welcome.click(x, y); p != nil {
 			s.open(p)
@@ -762,40 +784,29 @@ func (s *Shell) drawTopBar(screen tcell.Screen, r rect) {
 	bar := fgbg(colDim, colBarBG)
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " tun3s ", fgbg(colTabFG, colAccent).Bold(true))
-	full := r.w-x-menuTitlesWidth() >= s.topStateWidth()
-	x = s.drawMenuTitles(screen, x, r.y, full)
+	x = s.drawMenuTitles(screen, x, r.y) // never collapsed (ADR-0021)
+	title, st := s.topTitle()
+	if w := textWidth(title); title != "" && x+2+w <= r.x+r.w {
+		text(screen, r.x+r.w-w, r.y, title, st)
+	}
+}
+
+// topTitle is what the top bar shows on its right: the vehicle, the log's
+// name in the log viewer, or that nothing is open. The file state is on the
+// status line (ADR-0021).
+func (s *Shell) topTitle() (string, tcell.Style) {
 	switch {
 	case s.ds.Launcher:
-		text(screen, x, r.y, " no workspace open", bar)
-		return
+		return "no workspace open ", fgbg(colDim, colBarBG)
 	case s.ds.logOnly():
-		s.drawLogTopBar(screen, r, x)
-		return
-	}
-	parts, right := s.topParts()
-	limit := r.x + r.w - textWidth(right) - 2
-	// What doesn't fit gives way: the stock ROM's name first, then the
-	// vehicle, then the revision.
-	for _, drop := range []int{3, 0, 4} {
-		w := 0
-		for _, p := range parts {
-			w += textWidth(p.s)
+		for _, p := range s.ds.Params {
+			if p.Kind == KindLog {
+				return p.Log.Name + " ", fgbg(colText, colBarBG).Bold(true)
+			}
 		}
-		if x+w <= limit {
-			break
-		}
-		parts[drop].s = ""
+		return "", tcell.StyleDefault
 	}
-	for _, p := range parts {
-		if x+textWidth(p.s) > limit {
-			break
-		}
-		x = text(screen, x, r.y, p.s, p.st)
-	}
-	if x < limit {
-		cx := text(screen, r.x+r.w-textWidth(right), r.y, "checksum: ", bar)
-		text(screen, cx, r.y, s.ds.Checksum+" ", fgbg(colInfo, colBarBG))
-	}
+	return s.ds.Vehicle + " ", fgbg(colText, colBarBG).Bold(true)
 }
 
 type topPart struct {
@@ -803,41 +814,96 @@ type topPart struct {
 	st tcell.Style
 }
 
-// topParts is the state the top bar shows, left to right, and the text on
-// its right.
-func (s *Shell) topParts() ([]topPart, string) {
-	bar := fgbg(colDim, colBarBG)
-	mod := len(s.welcome.changes)
-	parts := []topPart{
-		{"  " + s.ds.Vehicle, fgbg(colText, colBarBG).Bold(true)},
-		{"  " + s.ds.ROM, fgbg(colText, colBarBG)},
-		{fmt.Sprintf(" ● %d changed", mod), fgbg(colAccent, colBarBG)},
-		{"  vs " + s.ds.Stock, bar},
-		{"  " + s.ds.Revision, bar},
-	}
-	if s.ds.Stock == "" {
-		parts[2].s, parts[3].s = "", "  no stock ROM"
-	}
-	if s.ds.ROM == "" {
-		parts[1].s, parts[2].s, parts[3].s = "  no ROM: Ctrl+O opens one", "", ""
-	}
-	if s.ds.Revision == "" {
-		parts[4].s = ""
-	}
-	return parts, "checksum: " + s.ds.Checksum + " "
-}
+// File state parts, by index, in the order they are drawn.
+const (
+	fileROM = iota
+	fileChanged
+	fileStock
+	fileRev
+	fileChecksum
+	fileSaved
+)
 
-// topStateWidth is the room the top bar's state wants, so the menu titles
-// give way to it.
-func (s *Shell) topStateWidth() int {
+// fileState is the status line's right side (ADR-0021): the ROM and its
+// change count, the stock ROM, the revision, the checksum and whether it is
+// saved. To fit avail columns the stock ROM gives way first, then the
+// revision's message, the revision's hash, the checksum, and last the word
+// "changed". The ROM, its count and the saved state always stay.
+func (s *Shell) fileState(avail int) []topPart {
+	bar := fgbg(colDim, colBarBG)
+	saved, savedSt := " · read-only ", bar
 	switch {
 	case s.ds.Launcher:
-		return 20
-	case s.ds.logOnly():
-		return 80
+		return nil
+	case s.ds.Demo:
+		saved = " · read-only demo "
+	case s.be != nil && s.be.dirty:
+		saved, savedSt = " · ● unsaved ", fgbg(colAccent, colBarBG)
+	case s.be != nil:
+		saved = " · saved "
 	}
-	parts, right := s.topParts()
-	w := textWidth(right) + 2
+	if s.ds.logOnly() {
+		info := ""
+		for _, p := range s.ds.Params {
+			if p.Kind == KindLog {
+				f := p.Log
+				info = fmt.Sprintf("%d channels · %d samples", len(f.Channels), f.Len())
+				if !f.TimeSynthetic {
+					info += fmt.Sprintf(" · %.1f s", f.Duration())
+				}
+				break
+			}
+		}
+		parts := []topPart{{info, bar}, {saved, savedSt}}
+		if partsWidth(parts) > avail {
+			parts[0].s = ""
+			parts[1].s = strings.TrimPrefix(saved, " · ")
+		}
+		return parts
+	}
+	mod := len(s.welcome.changes)
+	parts := make([]topPart, fileSaved+1)
+	parts[fileROM] = topPart{s.ds.ROM, fgbg(colText, colBarBG)}
+	parts[fileChanged] = topPart{fmt.Sprintf(" ● %d changed", mod), fgbg(colAccent, colBarBG)}
+	parts[fileStock] = topPart{" · vs " + s.ds.Stock, bar}
+	parts[fileRev] = topPart{" · " + s.ds.Revision, bar}
+	parts[fileChecksum] = topPart{" · checksum: " + s.ds.Checksum, fgbg(colInfo, colBarBG)}
+	parts[fileSaved] = topPart{saved, savedSt}
+	switch {
+	case s.ds.ROM == "":
+		parts[fileROM].s, parts[fileChanged].s, parts[fileStock].s = "no ROM: Ctrl+O opens one", "", ""
+	case s.ds.Stock == "":
+		parts[fileStock].s = " · no stock ROM"
+	}
+	if s.ds.Revision == "" {
+		parts[fileRev].s = ""
+	}
+	if s.ds.Checksum == "" {
+		parts[fileChecksum].s = ""
+	}
+	for step := 0; partsWidth(parts) > avail && step < 5; step++ {
+		switch step {
+		case 0:
+			parts[fileStock].s = ""
+		case 1:
+			if hash, _, ok := strings.Cut(strings.TrimSpace(strings.TrimPrefix(parts[fileRev].s, " · ")), " "); ok {
+				parts[fileRev].s = " · " + hash
+			}
+		case 2:
+			parts[fileRev].s = ""
+		case 3:
+			parts[fileChecksum].s = ""
+		case 4:
+			if parts[fileChanged].s != "" {
+				parts[fileChanged].s = fmt.Sprintf(" ● %d", mod)
+			}
+		}
+	}
+	return parts
+}
+
+func partsWidth(parts []topPart) int {
+	w := 0
 	for _, p := range parts {
 		w += textWidth(p.s)
 	}
@@ -924,6 +990,10 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.welcome.draw(screen, in, focused)
 	case t.rv != nil:
 		s.drawRevisions(screen, in, t.rv)
+	case t.lc != nil:
+		s.drawLearn(screen, in, t.lc)
+	case t.mv != nil:
+		s.drawMissions(screen, in, t.mv)
 	case t.df != nil:
 		s.drawDiff(screen, in, t.df)
 	case t.ed != nil:
@@ -974,6 +1044,10 @@ func (s *Shell) statusMode() string {
 			return "HEX"
 		case t.rv != nil:
 			return "HISTORY"
+		case t.lc != nil:
+			return "LEARN"
+		case t.mv != nil:
+			return "MISSION"
 		case t.df != nil:
 			return "DIFF"
 		case t.cmp:
@@ -989,25 +1063,10 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 	putStr(screen, r.x, r.y, r.w, "", bar, tview.AlignLeft)
 	x := text(screen, r.x, r.y, " "+s.statusMode()+" ", fgbg(colTabFG, colInfo).Bold(true))
 	x++
-	right, rightSt := "read-only ", bar
-	switch {
-	case s.ds.Launcher:
-		right = ""
-	case s.ds.Demo:
-		right = "read-only demo "
-	case s.be != nil && s.be.dirty:
-		right, rightSt = "● unsaved ", fgbg(colAccent, colBarBG)
-	case s.be != nil:
-		right = "saved "
-	}
-	limit := r.x + r.w - textWidth(right) - 1
-	put := func(str string, st tcell.Style) {
-		if x < limit {
-			w := min(textWidth(str), limit-x)
-			putStr(screen, x, r.y, w, str, st, tview.AlignLeft)
-			x += w
-		}
-	}
+	// The location is gathered first, then the file state fitted beside it
+	// (ADR-0021): the location wins, down to the file state's shortest form.
+	var left []topPart
+	put := func(str string, st tcell.Style) { left = append(left, topPart{str, st}) }
 	sep := func() { put(" › ", bar) }
 	if t := s.activeTab(); s.focus == focusMain && t != nil {
 		put(t.p.Category, bar)
@@ -1052,7 +1111,25 @@ func (s *Shell) drawStatus(screen tcell.Screen, r rect) {
 			}
 		}
 	}
-	text(screen, r.x+r.w-textWidth(right), r.y, right, rightSt)
+	// Too tight even for the shortest file state: the location's category
+	// goes before its readout is cut.
+	if x+partsWidth(left)+2+partsWidth(s.fileState(0)) > r.x+r.w && len(left) > 2 && left[1].s == " › " {
+		left = left[2:]
+	}
+	right := s.fileState(r.x + r.w - x - partsWidth(left) - 2)
+	rx := r.x + r.w - partsWidth(right)
+	for _, p := range right {
+		rx = text(screen, rx, r.y, p.s, p.st)
+	}
+	limit := r.x + r.w - partsWidth(right) - 1
+	for _, p := range left {
+		if x >= limit {
+			break
+		}
+		w := min(textWidth(p.s), limit-x)
+		putStr(screen, x, r.y, w, p.s, p.st, tview.AlignLeft)
+		x += w
+	}
 }
 
 // keyHints are the most useful keys right now, most important first.
@@ -1112,6 +1189,12 @@ func (s *Shell) keyHints() [][2]string {
 		switch {
 		case t.rv != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"m", "mark"}, {"s", "vs stock"}, {"x", "close"}}
+		case t.lc != nil && t.lc.open >= 0:
+			hints = [][2]string{{"j k", "scroll"}, {"PgDn", "page"}, {"n p", "next / previous"}, {"Esc", "contents"}, {"x", "close"}}
+		case t.lc != nil:
+			hints = [][2]string{{"↑↓", "choose"}, {"Enter", "read"}, {"Esc", "list"}, {"x", "close"}}
+		case t.mv != nil:
+			hints = s.missionHints(t.mv)
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:
@@ -1162,30 +1245,6 @@ func unitText(u string) string {
 		return ""
 	}
 	return " " + u
-}
-
-// drawLogTopBar is the top bar when only logs are open, with no ROM.
-func (s *Shell) drawLogTopBar(screen tcell.Screen, r rect, x int) {
-	bar := fgbg(colDim, colBarBG)
-	for _, p := range s.ds.Params {
-		if p.Kind != KindLog {
-			continue
-		}
-		f := p.Log
-		x = text(screen, x, r.y, "  "+f.Name, fgbg(colText, colBarBG).Bold(true))
-		info := fmt.Sprintf("  %d channels · %d samples", len(f.Channels), f.Len())
-		if !f.TimeSynthetic {
-			info += fmt.Sprintf(" · %.1f s", f.Duration())
-		}
-		if x+textWidth(info) < r.x+r.w {
-			x = text(screen, x, r.y, info, bar)
-		}
-		break
-	}
-	right := "log viewer · read-only "
-	if x+textWidth(right)+2 < r.x+r.w {
-		text(screen, r.x+r.w-textWidth(right), r.y, right, bar)
-	}
 }
 
 // openLog opens the session's log, or lists the logs if there are several.

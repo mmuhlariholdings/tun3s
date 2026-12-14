@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ∿ 3rd gear pull ─────────────────────────────────────────────────────────────╮
 │       ╭─ Channels ───────────────────────────────────────── 4 shown ─╮       │
 │  Stack│ › search channels                                            │· 1:15 │
@@ -20,5 +20,5 @@
 │          0:00.0           ╵0:20             ╵0:40             ╵1:00          │
 │ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- CHANNELS  Logs › 3rd gear pull › 0:00.0   Engine speed 825 rpm  read-only demo
+ CHANNELS  3rd gear pull › 0:00.0   Engine speed  tune.bin ● 7 · read-only demo
  type to search   ↑↓ move   Space show/hide   Esc done
