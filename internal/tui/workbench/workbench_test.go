@@ -616,23 +616,7 @@ func TestGolden(t *testing.T) {
 					hs.s.Configure(Settings{Host: &Host{ReadDir: fsx.ReadDir, Dir: fixtures, Env: &app.Env{}}})
 				}
 				got := hs.press(v.keys).screen()
-				path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")
-				if *update {
-					if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-						t.Fatal(err)
-					}
-					if err := os.WriteFile(path, []byte(got), 0o600); err != nil {
-						t.Fatal(err)
-					}
-					return
-				}
-				want, err := os.ReadFile(path)
-				if err != nil {
-					t.Fatalf("missing golden file (run make golden-update): %v", err)
-				}
-				if got != string(want) {
-					t.Errorf("snapshot %s differs (run make golden-update if intended)\n--- got\n%s--- want\n%s", name, got, want)
-				}
+				checkGolden(t, name, got)
 			})
 		}
 	}
@@ -728,4 +712,27 @@ func TestLogOnlySession(t *testing.T) {
 	hs.wantTab("3rd-gear-pull.csv")
 	hs.press("<Space>fl")
 	hs.wantTab("3rd-gear-pull.csv")
+}
+
+// checkGolden compares a screen with testdata/golden/demo/NAME.txt, or
+// writes it with -update.
+func checkGolden(t *testing.T, name, got string) {
+	t.Helper()
+	path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")
+	if *update {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(got), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("missing golden file (run make golden-update): %v", err)
+	}
+	if got != string(want) {
+		t.Errorf("snapshot %s differs (run make golden-update if intended)\n--- got\n%s--- want\n%s", name, got, want)
+	}
 }

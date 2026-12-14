@@ -18,6 +18,7 @@ type Settings struct {
 	UI     app.UI
 	SaveUI func(app.UI) error // nil: the choice lasts for the session
 	Host   *Host              // opens files from disk; nil turns that off
+	AI     app.AI             // AI explanations (ADR-0018); empty: not available
 }
 
 // CheckSettings lists problems in the settings. The workbench ignores the

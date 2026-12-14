@@ -223,7 +223,9 @@ func (m *missionReader) param(title string, k Kind) *Param {
 
 // Open is the parameter in the active tab, else the last parameter opened.
 func (m *missionReader) Open() string {
-	isParam := func(t *tab) bool { return t != nil && t.p.Kind <= KindFlag && t.mv == nil && t.lc == nil }
+	isParam := func(t *tab) bool {
+		return t != nil && t.p.Kind <= KindFlag && t.mv == nil && t.lc == nil && t.ai == nil
+	}
 	if t := m.s.activeTab(); isParam(t) {
 		return t.p.Name
 	}

@@ -47,6 +47,7 @@ const (
 	inputConfirm    // unsaved changes: save, discard or cancel
 	inputNewWS      // the new-workspace form
 	inputMenu       // the menu bar has focus (Space)
+	inputAI         // the Configure AI form
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -59,6 +60,7 @@ type tab struct {
 	lc *learnView    // the help centre (Space l c)
 	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
+	ai *aiView       // an AI explanation (Space l x, X, w)
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
 	// from is the tab this one was opened from (Enter in a revisions or
@@ -144,6 +146,12 @@ type Shell struct {
 	mb          *menuState    // the open menu
 	ms          *missionState // the training mode, once started (missions.go)
 	menuHits    []rect        // menu titles on the top bar, for clicks
+	ais         *aiSetup      // the Configure AI form, while open (aisetup.go)
+
+	// post runs f on the UI goroutine and redraws; nil in tests, where
+	// AI answers arrive before sendAI returns.
+	post   func(f func())
+	copied string // the text last put on the clipboard
 
 	root tview.Primitive
 
@@ -261,6 +269,9 @@ func (s *Shell) closeTab() {
 		s.toastInfo("No tab is open.")
 		return
 	}
+	if t := s.activeTab(); t.ai != nil {
+		t.ai.stop()
+	}
 	s.tabs = append(s.tabs[:s.active], s.tabs[s.active+1:]...)
 	s.active = min(s.active, len(s.tabs)-1)
 }
@@ -353,6 +364,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 	case inputNewWS:
 		s.toast = ""
 		s.newWSKey(ev)
+		return
+	case inputAI:
+		s.toast = ""
+		s.aiSetupKey(ev)
 		return
 	case inputMenu:
 		s.toast = ""
@@ -458,6 +473,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.revKey(t.rv, ev)
 		case t.lc != nil:
 			used = s.learnKey(t.lc, ev)
+		case t.ai != nil:
+			used = s.aiKey(t.ai, ev)
 		case t.mv != nil:
 			used = s.missionKey(t.mv, ev)
 		case t.df != nil:
@@ -493,6 +510,7 @@ func (s *Shell) escape() {
 	case s.zoom:
 		s.zoom = false
 	case s.focus == focusMain && t != nil && t.lc != nil && t.lc.back():
+	case s.focus == focusMain && t != nil && t.ai != nil && t.ai.escape():
 	case s.focus == focusMain && t != nil && t.mv != nil && t.mv.back(s.ms):
 	case s.focus == focusMain && s.opener(t) >= 0:
 		s.active = s.opener(t)
@@ -616,6 +634,8 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 				t.lc.sel = clamp(t.lc.sel+wheel/3, 0, len(t.lc.articles)-1)
 			case t.mv != nil:
 				t.mv.scroll = max(0, t.mv.scroll+wheel)
+			case t.ai != nil:
+				t.ai.scroll = max(0, t.ai.scroll+wheel)
 			}
 		}
 		return
@@ -717,6 +737,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawConfirm(screen, body)
 	case inputNewWS:
 		s.drawNewWS(screen, body)
+	case inputAI:
+		s.drawAISetup(screen, body)
 	case inputMenu:
 		s.drawMenu(screen, body)
 	case inputNone, inputFilter:
@@ -984,6 +1006,8 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.drawRevisions(screen, in, t.rv)
 	case t.lc != nil:
 		s.drawLearn(screen, in, t.lc)
+	case t.ai != nil:
+		s.drawAI(screen, in, t.ai)
 	case t.mv != nil:
 		s.drawMissions(screen, in, t.mv)
 	case t.df != nil:
@@ -1038,6 +1062,8 @@ func (s *Shell) statusMode() string {
 			return "HISTORY"
 		case t.lc != nil:
 			return "LEARN"
+		case t.ai != nil:
+			return "AI"
 		case t.mv != nil:
 			return "MISSION"
 		case t.df != nil:
@@ -1161,6 +1187,8 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"w", "save first"}, {"d", "discard"}, {"Esc", "cancel"}}
 	case inputNewWS:
 		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"BS", "clear"}, {"Esc", "cancel"}}
+	case inputAI:
+		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"type", "model, key"}, {"Esc", "cancel"}}
 	case inputMenu:
 		if s.mb != nil && !s.mb.open {
 			return [][2]string{{"f e v t l h", "open a menu"}, {"←→", "choose"}, {"Enter", "open"}, {"Esc", "close"}}
@@ -1188,6 +1216,8 @@ func (s *Shell) keyHints() [][2]string {
 			hints = [][2]string{{"↑↓", "choose"}, {"Enter", "read"}, {"Esc", "list"}, {"x", "close"}}
 		case t.mv != nil:
 			hints = s.missionHints(t.mv)
+		case t.ai != nil:
+			hints = s.aiHints(t.ai)
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:

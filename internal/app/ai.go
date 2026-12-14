@@ -57,10 +57,11 @@ type AIRequest struct {
 	Prompt string
 }
 
-// Preview is the text shown before sending: the system prompt and the
-// message, verbatim, under headings.
+// Preview is the text shown before sending: the message and the system
+// prompt, verbatim, under headings. The message comes first: the
+// instructions are the same for every request.
 func (r AIRequest) Preview() string {
-	return "── instructions ──\n" + r.System + "\n\n── message ──\n" + r.Prompt
+	return "── message ──\n" + r.Prompt + "\n\n── instructions, the same for every request ──\n" + r.System
 }
 
 // Clipboard is the text for Copy prompt: both parts, for any chat app.

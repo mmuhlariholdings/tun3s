@@ -85,6 +85,10 @@ func init() {
 		{title: "Check the mission", menu: "Learn", letter: 'k', run: func(s *Shell) { s.checkMission() }},
 		{title: "Mission tip", menu: "Learn", letter: 't', run: func(s *Shell) { s.missionHint() }},
 		{title: "Coming from another editor", menu: "Learn", letter: 'g', run: func(s *Shell) { s.openGuides() }},
+		{title: "Explain this change (AI)", menu: "Learn", letter: 'x', run: func(s *Shell) { s.explainChangeAI() }},
+		{title: "Explain all changes (AI)", menu: "Learn", letter: 'X', run: func(s *Shell) { s.explainChangesAI() }},
+		{title: "What is this parameter? (AI)", menu: "Learn", letter: 'w', run: func(s *Shell) { s.whatIsThisAI() }},
+		{title: "Set up AI explanations", menu: "Learn", letter: 's', run: func(s *Shell) { s.openAISetup() }},
 		// Help
 		{title: "Keys and help", menu: "Help", letter: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: findTitle, menu: "Help", letter: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},

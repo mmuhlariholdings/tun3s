@@ -41,6 +41,7 @@ func newApp(s *Shell, st Settings) *tview.Application {
 	s.Configure(st)
 	app := tview.NewApplication()
 	s.Quit = app.Stop
+	s.post = func(f func()) { app.QueueUpdateDraw(f) }
 	app.SetRoot(s.Root(), true)
 	app.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
 		s.HandleKey(ev)
