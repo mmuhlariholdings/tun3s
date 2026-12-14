@@ -21,20 +21,7 @@ func RunLog(ctx context.Context, f *datalog.Frame, st Settings) error {
 }
 
 func run(ctx context.Context, s *Shell, st Settings) error {
-	s.Configure(st)
-	app := tview.NewApplication()
-	s.Quit = app.Stop
-	app.SetRoot(s.Root(), true)
-	app.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
-		s.HandleKey(ev)
-		return nil
-	})
-	app.EnableMouse(true)
-	app.SetMouseCapture(func(ev *tcell.EventMouse, action tview.MouseAction) (*tcell.EventMouse, tview.MouseAction) {
-		x, y := ev.Position()
-		s.HandleMouse(action, x, y)
-		return nil, action
-	})
+	app := newApp(s, st)
 
 	done := make(chan struct{})
 	defer close(done)
@@ -46,6 +33,41 @@ func run(ctx context.Context, s *Shell, st Settings) error {
 		}
 	}()
 	return app.Run()
+}
+
+// newApp builds the tview application that drives s: every key and mouse
+// event goes to the shell.
+func newApp(s *Shell, st Settings) *tview.Application {
+	s.Configure(st)
+	app := tview.NewApplication()
+	s.Quit = app.Stop
+	app.SetRoot(s.Root(), true)
+	app.SetInputCapture(func(ev *tcell.EventKey) *tcell.EventKey {
+		s.HandleKey(ev)
+		return nil
+	})
+	app.EnableMouse(true)
+	app.SetMouseCapture(func(ev *tcell.EventMouse, action tview.MouseAction) (*tcell.EventMouse, tview.MouseAction) {
+		if ev == nil {
+			return nil, action
+		}
+		x, y := ev.Position()
+		switch action {
+		case tview.MouseLeftDown:
+			// A press is the click: tview turns a press and release into a
+			// click only when nothing moved in between, and a second click
+			// within half a second into a double click.
+			s.HandleMouse(tview.MouseLeftClick, x, y)
+		case tview.MouseScrollUp, tview.MouseScrollDown:
+			s.HandleMouse(action, x, y)
+		}
+		// Hand the event back: tview passes the same event to each action
+		// of one mouse report (move, then press, then release), and a nil
+		// here would hide it from the rest. The root is a plain box, so
+		// tview does nothing more with it than focus it.
+		return ev, action
+	})
+	return app
 }
 
 // RunSession opens the workbench on a session's definition and ROM, to edit
