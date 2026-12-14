@@ -1,24 +1,24 @@
  tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
-╭ Parameters ────────── 29 ╮╭ Start ──╭ Space ───────────────────────────────╮─╮
-│ / filter                 ││         │ f  Find a parameter or command       │ │
-│ Category  Type  Changed  ││ Demo car│ o  Open a file                       │ │
-│ ▾ Boost              1/4 ││ tune.bin│ /  Filter the parameter list         │ │
-│   ▦ Boost target       ● ││         │ c  Show changed parameters only      │ │
-│   ▦ Boost limit by ge…   ││ 7 change│ g  Group by category                 │ │
-│   ▦ Wastegate duty ba…   ││  ▦ Boost│ k  Group by type                     │ │
-│   ▦ Wastegate P gain     ││  ▦ Lambd│ s  Start screen                      │ │
-│ ▾ Fuel               1/4 ││  ▦ Ignit│ x  Close tab                         │ │
-│   ▦ Lambda target      ● ││  # Rev l│ n  Toggle the parameter list         │ │
-│   ▦ Injector dead time   ││  # Boost│ i  Toggle the inspector              │ │
-│   ▦ Fuel pressure tar…   ││  # Throt│ z  Zoom the focused pane             │ │
-│   # Injector flow rate   ││  ⚑ Launc│ h  Hex view                          │ │
-│ ▾ Ignition           1/5 ││         │ w  Save a revision, or the worki…    │ │
-│   ▦ Ignition timing m… ● ││         │ r  Revision history                  │ │
-│   ▦ Ignition timing c…   ││         │ e  Export ROM for flashing           │ │
-│   ▦ Knock retard limit   ││         │ l  Open a log                        │ │
-│   # Knock sensitivity    ││         │ a  What is this parameter?           │ │
-│   ⚑ Knock adaptation     ││         │ m  Check the mission                 │ │
-│ ▾ Torque             1/4 ││         │ t  Change theme                      │ │
-╰──────────────────────────╯╰─────────│ ?  Keys and help                     │─╯
- SPACE  Boost › Boost target          │ q  Quit                              │o
- key run the action   Esc cancel      ╰──────────────────────────────────────╯
+╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ Demo car                                         │
+│ ▾ Boost              1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│   ▦ Boost target       ● ││                                                  │
+│   ▦ Boost limit by ge…   ││ 7 changes from stock                             │
+│   ▦ Wastegate duty ba…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
+│   ▦ ╭ Space ───────────────────────────────────────────────────────────────╮ │
+│ ▾ Fu│ f  Find a parameter or command      h  Hex view                      │ │
+│   ▦ │ o  Open a file                      w  Save a revision, or the wor…  │ │
+│   ▦ │ /  Filter the parameter list        r  Revision history              │ │
+│   ▦ │ c  Show changed parameters only     e  Export ROM for flashing       │ │
+│   # │ g  Group by category                l  Open a log                    │ │
+│ ▾ Ig│ k  Group by type                    a  What is this parameter?       │ │
+│   ▦ │ s  Start screen                     m  Check the mission             │ │
+│   ▦ │ x  Close tab                        M  Show a mission hint           │ │
+│   ▦ │ n  Toggle the parameter list        t  Change theme                  │ │
+│   # │ i  Toggle the inspector             ?  Keys and help                 │ │
+│   ⚑ │ z  Zoom the focused pane            q  Quit                          │ │
+│ ▾ To╰──────────────────────────────────────────────────────────────────────╯ │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ SPACE  Boost › Boost target              tune.bin ● 7 changed · read-only demo
+ key run the action   Esc cancel

@@ -142,6 +142,31 @@ func (s *Shell) onTrainingCar() bool {
 }
 
 // checkMission checks the active mission against the workbench (Space m).
+// missionHint reveals the running mission's next hint and shows it, so it
+// can be read from the parameter's own tab: Space M, or h on the mission.
+func (s *Shell) missionHint() {
+	ms := s.ms
+	if ms == nil || ms.active < 0 || !s.onTrainingCar() {
+		s.toastInfo("No mission is running: Learn menu, Missions, to start one.")
+		return
+	}
+	m := ms.tr.Missions[ms.active]
+	switch {
+	case ms.done:
+		s.toastInfo("This mission is done: Space m shows the debrief.")
+	case len(m.Hints) == 0:
+		s.toastInfo("This mission has no hints.")
+	case ms.hints < len(m.Hints):
+		ms.hints++
+		s.toastInfo(fmt.Sprintf("Hint %d of %d: %s", ms.hints, len(m.Hints), plainHint(m.Hints[ms.hints-1])))
+	default:
+		s.toastInfo(fmt.Sprintf("That's every hint. The last: %s", plainHint(m.Hints[len(m.Hints)-1])))
+	}
+}
+
+// plainHint drops a hint's Markdown emphasis and code marks for a toast.
+func plainHint(h string) string { return strings.NewReplacer("`", "", "**", "", "*", "").Replace(h) }
+
 func (s *Shell) checkMission() {
 	ms := s.ms
 	if ms == nil || ms.active < 0 || !s.onTrainingCar() {
@@ -156,7 +181,11 @@ func (s *Shell) checkMission() {
 	r := mission.Check(m.Goal, &missionReader{s: s})
 	if !r.Done {
 		ms.last = r.Hint
-		s.toastWarn("Not yet: " + r.Hint)
+		msg := "Not yet: " + r.Hint
+		if ms.hints < len(m.Hints) {
+			msg += " Stuck? Space M shows a hint."
+		}
+		s.toastWarn(msg)
 		return
 	}
 	ms.done, ms.took = true, now().Sub(ms.started)
@@ -282,13 +311,8 @@ func (s *Shell) missionKey(v *missionView, ev *tcell.EventKey) bool {
 	case r == 'c':
 		s.checkMission()
 	case r == 'h' && !ms.done:
-		m := ms.tr.Missions[ms.active]
-		if ms.hints < len(m.Hints) {
-			ms.hints++
-			v.scroll = len(v.lines) // the new hint is at the end
-		} else {
-			s.toastInfo("That's every hint for this mission.")
-		}
+		s.missionHint()
+		v.scroll = len(v.lines) // the new hint is at the end
 	case r == 'n' && ms.done && ms.active+1 < len(ms.tr.Missions):
 		v.sel = ms.active + 1
 		s.startMission(ms.active + 1)
@@ -385,6 +409,9 @@ func missionDoc(ms *missionState) string {
 		return b.String()
 	}
 	b.WriteString(m.Briefing)
+	if ms.hints < len(m.Hints) {
+		b.WriteString("\n\nStuck? Press `h` here for a hint, or `Space M` from any tab.")
+	}
 	if ms.hints > 0 {
 		b.WriteString("\n\n## Hints\n\n")
 		for _, h := range m.Hints[:ms.hints] {

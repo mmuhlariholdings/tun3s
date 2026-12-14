@@ -29,6 +29,8 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 
 ## Space menu
 
+On a short terminal the menu shows its keys in two columns.
+
 | Key | Action | M |
 |---|---|---|
 | `Space f` | Find a parameter or command (same as `Ctrl+P`) | M2 |
@@ -52,6 +54,7 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `Ctrl+P` *new workspace* | New workspace: see *New workspace* | M7 |
 | `Space a` | *What is this parameter?*: open the help-centre article for the selected or open parameter | M8 |
 | `Space m` | Check the running mission: see *Missions* | M8 |
+| `Space M` | Show the running mission's next hint, from any tab | M8 |
 
 ## Help centre (M8)
 
@@ -75,7 +78,7 @@ Learn → *Missions* (or *Missions* on the launcher) lists game-style assignment
 |---|---|---|
 | `j k` / `↑ ↓`, `Enter` | The list: choose and start a mission | M8 |
 | `c` / `Space m` | Check the mission | M8 |
-| `h` | Reveal the next hint | M8 |
+| `h` / `Space M` | Reveal the next hint; `Space M` shows it from any tab, and a failed check points to it | M8 |
 | `r` | Restart the mission (the car goes back to stock) | M8 |
 | `n` | After a mission: start the next one | M8 |
 | `Esc` | Back to the list; `Esc` there goes back to the parameter list | M8 |

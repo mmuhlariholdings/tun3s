@@ -79,7 +79,7 @@ func TestEveryArticleRenders(t *testing.T) {
 
 func TestComingFromGuides(t *testing.T) {
 	hs := newHarness(t, 80, 24)
-	hs.press("<A-l><Down><Down><Down><Down><Enter>")
+	hs.press("<A-l><Down><Down><Down><Down><Down><Enter>")
 	hs.wantTab("Help centre")
 	hs.wantScreen("Coming from …", "Coming from TunerPro")
 	hs.press("<Enter>")

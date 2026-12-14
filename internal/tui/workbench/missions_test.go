@@ -104,7 +104,19 @@ func TestEveryMission(t *testing.T) {
 func TestMissionHintsAndRestart(t *testing.T) {
 	hs, _ := newTrainingHarness(t, 120, 40)
 	hs.press("<A-l><Down><Down><Enter>j<Enter>")
-	hs.wantScreen("Raise the rev limiter")
+	hs.wantScreen("Raise the rev limiter", "Stuck? Press h here for a hint")
+	// From the parameter's own tab, a failing check points at Space M,
+	// and Space M shows the next hint there.
+	hs.press("<C-p>rev limiter<Enter>")
+	hs.press("<Space>m")
+	hs.wantToast("Stuck? Space M shows a hint.")
+	hs.press("<Space>M")
+	hs.wantToast("Hint 1 of")
+	hs.press("{")
+	for hs.s.activeTab().mv == nil {
+		hs.press("{")
+	}
+	hs.wantScreen("Hints")
 	hs.press("h")
 	hs.wantScreen("Hints", "rev")
 	hs.press("hhh")

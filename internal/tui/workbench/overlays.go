@@ -73,6 +73,7 @@ func init() {
 		{title: "What is this parameter?", menu: "Learn", leader: 'a', run: func(s *Shell) { s.explainTarget() }},
 		{title: "Missions: guided first changes", menu: "Learn", run: func(s *Shell) { s.openMissions() }},
 		{title: "Check the mission", menu: "Learn", leader: 'm', run: func(s *Shell) { s.checkMission() }},
+		{title: "Show a mission hint", menu: "Learn", leader: 'M', run: func(s *Shell) { s.missionHint() }},
 		{title: "Coming from another editor", menu: "Learn", run: func(s *Shell) { s.openGuides() }},
 		{title: "Change theme", menu: "View", leader: 't', run: func(s *Shell) { s.openThemes() }},
 		{title: "Keys and help", menu: "Help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
@@ -246,8 +247,14 @@ func (s *Shell) drawLeader(screen tcell.Screen, area rect) {
 			rows = append(rows, a)
 		}
 	}
-	w := 40
-	h := len(rows) + 2
+	// One column of 40 when it fits the body's height, else two side by
+	// side, so a short terminal shows every key.
+	cols, colW := 1, 40
+	if len(rows)+3 > area.h {
+		cols, colW = 2, min(36, (area.w-6)/2)
+	}
+	perCol := (len(rows) + cols - 1) / cols
+	w, h := cols*colW, perCol+2
 	// Float it inside the body, clear of the pane borders.
 	r := rect{area.x + area.w - w - 2, area.y + area.h - h - 1, w, h}
 	if r.y < area.y {
@@ -256,17 +263,17 @@ func (s *Shell) drawLeader(screen tcell.Screen, area rect) {
 	panel(screen, r, true, colPopupBG)
 	panelTitle(screen, r.x+1, r.y, "Space", fgbg(colText, colPopupBG).Bold(true))
 	for i, a := range rows {
-		y := r.y + 1 + i
+		cx, y := r.x+(i/perCol)*colW, r.y+1+i%perCol
 		if y >= r.y+r.h-1 {
-			break
+			continue
 		}
-		x := text(screen, r.x+2, y, string(a.leader), fgbg(colAccent, colPopupBG).Bold(true))
+		x := text(screen, cx+2, y, string(a.leader), fgbg(colAccent, colPopupBG).Bold(true))
 		st := fgbg(colText, colPopupBG)
 		if a.milestone != "" {
 			st = fgbg(colDim, colPopupBG)
-			putStr(screen, r.x+r.w-5, y, 3, a.milestone, fgbg(colQuiet, colPopupBG), tview.AlignRight)
+			putStr(screen, cx+colW-5, y, 3, a.milestone, fgbg(colQuiet, colPopupBG), tview.AlignRight)
 		}
-		putStr(screen, x+2, y, r.w-10, a.title, st, tview.AlignLeft)
+		putStr(screen, x+2, y, colW-8, a.title, st, tview.AlignLeft)
 	}
 }
 

@@ -5,7 +5,7 @@ briefing: |
 
   Find where it knocks, and take **2°** out of *Ignition advance* there, and only there. Press `Space m` to check.
 hints:
-  - "Open the log from the list: it's under *Logs*. `j k` choose a channel, `h l` move the cursor; the inspector shows every channel at the cursor."
+  - "Find the knock in the log first. Open *training-log.csv* from *Logs* in the parameter list, choose the *Knock retard* channel with `j k`, and move along the pulls with `h l`. Where knock retard is above 0, the inspector shows the rpm and load at that moment."
   - "Knock retard rises from 4000 to 5000 rpm, at 80 % load and above."
   - "In *Ignition advance*, rpm runs down and load across. Select 4000 to 5000 rpm and 80 to 100 % with `v`, then press `-`, type 2 and `Enter`."
 debrief: |
