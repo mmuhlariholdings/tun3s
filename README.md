@@ -32,14 +32,14 @@ tun3s runs in macOS and Linux terminals (ADR-0016). To build it from source you 
 
 | Tool | Version | Needed for |
 |---|---|---|
-| [Go](https://go.dev/dl/) | 1.24.5 or later | building and testing (`make build`, `make test`) |
+| [Go](https://go.dev/dl/) | 1.25 or later | building and testing (`make build`, `make test`) |
 | `git` | any recent | cloning; the build stamps the commit into `tun3s version` |
 | `make` | GNU Make or the macOS one | the build targets |
 | [golangci-lint](https://golangci-lint.run/) | v2.5.0 | `make lint` only (contributors) |
 
 You don't need a C compiler, a database or anything else: tun3s is a single static binary. Any terminal with 256 colours works; one with true colour (iTerm2, WezTerm, Kitty, Ghostty, Alacritty, GNOME Terminal, Windows Terminal) looks best.
 
-If your Go is 1.21 or later but older than 1.24.5, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
+If your Go is 1.21 or later but older than 1.25, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
 
 ### macOS
 
@@ -62,11 +62,11 @@ sudo apt install -y git make
 The `golang-go` package is often too old (Debian 12 ships Go 1.19), so install Go from go.dev. Use `arm64` instead of `amd64` on an ARM machine:
 
 ```bash
-curl -LO https://go.dev/dl/go1.24.7.linux-amd64.tar.gz
+curl -LO https://go.dev/dl/go1.25.14.linux-amd64.tar.gz
 ```
 
 ```bash
-sudo tar -C /usr/local -xzf go1.24.7.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.25.14.linux-amd64.tar.gz
 ```
 
 ```bash
