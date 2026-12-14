@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots. M7 is under review: opening files and starting workspaces from the workbench, a menu bar, and remapping every key. Next: a learning centre with training missions (M8) and opt-in AI explanations (M9); see `docs/SPEC.md` §10.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M8 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, has themes, key remapping, split view and plots, opens files from the workbench, and teaches with a help centre and missions. M9, opt-in AI explanations, is under review; see `docs/SPEC.md` §10.
 
 ![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
@@ -236,7 +236,39 @@ New to tuning, or to tun3s? Everything here works offline.
 
 - `Space l c` opens the **help centre**: from what an ECU calibration is, through boost, fuelling, ignition and knock, limiters and logging, to making a change safely. The *Coming from …* guides map what you know from TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 onto tun3s. The articles are also in [docs/learn/](docs/learn/) and [docs/guides/](docs/guides/).
 - The inspector's **What is this?** guesses what the selected parameter controls from its name, unit, category and axes, says it is a guess and why, and warns about custom or template entries. `Space l a` opens the matching article.
-- **Missions** (Learn menu, or the launcher) are short assignments on a synthetic training car that ships with tun3s: find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table. `Space m` checks your work and says what is off. Progress is kept in `progress.yaml` in the config directory; your own missions (YAML, like those in [training/missions/](training/missions/)) go in `missions/` there.
+- **Missions** (Learn menu, or the launcher) are short assignments on a synthetic training car that ships with tun3s: find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table. `Space l k` checks your work, and `Space l t` gives a tip and says what is off. Progress is kept in `progress.yaml` in the config directory; your own missions (YAML, like those in [training/missions/](training/missions/)) go in `missions/` there.
+
+### AI explanations (opt-in)
+
+tun3s can ask an AI model what a change means, what a whole set of changes adds up to, or what a parameter is (ADR-0018). It is off until you turn it on, connects only when you ask, and always shows the exact text first: parameter names, descriptions, units, axes and values, never the ROM, file paths or your revisions. You use your own key and pay your provider directly; answers are labelled AI-generated and can be wrong.
+
+```bash
+tun3s ai enable
+```
+
+```bash
+tun3s ai key < ~/claude.key
+```
+
+```bash
+tun3s ai test
+```
+
+The key can also come from `ANTHROPIC_API_KEY`; the key file is kept in the config directory with mode 0600, never in `config.yaml` or a workspace. `--model` on `tun3s ai enable` picks another model (default `claude-opus-5-5`). In the workbench, `Space l s` sets all this up in a form that masks the key.
+
+```bash
+tun3s explain "Boost limit"
+```
+
+```bash
+tun3s explain --from flashed-2026-12-12 --to HEAD --note
+```
+
+```bash
+tun3s explain --what "Custom map 3"
+```
+
+`tun3s explain` prints the text and asks before sending (`--yes` skips the question); `--note` keeps the answer in the workspace's `notes/`. With no parameter it explains every change, stock against the working ROM. `--prompt` prints the text and sends nothing, for pasting into any chat app; it works with AI off. In the workbench, `Space l x` explains the selected parameter's change, `Space l X` all changes (or the open diff), and `Space l w` what a parameter is; each opens a tab on the text first, where `Enter` sends it and `y` copies it.
 
 ### Files outside a workspace
 

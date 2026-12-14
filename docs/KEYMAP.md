@@ -52,7 +52,7 @@ Click a title to open it, an item to run it, anywhere else to close. Edit and Ta
 | `e` Edit | `u` undo · `U` redo · `=` set · `+` add · `-` subtract · `*` multiply · `%` percentage · `]` `[` step up / down · `y` copy · `p` paste · `r` revert to stock · `k` lock or unlock |
 | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
 | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
-| `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
+| `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor · `x` explain this change (AI) · `X` explain all changes (AI) · `w` what is this parameter? (AI) · `s` set up AI explanations |
 | `h` Help | `?` keys · `f` find (`Ctrl+P`) |
 
 So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
@@ -72,6 +72,24 @@ Learn → *Help centre* (`Space l c`) opens the help centre as a tab: the fundam
 | `h` / `←` / `Esc` | Back to the contents; `Esc` there goes back to the list | M8 |
 
 The inspector's *What is this?* section guesses, offline, what the selected parameter controls (boost, fuelling, ignition timing, knock control, torque, pedal, limiter or idle) from its name, category, unit and axes, labels the guess as a guess with its reasons, and warns when a parameter looks like a custom or template entry (a name such as *Custom map*, an address of 0, or one laid over several other parameters). The definition's own description, when it has one, is shown above it. `Space l a` opens the matching article.
+
+## AI explanations (M9, ADR-0018)
+
+Off until you turn them on. Learn → *Set up AI explanations* (`Space l s`) opens a form: turn them on, name the model (default `claude-opus-5-5`) and type or paste a key, which is masked and kept in a file only you can read, never in `config.yaml`. `↑ ↓` / `Tab` move between fields, `Enter` toggles, saves or tests the connection (which sends no tune data), `Esc` cancels. `ANTHROPIC_API_KEY`, when set, takes precedence over the file.
+
+*Explain this change* (`Space l x`) explains the selected parameter's change from stock; *Explain all changes* (`Space l X`) explains the open diff tab's changes, or else the whole ROM against stock; *What is this parameter? (AI)* (`Space l w`) asks what a parameter is, adding the offline guess and its neighbours' names. Each opens the **AI tab** on the exact text that would be sent: parameter names, descriptions, units, axes and values, never the ROM, file paths or revisions.
+
+| Key | Action | M |
+|---|---|---|
+| `Enter` | Send the text shown; after a failure, try again | M9 |
+| `y` | Copy the text, for any chat app (all there is with AI off); on an answer, copy the answer | M9 |
+| `j k`, `PgDn` / `Ctrl+D`, `PgUp` / `Ctrl+U`, `g` / `G` | Scroll, page, top, end | M9 |
+| `Esc` | While asking: cancel | M9 |
+| `s` | Save the answer as a workspace note (`notes/`, committed) | M9 |
+| `p` | Show the text that was sent again | M9 |
+| `x` | Close the tab | M2 |
+
+Answers are labelled AI-generated: they can be wrong, and tun3s doesn't judge whether a tune is safe.
 
 ## Missions (M8)
 
