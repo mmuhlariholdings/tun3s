@@ -32,6 +32,16 @@ func RunLauncher(ctx context.Context, st Settings) error {
 	return run(ctx, NewLauncherShell(), st)
 }
 
+// RunNewWorkspace starts the workbench on the launcher with the
+// new-workspace form open: tun3s init with no NAME. Esc leaves the form for
+// the launcher.
+func RunNewWorkspace(ctx context.Context, st Settings) error {
+	s := NewLauncherShell()
+	s.Configure(st)
+	s.newWorkspace()
+	return run(ctx, s, st)
+}
+
 // buildLauncher fills the launcher's list. It runs once the settings, and so
 // the host, are known.
 func (s *Shell) buildLauncher() {

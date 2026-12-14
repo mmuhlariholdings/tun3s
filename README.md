@@ -123,7 +123,13 @@ Print the version and build details:
 
 ### Workspaces
 
-A workspace keeps one vehicle's stock ROM, your tune, the definition and every saved revision (a git repository inside it). Create one and import your files; the originals are copied in read-only and never written:
+A workspace keeps one vehicle's stock ROM, your tune, the definition and every saved revision (a git repository inside it). Create one and import your files; the originals are copied in read-only and never written. The quickest way is `init` with no name: the workbench opens on the new-workspace form, where you name the workspace and choose each file with the picker.
+
+```bash
+./bin/tun3s init
+```
+
+Or do it from the command line, which suits scripts:
 
 ```bash
 ./bin/tun3s init m140i --flash-tool mhd

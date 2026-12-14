@@ -18,6 +18,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
 	"github.com/mmuhlariholdings/tun3s/internal/core/values"
+	"github.com/mmuhlariholdings/tun3s/internal/tui/workbench"
 )
 
 // WithWorkspaces sets what workspaces need from infra (files, git, the
@@ -76,21 +77,29 @@ func (c *config) session(cmd *cobra.Command) (*app.Workspace, *app.Session, erro
 func newInitCmd(cfg *config) *cobra.Command {
 	var dir, tool, vehicle string
 	cmd := &cobra.Command{
-		Use:   "init NAME",
+		Use:   "init [NAME]",
 		Short: "Create a workspace for a vehicle",
 		Long: `Create a workspace: a directory with workspace.yaml, defs/, bins/, logs/
 and a git repository that keeps every saved revision (ADR-0006, ADR-0011).
 
 It goes in the default workspace directory unless --path says where. It
 becomes the workspace that tun3s and the other commands use until -w picks
-another. Next, import the stock ROM, your current ROM and the definition:
+another. With no NAME, in a terminal, the workbench opens on the
+new-workspace form: name it there and choose the definition, the stock ROM,
+the ROM to tune and any logs with the file picker.
+
+After tun3s init NAME, import the stock ROM, your current ROM and the
+definition:
 
   tun3s import bin stock.bin --as stock
   tun3s import bin tune.bin
   tun3s import xdf car.xdf`,
-		Example: "  tun3s init m140i --flash-tool mhd",
-		Args:    cobra.ExactArgs(1),
+		Example: "  tun3s init\n  tun3s init m140i --flash-tool mhd",
+		Args:    cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if len(args) == 0 {
+				return initForm(cmd, cfg)
+			}
 			w, err := app.Init(cfg.wsEnv(), args[0], dir, tool)
 			if err != nil {
 				return err
@@ -109,6 +118,20 @@ another. Next, import the stock ROM, your current ROM and the definition:
 	cmd.Flags().StringVar(&tool, "flash-tool", "other", "flash tool that corrects checksums: mhd, ds1 or other")
 	cmd.Flags().StringVar(&vehicle, "vehicle", "", "vehicle name shown in the workbench")
 	return cmd
+}
+
+// initForm opens the workbench on the new-workspace form. Outside a
+// terminal there is no form to show, so a script gets an error rather than
+// a full-screen view.
+func initForm(cmd *cobra.Command, cfg *config) error {
+	view := cfg.viewNewWorkspace
+	if view == nil && isTerminal(cmd.OutOrStdout()) && cfg.env.Files != nil {
+		view = func(cmd *cobra.Command) error { return workbench.RunNewWorkspace(cmd.Context(), cfg.settings(cmd)) }
+	}
+	if view == nil {
+		return errors.New("init needs a NAME when it isn't run in a terminal: tun3s init NAME")
+	}
+	return view(cmd)
 }
 
 func setVehicle(w *app.Workspace, vehicle string) error { return w.SetVehicle(vehicle) }

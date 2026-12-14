@@ -73,6 +73,16 @@ func TestWorkspaceCommands(t *testing.T) {
 	if code, _, errOut := runWith(t, opts, "ls"); code == 0 || !strings.Contains(errOut, "tun3s init NAME") {
 		t.Errorf("ls without a workspace: %d %q", code, errOut)
 	}
+	if code, _, errOut := runWith(t, opts, "init"); code == 0 || !strings.Contains(errOut, "tun3s init NAME") {
+		t.Errorf("init with no NAME outside a terminal: %d %q", code, errOut)
+	}
+	formed := false
+	withForm := append(append([]Option{}, opts...), func(c *config) {
+		c.viewNewWorkspace = func(*cobra.Command) error { formed = true; return nil }
+	})
+	if code, _, errOut := runWith(t, withForm, "init"); code != 0 || !formed {
+		t.Errorf("init with no NAME in a terminal opens the form: %d %v %q", code, formed, errOut)
+	}
 	newWS(t, opts)
 	if code, _, errOut := runWith(t, opts); code != 0 || viewed == nil || viewed.Config.Vehicle != "Test car" {
 		t.Fatalf("bare tun3s: %d %q %+v", code, errOut, viewed)
