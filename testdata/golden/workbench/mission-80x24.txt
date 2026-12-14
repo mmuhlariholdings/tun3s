@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   training.bin ● 0 changed                 checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help            tun3s training car
 ╭ ? Missions ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ 4th gear and up                                                              │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- MISSION  Learn › Missions                                                saved
+ MISSION  Learn › Missions                     training.bin ● 0 changed · saved
  { } tabs   c check   h hint   r restart   Esc missions

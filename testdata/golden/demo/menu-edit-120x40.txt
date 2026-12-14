@@ -1,19 +1,19 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
-╭ Para╭ ◂ Edit ▸ ──────────────────────────────────────────────╮───────────────────────╮╭ Inspector ───────────────────╮
-│ / fi│ Undo                                                 u │                       ││ Cell                         │
-│  Cat│ Redo                                         U  Ctrl+R │              2434 hPa ││ rpm       1000               │
-│ ▾ Bo│ Lock or unlock the parameter                           │                       ││ load      20 %               │
-│   ▦ │ Set the selected values                              = │                       ││ Value     1028 hPa           │
-│   ▦ │ Add to the selected values                           + │ 100   120   140     › ││ Stock     1028 hPa           │
-│   ▦ │ Subtract from the selected values                    - │1128  1158  1189       ││ Change    unchanged          │
-│   ▦ │ Multiply the selected values                         * │1273  1339  1408       ││                              │
-│ ▾ Fu│ Change the selected values by a percentage           % │1417  1520  1628       ││ Table                        │
-│   ▦ │ Step up                                              ] │1608  1753  1903       ││ Size      8×8                │
-│   ▦ │ Step down                                            [ │1757  1939  2130       ││ Range     1028 – 2434 hPa    │
-│   ▦ │ Copy cells                                           y │1816  2014  2220       ││ Changed   16 of 64 cells     │
-│   # │ Paste cells                                          p │1772  1958  2153       ││ Max Δ     +71 hPa            │
-│ ▾ Ig│ Revert to stock                                      r │1613  1767  1927       ││ Limits    514 – 3545 hPa     │
-│   ▦ ╰────────────────────────────────────────────────────────╯                       ││                              │
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+╭ Parameters╭ Edit ──────────────────────────────────────────────────╮─────────────────╮╭ Inspector ───────────────────╮
+│ / filter  │ Undo                                                 u │                 ││ Cell                         │
+│  Category │ Redo                                         U  Ctrl+R │        2434 hPa ││ rpm       1000               │
+│ ▾ Boost   │ Lock or unlock the parameter                           │                 ││ load      20 %               │
+│   ▦ Boost │ Set the selected values                              = │                 ││ Value     1028 hPa           │
+│   ▦ Boost │ Add to the selected values                           + │ 120   140     › ││ Stock     1028 hPa           │
+│   ▦ Wasteg│ Subtract from the selected values                    - │1158  1189       ││ Change    unchanged          │
+│   ▦ Wasteg│ Multiply the selected values                         * │1339  1408       ││                              │
+│ ▾ Fuel    │ Change the selected values by a percentage           % │1520  1628       ││ Table                        │
+│   ▦ Lambda│ Step up                                              ] │1753  1903       ││ Size      8×8                │
+│   ▦ Inject│ Step down                                            [ │1939  2130       ││ Range     1028 – 2434 hPa    │
+│   ▦ Fuel p│ Copy cells                                           y │2014  2220       ││ Changed   16 of 64 cells     │
+│   # Inject│ Paste cells                                          p │1958  2153       ││ Max Δ     +71 hPa            │
+│ ▾ Ignition│ Revert to stock                                      r │1767  1927       ││ Limits    514 – 3545 hPa     │
+│   ▦ Igniti╰────────────────────────────────────────────────────────╯                 ││                              │
 │   ▦ Ignition timing cold   ││                                                        ││ Definition                   │
 │   ▦ Knock retard limit     ││                                                        ││ Address   0x040000           │
 │   # Knock sensitivity      ││                                                        ││ Layout    u16 LE, row-major  │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││                              │
 │   ⚑ Launch control       ● ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa                                             read-only demo
+ TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa                      tune.bin ● 7 changed · read-only demo
  ↑↓ choose   ←→ menus   Enter run   Esc close

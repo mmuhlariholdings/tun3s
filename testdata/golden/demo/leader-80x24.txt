@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ──╭ Space ───────────────────────────────╮─╮
 │ / filter                 ││         │ f  Find a parameter or command       │ │
 │ Category  Type  Changed  ││ Demo car│ o  Open a file                       │ │

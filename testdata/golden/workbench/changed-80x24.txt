@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ Parameters ─────────── 3 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
@@ -20,5 +20,5 @@
 │                          ││                                                  │
 │                          ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Scalars › u16 BE scaled                                            saved
+ LIST  Scalars › u16 BE scaled                     tune.bin ● 3 changed · saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 0 changed  0000000 import: synthetic.xdf                       checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock     0.0                  70.7 hPa ││ rpm       1000               │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa                                                  saved
+ OVERLAY  Tables › Embedded axes 8x8 › rpm 1000 · % 10   0.0 hPa                        working.bin ● 0 changed · saved
  ↑↓ field   ←→ choose   Enter apply   Esc cancel

@@ -1,5 +1,5 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
-╭ Para╭ ◂ File ▸ ─────────────────────────────────────────────╮────────────────────────╮╭ Inspector ───────────────────╮
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+╭ Para╭ File ─────────────────────────────────────────────────╮────────────────────────╮╭ Inspector ───────────────────╮
 │ / fi│ Open a file                                    Ctrl+O │                        ││ Boost target                 │
 │  Cat│ Save a revision, or the working ROM           Space w │                        ││ table · Boost · 8×8          │
 │ ▾ Bo│ Revision history                              Space r │n · r3 · Stage 1 boost  ││                              │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
 │   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Boost › Boost target                                                                              read-only demo
+ LIST  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  ↑↓ choose   ←→ menus   Enter run   Esc close

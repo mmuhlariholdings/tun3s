@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 0 changed  0000000 import: synthetic.xdf                       checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock   ◆ hits                          ││ rpm       2000               │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││ turbo builds, its targets    │
 │                            ││                                                        ││ and limits, or the wastegate │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Tables › Embedded axes 8x8 › rpm 2000 · % 20   ◆ 7 hits   20.1 hPa                                        saved
+ TABLE  Tables › Embedded axes 8x8 › rpm 2000 · % 20   ◆ 7 hits   20.1 hPa              working.bin ● 0 changed · saved
  hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   o O overlay   z zoom   Space menu   ^P find

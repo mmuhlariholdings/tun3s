@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Gear labels 1x8 ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / gear labels              ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      10.0                  80.0 % ││ x         1                  │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- TABLE  Tables › Gear labels 1x8 › x 1   10.0 %                                                                   saved
+ TABLE  Tables › Gear labels 1x8 › x 1   10.0 %     tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   o O overlay   z zoom   Space menu   ^P find

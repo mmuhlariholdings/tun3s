@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   3rd-gear-pull.csv  14 channels · 1501 samples · 75.0 s
+ tun3s  File  Edit  View  Table  Log  Learn  Help             3rd-gear-pull.csv
 ╭ ∿ 3rd-gear-pull.csv ─────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Stacked  Overlay                                           whole log · 1:15 │

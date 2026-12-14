@@ -328,7 +328,7 @@ sequenceDiagram
 ## 8. TUI architecture
 
 - **Framework:** `rivo/tview` on `gdamore/tcell/v2` (ADR-0002). The workbench is one tview primitive that draws on tcell directly, so layout and interaction aren't limited by tview's widgets.
-- **Workbench** (ADR-0017): a top bar (vehicle, ROM, changes, stock, revision, checksum), three panes (navigator, main, inspector), a status line with a mode pill, and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
+- **Workbench** (ADR-0017): a top bar (menus, vehicle), three panes (navigator, main, inspector), a status line with a mode pill on the left and the file state (ROM, changes, stock, revision, checksum, saved) on the right (ADR-0021), and a key bar. Pane widths follow the terminal width; the inspector needs 110 columns, an open editor takes the full width below 100, and zoom shows only the focused pane.
 - **Focus and tabs:** focus is either the navigator or the main pane; `Tab` switches and `Esc` steps back towards the list. The main pane holds the start screen or a list of open tabs, each with its own pane state (cursor, display mode, scroll). There is no view stack and no breadcrumb trail: the status line shows the location instead. A tab opened from inside another (a diff from the revision history, a cell diff from a diff) remembers that tab, and `Esc` returns to it while it is open, so drilling down never leaves you stranded at the list.
 - **Overlays:** the palette, Space menu, help, confirmations and toasts draw over the panes and capture input until closed. An `inputMode` decides who gets keys: overlay first, then the global keys, then the focused pane.
 - **Pane interface:**

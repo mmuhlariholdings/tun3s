@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Table                        │
 │  Category   Type   Changed ││ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock   ││ Size      8×8                │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HEX  Tables › Embedded axes 8x8                                                                                  saved
+ HEX  Tables › Embedded axes 8x8                    tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  j k scroll   Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys   q quit

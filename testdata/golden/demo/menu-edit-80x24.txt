@@ -1,24 +1,24 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
-╭ ▦ Bo╭ ◂ Edit ▸ ──────────────────────────────────────────────╮───────────────╮
-│     │ Undo                                                 u │               │
-│  Val│ Redo                                         U  Ctrl+R │      2434 hPa │
-│     │ Lock or unlock the parameter                           │               │
-│     │ Set the selected values                              = │               │
-│ rpm │ Add to the selected values                           + │               │
-│  100│ Subtract from the selected values                    - │               │
-│  150│ Multiply the selected values                         * │               │
-│  200│ Change the selected values by a percentage           % │               │
-│  250│ Step up                                              ] │               │
-│  300│ Step down                                            [ │               │
-│  350│ Copy cells                                           y │               │
-│  400│ Paste cells                                          p │               │
-│  450│ Revert to stock                                      r │               │
-│     ╰────────────────────────────────────────────────────────╯               │
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+╭ ▦ Boost ta╭ Edit ──────────────────────────────────────────────────╮─────────╮
+│           │ Undo                                                 u │         │
+│  Value  Δ │ Redo                                         U  Ctrl+R │2434 hPa │
+│           │ Lock or unlock the parameter                           │         │
+│        loa│ Set the selected values                              = │         │
+│ rpm ↓     │ Add to the selected values                           + │         │
+│  1000   10│ Subtract from the selected values                    - │         │
+│  1500   10│ Multiply the selected values                         * │         │
+│  2000   10│ Change the selected values by a percentage           % │         │
+│  2500   10│ Step up                                              ] │         │
+│  3000   11│ Step down                                            [ │         │
+│  3500   11│ Copy cells                                           y │         │
+│  4000   11│ Paste cells                                          p │         │
+│  4500   10│ Revert to stock                                      r │         │
+│           ╰────────────────────────────────────────────────────────╯         │
 │                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Boost › Boost target › rpm 1000 · load 20   1028 hPa     read-only demo
+ TABLE  Boost target › rpm 1000 · load 20   1028… tune.bin ● 7 · read-only demo
  ↑↓ choose   ←→ menus   Enter run   Esc close

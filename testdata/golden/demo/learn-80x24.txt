@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ? Help centre ───────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Help centre                                                                  │
@@ -20,5 +20,5 @@
 │   Coming from WinOLS                   WinOLS is built around finding maps…  │
 │   Coming from ECUFlash                 ECUFlash reads, edits and writes ROM… │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- LEARN  Learn › Help centre                                      read-only demo
+ LEARN  Learn › Help centre               tune.bin ● 7 changed · read-only demo
  ↑↓ choose   Enter read   Esc list   x close   z zoom   Space menu   ^P find

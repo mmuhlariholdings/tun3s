@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-13
 - Amends: ADR-0017 point 4
+- Amended by: ADR-0021 (point 3: the titles never collapse; the file state moves to the status line)
 
 ## Context
 ADR-0017 gives one way to reach everything: the command palette and the Space menu, both over the same named actions. The project owner asked for a file menu, "if that's a TUI convention, to give shortcuts context", as long as tun3s stays a terminal-native application.

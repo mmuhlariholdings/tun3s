@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ ? Help centre ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Help centre                  │
 │  Category   Type   Changed ││ Help centre                                            ││ 18 articles. Start at the    │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││                              │
 │   ⚑ Launch control       ● ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LEARN  Learn › Help centre                                                                              read-only demo
+ LEARN  Learn › Help centre  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  ↑↓ choose   Enter read   Esc list   x close   z zoom   Space menu   ^P find   ? keys   q quit

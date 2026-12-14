@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 1 changed              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ # u8 raw ● ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Value                                                                        │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- SAVE  Scalars › u8 raw                                               ● unsaved
+ SAVE  Scalars › u8 raw                     working.bin ● 1 changed · ● unsaved
  type the message   Enter save the revision   Ctrl+U clear   Esc cancel

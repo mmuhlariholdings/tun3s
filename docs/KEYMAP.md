@@ -107,7 +107,7 @@ From the palette (*new workspace*), the File menu, or the launcher. A form asks 
 
 ## Menu bar (M7)
 
-The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. When the top bar needs the room for the ROM and revision, they collapse to `≡ Menu`. Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone. The Learn menu holds the help centre, *What is this parameter?*, the missions and the guides.
+The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. They never collapse: the file state lives on the right of the status line (ADR-0021). Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone. The Learn menu holds the help centre, *What is this parameter?*, the missions and the guides.
 
 | Key | Action | M |
 |---|---|---|

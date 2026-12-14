@@ -22,3 +22,4 @@
 | [0018](0018-opt-in-ai-explanations.md) | Opt-in AI explanations over the network | Accepted |
 | [0019](0019-menu-bar.md) | A menu bar drawn from the action registry | Accepted |
 | [0020](0020-limited-keyboards.md) | Limited keyboards are served by remapping every key | Accepted |
+| [0021](0021-file-state-in-the-status-line.md) | The menu bar never collapses; file state moves to the status line | Accepted |

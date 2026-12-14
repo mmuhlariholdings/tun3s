@@ -1,5 +1,5 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
-╭ Para╭ ◂ File ▸ ─────────────────────────────────────────────╮────────────────╮
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+╭ Para╭ File ─────────────────────────────────────────────────╮────────────────╮
 │ / fi│ Open a file                                    Ctrl+O │                │
 │ Cate│ Save a revision, or the working ROM           Space w │                │
 │ ▾ Bo│ Revision history                              Space r │· r3 · Stage 1… │
@@ -20,5 +20,5 @@
 │   ⚑ Knock adaptation     ││                                                  │
 │ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Boost › Boost target                                      read-only demo
+ LIST  Boost › Boost target               tune.bin ● 7 changed · read-only demo
  ↑↓ choose   ←→ menus   Enter run   Esc close

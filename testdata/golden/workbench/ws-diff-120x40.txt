@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  working.bin ● 2 changed  ####### boost              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ◷ Revisions ─ ◷ ####### → ####### ───────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ ####### → #######: 2 parameters, 6 bytes               ││ Range     none               │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- DIFF  Diff › ####### → #######                                                                                   saved
+ DIFF  Diff › ####### → #######             working.bin ● 2 changed · ####### boost · checksum: delegated (MHD) · saved
  ↑↓ move   Enter cells   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit

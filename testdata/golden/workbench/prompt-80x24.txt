@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                           0.0                  70.7 hPa │
@@ -20,5 +20,5 @@
 │       │ › 1.05▏      0.0 – 6553.5 hPa · Enter apply · ! clamps · Esc │       │
 │       ╰──────────────────────────────────────────────────────────────╯       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- EDIT  Tables › Embedded axes 8x8 › 2×2 selected · rpm 1500 · % 20   10.… saved
+ EDIT  Embedded axes 8x8 › 2×2 selected · rpm 1500 · % 20… tune.bin ● 3 · saved
  type a number   Enter apply   ! clamp to the limits   Esc cancel

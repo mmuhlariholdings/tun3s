@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 2 changed              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─ ◷ Revisions ─────────────────────╮
 │                                                                              │
 │ 5 revisions, newest first                                                    │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- HISTORY  Workspace › Revisions                                           saved
+ HISTORY  Workspace › Revisions                 working.bin ● 2 changed · saved
  ↑↓ move   Enter changes   m mark   s vs stock   x close   z zoom

@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   3rd-gear-pull.csv  14 channels · 1501 samples · 75.0 s                          log viewer · read-only
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                     3rd-gear-pull.csv
 ╭ Logs ─────────────────── 1 ╮╭ ∿ 3rd-gear-pull.csv ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cursor  0:00.0               │
 │  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed       825 rpm │
@@ -36,5 +36,5 @@
 │                            ││          0:00.0     ╵0:20       ╵0:40       ╵1:00      ││                              │
 │                            ││ log     ┃━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LOG  Logs › 3rd-gear-pull.csv › 0:00.0   Engine speed 825 rpm                                                read-only
+ LOG  Logs › 3rd-gear-pull.csv › 0:00.0   Engine speed 825 rpm          14 channels · 1501 samples · 75.0 s · read-only
  h l cursor   + - zoom   0 fit   j k channel   c channels   1-2 view   z zoom   Esc list   Space menu   ? keys

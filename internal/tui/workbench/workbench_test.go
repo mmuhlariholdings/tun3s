@@ -721,7 +721,7 @@ func TestLogMouse(t *testing.T) {
 
 func TestLogOnlySession(t *testing.T) {
 	hs := newLogHarness(t, 120, 40)
-	hs.wantScreen("3rd-gear-pull.csv", "14 channels", "log viewer · read-only", "Logs")
+	hs.wantScreen("3rd-gear-pull.csv", "14 channels", "read-only", "Logs")
 	hs.press("x")
 	hs.wantScreen("Log viewer", "Open logs")
 	hs.press("<Tab><Enter>")

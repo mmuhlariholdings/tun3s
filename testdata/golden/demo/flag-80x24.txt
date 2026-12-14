@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ⚑ Launch control ● ──────────────────────────────────────────────────────────╮
 │                                                                              │
 │ State                                                                        │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- FLAG  Limits › Launch control                                   read-only demo
+ FLAG  Limits › Launch control            tune.bin ● 7 changed · read-only demo
  Esc list   { } tabs   x close   z zoom   Space menu   ^P find   ? keys

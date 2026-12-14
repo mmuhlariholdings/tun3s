@@ -1,6 +1,9 @@
 package workbench
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestMenuBarKeys(t *testing.T) {
 	hs := newHarness(t, 160, 40)
@@ -51,14 +54,30 @@ func TestMenuBarKeys(t *testing.T) {
 }
 
 func TestMenuBarNarrowAndMouse(t *testing.T) {
-	hs := newHarness(t, 120, 40)
-	hs.wantScreen("≡ Menu")
-	x, y := hs.find("≡ Menu")
-	hs.click(x, y)
-	hs.wantScreen("◂ File ▸", "Open a file")
+	// The titles never collapse (ADR-0021); the file state is on the
+	// status line, shortened at 80 columns but never without the ROM.
+	for _, size := range [][2]int{{80, 24}, {120, 40}} {
+		hs := newHarness(t, size[0], size[1])
+		if top := strings.SplitN(hs.screen(), "\n", 2)[0]; !strings.Contains(top, " File  Edit  View  Table  Log  Learn  Help ") || strings.Contains(top, "≡") {
+			t.Fatalf("%v top bar: %q", size, top)
+		}
+		hs.wantScreen("tune.bin ● 7", "read-only demo")
+	}
+	hs := newHarness(t, 160, 40)
+	hs.wantScreen("tune.bin ● 7 changed · vs stock.bin · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo")
+	hs = newHarness(t, 120, 40) // the stock ROM gives way first
+	hs.wantScreen("Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo")
+
+	hs = newHarness(t, 80, 24)
+	x, y := hs.find(" File ")
+	hs.click(x+1, y)
+	hs.wantScreen("Open a file")
 	hs.press("<Right>")
-	hs.wantScreen("◂ Edit ▸")
-	hs.click(x, y)
+	if hs.s.mb == nil || hs.s.mb.menu != 1 {
+		t.Fatal("→ should open Edit")
+	}
+	x, y = hs.find(" Edit ")
+	hs.click(x+1, y)
 	if hs.s.input != inputNone {
 		t.Fatal("clicking the open title should close it")
 	}

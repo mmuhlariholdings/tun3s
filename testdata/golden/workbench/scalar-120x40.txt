@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # u16 BE scaled ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SCALAR  Scalars › u16 BE scaled                                                                                  saved
+ SCALAR  Scalars › u16 BE scaled                    tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom   Space menu   ^P find   ? keys   q quit

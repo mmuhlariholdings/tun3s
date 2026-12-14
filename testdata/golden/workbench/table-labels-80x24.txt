@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ ▦ Gear labels 1x8 ───────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                            10.0                  80.0 % │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Tables › Gear labels 1x8 › x 1   10.0 %                           saved
+ TABLE  Tables › Gear labels 1x8 › x 1   10.0 %    tune.bin ● 3 changed · saved
  hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list

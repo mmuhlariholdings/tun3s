@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  tune.bin ● 3 changed  vs stock.bin                      checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # Non-monotonic ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / non-mono                 ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 16384          │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SCALAR  Read-only › Non-monotonic                                                                                saved
+ SCALAR  Read-only › Non-monotonic                  tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
  = + - * % edit   ] [ step   r revert   u undo   Esc list   z zoom   Space menu   ^P find   ? keys   q quit

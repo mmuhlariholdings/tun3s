@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ▦ Boost target ● ─ ▦ Boost limit by gear ─ ▦ Torque request map ─────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                            0.0                  100.0 % │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- TABLE  Torque › Torque request map › rpm 1000 · pedal 0   0.0 % read-only demo
+ TABLE  Torque request map › rpm 1000 · pedal 0…  tune.bin ● 7 · read-only demo
  hjkl move   1-4 mode   Esc list   { } tabs   x close   z zoom   Space menu

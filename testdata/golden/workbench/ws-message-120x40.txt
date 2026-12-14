@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   working.bin ● 1 changed  ####### import: synthetic.xdf                       checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # u8 raw ● ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u8 raw                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 255            │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- SAVE  Scalars › u8 raw                                                                                       ● unsaved
+ SAVE  Scalars › u8 raw                       working.bin ● 1 changed · ####### · checksum: delegated (MHD) · ● unsaved
  type the message   Enter save the revision   Ctrl+U clear   Esc cancel

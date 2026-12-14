@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 7 changed             checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
 ╭ ? Missions ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Missions                                                                     │
@@ -20,5 +20,5 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
- MISSION  Learn › Missions                                       read-only demo
+ MISSION  Learn › Missions                tune.bin ● 7 changed · read-only demo
  ↑↓ choose   Enter start   Esc list   x close   z zoom   Space menu   ^P find

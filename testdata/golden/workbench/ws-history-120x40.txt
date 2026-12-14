@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tun3s synthetic fixture  working.bin ● 2 changed  ####### boost              checksum: delegated (MHD)
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  # u16 BE scaled ● ─ ◷ Revisions ─────────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ 5 revisions, newest first                              ││ Range     none               │
@@ -36,5 +36,5 @@
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- HISTORY  Workspace › Revisions                                                                                   saved
+ HISTORY  Workspace › Revisions             working.bin ● 2 changed · ####### boost · checksum: delegated (MHD) · saved
  ↑↓ move   Enter changes   m mark   s vs stock   x close   z zoom   Space menu   ^P find   ? keys   q quit

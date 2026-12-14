@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   tune.bin ● 3 changed                     checksum: not checked
+ tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
 ╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
@@ -20,5 +20,5 @@
 │   ▦ Gear labels 1x8      ││                                                  │
 │   ▦ Embedded axes 8x8  ● ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Scalars › u8 raw                                                   saved
+ LIST  Scalars › u8 raw    tune.bin ● 3 changed · checksum: not checked · saved
  ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor

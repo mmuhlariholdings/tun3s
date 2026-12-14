@@ -1,4 +1,4 @@
- tun3s  ≡ Menu   Demo car  tune.bin ● 7 changed  vs stock.bin  r3 · Stage 1 boost         checksum: fixed by flash tool
+ tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter            ╭ Find anything ───────────────────────────────────────────────────────────╮rget                 │
 │  Category   Type   C│ › ign▏                                                                   │Boost · 8×8          │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
 │   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- FIND  Boost › Boost target                                                                              read-only demo
+ FIND  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
  type to search   ↑↓ choose   Enter go   Esc close
