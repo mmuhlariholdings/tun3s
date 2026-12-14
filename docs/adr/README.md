@@ -24,3 +24,4 @@
 | [0020](0020-limited-keyboards.md) | Limited keyboards are served by remapping every key | Accepted |
 | [0021](0021-file-state-in-the-status-line.md) | The menu bar never collapses; file state moves to the status line | Accepted |
 | [0022](0022-keymap-v2.md) | Keymap v2: no function keys, one menu on Space | Accepted |
+| [0023](0023-ai-menu.md) | An AI menu, and turning AI off deletes the key | Accepted |

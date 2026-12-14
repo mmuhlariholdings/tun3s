@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock   ◆ hits                          ││ rpm       2000               │

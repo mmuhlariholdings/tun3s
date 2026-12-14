@@ -19,7 +19,7 @@ type menuDef struct {
 }
 
 var menus = []menuDef{
-	{"File", 'f'}, {"Edit", 'e'}, {"View", 'v'}, {"Table", 't'}, {"Learn", 'l'}, {"Help", 'h'},
+	{"File", 'f'}, {"Edit", 'e'}, {"View", 'v'}, {"Table", 't'}, {"Learn", 'l'}, {"AI", 'a'}, {"Help", 'h'},
 }
 
 // menuState is the menu bar while it has focus: the highlighted menu,
@@ -31,11 +31,12 @@ type menuState struct {
 	drop      rect // the dropdown's item rows, for clicks
 }
 
-// menuItems lists the actions under menu i, in registry order.
-func menuItems(i int) []*action {
+// menuItems lists the actions under menu i that are offered now, in
+// registry order.
+func (s *Shell) menuItems(i int) []*action {
 	var out []*action
 	for j := range actions {
-		if actions[j].menu == menus[i].name {
+		if actions[j].menu == menus[i].name && actions[j].shown(s) {
 			out = append(out, &actions[j])
 		}
 	}
@@ -52,7 +53,7 @@ func (s *Shell) openBar() {
 // openMenu opens menu i's dropdown.
 func (s *Shell) openMenu(i int) {
 	i = (i + len(menus)) % len(menus)
-	s.mb = &menuState{menu: i, open: true, items: menuItems(i)}
+	s.mb = &menuState{menu: i, open: true, items: s.menuItems(i)}
 	s.input = inputMenu
 }
 
@@ -127,7 +128,7 @@ func (s *Shell) barKey(ev *tcell.EventKey) {
 	case ev.Key() == tcell.KeyEnter, ev.Key() == tcell.KeyDown:
 		s.openMenu(mb.menu)
 	case ev.Key() == tcell.KeyRune:
-		s.toastInfo(fmt.Sprintf("No menu on %c: the menus are f e v t l h.", ev.Rune()))
+		s.toastInfo(fmt.Sprintf("No menu on %c: the menus are f e v t l a h.", ev.Rune()))
 	}
 }
 

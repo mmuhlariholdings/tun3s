@@ -1,6 +1,6 @@
 # ADR-0022: Keymap v2: no function keys, one menu on Space
 
-- Status: Accepted
+- Status: Accepted (amended by ADR-0023: an AI menu, `a`, between Learn and Help)
 - Date: 2026-12-14
 - Amends: ADR-0019 (menu bar: how it opens), ADR-0020 (the defaults it remaps); ADR-0017's key bar and `Esc` rules are unchanged
 

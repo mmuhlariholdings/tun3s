@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ───────────── 1 ╮╭‹  ▦ Boost limit by gear ─ ▦ Torque request map ────────╮╭ Inspector ───────────────────╮
 │ / torque req               ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      0.0                  100.0 % ││ rpm       1000               │

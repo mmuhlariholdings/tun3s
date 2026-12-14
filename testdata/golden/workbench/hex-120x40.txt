@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Table                        │
 │  Category   Type   Changed ││ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock   ││ Size      8×8                │

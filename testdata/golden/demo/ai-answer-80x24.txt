@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
 ╭ # u8 raw ─ ? AI: Explain u8 raw ─────────────────────────────────────────────╮
 │                                                                              │
 │ Explain u8 raw                                                               │

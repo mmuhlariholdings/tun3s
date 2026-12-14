@@ -374,7 +374,7 @@ func TestPaletteLaterMilestone(t *testing.T) {
 func TestSpaceMenu(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press("<Space>")
-	hs.wantScreen("MENU", "f e v t l h")
+	hs.wantScreen("MENU", "f e v t l a h")
 	hs.press("vc")
 	if hs.s.nav.group != groupChanged {
 		t.Fatal("Space v c should show changed parameters")

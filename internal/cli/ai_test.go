@@ -26,8 +26,9 @@ func (f *cliExplainer) Test(context.Context) error { f.tested++; return nil }
 func memAI(fake *cliExplainer) (*app.AIConfig, *string, app.AI) {
 	cfg, key := &app.AIConfig{}, new(string)
 	return cfg, key, app.AI{
-		Config:     func() (app.AIConfig, error) { return *cfg, nil },
-		SaveConfig: func(c app.AIConfig) error { *cfg = c; return nil },
+		Config:      func() (app.AIConfig, error) { return *cfg, nil },
+		SaveConfig:  func(c app.AIConfig) error { *cfg = c; return nil },
+		ClearConfig: func() error { *cfg = app.AIConfig{}; return nil },
 		Key: func(string) (string, string, error) {
 			if *key == "" {
 				return "", "", nil
@@ -76,8 +77,9 @@ func TestAICommands(t *testing.T) {
 	if code, _, _ := runWith(t, opts, "ai", "key", "--remove"); code != 0 || *key != "" {
 		t.Errorf("remove: %d %q", code, *key)
 	}
-	if code, _, _ := runWith(t, opts, "ai", "disable"); code != 0 || cfg.Enabled {
-		t.Errorf("disable: %d %+v", code, cfg)
+	*key = "sk-456"
+	if code, out, _ := runWith(t, opts, "ai", "disable"); code != 0 || cfg.Enabled || cfg.Model != "" || *key != "" || !strings.Contains(out, "key are deleted") {
+		t.Errorf("disable: %d %q %+v %q", code, out, cfg, *key)
 	}
 	if code, _, errOut := runWith(t, wsOpts(t), "ai", "enable"); code == 0 || !strings.Contains(errOut, "aren't available") {
 		t.Errorf("no AI ports: %d %q", code, errOut)

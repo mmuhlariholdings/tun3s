@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
 ╭ ⌗ u16 BE scaled hex ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │ 0x000102–0x000104 · 2 bytes · 2 changed from stock                           │

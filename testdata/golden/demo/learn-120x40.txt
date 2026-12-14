@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ──────────── 29 ╮╭ ? Help centre ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Help centre                  │
 │  Category   Type   Changed ││ Help centre                                            ││ 18 articles. Start at the    │

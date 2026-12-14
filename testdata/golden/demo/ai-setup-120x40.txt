@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ──────────── 18 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ u8 raw                       │
 │  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
@@ -9,19 +9,19 @@
 │   # u16 LE offset          ││  ⚑ Mask 0x80               off → on                    ││ Limits                       │
 │   # s16 LE percent         ││  ▦ Embedded axes 8x8       2/64 cells · max +1.0 hPa   ││ Range     0 – 255            │
 │   # u32 LE raw             ││                                                        ││                              │
-│   # float32 LE      ╭ AI explanations ─────────────────────────────────────────────────────────╮on                   │
-│ ▾ Read-only         │ Off until you turn them on. tun3s connects only when you ask, shows the  │  xdf:0x1001         │
-│   # Non-monotonic   │ exact text first, and never sends the ROM, file paths or revisions.      │  0x000100           │
-│ ▾ Flags             │                                                                          │  u8                 │
-│   ⚑ Mask 0x01       │  Explanations  on · Enter turns them off                                 │  X                  │
-│   ⚑ Mask 0x80       │  Model         claude-opus-5-5                                           │                     │
-│   ⚑ Mask 0x0100     │  Key           from /home/me/.config/tun3s/claude.key · type to replace  │this?                │
-│ ▾ Tables            │                                                                          │  unknown (a guess)  │
-│   ▦ Gear labels 1x8 │  Save    Test connection                                                 │n't tell what this   │
-│   ▦ Embedded axes 8x│                                                                          │its name, unit or    │
-│   ▦ Column-major 16x│ The key is kept in a file only you can read; ANTHROPIC_API_KEY, when     │. Look for a         │
-│   ▦ Minor stride 10x│ set, wins.                                                               │ion in another       │
-│   ▦ RPM breakpoints │                                                                          │on for the same ECU, │
+│   # float32 LE             ││ Getting around                                         ││ Definition                   │
+│ ▾ Read-only         ╭ Turn on AI explanations ─────────────────────────────────────────────────╮  xdf:0x1001         │
+│   # Non-monotonic   │ tun3s connects only when you ask, shows the exact text first, and never  │  0x000100           │
+│ ▾ Flags             │ sends the ROM, file paths or revisions. Turn it off from the AI menu:    │  u8                 │
+│   ⚑ Mask 0x01       │ that deletes the key.                                                    │  X                  │
+│   ⚑ Mask 0x80       │                                                                          │                     │
+│   ⚑ Mask 0x0100     │  Model         claude-opus-5-5                                           │this?                │
+│ ▾ Tables            │  Key           none · type or paste one                                  │  unknown (a guess)  │
+│   ▦ Gear labels 1x8 │                                                                          │n't tell what this   │
+│   ▦ Embedded axes 8x│  Turn on    Test connection                                              │its name, unit or    │
+│   ▦ Column-major 16x│                                                                          │. Look for a         │
+│   ▦ Minor stride 10x│ The key is kept in a file only you can read; ANTHROPIC_API_KEY, when     │ion in another       │
+│   ▦ RPM breakpoints │ set, wins.                                                               │on for the same ECU, │
 │   ▦ Linked axis 4x6 │                                                                          │re it with stock in  │
 │ ▾ Custom            │                                                                          │                     │
 │   ▦ Custom map 1    ╰──────────────────────────────────────────────────────────────────────────╯ading a map (Space l │

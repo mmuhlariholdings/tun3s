@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
 ╭ ▦ Gear labels 1x8 ───────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                            10.0                  80.0 % │

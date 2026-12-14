@@ -59,9 +59,9 @@ func (s *Shell) openAI(req app.AIRequest) {
 	case err != nil:
 		v.offWhy = err.Error()
 	case !cfg.Enabled:
-		v.offWhy = "AI explanations are off. Space l s sets them up."
+		v.offWhy = "AI explanations are off. Space a e turns them on."
 	case src == "":
-		v.offWhy = "There is no API key. Space l s adds one."
+		v.offWhy = "There is no API key. Space a k adds one."
 	}
 	s.focus = focusMain
 	for i, t := range s.tabs {
@@ -122,7 +122,7 @@ func (s *Shell) aiParam(sess *app.Session) def.Parameter {
 	return dp
 }
 
-// explainChangeAI is Learn → Explain this change.
+// explainChangeAI is AI → Explain this change.
 func (s *Shell) explainChangeAI() {
 	sess := s.aiSession()
 	if sess == nil {
@@ -140,7 +140,7 @@ func (s *Shell) explainChangeAI() {
 	s.openAI(req)
 }
 
-// whatIsThisAI is Learn → What is this? (AI).
+// whatIsThisAI is AI → What is this parameter?
 func (s *Shell) whatIsThisAI() {
 	sess := s.aiSession()
 	if sess == nil {
@@ -156,7 +156,7 @@ func (s *Shell) whatIsThisAI() {
 	}
 }
 
-// explainChangesAI is Learn → Explain all changes: the open diff tab's
+// explainChangesAI is AI → Explain all changes: the open diff tab's
 // changes, or else the ROM against stock.
 func (s *Shell) explainChangesAI() {
 	sess := s.aiSession()

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                 tun3s training car
+ tun3s  File  Edit  View  Table  Learn  AI  Help             tun3s training car
 ╭ ? Missions ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ 4th gear and up                                                              │

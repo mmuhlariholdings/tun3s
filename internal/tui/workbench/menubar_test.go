@@ -15,7 +15,7 @@ func TestMenuBarKeys(t *testing.T) {
 	if hs.s.input != inputMenu || hs.s.mb.open {
 		t.Fatal("Space should give the bar focus, with no menu open")
 	}
-	hs.wantScreen("f e v t l h", "open a menu")
+	hs.wantScreen("f e v t l a h", "open a menu")
 	hs.press("x")
 	hs.wantToast("No menu on x")
 	hs.press("f")
@@ -81,20 +81,25 @@ func TestEveryMenuItemHasALetter(t *testing.T) {
 		}
 		seen[m.letter] = true
 	}
-	for i, m := range menus {
-		letters := map[rune]string{}
-		items := menuItems(i)
-		if len(items) == 0 {
-			t.Errorf("%s is empty", m.name)
-		}
-		for _, a := range items {
-			if a.letter == 0 {
-				t.Errorf("%s: %q has no letter", m.name, a.title)
+	// The AI menu changes with AI on or off: check both.
+	hs, _, st, _ := aiHarness(t, 120, 40)
+	for _, on := range []bool{false, true} {
+		st.cfg.Enabled, st.key = on, "sk"
+		for i, m := range menus {
+			letters := map[rune]string{}
+			items := hs.s.menuItems(i)
+			if len(items) == 0 {
+				t.Errorf("%s is empty (AI on: %v)", m.name, on)
 			}
-			if other, ok := letters[a.letter]; ok {
-				t.Errorf("%s: %q and %q share %c", m.name, other, a.title, a.letter)
+			for _, a := range items {
+				if a.letter == 0 {
+					t.Errorf("%s: %q has no letter", m.name, a.title)
+				}
+				if other, ok := letters[a.letter]; ok {
+					t.Errorf("%s: %q and %q share %c (AI on: %v)", m.name, other, a.title, a.letter, on)
+				}
+				letters[a.letter] = a.title
 			}
-			letters[a.letter] = a.title
 		}
 	}
 	for _, a := range actions {
@@ -109,7 +114,7 @@ func TestMenuBarNarrowAndMouse(t *testing.T) {
 	// status line, shortened at 80 columns but never without the ROM.
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		hs := newHarness(t, size[0], size[1])
-		if top := strings.SplitN(hs.screen(), "\n", 2)[0]; !strings.Contains(top, " File  Edit  View  Table  Learn  Help ") || strings.Contains(top, "≡") {
+		if top := strings.SplitN(hs.screen(), "\n", 2)[0]; !strings.Contains(top, " File  Edit  View  Table  Learn  AI  Help ") || strings.Contains(top, "≡") {
 			t.Fatalf("%v top bar: %q", size, top)
 		}
 		hs.wantScreen("tune.bin ● 7", "read-only demo")

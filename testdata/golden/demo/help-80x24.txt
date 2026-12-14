@@ -1,8 +1,8 @@
- tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                       Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮   │
 │ Ca│  Anywhere                                                            │   │
-│ ▾ │    Space           the menus: then f e v t l h, then the item's lett │1… │
+│ ▾ │    Space           the menus: then f e v t l a h, then the item's le │1… │
 │   │    Ctrl+P  :       find a parameter or command                       │   │
 │   │    Ctrl+O  Ctrl+S  open a file / save                                │   │
 │   │    /               filter the parameter list                         │   │

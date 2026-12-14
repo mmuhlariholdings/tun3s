@@ -1,8 +1,8 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter              ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮target                 │
 │  Category   Type   Cha│  Anywhere                                                            │· Boost · 8×8          │
-│ ▾ Boost               │    Space           the menus: then f e v t l h, then the item's lett │                       │
+│ ▾ Boost               │    Space           the menus: then f e v t l a h, then the item's le │                       │
 │   ▦ Boost target      │    Ctrl+P  :       find a parameter or command                       │                       │
 │   ▦ Boost limit by gea│    Ctrl+O  Ctrl+S  open a file / save                                │                       │
 │   ▦ Wastegate duty bas│    /               filter the parameter list                         │                       │
