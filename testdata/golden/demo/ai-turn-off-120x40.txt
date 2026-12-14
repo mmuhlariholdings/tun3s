@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
+╭ Parameters ──────────── 18 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ u8 raw                       │
+│  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
+│ ▾ Scalars              1/7 ││ tune.bin compared with stock.bin                       ││                              │
+│   # u8 raw                 ││                                                        ││ Value     200                │
+│   # s8 raw                 ││ 3 changes from stock                                   ││ Stock     200                │
+│   # u16 BE scaled        ● ││  # u16 BE scaled           1234.5 → 1300.0 hPa         ││                              │
+│   # u16 LE offset          ││  ⚑ Mask 0x80               off → on                    ││ Limits                       │
+│   # s16 LE percent         ││  ▦ Embedded axes 8x8       2/64 cells · max +1.0 hPa   ││ Range     0 – 255            │
+│   # u32 LE raw             ││                                                        ││                              │
+│   # float32 LE             ││ Getting around                                         ││ Definition                   │
+│ ▾ Read-only              1 ││  Enter   open the selected change                      ││ ID        xdf:0x1001         │
+│   # Non-monotonic          ││  Ctrl+P  find any parameter or command                 ││ Address   0x000100           │
+│ ▾ Flags                1/3 ││  Space   the menus                                     ││ Layout    u8                 │
+│   ⚑ Mask 0x01       ╭ Turn off AI explanations ────────────────────────────────────────────────╮  X                  │
+│   ⚑ Mask 0x80       │ The AI settings (model claude-opus-5-5) are removed from config.yaml.    │                     │
+│   ⚑ Mask 0x0100     │ The key in /home/me/.config/tun3s/claude.key is deleted. Notes already   │this?                │
+│ ▾ Tables            │ saved in workspaces stay.                                                │  unknown (a guess)  │
+│   ▦ Gear labels 1x8 │                                                                          │n't tell what this   │
+│   ▦ Embedded axes 8x│ y turn off and delete · Esc keep them on                                 │its name, unit or    │
+│   ▦ Column-major 16x│                                                                          │. Look for a         │
+│   ▦ Minor stride 10x╰──────────────────────────────────────────────────────────────────────────╯ion in another       │
+│   ▦ RPM breakpoints        ││                                                        ││ definition for the same ECU, │
+│   ▦ Linked axis 4x6        ││                                                        ││ or compare it with stock in  │
+│ ▾ Custom                 1 ││                                                        ││ a log.                       │
+│   ▦ Custom map 1           ││                                                        ││ Read: Reading a map (Space l │
+│                            ││                                                        ││ a)                           │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LIST  Scalars › u8 raw                             tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
+ y turn off and delete the key   Esc keep

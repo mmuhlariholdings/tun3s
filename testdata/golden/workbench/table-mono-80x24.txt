@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ───────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                           0.0 ░░░░▒▒▒▒▓▓▓▓████ 70.7 hPa │

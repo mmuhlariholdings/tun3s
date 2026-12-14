@@ -84,11 +84,12 @@ func trainingCar(reg config.Registry) cli.Training {
 // ai: enabled is true and a key is found, so nothing connects otherwise.
 func aiPorts(reg config.Registry) app.AI {
 	return app.AI{
-		Config:     reg.AI,
-		SaveConfig: reg.SaveAI,
-		Key:        func(p string) (string, string, error) { return reg.AIKey(p, os.Getenv) },
-		SaveKey:    reg.SaveAIKey,
-		New:        ai.NewFor,
+		Config:      reg.AI,
+		SaveConfig:  reg.SaveAI,
+		ClearConfig: reg.ClearAI,
+		Key:         func(p string) (string, string, error) { return reg.AIKey(p, os.Getenv) },
+		SaveKey:     reg.SaveAIKey,
+		New:         ai.NewFor,
 	}
 }
 

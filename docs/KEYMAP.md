@@ -52,7 +52,8 @@ Click a title to open it, an item to run it, anywhere else to close. Edit and Ta
 | `e` Edit | `u` undo · `U` redo · `=` set · `+` add · `-` subtract · `*` multiply · `%` percentage · `]` `[` step up / down · `y` copy · `p` paste · `r` revert to stock · `k` lock or unlock |
 | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
 | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
-| `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor · `x` explain this change (AI) · `X` explain all changes (AI) · `w` what is this parameter? (AI) · `s` set up AI explanations |
+| `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
+| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023) |
 | `h` Help | `?` keys · `f` find (`Ctrl+P`) |
 
 So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
@@ -73,11 +74,13 @@ Learn → *Help centre* (`Space l c`) opens the help centre as a tab: the fundam
 
 The inspector's *What is this?* section guesses, offline, what the selected parameter controls (boost, fuelling, ignition timing, knock control, torque, pedal, limiter or idle) from its name, category, unit and axes, labels the guess as a guess with its reasons, and warns when a parameter looks like a custom or template entry (a name such as *Custom map*, an address of 0, or one laid over several other parameters). The definition's own description, when it has one, is shown above it. `Space l a` opens the matching article.
 
-## AI explanations (M9, ADR-0018)
+## AI explanations (M9, ADR-0018, ADR-0023)
 
-Off until you turn them on. Learn → *Set up AI explanations* (`Space l s`) opens a form: turn them on, name the model (default `claude-opus-5-5`) and type or paste a key, which is masked and kept in a file only you can read, never in `config.yaml`. `↑ ↓` / `Tab` move between fields, `Enter` toggles, saves or tests the connection (which sends no tune data), `Esc` cancels. `ANTHROPIC_API_KEY`, when set, takes precedence over the file.
+Off until you turn them on, from the AI menu. While AI is off, its first item, *Turn on AI explanations* (`Space a e`), opens a form: type or paste a key, which is masked and kept in a file only you can read, never in `config.yaml`, and name the model (default `claude-opus-5-5`). `↑ ↓` / `Tab` move between fields, `Enter` turns AI on or tests the connection (which sends no tune data and turns AI on too), `Esc` cancels. It won't turn on without a key. `ANTHROPIC_API_KEY`, when set, takes precedence over the file.
 
-*Explain this change* (`Space l x`) explains the selected parameter's change from stock; *Explain all changes* (`Space l X`) explains the open diff tab's changes, or else the whole ROM against stock; *What is this parameter? (AI)* (`Space l w`) asks what a parameter is, adding the offline guess and its neighbours' names. Each opens the **AI tab** on the exact text that would be sent: parameter names, descriptions, units, axes and values, never the ROM, file paths or revisions.
+While AI is on, `Space a m` changes the model, `Space a k` replaces the key and `Space a t` tests the connection. `Space a d` turns AI off: it asks first (`y` turns off, `Esc` keeps it on), then deletes the AI settings from `config.yaml` and the key file. Notes saved in workspaces stay; a key in `ANTHROPIC_API_KEY` is your shell's, so unset it yourself.
+
+*Explain this change* (`Space a x`) explains the selected parameter's change from stock; *Explain all changes* (`Space a X`) explains the open diff tab's changes, or else the whole ROM against stock; *What is this parameter? (AI)* (`Space a w`) asks what a parameter is, adding the offline guess and its neighbours' names. Each opens the **AI tab** on the exact text that would be sent: parameter names, descriptions, units, axes and values, never the ROM, file paths or revisions.
 
 | Key | Action | M |
 |---|---|---|

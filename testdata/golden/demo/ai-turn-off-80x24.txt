@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ Category  Type  Changed  ││ tun3s synthetic fixture                          │
+│ ▾ Scalars            1/7 ││ tune.bin compared with stock.bin                 │
+│   # u8 raw               ││                                                  │
+│   # s8 raw               ││ 3 changes from stock                             │
+│ ╭ Turn off AI explanations ────────────────────────────────────────────────╮ │
+│ │ The AI settings (model claude-opus-5-5) are removed from config.yaml.    │ │
+│ │ The key in /home/me/.config/tun3s/claude.key is deleted. Notes already   │ │
+│ │ saved in workspaces stay.                                                │ │
+│ │                                                                          │ │
+│ │ y turn off and delete · Esc keep them on                                 │ │
+│ │                                                                          │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│   ⚑ Mask 0x01            ││  /       filter the parameter list               │
+│   ⚑ Mask 0x80          ● ││  Tab     switch between panes                    │
+│   ⚑ Mask 0x0100          ││  ?       every key                               │
+│ ▾ Tables             1/6 ││                                                  │
+│   ▦ Gear labels 1x8      ││                                                  │
+│   ▦ Embedded axes 8x8  ● ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Scalars › u8 raw    tune.bin ● 3 changed · checksum: not checked · saved
+ y turn off and delete the key   Esc keep

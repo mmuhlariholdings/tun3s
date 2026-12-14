@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Launch control ● ────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / launch control           ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x01               │

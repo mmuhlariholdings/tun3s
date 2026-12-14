@@ -147,3 +147,38 @@ func TestPromptChanges(t *testing.T) {
 		t.Error(a.Label())
 	}
 }
+
+func TestAIDisable(t *testing.T) {
+	cfg := AIConfig{Enabled: true, Model: "claude-x"}
+	keys := map[string]string{"claude": "sk-file"}
+	env := ""
+	a := AI{
+		Config:      func() (AIConfig, error) { return cfg, nil },
+		ClearConfig: func() error { cfg = AIConfig{}; return nil },
+		Key: func(p string) (string, string, error) {
+			if env != "" {
+				return env, "ANTHROPIC_API_KEY", nil
+			}
+			if keys[p] != "" {
+				return keys[p], "/cfg/claude.key", nil
+			}
+			return "", "", nil
+		},
+		SaveKey: func(p, k string) error { keys[p] = k; return nil },
+	}
+	left, err := a.Disable()
+	if err != nil || left != "" || cfg.Enabled || cfg.Model != "" || keys["claude"] != "" {
+		t.Fatalf("Disable: %q %v; cfg %+v keys %v", left, err, cfg, keys)
+	}
+	env = "sk-env"
+	if left, err := a.Disable(); err != nil || left != "ANTHROPIC_API_KEY" {
+		t.Errorf("with the env key: %q %v", left, err)
+	}
+	a.SaveKey = func(string, string) error { return errors.New("read-only") }
+	if _, err := a.Disable(); err == nil || !strings.Contains(err.Error(), "can't delete the key") {
+		t.Errorf("SaveKey failing: %v", err)
+	}
+	if _, err := (AI{}).Disable(); !errors.Is(err, ErrNoAI) {
+		t.Errorf("no ports: %v", err)
+	}
+}

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Mask 0x80 ● ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / mask 0x80                ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x80               │

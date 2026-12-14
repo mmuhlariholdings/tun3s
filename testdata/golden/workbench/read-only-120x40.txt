@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # Non-monotonic ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / non-mono                 ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 16384          │

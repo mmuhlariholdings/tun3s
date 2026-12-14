@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ───────────── 4 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / c:fuel▏                  ││                                                        ││ Lambda target                │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Fuel · 16×12         │

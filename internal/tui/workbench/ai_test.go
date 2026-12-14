@@ -32,8 +32,9 @@ type aiStore struct {
 
 func (st *aiStore) ports(ex app.Explainer) app.AI {
 	return app.AI{
-		Config:     func() (app.AIConfig, error) { return st.cfg, nil },
-		SaveConfig: func(c app.AIConfig) error { st.cfg = c; return nil },
+		Config:      func() (app.AIConfig, error) { return st.cfg, nil },
+		SaveConfig:  func(c app.AIConfig) error { st.cfg = c; return nil },
+		ClearConfig: func() error { st.cfg = app.AIConfig{}; return nil },
 		Key: func(string) (string, string, error) {
 			if st.key == "" {
 				return "", "", nil
@@ -55,7 +56,7 @@ func aiHarness(t *testing.T, w, h int) (*harness, *app.Workspace, *aiStore, *tui
 
 func TestAIOffCopiesThePrompt(t *testing.T) {
 	hs, _, _, ex := aiHarness(t, 120, 40)
-	hs.press("/u8 raw<Enter><Space>lx")
+	hs.press("/u8 raw<Enter><Space>ax")
 	hs.wantTab("AI: Explain u8 raw")
 	hs.wantScreen("AI explanations are off", "── message ──", "Parameter: u8 raw", "Stock: 200")
 	hs.press("<Enter>")
@@ -76,13 +77,22 @@ func TestAIOffCopiesThePrompt(t *testing.T) {
 
 func TestAISetupAndExplain(t *testing.T) {
 	hs, ws, st, ex := aiHarness(t, 120, 40)
-	hs.press("<Space>ls")
+	hs.press("<Space>a")
+	hs.wantScreen("Turn on AI explanations…", "Copy a prompt: explain this change")
+	hs.noScreen("Turn off AI")
+	hs.press("e")
 	if hs.s.input != inputAI {
 		t.Fatal("the form didn't open")
 	}
-	hs.wantScreen("AI explanations", "off · Enter turns them on", "none · type or paste one")
-	// Turn on, keep the model, type a key, then test the connection.
-	hs.press("<Enter><Down><Down>sk-secret")
+	hs.wantScreen("Turn on AI explanations", "none · type or paste one", " Turn on ")
+	// No key yet: Turn on asks for one.
+	hs.press("<Down><Enter>")
+	hs.wantScreen("Paste a key first")
+	if st.cfg.Enabled || hs.s.ais.field != asKey {
+		t.Fatalf("turned on without a key: %+v", st.cfg)
+	}
+	// Type a key, then test the connection, which saves and turns AI on.
+	hs.press("sk-secret")
 	hs.wantScreen("•••••••••")
 	hs.noScreen("sk-secret")
 	hs.press("<Down><Down><Enter>")
@@ -92,11 +102,33 @@ func TestAISetupAndExplain(t *testing.T) {
 	hs.wantScreen("Connected: " + app.DefaultAIModel)
 	hs.press("<Up><Enter>")
 	if hs.s.input != inputNone {
-		t.Fatal("Save didn't close the form")
+		t.Fatal("Turn on didn't close the form")
+	}
+	hs.wantToast("AI explanations are on")
+	hs.press("<Space>a")
+	hs.wantScreen("Explain this change (AI)", "Change the AI model…", "Turn off AI and delete the key…")
+	hs.noScreen("Turn on AI explanations…")
+	hs.press("<Esc><Esc>")
+
+	// Change the model from the menu.
+	hs.press("<Space>am<BS><BS><BS>x")
+	hs.wantScreen(" Save ")
+	hs.press("<Down><Down><Enter>")
+	if want := app.DefaultAIModel[:len(app.DefaultAIModel)-3] + "x"; st.cfg.Model != want || !st.cfg.Enabled {
+		t.Fatalf("model %+v, want %s", st.cfg, want)
 	}
 	hs.wantToast("AI settings saved")
+	st.cfg.Model = app.DefaultAIModel
 
-	hs.press("/u8 raw<Enter>=210<Enter><Space>lx")
+	// Test from the menu.
+	hs.press("<Space>at")
+	hs.wantScreen("Connected: " + app.DefaultAIModel)
+	if ex.tested != 2 {
+		t.Errorf("tested %d", ex.tested)
+	}
+	hs.press("<Esc>")
+
+	hs.press("/u8 raw<Enter>=210<Enter><Space>ax")
 	hs.wantScreen("This exact text goes to "+app.DefaultAIModel, "Now: 210")
 	hs.press("<Enter>")
 	if len(ex.got) != 1 || !strings.Contains(ex.got[0].Prompt, "Now: 210") {
@@ -117,13 +149,13 @@ func TestAISetupAndExplain(t *testing.T) {
 	hs.wantScreen("── message ──")
 
 	// Whole ROM against stock, and what-is-this, reuse the AI tab.
-	hs.press("<Space>lX")
+	hs.press("<Space>aX")
 	hs.wantTab("AI: Explain this ROM against st…")
 	hs.press("<Enter>")
 	if len(ex.got) != 2 || !strings.Contains(ex.got[1].Prompt, "Changes in this ROM against stock: 1 parameter") {
 		t.Errorf("all changes: %+v", ex.got)
 	}
-	hs.press("<Esc><Space>lw<Enter>")
+	hs.press("<Esc><Space>aw<Enter>")
 	if len(ex.got) != 3 || !strings.Contains(ex.got[2].Prompt, "What is this parameter?") {
 		t.Errorf("what: %d", len(ex.got))
 	}
@@ -148,16 +180,41 @@ func TestAISetupAndExplain(t *testing.T) {
 	if hs.s.activeTab() != nil && hs.s.activeTab().ai != nil {
 		t.Error("x didn't close the AI tab")
 	}
+
+	// Turning off asks first; Esc keeps everything.
+	hs.press("<Space>ad")
+	hs.wantScreen("Turn off AI explanations", "claude.key is deleted", "saved in workspaces stay")
+	hs.press("<Esc>")
+	if !st.cfg.Enabled || st.key == "" {
+		t.Fatal("Esc turned AI off")
+	}
+	hs.press("<Space>ady")
+	if st.cfg.Enabled || st.cfg.Model != "" || st.key != "" {
+		t.Fatalf("after turning off: %+v, key %q", st.cfg, st.key)
+	}
+	hs.wantToast("the settings and the saved key are deleted")
+	hs.press("<Space>a")
+	hs.wantScreen("Turn on AI explanations…")
+	hs.press("<Esc><Esc>")
+
+	// A key in the environment can't be deleted from here: say so.
+	st.cfg = app.AIConfig{Enabled: true}
+	st.key = "sk-env"
+	hs.s.st.AI.Key = func(string) (string, string, error) { return "sk-env", "ANTHROPIC_API_KEY", nil }
+	hs.press("<Space>ad")
+	hs.wantScreen("tun3s can't unset it")
+	hs.press("y")
+	hs.wantToast("ANTHROPIC_API_KEY is still set")
 }
 
 func TestAINeedsASession(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Enter><Space>lx")
+	hs.press("<Enter><Space>ax")
 	hs.wantToast("need a definition and a ROM")
-	hs.press("<Space>ls")
+	hs.press("<Space>ae")
 	hs.wantToast("aren't available")
 	hs, _, _, _ = aiHarness(t, 120, 40)
-	hs.press("<Space>lX")
+	hs.press("<Space>aX")
 	hs.wantToast("Nothing has changed")
 }
 
@@ -166,7 +223,7 @@ func TestAIAsync(t *testing.T) {
 	st.cfg.Enabled, st.key = true, "k"
 	posted := make(chan func(), 4)
 	hs.s.post = func(f func()) { posted <- f }
-	hs.press("/u8 raw<Enter><Space>lx<Enter>")
+	hs.press("/u8 raw<Enter><Space>ax<Enter>")
 	hs.wantScreen("Asking " + app.DefaultAIModel)
 	(<-posted)()
 	hs.wantScreen("AI-generated by fake-model")
@@ -181,10 +238,16 @@ func TestAIAsync(t *testing.T) {
 
 func TestAIGolden(t *testing.T) {
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
-		for _, v := range []struct{ name, keys string }{
-			{"ai-preview", "/u8 raw<Enter><Space>lx"},
-			{"ai-answer", "/u8 raw<Enter><Space>lx<Enter>"},
-			{"ai-setup", "<Space>ls"},
+		for _, v := range []struct {
+			name, keys string
+			on         bool
+		}{
+			{"ai-preview", "/u8 raw<Enter><Space>ax", true},
+			{"ai-answer", "/u8 raw<Enter><Space>ax<Enter>", true},
+			{"ai-menu-off", "<Space>a", false},
+			{"ai-menu-on", "<Space>a", true},
+			{"ai-setup", "<Space>ae", false},
+			{"ai-turn-off", "<Space>ad", true},
 		} {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {
@@ -193,7 +256,10 @@ func TestAIGolden(t *testing.T) {
 				// hashes, which differ between runs.
 				hs := newHarness(t, size[0], size[1])
 				hs.s = NewSessionShell(openFixtures(t, true), nil)
-				st := &aiStore{cfg: app.AIConfig{Enabled: true}, key: "k"}
+				st := &aiStore{cfg: app.AIConfig{Enabled: v.on}}
+				if v.on {
+					st.key = "k"
+				}
 				hs.s.Configure(Settings{AI: st.ports(&tuiExplainer{})})
 				checkGolden(t, name, hs.press(v.keys).screen())
 			})

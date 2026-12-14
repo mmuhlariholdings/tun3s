@@ -83,6 +83,20 @@ func (r Registry) SaveAI(cfg app.AIConfig) error {
 	return save(r.configFile(), m)
 }
 
+// ClearAI removes the ai: section from config.yaml, keeping every other
+// key: turning AI off forgets the model and provider too.
+func (r Registry) ClearAI() error {
+	m, err := load(r.configFile())
+	if err != nil {
+		return err
+	}
+	if _, ok := m["ai"]; !ok {
+		return nil
+	}
+	delete(m, "ai")
+	return save(r.configFile(), m)
+}
+
 // AIKey finds a provider's key: the environment variable first, then the
 // key file. It returns "" when there is none, and where the key came from.
 // A key file others can read is refused, like ssh does.

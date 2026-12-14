@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │

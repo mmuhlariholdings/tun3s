@@ -13,10 +13,11 @@ import (
 // palette and help, so a feature is discoverable everywhere at once.
 type action struct {
 	title     string
-	letter    rune   // the key that runs it in its open menu (ADR-0022), or 0
-	keys      string // direct shortcut, shown in the menus and the palette
-	milestone string // set when the feature isn't built yet
-	menu      string // the menu it is listed under, or ""
+	letter    rune                // the key that runs it in its open menu (ADR-0022), or 0
+	keys      string              // direct shortcut, shown in the menus and the palette
+	milestone string              // set when the feature isn't built yet
+	menu      string              // the menu it is listed under, or ""
+	when      func(s *Shell) bool // listed only when it holds; nil: always
 	run       func(s *Shell)
 }
 
@@ -85,15 +86,27 @@ func init() {
 		{title: "Check the mission", menu: "Learn", letter: 'k', run: func(s *Shell) { s.checkMission() }},
 		{title: "Mission tip", menu: "Learn", letter: 't', run: func(s *Shell) { s.missionHint() }},
 		{title: "Coming from another editor", menu: "Learn", letter: 'g', run: func(s *Shell) { s.openGuides() }},
-		{title: "Explain this change (AI)", menu: "Learn", letter: 'x', run: func(s *Shell) { s.explainChangeAI() }},
-		{title: "Explain all changes (AI)", menu: "Learn", letter: 'X', run: func(s *Shell) { s.explainChangesAI() }},
-		{title: "What is this parameter? (AI)", menu: "Learn", letter: 'w', run: func(s *Shell) { s.whatIsThisAI() }},
-		{title: "Set up AI explanations", menu: "Learn", letter: 's', run: func(s *Shell) { s.openAISetup() }},
+		// AI (ADR-0023): while off, the first item turns it on and the
+		// rest copy a prompt to paste anywhere; while on, it explains.
+		{title: "Turn on AI explanations…", menu: "AI", letter: 'e', when: aiOff, run: func(s *Shell) { s.openAISetup(asKey, true) }},
+		{title: "Copy a prompt: explain this change", menu: "AI", letter: 'x', when: aiOff, run: func(s *Shell) { s.explainChangeAI() }},
+		{title: "Copy a prompt: explain all changes", menu: "AI", letter: 'X', when: aiOff, run: func(s *Shell) { s.explainChangesAI() }},
+		{title: "Copy a prompt: what is this parameter?", menu: "AI", letter: 'w', when: aiOff, run: func(s *Shell) { s.whatIsThisAI() }},
+		{title: "Explain this change (AI)", menu: "AI", letter: 'x', when: aiOn, run: func(s *Shell) { s.explainChangeAI() }},
+		{title: "Explain all changes (AI)", menu: "AI", letter: 'X', when: aiOn, run: func(s *Shell) { s.explainChangesAI() }},
+		{title: "What is this parameter? (AI)", menu: "AI", letter: 'w', when: aiOn, run: func(s *Shell) { s.whatIsThisAI() }},
+		{title: "Change the AI model…", menu: "AI", letter: 'm', when: aiOn, run: func(s *Shell) { s.openAISetup(asModel, false) }},
+		{title: "Replace the AI key…", menu: "AI", letter: 'k', when: aiOn, run: func(s *Shell) { s.openAISetup(asKey, false) }},
+		{title: "Test the AI connection", menu: "AI", letter: 't', when: aiOn, run: func(s *Shell) { s.openAITest() }},
+		{title: "Turn off AI and delete the key…", menu: "AI", letter: 'd', when: aiOn, run: func(s *Shell) { s.askAIOff() }},
 		// Help
 		{title: "Keys and help", menu: "Help", letter: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
 		{title: findTitle, menu: "Help", letter: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},
 	}
 }
+
+// shown says whether the action is offered now.
+func (a *action) shown(s *Shell) bool { return a.when == nil || a.when(s) }
 
 func (s *Shell) runAction(a action) {
 	if a.milestone != "" {
@@ -129,14 +142,14 @@ func (s *Shell) paletteItems() []palItem {
 	var items []palItem
 	if q == "" {
 		for i := range actions {
-			if actions[i].title != findTitle {
+			if actions[i].title != findTitle && actions[i].shown(s) {
 				items = append(items, palItem{act: &actions[i]})
 			}
 		}
 		return items
 	}
 	for _, m := range fuzzy.FindFrom(q, actionTitles(actions)) {
-		if actions[m.Index].title != findTitle && m.Score > 0 {
+		if actions[m.Index].title != findTitle && m.Score > 0 && actions[m.Index].shown(s) {
 			items = append(items, palItem{act: &actions[m.Index]})
 		}
 	}
@@ -245,7 +258,7 @@ var helpSections = []struct {
 	keys  [][2]string
 }{
 	{"Anywhere", [][2]string{
-		{"Space", "the menus: then f e v t l h, then the item's letter"},
+		{"Space", "the menus: then f e v t l a h, then the item's letter"},
 		{"Ctrl+P  :", "find a parameter or command"},
 		{"Ctrl+O  Ctrl+S", "open a file / save"},
 		{"/", "filter the parameter list"},

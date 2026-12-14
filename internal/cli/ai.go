@@ -179,10 +179,22 @@ func newAICmd(cfg *config) *cobra.Command {
 	enable.Flags().StringVar(&model, "model", "", "the model to use, e.g. "+app.DefaultAIModel)
 	disable := &cobra.Command{
 		Use:   "disable",
-		Short: "Turn AI explanations off",
-		Args:  cobra.NoArgs,
+		Short: "Turn AI explanations off and delete the saved key",
+		Long: `Turn AI explanations off and forget them: the ai: section of config.yaml
+and the saved key file are deleted. Notes already saved in a workspace
+stay. A key in ANTHROPIC_API_KEY is your shell's: unset it yourself.`,
+		Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return cfg.updateAI(cmd, func(c *app.AIConfig) { c.Enabled = false })
+			env, err := cfg.ai.Disable()
+			if err != nil {
+				return err
+			}
+			out := cmd.OutOrStdout()
+			fmt.Fprintln(out, "AI explanations are off; the settings and the saved key are deleted.")
+			if env != "" {
+				fmt.Fprintf(out, "%s is still set in your environment: unset it to remove that key too.\n", env)
+			}
+			return nil
 		},
 	}
 	var remove bool
@@ -193,7 +205,7 @@ func newAICmd(cfg *config) *cobra.Command {
 in a file only you can read (mode 0600), never in config.yaml or a
 workspace. ANTHROPIC_API_KEY, when set, takes precedence. --remove deletes
 the file. In a terminal the key shows as you paste it; to avoid that, pipe
-it in, or use Configure AI in the workbench, which masks it.`,
+it in, or use Space a e in the workbench, which masks it.`,
 		Example: "  tun3s ai key < ~/claude.key\n  tun3s ai key --remove",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {

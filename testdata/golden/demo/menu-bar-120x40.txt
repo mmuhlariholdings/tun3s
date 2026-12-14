@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Boost target                 │
 │  Category   Type   Changed ││ Demo car                                               ││ table · Boost · 8×8          │
@@ -37,4 +37,4 @@
 │   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  MENU  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
- f e v t l h open a menu   ←→ choose   Enter open   Esc close
+ f e v t l a h open a menu   ←→ choose   Enter open   Esc close

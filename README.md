@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M8 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, has themes, key remapping, split view and plots, opens files from the workbench, and teaches with a help centre and missions. M9, opt-in AI explanations, is under review; see `docs/SPEC.md` §10.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M9 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, has themes, key remapping, split view and plots, opens files from the workbench, teaches with a help centre and missions, and offers opt-in AI explanations with your own key; see `docs/SPEC.md` §10.
 
 ![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
@@ -228,7 +228,7 @@ With no workspace yet, run `tun3s` on its own:
 
 It opens a launcher: start a new workspace (a short form: a name, then the definition, stock ROM, ROM to tune and any logs, chosen with the picker), open files, try the demo, or reopen a recent session. The palette's *new workspace* and the File menu start a workspace from anywhere.
 
-`Space` opens the menus at the top: a menu's letter (`f` File, `e` Edit, `v` View, `t` Table, `l` Learn, `h` Help), then the item's letter, so export is `Space f e`. Every item shows its letter and its direct key, and you can click them too. No default key needs a function key or `Alt`, so they work in any terminal. See [docs/KEYMAP.md](docs/KEYMAP.md).
+`Space` opens the menus at the top: a menu's letter (`f` File, `e` Edit, `v` View, `t` Table, `l` Learn, `a` AI, `h` Help), then the item's letter, so export is `Space f e`. Every item shows its letter and its direct key, and you can click them too. No default key needs a function key or `Alt`, so they work in any terminal. See [docs/KEYMAP.md](docs/KEYMAP.md).
 
 ### Learning: help centre, guides and missions
 
@@ -254,7 +254,13 @@ tun3s ai key < ~/claude.key
 tun3s ai test
 ```
 
-The key can also come from `ANTHROPIC_API_KEY`; the key file is kept in the config directory with mode 0600, never in `config.yaml` or a workspace. `--model` on `tun3s ai enable` picks another model (default `claude-opus-5-5`). In the workbench, `Space l s` sets all this up in a form that masks the key.
+The key can also come from `ANTHROPIC_API_KEY`; the key file is kept in the config directory with mode 0600, never in `config.yaml` or a workspace. `--model` on `tun3s ai enable` picks another model (default `claude-opus-5-5`). In the workbench, the AI menu (`Space a`) does all this: `Space a e` turns AI on in a form that masks the key, and once on, `m` changes the model, `k` replaces the key and `t` tests it.
+
+```bash
+tun3s ai disable
+```
+
+`tun3s ai disable`, or `Space a d` in the workbench, turns AI off and deletes the AI settings and the key file, so nothing is left behind; notes you saved stay. A key in `ANTHROPIC_API_KEY` is your shell's to unset.
 
 ```bash
 tun3s explain "Boost limit"
@@ -268,7 +274,7 @@ tun3s explain --from flashed-2026-12-12 --to HEAD --note
 tun3s explain --what "Custom map 3"
 ```
 
-`tun3s explain` prints the text and asks before sending (`--yes` skips the question); `--note` keeps the answer in the workspace's `notes/`. With no parameter it explains every change, stock against the working ROM. `--prompt` prints the text and sends nothing, for pasting into any chat app; it works with AI off. In the workbench, `Space l x` explains the selected parameter's change, `Space l X` all changes (or the open diff), and `Space l w` what a parameter is; each opens a tab on the text first, where `Enter` sends it and `y` copies it.
+`tun3s explain` prints the text and asks before sending (`--yes` skips the question); `--note` keeps the answer in the workspace's `notes/`. With no parameter it explains every change, stock against the working ROM. `--prompt` prints the text and sends nothing, for pasting into any chat app; it works with AI off. In the workbench, `Space a x` explains the selected parameter's change, `Space a X` all changes (or the open diff), and `Space a w` what a parameter is; each opens a tab on the text first, where `Enter` sends it and `y` copies it.
 
 ### Files outside a workspace
 

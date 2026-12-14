@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                       Demo car
 ╭ Para╭ File ───────────────────────────────────────────────────╮──────────────╮
 │ / fi│ o  Open a file                                   Ctrl+O │              │
 │ Cate│ n  New workspace: name it and choose its files          │              │

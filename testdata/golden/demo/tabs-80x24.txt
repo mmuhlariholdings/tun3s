@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                       Demo car
 ╭ ▦ Boost target ● ─ ▦ Boost limit by gear ─ ▦ Torque request map ─────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                            0.0                  100.0 % │

@@ -47,7 +47,7 @@ const (
 	inputConfirm    // unsaved changes: save, discard or cancel
 	inputNewWS      // the new-workspace form
 	inputMenu       // the menu bar has focus (Space)
-	inputAI         // the Configure AI form
+	inputAI         // the AI form, or the question before turning AI off
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -60,7 +60,7 @@ type tab struct {
 	lc *learnView    // the help centre (Space l c)
 	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
-	ai *aiView       // an AI explanation (Space l x, X, w)
+	ai *aiView       // an AI explanation (Space a x, X, w)
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
 	// from is the tab this one was opened from (Enter in a revisions or
@@ -146,7 +146,7 @@ type Shell struct {
 	mb          *menuState    // the open menu
 	ms          *missionState // the training mode, once started (missions.go)
 	menuHits    []rect        // menu titles on the top bar, for clicks
-	ais         *aiSetup      // the Configure AI form, while open (aisetup.go)
+	ais         *aiSetup      // the AI form, while open (aisetup.go)
 
 	// post runs f on the UI goroutine and redraws; nil in tests, where
 	// AI answers arrive before sendAI returns.
@@ -1188,10 +1188,13 @@ func (s *Shell) keyHints() [][2]string {
 	case inputNewWS:
 		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"BS", "clear"}, {"Esc", "cancel"}}
 	case inputAI:
+		if s.ais != nil && s.ais.off {
+			return [][2]string{{"y", "turn off and delete the key"}, {"Esc", "keep"}}
+		}
 		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"type", "model, key"}, {"Esc", "cancel"}}
 	case inputMenu:
 		if s.mb != nil && !s.mb.open {
-			return [][2]string{{"f e v t l h", "open a menu"}, {"←→", "choose"}, {"Enter", "open"}, {"Esc", "close"}}
+			return [][2]string{{"f e v t l a h", "open a menu"}, {"←→", "choose"}, {"Enter", "open"}, {"Esc", "close"}}
 		}
 		return [][2]string{{"letter", "run"}, {"↑↓", "choose"}, {"←→", "menus"}, {"Enter", "run"}, {"Esc", "back"}}
 	case inputNone:

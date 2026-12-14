@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                       Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
@@ -21,4 +21,4 @@
 │ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  MENU  Boost › Boost target               tune.bin ● 7 changed · read-only demo
- f e v t l h open a menu   ←→ choose   Enter open   Esc close
+ f e v t l a h open a menu   ←→ choose   Enter open   Esc close

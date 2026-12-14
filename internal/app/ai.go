@@ -90,6 +90,8 @@ type Explainer interface {
 type AI struct {
 	Config     func() (AIConfig, error)
 	SaveConfig func(AIConfig) error
+	// ClearConfig forgets every AI setting: AI off, no model or provider.
+	ClearConfig func() error
 	// Key returns the key for a provider and where it came from, or ""
 	// when there is none. The key is never logged or shown.
 	Key     func(provider string) (key, source string, err error)
@@ -121,6 +123,32 @@ func (a AI) Settings() (AIConfig, string, error) {
 		src = ""
 	}
 	return cfg, src, nil
+}
+
+// Disable turns AI explanations off and forgets them: the settings and
+// the saved key file go. A key in an environment variable can't be
+// removed from here; Disable returns its name, or "".
+func (a AI) Disable() (envKey string, err error) {
+	if a.Config == nil || a.ClearConfig == nil || a.SaveKey == nil {
+		return "", ErrNoAI
+	}
+	cfg, err := a.Config()
+	if err != nil {
+		cfg = AIConfig{} // a broken ai: section is removed all the same
+	}
+	cfg = cfg.WithDefaults()
+	if err := a.SaveKey(cfg.Provider, ""); err != nil {
+		return "", fmt.Errorf("can't delete the key: %w", err)
+	}
+	if err := a.ClearConfig(); err != nil {
+		return "", err
+	}
+	if a.Key != nil {
+		if key, src, err := a.Key(cfg.Provider); err == nil && key != "" {
+			return src, nil
+		}
+	}
+	return "", nil
 }
 
 // Explainer returns a ready explainer: ErrAIOff unless AI is enabled,

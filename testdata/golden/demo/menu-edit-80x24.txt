@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                       Demo car
 ╭ ▦ Boost ta╭ Edit ─────────────────────────────────────────────────────╮──────╮
 │           │ u  Undo                                                 u │      │
 │  Value  Δ │ U  Redo                                         U  Ctrl+R │4 hPa │

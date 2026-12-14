@@ -26,6 +26,15 @@ func TestAIConfig(t *testing.T) {
 	if err != nil || !cfg.Enabled || cfg.Model != "claude-x" || cfg.Provider != "" || ui.Theme != "light" {
 		t.Fatalf("after SaveAI: %+v %v %+v", cfg, err, ui)
 	}
+	for range 2 { // a second clear finds nothing to do
+		if err := r.ClearAI(); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(filepath.Join(r.P.Config, "config.yaml"))
+		if cfg, _ := r.AI(); cfg.Enabled || cfg.Model != "" || strings.Contains(string(b), "ai:") || !strings.Contains(string(b), "light") {
+			t.Fatalf("after ClearAI: %+v\n%s", cfg, b)
+		}
+	}
 
 	write := func(s string) {
 		if err := os.WriteFile(filepath.Join(r.P.Config, "config.yaml"), []byte(s), 0o600); err != nil {

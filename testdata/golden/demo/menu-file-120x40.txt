@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Para╭ File ───────────────────────────────────────────────────╮──────────────────────╮╭ Inspector ───────────────────╮
 │ / fi│ o  Open a file                                   Ctrl+O │                      ││ Boost target                 │
 │  Cat│ n  New workspace: name it and choose its files          │                      ││ table · Boost · 8×8          │

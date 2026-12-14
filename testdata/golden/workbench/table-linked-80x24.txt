@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
 ╭ ▦ Linked axis 4x6 ───────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Value  Δ  Δ%  Stock                              0.0                  35.0  │
