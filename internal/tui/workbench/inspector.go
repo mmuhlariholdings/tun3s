@@ -74,6 +74,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				inspectLearn(pn, t.lc)
 				return
 			}
+			if t.ai != nil {
+				inspectAI(pn, t.ai)
+				return
+			}
 			if t.mv != nil {
 				inspectMissions(pn, s.ms, t.mv)
 				return

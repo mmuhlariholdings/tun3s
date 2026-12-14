@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+╭ Parameters ──────────── 18 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ u8 raw                       │
+│  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
+│ ▾ Scalars              1/7 ││ tune.bin compared with stock.bin                       ││                              │
+│   # u8 raw                 ││                                                        ││ Value     200                │
+│   # s8 raw                 ││ 3 changes from stock                                   ││ Stock     200                │
+│   # u16 BE scaled        ● ││  # u16 BE scaled           1234.5 → 1300.0 hPa         ││                              │
+│   # u16 LE offset          ││  ⚑ Mask 0x80               off → on                    ││ Limits                       │
+│   # s16 LE percent         ││  ▦ Embedded axes 8x8       2/64 cells · max +1.0 hPa   ││ Range     0 – 255            │
+│   # u32 LE raw             ││                                                        ││                              │
+│   # float32 LE      ╭ AI explanations ─────────────────────────────────────────────────────────╮on                   │
+│ ▾ Read-only         │ Off until you turn them on. tun3s connects only when you ask, shows the  │  xdf:0x1001         │
+│   # Non-monotonic   │ exact text first, and never sends the ROM, file paths or revisions.      │  0x000100           │
+│ ▾ Flags             │                                                                          │  u8                 │
+│   ⚑ Mask 0x01       │  Explanations  on · Enter turns them off                                 │  X                  │
+│   ⚑ Mask 0x80       │  Model         claude-opus-5-5                                           │                     │
+│   ⚑ Mask 0x0100     │  Key           from /home/me/.config/tun3s/claude.key · type to replace  │this?                │
+│ ▾ Tables            │                                                                          │  unknown (a guess)  │
+│   ▦ Gear labels 1x8 │  Save    Test connection                                                 │n't tell what this   │
+│   ▦ Embedded axes 8x│                                                                          │its name, unit or    │
+│   ▦ Column-major 16x│ The key is kept in a file only you can read; ANTHROPIC_API_KEY, when     │. Look for a         │
+│   ▦ Minor stride 10x│ set, wins.                                                               │ion in another       │
+│   ▦ RPM breakpoints │                                                                          │on for the same ECU, │
+│   ▦ Linked axis 4x6 │                                                                          │re it with stock in  │
+│ ▾ Custom            │                                                                          │                     │
+│   ▦ Custom map 1    ╰──────────────────────────────────────────────────────────────────────────╯ading a map (Space l │
+│                            ││                                                        ││ a)                           │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ LIST  Scalars › u8 raw                             tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
+ ↑↓ field   Enter choose   type model, key   Esc cancel

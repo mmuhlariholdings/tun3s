@@ -1,21 +1,21 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                    tun3s training car
+ tun3s  File  Edit  View  Table  Learn  Help                                                         tun3s training car
 ╭ Parameters ───────────── 7 ╮╭ ? Missions ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Training car                 │
 │  Category   Type   Changed ││ 4th gear and up                                        ││ A synthetic car that ships   │
-│ ▾ Limiters               2 ││ Mission 3 of 5 · 1 of 4 hints                          ││ with tun3s. Each mission     │
+│ ▾ Limiters               2 ││ Mission 3 of 5 · 0 of 4 tips                           ││ with tun3s. Each mission     │
 │   # Rev limiter            ││                                                        ││ starts it afresh from stock; │
 │   # Speed limiter          ││ The training car's Boost target is a table of rpm      ││ edits never touch your own   │
 │ ▾ Fuelling               1 ││ across and gear down. Low gears get less boost to keep ││ files.                       │
 │   # Injector flow          ││ traction.                                              ││                              │
 │ ▾ Boost                  1 ││                                                        ││ Goal      Boost target       │
 │   ▦ Boost target           ││ Add 10 % boost in 4th gear and up, from 3000 rpm, and  ││ Time      1:00               │
-│ ▾ Ignition               1 ││ leave everything else exactly as it is. Press Space m  ││                              │
-│   ▦ Ignition advance       ││ to check.                                              ││ Work in the parameter's own  │
+│ ▾ Ignition               1 ││ leave everything else exactly as it is. Press Space l  ││                              │
+│   ▦ Ignition advance       ││ k to check.                                            ││ Work in the parameter's own  │
 │ ▾ Torque                 1 ││                                                        ││ tab: { } switch tabs. Space  │
-│   ▦ Torque limit           ││ Hints                                                  ││ m checks the mission from    │
-│ ▾ Logs                   1 ││                                                        ││ anywhere.                    │
-│   ∿ training-log.csv       ││ • Open Boost target. Move with h j k l to 4th gear at  ││                              │
-│                            ││   3000 rpm.                                            ││                              │
+│   ▦ Torque limit           ││ Stuck? Press t here for a tip, or Space l t from any   ││ l k checks the mission from  │
+│ ▾ Logs                   1 ││ tab.                                                   ││ anywhere.                    │
+│   ∿ training-log.csv       ││                                                        ││                              │
+│                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -37,4 +37,4 @@
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  MISSION  Learn › Missions                   training.bin ● 0 changed · vs training.bin · checksum: not checked · saved
- { } tabs   c check   h hint   r restart   Esc missions   Space m check from anywhere   z zoom   Space menu   ^P find
+ { } tabs   c check   t tip   R restart   Esc missions   Space l k check from anywhere   z zoom   Space menu

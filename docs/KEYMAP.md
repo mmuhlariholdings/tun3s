@@ -2,9 +2,11 @@
 
 tun3s is a workbench (ADR-0017): a parameter list on the left, open parameters as tabs in the middle and an inspector on the right. `Tab` moves focus between panes and `Esc` steps back towards the list. You never need to remember more than three keys:
 
+- **`Space`** opens the menus: then a menu's letter, then an item's letter (ADR-0022).
 - **`Ctrl+P`** (or `:`) finds any parameter or action by name.
-- **`Space`** opens a menu of every action with its key.
 - **`?`** lists every key.
+
+No default needs a function key or `Alt`, so every key works in GNOME Terminal, macOS Terminal and iTerm2 without changing their settings.
 
 The key bar at the bottom shows the keys that matter where you are. Every binding maps to a named action, and `config.yaml` can remap single keys (M6): see *Remapping keys* below. The **M** column shows the milestone that delivers it. The M2 keys work in `tun3s open` and in `tun3s demo`; the M3 edit keys work in a workspace and in `tun3s open` (the demo is read-only and says so); the M4 keys need a workspace (`tun3s` with no arguments, after `tun3s init`), and in `tun3s open` they say so. *early* marks the log viewer, built ahead of M5 at the owner's request.
 
@@ -12,8 +14,8 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 
 | Key | Action | M |
 |---|---|---|
+| `Space` | The menus: see *Menus* | M2, ADR-0022 |
 | `Ctrl+P` / `:` | Command palette: fuzzy search over actions and parameters; Enter runs or opens | M2 |
-| `Space` | Actions menu (shows each action's key; later actions show their milestone) | M2 |
 | `/` | Filter the parameter list (focuses it) | M2 |
 | `Tab` / `Shift+Tab` | Next / previous pane; in split view, list → left half → right half | M2, M6 |
 | `{` / `}` | Previous / next open tab | M2 |
@@ -24,59 +26,82 @@ The key bar at the bottom shows the keys that matter where you are. Every bindin
 | `q` / `Ctrl+C` | Quit; with unsaved changes the first press warns and a second quits | M2, M3 |
 | `u` / `U` (`Ctrl+R`) | Undo / redo | M3 |
 | `Ctrl+O` | Open a file from disk: a ROM, stock ROM, definition or log. See *File picker* | M7 |
-| `F10` / `Alt`+letter | Menu bar: see *Menu bar* | M7 |
-| `F1` | Help centre: tuning fundamentals, guides and missions | M8 |
+| `Ctrl+S` | In a workspace: save a revision, with a generated message you can edit (typing replaces it). In `tun3s open`: save to the working ROM (`tune.bin` → `tune.working.bin`) | ADR-0022 |
 
-## Space menu
+## Menus (ADR-0022)
 
-| Key | Action | M |
-|---|---|---|
-| `Space f` | Find a parameter or command (same as `Ctrl+P`) | M2 |
-| `Space o` | Open a file (same as `Ctrl+O`) | M7 |
-| `Space /` | Filter the parameter list | M2 |
-| `Space c` | Show changed parameters only | M2 |
-| `Space g` / `Space k` | Group by category / by type | M2 |
-| `Space s` | Start screen (`j`/`k`, `PgUp`/`PgDn`, `Home`/`End` move through the changes; the list scrolls) | M2 |
-| `Space x` | Close the tab | M2 |
-| `Space n` / `Space i` | Toggle the parameter list / the inspector | M2 |
-| `Space z` | Zoom the focused pane | M2 |
-| `Space h` | Hex view of the parameter | M2 |
-| `Space w` | In a workspace: save a revision, with a generated message you can edit (typing replaces it). In `tun3s open`: save to the working ROM (`tune.bin` → `tune.working.bin`) | M3, M4 |
-| `Space r` | Revision history: see *Revisions and diffs* | M4 |
-| `Space e` | Export the ROM for flashing: asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. Refused while there are unsaved edits | M4 |
-| `Ctrl+P` *ws* (`:ws`) | List workspaces and switch to another (refused while there are unsaved edits) | M4 |
-| `Space l` | Open a datalog in the log viewer (in the demo: the sample log) | early |
-| `Ctrl+P` *overlay* | Overlay settings for the open table (the same as `O`); *cycle the overlay* is `o` | M5 |
-| `Space t` | Theme: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores | M6 |
-| `Space ?` / `Space q` | Help / quit | M2 |
-| `Ctrl+P` *new workspace* | New workspace: see *New workspace* | M7 |
-| `Space a` | *What is this parameter?*: open the help-centre article for the selected or open parameter | M8 |
-| `Space m` | Check the running mission: see *Missions* | M8 |
+The menus sit at the left of the top bar: File, Edit, View, Table, Learn and Help. They never collapse: the file state lives on the right of the status line (ADR-0021).
+
+`Space` gives the bar focus and each title shows its letter. A menu's letter opens it, and each item shows its letter on the left and its direct key, if it has one, on the right. So every action is `Space`, a menu letter and an item letter, and browsing the menus teaches the letters.
+
+| Key | Action |
+|---|---|
+| `Space` | Give the bar focus (`Space` again, or `Esc`, closes it) |
+| `f` `e` `v` `t` `l` `h` | Open File, Edit, View, Table, Learn or Help |
+| the item's letter | Run it |
+| `← →` (`Tab`) | Previous / next menu |
+| `↑ ↓` (`Ctrl+P` / `Ctrl+N`), `Home` `End` | Move through the items |
+| `Enter` | Open the menu, or run the item |
+| `Esc` | Step back: from a menu to the titles, then close |
+
+Click a title to open it, an item to run it, anywhere else to close. Edit and Table items act on the open tab exactly as their keys do.
+
+| Menu | Items |
+|---|---|
+| `f` File | `o` open a file (`Ctrl+O`) · `n` new workspace · `w` workspaces (`:ws`) · `s` save (`Ctrl+S`) · `r` revision history · `e` export · `l` open a log · `q` quit |
+| `e` Edit | `u` undo · `U` redo · `=` set · `+` add · `-` subtract · `*` multiply · `%` percentage · `]` `[` step up / down · `y` copy · `p` paste · `r` revert to stock · `k` lock or unlock |
+| `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
+| `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
+| `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor · `x` explain this change (AI) · `X` explain all changes (AI) · `w` what is this parameter? (AI) · `s` set up AI explanations |
+| `h` Help | `?` keys · `f` find (`Ctrl+P`) |
+
+So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
+
+*Export* asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. It is refused while there are unsaved edits. *Start screen*: `j`/`k`, `PgUp`/`PgDn`, `Home`/`End` move through the changes. *Theme*: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores. *Open a log* in the demo opens the sample log.
 
 ## Help centre (M8)
 
-`F1` (or Learn → *Help centre*) opens the help centre as a tab: the fundamentals of tuning, then *Coming from …* guides for users of other editors. Everything in it is embedded in the binary and works offline; the same Markdown is in `docs/learn/` and `docs/guides/`.
+Learn → *Help centre* (`Space l c`) opens the help centre as a tab: the fundamentals of tuning, then *Coming from …* guides for users of other editors. Everything in it is embedded in the binary and works offline; the same Markdown is in `docs/learn/` and `docs/guides/`.
 
 | Key | Action | M |
 |---|---|---|
 | `j k` / `↑ ↓`, `PgUp PgDn`, `g` / `G` | Contents: choose an article | M8 |
 | `Enter` / `l` / `→` | Read it | M8 |
-| `j k`, `PgDn` / `Space`, `PgUp`, `g` / `G` | In an article: scroll, page, top, end | M8 |
+| `j k`, `PgDn` / `Ctrl+D`, `PgUp` / `Ctrl+U`, `g` / `G` | In an article: scroll, page, top, end | M8 |
 | `n` / `]`, `p` / `[` | Next / previous article | M8 |
 | `h` / `←` / `Esc` | Back to the contents; `Esc` there goes back to the list | M8 |
 
-The inspector's *What is this?* section guesses, offline, what the selected parameter controls (boost, fuelling, ignition timing, knock control, torque, pedal, limiter or idle) from its name, category, unit and axes, labels the guess as a guess with its reasons, and warns when a parameter looks like a custom or template entry (a name such as *Custom map*, an address of 0, or one laid over several other parameters). The definition's own description, when it has one, is shown above it. `Space a` opens the matching article.
+The inspector's *What is this?* section guesses, offline, what the selected parameter controls (boost, fuelling, ignition timing, knock control, torque, pedal, limiter or idle) from its name, category, unit and axes, labels the guess as a guess with its reasons, and warns when a parameter looks like a custom or template entry (a name such as *Custom map*, an address of 0, or one laid over several other parameters). The definition's own description, when it has one, is shown above it. `Space l a` opens the matching article.
+
+## AI explanations (M9, ADR-0018)
+
+Off until you turn them on. Learn → *Set up AI explanations* (`Space l s`) opens a form: turn them on, name the model (default `claude-opus-5-5`) and type or paste a key, which is masked and kept in a file only you can read, never in `config.yaml`. `↑ ↓` / `Tab` move between fields, `Enter` toggles, saves or tests the connection (which sends no tune data), `Esc` cancels. `ANTHROPIC_API_KEY`, when set, takes precedence over the file.
+
+*Explain this change* (`Space l x`) explains the selected parameter's change from stock; *Explain all changes* (`Space l X`) explains the open diff tab's changes, or else the whole ROM against stock; *What is this parameter? (AI)* (`Space l w`) asks what a parameter is, adding the offline guess and its neighbours' names. Each opens the **AI tab** on the exact text that would be sent: parameter names, descriptions, units, axes and values, never the ROM, file paths or revisions.
+
+| Key | Action | M |
+|---|---|---|
+| `Enter` | Send the text shown; after a failure, try again | M9 |
+| `y` | Copy the text, for any chat app (all there is with AI off); on an answer, copy the answer | M9 |
+| `j k`, `PgDn` / `Ctrl+D`, `PgUp` / `Ctrl+U`, `g` / `G` | Scroll, page, top, end | M9 |
+| `Esc` | While asking: cancel | M9 |
+| `s` | Save the answer as a workspace note (`notes/`, committed) | M9 |
+| `p` | Show the text that was sent again | M9 |
+| `x` | Close the tab | M2 |
+
+Answers are labelled AI-generated: they can be wrong, and tun3s doesn't judge whether a tune is safe.
 
 ## Missions (M8)
 
-Learn → *Missions* (or *Missions* on the launcher) lists game-style assignments played on a synthetic **training car** that ships with tun3s. Starting a mission opens the car afresh from stock with its log; nothing you own is opened or written. Work in the parameter's own tab as usual, then press `Space m` from anywhere to check: a wrong attempt says what is off (cells outside the region changed, a cell off by how much, a step too large).
+Learn → *Missions* (or *Missions* on the launcher) lists game-style assignments played on a synthetic **training car** that ships with tun3s. Starting a mission opens the car afresh from stock with its log; nothing you own is opened or written. Work in the parameter's own tab as usual, then press `Space l k` from anywhere to check: a wrong attempt says what is off (cells outside the region changed, a cell off by how much, a step too large).
 
 | Key | Action | M |
 |---|---|---|
 | `j k` / `↑ ↓`, `Enter` | The list: choose and start a mission | M8 |
-| `c` / `Space m` | Check the mission | M8 |
-| `h` | Reveal the next hint | M8 |
-| `r` | Restart the mission (the car goes back to stock) | M8 |
+| `c` / `Space l k` | Check the mission | M8 |
+| `t` / `Space l t` | Show the next tip; `Space l t` shows it from any tab, and a failed check points to it | M8 |
+| `PgDn` / `Ctrl+D`, `PgUp` / `Ctrl+U` | Page | M8 |
+| `R` | Restart the mission (the car goes back to stock) | M8 |
 | `n` | After a mission: start the next one | M8 |
 | `Esc` | Back to the list; `Esc` there goes back to the parameter list | M8 |
 | `{` `}` | Switch between the mission and the tabs you work in | M2 |
@@ -105,30 +130,15 @@ From the palette (*new workspace*), the File menu, or the launcher. A form asks 
 
 `tun3s` with no workspace yet, in a terminal, opens the **launcher**: *New workspace*, *Open files*, *Try the demo* and your recent sessions. `↑ ↓` choose and `Enter` opens.
 
-## Menu bar (M7)
-
-The menus sit at the left of the top bar: File, Edit, View, Table, Log, Learn and Help. They never collapse: the file state lives on the right of the status line (ADR-0021). Each menu lists actions with their key on the right, so browsing them teaches the keys; actions that arrive later show their milestone. The Learn menu holds the help centre, *What is this parameter?*, the missions and the guides.
-
-| Key | Action | M |
-|---|---|---|
-| `F10` | Open the File menu (`F10` again closes) | M7 |
-| `Alt+F` `Alt+E` `Alt+V` `Alt+T` `Alt+O` `Alt+L` `Alt+H` | Open File, Edit, View, Table, L*o*g, Learn, Help | M7 |
-| `↑ ↓` (`j k`) | Move | M7 |
-| `← →` (`h l`, `Tab`) | Previous / next menu | M7 |
-| `Enter` | Run the item | M7 |
-| `Esc` | Close | M7 |
-
-Click a title to open it, an item to run it, anywhere else to close. Edit and Table items act on the open tab exactly as their keys do. Some terminals send `Alt` as `Esc` then the key, or not at all (macOS Terminal: enable *Use Option as Meta key*; iTerm2: set Option to *Esc+*); `F10` and the mouse always work.
-
 ## Revisions and diffs (M4)
 
-`Space r` opens the revision history as a tab, newest first.
+`Space f r` opens the revision history as a tab, newest first.
 
 | Key | Action | M |
 |---|---|---|
 | `j k` / `↑ ↓`, `g` / `G` | Move | M4 |
 | `Enter` | Open a diff tab of what the revision changed (against the one before it) | M4 |
-| `m` | Mark the revision (◆); `Enter` on another then compares the two, older → newer. `m` on the marked one clears it | M4 |
+| `v` | Mark the revision (◆); `Enter` on another then compares the two, older → newer. `v` on the marked one clears it | M4 |
 | `s` | Compare the stock ROM with the revision | M4 |
 
 In a diff tab, `j k` (`g` / `G`) move through the changed parameters and `Enter` on a table opens its cell diff: a read-only table tab in Δ mode, where Δ is the newer revision minus the older and *Stock* shows the older. On a scalar or flag, `Enter` shows its change. `Esc` goes back the way you came: cell diff → diff → revisions → the list. Tabs opened from the list, the palette or the Space menu go straight to the list.
@@ -143,7 +153,7 @@ In a diff tab, `j k` (`g` / `G`) move through the changed parameters and `Enter`
 | `Enter` / `l` / `→` | Open the parameter, or unfold a group | M2 |
 | `Enter` on a group | Fold or unfold it | M2 |
 | `h` / `←` | Fold the group | M2 |
-| `o` | Group by category → type → changed (like TunerPro's parameter tree) | M2 |
+| `c` | Group by category → type → changed (like TunerPro's parameter tree) | M2 |
 
 While the filter has focus, type to narrow the list, `↑ ↓` (`Ctrl+P` / `Ctrl+N`) move, `Enter` opens and keeps the filter, `Esc` clears it, and `Backspace` on an empty filter leaves it.
 
@@ -162,7 +172,7 @@ You can combine them: `/c:boost m: target`.
 
 ## Log viewer
 
-Opened with `Space l`, from a log in the parameter list, or with `tun3s log FILE.csv`. Logs are read-only.
+Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FILE.csv`. Logs are read-only.
 
 | Key | Action | M |
 |---|---|---|
@@ -226,18 +236,19 @@ Every edit is one undo step. An edit that would take any value outside the param
 
 ## Hex view
 
-Opened with `Space h` for the selected or open parameter. It shows the parameter's bytes with four rows of neighbours on each side: the parameter's bytes are bright, and bytes that differ from stock are amber and underlined.
+Opened with `Space v h` for the selected or open parameter. It shows the parameter's bytes with four rows of neighbours on each side: the parameter's bytes are bright, and bytes that differ from stock are amber and underlined.
 
 | Key | Action | M |
 |---|---|---|
 | `j k` / `↑ ↓` | Scroll | M2 |
-| `PgUp PgDn` | Page | M2 |
+| `PgUp PgDn` (`Ctrl+U` `Ctrl+D`) | Page | M2 |
 | `g g` / `G` (`Home` / `End`) | Top / bottom | M2 |
 
 ## Mouse
 
 | Gesture | Action | M |
 |---|---|---|
+| Click a menu title | Open the menu (click an item to run it) | M7 |
 | Click a parameter | Open it | M2 |
 | Click a tab, mode or grouping segment | Switch to it | M2 |
 | Click a cell | Move the cursor there | M2 |
@@ -259,13 +270,13 @@ steps:                   # ] and [ step by these, per unit
   rpm: 100
 ```
 
-`tun3s keys` lists every action with its context (global, list or table) and its key, with your overrides applied and any problems at the end. A key is one character, `space`, `ctrl+LETTER`, `alt+LETTER`, or a named key: `esc`, `tab`, `backtab`, `enter`, `backspace`, `up`, `down`, `left`, `right`, `pgup`, `pgdn`, `home`, `end`, `f1` to `f12` (M7, ADR-0020). An override adds a key: the default keeps working. It can't take another action's default key where both work (a global action can't take `y`, the table's copy key), but a list or table action may take a global key, which then means that action in its own context only (`list.group: space` groups the list, and `Space` still opens the menu everywhere else). Table keys also work on scalar and flag cards. Key sequences (`g g`, `g a`) and the keys after `Space` can't be remapped. Unknown action names, keys tun3s can't read, keys already taken and two overrides on one key are printed when tun3s starts and ignored; the alphabetically first override keeps a contested key.
+`tun3s keys` lists every action with its context (global, list or table) and its key, with your overrides applied and any problems at the end. A key is one character, `space`, `ctrl+LETTER`, `alt+LETTER`, or a named key: `esc`, `tab`, `backtab`, `enter`, `backspace`, `up`, `down`, `left`, `right`, `pgup`, `pgdn`, `home`, `end`, `f1` to `f12` (M7, ADR-0020). An override adds a key: the default keeps working. It can't take another action's default key where both work (a global action can't take `y`, the table's copy key), but a list or table action may take a global key, which then means that action in its own context only (`list.group: space` groups the list, and `Space` still opens the menu everywhere else). Table keys also work on scalar and flag cards. Key sequences (`g g`, `g a`) and the letters inside the menus can't be remapped. Unknown action names, keys tun3s can't read, keys already taken and two overrides on one key are printed when tun3s starts and ignored; the alphabetically first override keeps a contested key.
 
-Since M7 every key is a named action, including `back` (`Esc`), `pane.next` / `pane.prev` (`Tab` / `Shift+Tab`), `cursor.up` … `cursor.right` (the arrows), `page.up`, `page.down`, `page.top`, `page.bottom`, `confirm` (`Enter`), `erase` (`Backspace`), `open.file` (`Ctrl+O`), `menubar` (`F10`) and `help.centre` (`F1`). An override of one of these named keys also works inside dialogs, the palette, the picker and the menus: a remapped `back` closes them as `Esc` does. Plain characters are never remapped inside dialogs, so you can still type them. The key bar, the menus, the palette and help show your keys.
+Since M7 every key is a named action, including `back` (`Esc`), `pane.next` / `pane.prev` (`Tab` / `Shift+Tab`), `cursor.up` … `cursor.right` (the arrows), `page.up`, `page.down`, `page.top`, `page.bottom`, `confirm` (`Enter`), `erase` (`Backspace`), `open.file` (`Ctrl+O`), `save` (`Ctrl+S`), `menu` (`Space`; `menubar`, its name before ADR-0022, still works) and `help.centre`, which has no default key but can be given one (`help.centre: f1`). An override of one of these named keys also works inside dialogs, the palette, the picker and the menus: a remapped `back` closes them as `Esc` does. Plain characters are never remapped inside dialogs, so you can still type them. The key bar, the menus, the palette and help show your keys.
 
-### Keyboards without Esc, Tab, arrows, F-keys or brackets
+### Keyboards without Esc, Tab, arrows or brackets
 
-Some keyboards, such as those on some phones, have no `Esc`, `Tab`, arrows, F-keys or `= [ ] { }`. Copy this into `config.yaml` and every action stays in reach:
+Some keyboards, such as those on some phones, have no `Esc`, `Tab`, arrows or `= [ ] { }`. No default needs an F-key (ADR-0022). Copy this into `config.yaml` and every action stays in reach:
 
 ```yaml
 keymap:
@@ -277,7 +288,6 @@ keymap:
   table.set: s          # =
   table.step.down: "("  # [
   table.step.up: ")"    # ]
-  menubar: alt+m        # F10
 ```
 
-Tables still move with `h j k l`, lists with `j k`, and the palette (`Ctrl+P`) reaches everything else. tun3s needs a terminal of at least 80×24 (ADR-0016).
+Tables still move with `h j k l`, lists with `j k`, the menus open with `Space` and move with `Ctrl+P` / `Ctrl+N`, and the palette (`Ctrl+P`) reaches everything else. tun3s needs a terminal of at least 80×24 (ADR-0016).

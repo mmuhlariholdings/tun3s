@@ -19,7 +19,7 @@ tun3s
 
 - `Ctrl+P` finds any parameter or command by name. `/` filters the list; `c:boost` keeps one category.
 - `Enter` opens a parameter in a tab. `Tab` moves between the list, the tabs and the inspector. `Esc` steps back.
-- `Space` lists every action with its key, and `F10` opens the menus.
+- `Space` opens the menus: a menu's letter, then the item's letter. Every item shows its letter, so you can browse and learn as you go.
 - The inspector on the right explains whatever is selected.
 
 ## Make a change
@@ -34,9 +34,9 @@ Values outside the definition's limits are refused; add `!` to clamp instead.
 
 ## Save, compare, export
 
-- `Space w` saves a revision with a message.
-- `Space r` lists revisions; `Enter` shows what one changed.
-- `Space e` exports a ROM for flashing, with a diff summary and checksum status.
+- `Ctrl+S` saves a revision with a message.
+- `Space f r` lists revisions; `Enter` shows what one changed.
+- `Space f e` exports a ROM for flashing, with a diff summary and checksum status.
 
 ## Check with a log
 

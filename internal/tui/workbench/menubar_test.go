@@ -5,52 +5,103 @@ import (
 	"testing"
 )
 
+// TestMenuBarKeys is ADR-0022's menu: Space gives the bar focus, a menu's
+// letter opens it, an item's letter runs it, and Esc steps back a level.
 func TestMenuBarKeys(t *testing.T) {
 	hs := newHarness(t, 160, 40)
-	hs.wantScreen("File", "Edit", "View", "Table", "Log", "Learn", "Help")
-	hs.noScreen("≡ Menu")
-	hs.press("<F10>")
-	hs.wantScreen("Open a file", "Ctrl+O", "New workspace", "Quit")
+	hs.wantScreen("File", "Edit", "View", "Table", "Learn", "Help")
+	hs.noScreen(" Log ", "≡ Menu")
+	hs.press("<Space>")
+	if hs.s.input != inputMenu || hs.s.mb.open {
+		t.Fatal("Space should give the bar focus, with no menu open")
+	}
+	hs.wantScreen("f e v t l h", "open a menu")
+	hs.press("x")
+	hs.wantToast("No menu on x")
+	hs.press("f")
+	hs.wantScreen("Open a file", "Ctrl+O", "New workspace", "Ctrl+S", "Quit")
 	hs.press("<Right>")
 	hs.wantScreen("Undo", "Set the selected values")
 	hs.press("<Left><Left>")
 	hs.wantScreen("Keys and help")
 	hs.press("<Esc>")
+	if hs.s.input != inputMenu || hs.s.mb.open {
+		t.Fatal("Esc in a menu should step back to the titles")
+	}
+	hs.press("<Esc>")
 	if hs.s.input != inputNone {
-		t.Fatal("Esc should close the menu")
+		t.Fatal("Esc on the titles should close the bar")
+	}
+	hs.press("<Space><Space>")
+	if hs.s.input != inputNone {
+		t.Fatal("Space again should close the bar")
 	}
 
-	// Alt+letter opens a menu; Enter runs the item.
-	hs.press("<A-v>")
-	if hs.s.mb == nil || menus[hs.s.mb.menu].name != "View" {
-		t.Fatal("Alt+v should open View")
+	// An item's letter runs it: Space v i toggles the inspector.
+	hs.press("<Space>vi")
+	if hs.s.showInspector || hs.s.input != inputNone {
+		t.Fatal("the item's letter should run it and close the menu")
+	}
+	hs.press("<Space>vq")
+	hs.wantToast("Nothing on q in View")
+	hs.press("<Esc><Esc>")
+
+	// Arrows and Enter work too.
+	hs.press("<Space><Right><Right><Enter>")
+	if menus[hs.s.mb.menu].name != "View" || !hs.s.mb.open {
+		t.Fatal("→ → Enter should open View")
 	}
 	for hs.s.mb.items[hs.s.mb.sel].title != "Toggle the inspector" {
 		hs.press("<Down>")
 	}
 	hs.press("<Enter>")
-	if hs.s.showInspector || hs.s.input != inputNone {
-		t.Fatal("the menu item should run and close the menu")
+	if !hs.s.showInspector || hs.s.input != inputNone {
+		t.Fatal("Enter should run the item and close the menu")
 	}
 
 	// Edit items act on the open table, as their keys would.
-	hs.press("<Enter><A-e>")
-	for hs.s.mb.items[hs.s.mb.sel].title != "Set the selected values" {
-		hs.press("<Down>")
-	}
-	hs.press("<Enter>")
+	hs.press("<Enter><Space>e=")
 	hs.wantToast("read-only") // the demo
 	hs = newFixtureHarness(t, 160, 40, true)
-	hs.press("/u16 BE scaled<Enter><A-e>")
-	for hs.s.mb.items[hs.s.mb.sel].title != "Set the selected values" {
-		hs.press("<Down>")
-	}
-	hs.press("<Enter>")
+	hs.press("/u16 BE scaled<Enter><Space>e=")
 	hs.wantScreen("Set to")
 
 	// Missions need the training car, which this host doesn't offer.
-	hs.press("<Esc><Esc><A-l><Down><Down><Enter>")
+	hs.press("<Esc><Esc><Space>lm")
 	hs.wantToast("training car")
+}
+
+// TestEveryMenuItemHasALetter keeps ADR-0022's promise: every item can be
+// run by its letter, and no two items of a menu share one.
+func TestEveryMenuItemHasALetter(t *testing.T) {
+	seen := map[rune]bool{}
+	for _, m := range menus {
+		if seen[m.letter] {
+			t.Errorf("two menus on %c", m.letter)
+		}
+		seen[m.letter] = true
+	}
+	for i, m := range menus {
+		letters := map[rune]string{}
+		items := menuItems(i)
+		if len(items) == 0 {
+			t.Errorf("%s is empty", m.name)
+		}
+		for _, a := range items {
+			if a.letter == 0 {
+				t.Errorf("%s: %q has no letter", m.name, a.title)
+			}
+			if other, ok := letters[a.letter]; ok {
+				t.Errorf("%s: %q and %q share %c", m.name, other, a.title, a.letter)
+			}
+			letters[a.letter] = a.title
+		}
+	}
+	for _, a := range actions {
+		if a.menu == "" {
+			t.Errorf("%q is in no menu", a.title)
+		}
+	}
 }
 
 func TestMenuBarNarrowAndMouse(t *testing.T) {
@@ -58,7 +109,7 @@ func TestMenuBarNarrowAndMouse(t *testing.T) {
 	// status line, shortened at 80 columns but never without the ROM.
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		hs := newHarness(t, size[0], size[1])
-		if top := strings.SplitN(hs.screen(), "\n", 2)[0]; !strings.Contains(top, " File  Edit  View  Table  Log  Learn  Help ") || strings.Contains(top, "≡") {
+		if top := strings.SplitN(hs.screen(), "\n", 2)[0]; !strings.Contains(top, " File  Edit  View  Table  Learn  Help ") || strings.Contains(top, "≡") {
 			t.Fatalf("%v top bar: %q", size, top)
 		}
 		hs.wantScreen("tune.bin ● 7", "read-only demo")
@@ -90,7 +141,7 @@ func TestMenuBarNarrowAndMouse(t *testing.T) {
 	if hs.s.showNav {
 		t.Fatal("clicking an item should run it")
 	}
-	hs.press("<A-h>")
+	hs.press("<Space>h")
 	hs.click(150, 30)
 	if hs.s.input != inputNone {
 		t.Fatal("clicking elsewhere should close the menu")

@@ -11,7 +11,7 @@ TunerPro users will feel at home: tun3s reads the same XDF definitions and bin f
 | Parameter tree by category | The parameter list; `o` groups by category, type or changed |
 | Table, constant, flag | Table, scalar, flag |
 | Compare with another bin | Every view shows stock beside the value; `2` shows Δ in a table |
-| Saving the bin | `Space w` saves a revision; `Space e` exports a ROM to flash |
+| Saving the bin | `Ctrl+S` saves a revision; `Space f e` exports a ROM to flash |
 | Checksum plugin | tun3s doesn't correct checksums: your flash tool does |
 
 ## Doing the same things

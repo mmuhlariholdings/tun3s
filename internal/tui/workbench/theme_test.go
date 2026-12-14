@@ -68,9 +68,9 @@ func TestThemesPaintTheirBackground(t *testing.T) {
 func TestThemePickerSaysWhereHeatmapsShow(t *testing.T) {
 	resetTheme(t)
 	hs := newHarness(t, 120, 40)
-	hs.press("<Space>t")
+	hs.press("<Space>vm")
 	hs.wantScreen("Heatmaps colour tables")
-	hs.press("<Esc>/boost<Enter><Space>t")
+	hs.press("<Esc>/boost<Enter><Space>vm")
 	hs.noScreen("Heatmaps colour tables")
 }
 
@@ -83,7 +83,7 @@ func TestThemeCoversTheScreen(t *testing.T) {
 		hs.press("/embedded<Enter>P<Space>")
 		wantCovered(t, hs, name+" table")
 		lv := newHarness(t, 120, 40)
-		lv.press("<Space>l") // the log viewer, with its own drawing code
+		lv.press("<Space>fl") // the log viewer, with its own drawing code
 		lv.wantScreen("LOG")
 		wantCovered(t, lv, name+" log viewer")
 	}
@@ -105,7 +105,7 @@ func wantCovered(t *testing.T, hs *harness, what string) {
 func TestThemePickerSwatches(t *testing.T) {
 	resetTheme(t)
 	hs := newHarness(t, 120, 40)
-	hs.press("<Space>t")
+	hs.press("<Space>vm")
 	x, y := hs.find("› dark   · thermal")
 	hs.screen()
 	cells, w, _ := hs.sim.GetContents()

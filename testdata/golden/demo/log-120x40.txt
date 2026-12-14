@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cursor  0:00.0               │
 │  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed       825 rpm │

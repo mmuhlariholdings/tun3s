@@ -10,7 +10,7 @@ import (
 )
 
 // WithUI sets how the workbench reads its settings from config.yaml (theme,
-// heatmap, steps, keymap) and keeps a theme chosen with Space t.
+// heatmap, steps, keymap) and keeps a theme chosen with Space v m.
 func WithUI(load func() (app.UI, error), save func(app.UI) error) Option {
 	return func(c *config) { c.loadUI, c.saveUI = load, save }
 }
@@ -18,7 +18,7 @@ func WithUI(load func() (app.UI, error), save func(app.UI) error) Option {
 // settings loads the workbench settings. A problem is a warning on stderr:
 // the workbench still opens, with the defaults for what it couldn't use.
 func (c *config) settings(cmd *cobra.Command) workbench.Settings {
-	st := workbench.Settings{SaveUI: c.saveUI, Host: c.host()}
+	st := workbench.Settings{SaveUI: c.saveUI, Host: c.host(), AI: c.ai}
 	if c.loadUI != nil {
 		ui, err := c.loadUI()
 		if err != nil {

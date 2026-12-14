@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # u8 raw ● ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u8 raw                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 255            │
@@ -18,7 +18,7 @@
 │                     │ › edit: u8 raw▏                                                          │on for the same ECU, │
 │                     │                                                                          │re it with stock in  │
 │                     │ 1 parameter, 1 byte                                                      │                     │
-│                     │   u8 raw: 200 → 201                                                      │ading a map (Space   │
+│                     │   u8 raw: 200 → 201                                                      │ading a map (Space l │
 │                     ╰──────────────────────────────────────────────────────────────────────────╯                     │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

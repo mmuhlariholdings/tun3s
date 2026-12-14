@@ -22,8 +22,21 @@ import (
 // unless another override takes it.
 
 // keyAction is a remappable action: its name, context and default key.
+// An action with no default key can still be given one; its override runs
+// the action directly (see runKeyAction).
 type keyAction struct {
 	name, ctx, key string
+}
+
+// keyNameAliases are action names from before ADR-0022 that still work in
+// config.yaml: menubar was F10, and is now the menu on Space.
+var keyNameAliases = map[string]string{"menubar": "menu"}
+
+// runKeyAction runs an action that has no default key.
+func (s *Shell) runKeyAction(name string) {
+	if name == "help.centre" {
+		s.openLearn()
+	}
 }
 
 // Contexts: global keys work wherever no dialog is open; list keys in the
@@ -51,8 +64,8 @@ var keyActions = []keyAction{
 	{"pane.next", ctxGlobal, "tab"},
 	{"pane.prev", ctxGlobal, "backtab"},
 	{"open.file", ctxGlobal, "ctrl+o"},
-	{"menubar", ctxGlobal, "f10"},
-	{"help.centre", ctxGlobal, "f1"},
+	{"save", ctxGlobal, "ctrl+s"},
+	{"help.centre", ctxGlobal, ""}, // no default key: the Learn menu has it (ADR-0022)
 	{"cursor.up", ctxGlobal, "up"},
 	{"cursor.down", ctxGlobal, "down"},
 	{"cursor.left", ctxGlobal, "left"},
@@ -70,7 +83,7 @@ var keyActions = []keyAction{
 	{"list.open", ctxList, "l"},
 	{"list.top", ctxList, "g"},
 	{"list.bottom", ctxList, "G"},
-	{"list.group", ctxList, "o"},
+	{"list.group", ctxList, "c"},
 
 	{"table.left", ctxTable, "h"},
 	{"table.down", ctxTable, "j"},
@@ -235,8 +248,20 @@ func buildKeymap(m map[string]string) (map[string]string, []string) {
 	defaults := map[string]string{} // context|default key → action
 	for _, a := range keyActions {
 		byName[a.name] = a
-		defaults[a.ctx+"|"+a.key] = a.name
+		if a.key != "" {
+			defaults[a.ctx+"|"+a.key] = a.name
+		}
 	}
+	renamed := map[string]string{}
+	for n, k := range m {
+		if to, ok := keyNameAliases[n]; ok {
+			if _, both := m[to]; !both {
+				n = to
+			}
+		}
+		renamed[n] = k
+	}
+	m = renamed
 	names := make([]string, 0, len(m))
 	for n := range m {
 		names = append(names, n)
@@ -253,7 +278,7 @@ func buildKeymap(m map[string]string) (map[string]string, []string) {
 		}
 		k, ok := parseKey(m[n])
 		if !ok {
-			problems = append(problems, fmt.Sprintf("keymap: %s: %q is not a key (use one character, space, ctrl+letter, alt+letter or a named key such as esc, tab or f10)", n, m[n]))
+			problems = append(problems, fmt.Sprintf("keymap: %s: %q is not a key (use one character, space, ctrl+letter, alt+letter or a named key such as esc, tab or f2)", n, m[n]))
 			continue
 		}
 		// Defaults keep working, so an override must not take another
@@ -280,7 +305,10 @@ func buildKeymap(m map[string]string) (map[string]string, []string) {
 			continue
 		}
 		taken[a.ctx+"|"+k] = n
-		if k != a.key {
+		switch {
+		case a.key == "":
+			out[a.ctx+"|"+k] = "@" + n // runs the action itself
+		case k != a.key:
 			out[a.ctx+"|"+k] = a.key
 		}
 	}
@@ -306,6 +334,7 @@ func overlapping(ctx string) []string {
 }
 
 // remap translates a pressed key through the overrides for where focus is.
+// It returns nil when the override ran an action with no default key.
 func (s *Shell) remap(ev *tcell.EventKey) *tcell.EventKey {
 	if len(s.keys) == 0 {
 		return ev
@@ -317,6 +346,11 @@ func (s *Shell) remap(ev *tcell.EventKey) *tcell.EventKey {
 	ctx := s.keyCtx()
 	for _, c := range []string{ctx, ctxGlobal} {
 		if d, ok := s.keys[c+"|"+k]; ok && c != "" {
+			if name, ok := strings.CutPrefix(d, "@"); ok {
+				s.toast = ""
+				s.runKeyAction(name)
+				return nil
+			}
 			return eventFor(d)
 		}
 	}
@@ -387,9 +421,18 @@ func (s *Shell) showKeys(label string) string {
 func KeymapLines(overrides map[string]string) []string {
 	var out []string
 	for _, a := range keyActions {
-		key := a.key
-		if k, ok := parseKey(overrides[a.name]); ok {
-			key = k + " (default " + a.key + ")"
+		key, def := a.key, a.key
+		if def == "" {
+			key, def = "-", "none"
+		}
+		over, ok := overrides[a.name]
+		for old, to := range keyNameAliases {
+			if to == a.name && !ok {
+				over, ok = overrides[old]
+			}
+		}
+		if k, ok := parseKey(over); ok {
+			key = k + " (default " + def + ")"
 		}
 		out = append(out, fmt.Sprintf("%-24s %-7s %s", a.name, a.ctx, key))
 	}

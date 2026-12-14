@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+╭ Parameters ───────────── 1 ╮╭ # u8 raw ─ ? AI: Explain u8 raw ───────────────────────╮╭ Inspector ───────────────────╮
+│ / u8 raw                   ││                                                        ││ AI explanation               │
+│  Category   Type   Changed ││ Explain u8 raw                                         ││ Only the text shown is sent: │
+│ ▾ Scalars                1 ││ This exact text goes to claude-opus-5-5. Enter    93%  ││ parameter names,             │
+│   # u8 raw                 ││ sends it, y copies it.                                 ││ descriptions, units, axes    │
+│                            ││                                                        ││ and values. Never the ROM,   │
+│                            ││ ── message ──                                          ││ file paths or revision       │
+│                            ││ Definition: tun3s synthetic fixture                    ││ history.                     │
+│                            ││                                                        ││                              │
+│                            ││ Parameter: u8 raw                                      ││ Answers are AI-generated and │
+│                            ││ Kind: scalar                                           ││ can be wrong. tun3s doesn't  │
+│                            ││ Category: Scalars                                      ││ judge whether a tune is      │
+│                            ││                                                        ││ safe.                        │
+│                            ││ Stock: 200                                             ││                              │
+│                            ││ Now: 200                                               ││                              │
+│                            ││                                                        ││                              │
+│                            ││ This parameter is unchanged from stock. Explain what   ││                              │
+│                            ││ it does and what changing it would mean.               ││                              │
+│                            ││                                                        ││                              │
+│                            ││ ── instructions, the same for every request ──         ││                              │
+│                            ││ You explain ECU calibration parameters and changes to  ││                              │
+│                            ││ people tuning their own car in tun3s, a calibration    ││                              │
+│                            ││ editor for TunerPro definitions. You get metadata from ││                              │
+│                            ││ the definition (names, descriptions, categories,       ││                              │
+│                            ││ units, axes) and engineering values, never the ROM     ││                              │
+│                            ││ itself.                                                ││                              │
+│                            ││                                                        ││                              │
+│                            ││ Explain in plain words what the parameter does in the  ││                              │
+│                            ││ engine's control, and what a change means in practice: ││                              │
+│                            ││ its direction and size, where on the map it applies,   ││                              │
+│                            ││ and what to watch in logs afterwards. Definitions name ││                              │
+│                            ││ things differently between ECUs, so say how sure you   ││                              │
+│                            ││ are, and say when the metadata is too thin to tell.    ││                              │
+│                            ││ Don't invent facts about this particular ECU. You      ││                              │
+│                            ││ don't judge whether a tune is safe; say what to check  ││                              │
+│                            ││ instead.                                               ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ AI  Learn › AI: Explain u8 raw                     tune.bin ● 3 changed · vs stock.bin · checksum: not checked · saved
+ Enter send   y copy prompt   j k scroll   x close   z zoom   Space menu   ^P find   ? keys   q quit

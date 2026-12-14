@@ -1,10 +1,10 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
 ╭‹  # u16 BE scaled ● ─ ◷ Revisions ─ ◷ ####### → ####### ─────────────────────╮
 │                                                                              │
-│ ####### → #######: 2 parameters, 6 bytes                                     │
+│ ####### → #######: 1 parameter, 2 bytes                                      │
 │                                                                              │
-│ # u16 BE scaled      1234.5 → 1300.0 hPa                                     │
-│ ▦ Embedded axes 8x8  4 of 64 cells, max Δ 1.0 hPa                            │
+│ # u16 BE scaled  1234.5 → 1300.0 hPa                                         │
+│                                                                              │
 │                                                                              │
 │                                                                              │
 │                                                                              │

@@ -9,20 +9,24 @@ import (
 )
 
 // The menu bar (ADR-0019) is a third view of the action registry: each
-// action with a menu name is listed under it, with its key on the right.
+// action with a menu name is listed under it, with its letter on the left
+// and its direct key on the right. Space opens it (ADR-0022): a menu's
+// letter opens that menu, and an item's letter runs it.
 
 type menuDef struct {
-	name string
-	alt  rune // Alt+alt opens it
+	name   string
+	letter rune // opens it once Space has opened the bar
 }
 
 var menus = []menuDef{
-	{"File", 'f'}, {"Edit", 'e'}, {"View", 'v'}, {"Table", 't'}, {"Log", 'o'}, {"Learn", 'l'}, {"Help", 'h'},
+	{"File", 'f'}, {"Edit", 'e'}, {"View", 'v'}, {"Table", 't'}, {"Learn", 'l'}, {"Help", 'h'},
 }
 
-// menuState is the open menu and its selected item.
+// menuState is the menu bar while it has focus: the highlighted menu,
+// whether its dropdown is open, and the selected item.
 type menuState struct {
 	menu, sel int
+	open      bool
 	items     []*action
 	drop      rect // the dropdown's item rows, for clicks
 }
@@ -38,10 +42,17 @@ func menuItems(i int) []*action {
 	return out
 }
 
-// openMenu opens menu i, or closes the bar when it is already open there.
+// openBar gives the menu bar focus with no menu open yet: the titles show
+// their letters.
+func (s *Shell) openBar() {
+	s.mb = &menuState{}
+	s.input = inputMenu
+}
+
+// openMenu opens menu i's dropdown.
 func (s *Shell) openMenu(i int) {
 	i = (i + len(menus)) % len(menus)
-	s.mb = &menuState{menu: i, items: menuItems(i)}
+	s.mb = &menuState{menu: i, open: true, items: menuItems(i)}
 	s.input = inputMenu
 }
 
@@ -49,28 +60,13 @@ func (s *Shell) closeMenu() {
 	s.mb, s.input = nil, inputNone
 }
 
-// menuKeyGlobal opens the bar from anywhere no dialog is open: F10, or
-// Alt and a menu's letter. It reports whether it used the key.
-func (s *Shell) menuKeyGlobal(ev *tcell.EventKey) bool {
-	if ev.Key() == tcell.KeyF10 {
-		s.openMenu(0)
-		return true
-	}
-	if i := altMenu(ev); i >= 0 {
-		s.openMenu(i)
-		return true
-	}
-	return false
-}
-
-// altMenu is the menu Alt+letter opens, or -1.
-func altMenu(ev *tcell.EventKey) int {
-	if ev.Key() != tcell.KeyRune || ev.Modifiers()&tcell.ModAlt == 0 {
+// menuByLetter is the menu a letter opens, or -1.
+func menuByLetter(ev *tcell.EventKey) int {
+	if ev.Key() != tcell.KeyRune {
 		return -1
 	}
-	r := unicode.ToLower(ev.Rune())
 	for i, m := range menus {
-		if m.alt == r {
+		if m.letter == ev.Rune() {
 			return i
 		}
 	}
@@ -79,32 +75,59 @@ func altMenu(ev *tcell.EventKey) int {
 
 func (s *Shell) menuKey(ev *tcell.EventKey) {
 	mb := s.mb
-	if i := altMenu(ev); i >= 0 {
-		if i == mb.menu {
-			s.closeMenu()
-		} else {
-			s.openMenu(i)
-		}
+	if !mb.open {
+		s.barKey(ev)
 		return
 	}
 	n := len(mb.items)
 	switch {
-	case ev.Key() == tcell.KeyEscape, ev.Key() == tcell.KeyF10:
-		s.closeMenu()
-	case ev.Key() == tcell.KeyUp, ev.Key() == tcell.KeyCtrlP, isRune(ev, 'k'):
+	case ev.Key() == tcell.KeyEscape:
+		mb.open, mb.items = false, nil // back to the titles
+	case ev.Key() == tcell.KeyUp, ev.Key() == tcell.KeyCtrlP:
 		mb.sel = (mb.sel + n - 1) % max(1, n)
-	case ev.Key() == tcell.KeyDown, ev.Key() == tcell.KeyCtrlN, isRune(ev, 'j'):
+	case ev.Key() == tcell.KeyDown, ev.Key() == tcell.KeyCtrlN:
 		mb.sel = (mb.sel + 1) % max(1, n)
 	case ev.Key() == tcell.KeyHome:
 		mb.sel = 0
 	case ev.Key() == tcell.KeyEnd:
 		mb.sel = max(0, n-1)
-	case ev.Key() == tcell.KeyLeft, ev.Key() == tcell.KeyBacktab, isRune(ev, 'h'):
+	case ev.Key() == tcell.KeyLeft, ev.Key() == tcell.KeyBacktab:
 		s.openMenu(mb.menu - 1)
-	case ev.Key() == tcell.KeyRight, ev.Key() == tcell.KeyTab, isRune(ev, 'l'):
+	case ev.Key() == tcell.KeyRight, ev.Key() == tcell.KeyTab:
 		s.openMenu(mb.menu + 1)
-	case ev.Key() == tcell.KeyEnter, isRune(ev, ' '):
+	case ev.Key() == tcell.KeyEnter:
 		s.runMenuItem(mb.sel)
+	case isRune(ev, ' '):
+		s.closeMenu()
+	case ev.Key() == tcell.KeyRune:
+		for i, a := range mb.items {
+			if a.letter == ev.Rune() {
+				s.runMenuItem(i)
+				return
+			}
+		}
+		s.toastInfo(fmt.Sprintf("Nothing on %c in %s.", ev.Rune(), menus[mb.menu].name))
+	}
+}
+
+// barKey handles a key while the bar has focus and no menu is open.
+func (s *Shell) barKey(ev *tcell.EventKey) {
+	mb := s.mb
+	if i := menuByLetter(ev); i >= 0 {
+		s.openMenu(i)
+		return
+	}
+	switch {
+	case ev.Key() == tcell.KeyEscape, isRune(ev, ' '):
+		s.closeMenu()
+	case ev.Key() == tcell.KeyLeft, ev.Key() == tcell.KeyBacktab:
+		mb.menu = (mb.menu + len(menus) - 1) % len(menus)
+	case ev.Key() == tcell.KeyRight, ev.Key() == tcell.KeyTab:
+		mb.menu = (mb.menu + 1) % len(menus)
+	case ev.Key() == tcell.KeyEnter, ev.Key() == tcell.KeyDown:
+		s.openMenu(mb.menu)
+	case ev.Key() == tcell.KeyRune:
+		s.toastInfo(fmt.Sprintf("No menu on %c: the menus are f e v t l h.", ev.Rune()))
 	}
 }
 
@@ -125,14 +148,14 @@ func (s *Shell) runMenuItem(i int) {
 // an item runs, anywhere else closes.
 func (s *Shell) menuClick(x, y int) {
 	if i := s.menuTitleAt(x, y); i >= 0 {
-		if i == s.mb.menu {
+		if i == s.mb.menu && s.mb.open {
 			s.closeMenu()
 		} else {
 			s.openMenu(i)
 		}
 		return
 	}
-	if s.mb.drop.contains(x, y) {
+	if s.mb.open && s.mb.drop.contains(x, y) {
 		s.runMenuItem(y - s.mb.drop.y)
 		return
 	}
@@ -156,13 +179,16 @@ func (s *Shell) drawMenuTitles(screen tcell.Screen, x, y int) int {
 	s.menuHits = s.menuHits[:0]
 	for i, m := range menus {
 		st, hot := bar, fgbg(colAccent, colBarBG).Underline(true)
-		if s.mb != nil && s.mb.menu == i {
+		switch {
+		case s.mb != nil && s.mb.menu == i:
 			st, hot = fgbg(colTabFG, colInfo).Bold(true), fgbg(colTabFG, colInfo).Bold(true).Underline(true)
+		case s.mb != nil:
+			hot = hot.Bold(true) // the bar has focus: its letters stand out
 		}
 		start := x
 		x = text(screen, x, y, " ", st)
 		for _, r := range m.name {
-			if unicode.ToLower(r) == m.alt {
+			if unicode.ToLower(r) == m.letter {
 				x = text(screen, x, y, string(r), hot)
 				hot = st // underline the first match only
 			} else {
@@ -175,23 +201,21 @@ func (s *Shell) drawMenuTitles(screen tcell.Screen, x, y int) int {
 	return x
 }
 
-// menuKeyText is the key an item shows: its shortcut, Space and its leader
-// key, or the milestone it arrives in.
+// menuKeyText is the key an item shows on the right: its direct key, or
+// the milestone it arrives in.
 func menuKeyText(a *action) string {
-	switch {
-	case a.milestone != "":
+	if a.milestone != "" {
 		return a.milestone
-	case a.keys != "":
-		return a.keys
-	case a.leader != 0:
-		return "Space " + string(a.leader)
 	}
-	return ""
+	return a.keys
 }
 
 // drawMenu draws the open menu's dropdown under its title.
 func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 	mb := s.mb
+	if !mb.open {
+		return // only the titles, with their letters
+	}
 	x := area.x
 	if mb.menu < len(s.menuHits) {
 		x = s.menuHits[mb.menu].x - 1
@@ -201,7 +225,7 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 		titleW = max(titleW, textWidth(a.title))
 		keyW = max(keyW, textWidth(s.showKeys(menuKeyText(a))))
 	}
-	w := min(titleW+keyW+7, area.w)
+	w := min(titleW+keyW+10, area.w) // letter, gap, title, gap, key
 	h := min(len(mb.items)+2, area.h)
 	x = clamp(x, area.x, area.x+area.w-w)
 	r := rect{x, area.y, w, h}
@@ -222,7 +246,10 @@ func (s *Shell) drawMenu(screen tcell.Screen, area rect) {
 			col, keyCol = colDim, colDim
 		}
 		putStr(screen, r.x+1, y, r.w-2, "", fgbg(col, bg), tview.AlignLeft)
-		putStr(screen, r.x+2, y, r.w-keyW-5, a.title, fgbg(col, bg), tview.AlignLeft)
+		if a.letter != 0 {
+			text(screen, r.x+2, y, string(a.letter), fgbg(colAccent, bg).Bold(true))
+		}
+		putStr(screen, r.x+5, y, r.w-keyW-8, a.title, fgbg(col, bg), tview.AlignLeft)
 		putStr(screen, r.x+r.w-keyW-2, y, keyW, s.showKeys(menuKeyText(a)), fgbg(keyCol, bg), tview.AlignRight)
 	}
 }

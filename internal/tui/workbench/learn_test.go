@@ -9,7 +9,7 @@ import (
 
 func TestHelpCentre(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<F1>")
+	hs.press("<Space>lc")
 	hs.wantTab("Help centre")
 	hs.wantScreen("Fundamentals", "What an ECU calibration is", "Reading a map", "Boost")
 	hs.press("jjj<Enter>")
@@ -30,14 +30,14 @@ func TestHelpCentre(t *testing.T) {
 	if hs.s.focus != focusNav {
 		t.Fatal("Esc on the contents steps back to the list")
 	}
-	hs.press("<F1>")
+	hs.press("<Space>lc")
 	if n := len(hs.s.tabs); n != 1 {
 		t.Errorf("F1 again should reuse the tab: %d tabs", n)
 	}
 
 	// The Learn menu opens it too; a click opens an article.
 	hs = newHarness(t, 120, 40)
-	hs.press("<A-l><Enter>")
+	hs.press("<Space>l<Enter>")
 	hs.wantTab("Help centre")
 	x, y := hs.find("Limiters")
 	hs.click(x, y)
@@ -49,7 +49,7 @@ func TestHelpCentre(t *testing.T) {
 func TestEveryArticleRenders(t *testing.T) {
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		hs := newHarness(t, size[0], size[1])
-		hs.press("<F1>")
+		hs.press("<Space>lc")
 		v := hs.s.activeTab().lc
 		for i, a := range docs.Articles() {
 			v.openArticle(i)
@@ -79,7 +79,7 @@ func TestEveryArticleRenders(t *testing.T) {
 
 func TestComingFromGuides(t *testing.T) {
 	hs := newHarness(t, 80, 24)
-	hs.press("<A-l><Down><Down><Down><Down><Enter>")
+	hs.press("<Space>l<Down><Down><Down><Down><Down><Enter>")
 	hs.wantTab("Help centre")
 	hs.wantScreen("Coming from …", "Coming from TunerPro")
 	hs.press("<Enter>")

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ──────────── 18 ╮╭ ⌗ u16 BE scaled hex ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ 0x000102–0x000104 · 2 bytes · 2 changed from stock     ││ Range     0.0 – 6553.5 hPa   │
@@ -19,7 +19,7 @@
 │ ▾ Tables               1/6 ││                                                        ││ and limits, or the wastegate │
 │   ▦ Gear labels 1x8        ││                                                        ││ that controls it. Its values │
 │   ▦ Embedded axes 8x8    ● ││                                                        ││ are in hPa.                  │
-│   ▦ Column-major 16x12     ││                                                        ││ Read: Boost (Space a)        │
+│   ▦ Column-major 16x12     ││                                                        ││ Read: Boost (Space l a)      │
 │   ▦ Minor stride 10x10     ││                                                        ││                              │
 │   ▦ RPM breakpoints        ││                                                        ││                              │
 │   ▦ Linked axis 4x6        ││                                                        ││                              │

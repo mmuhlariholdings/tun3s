@@ -85,9 +85,9 @@ func (h *hexView) handleKey(ev *tcell.EventKey) bool {
 		h.off--
 	case tcell.KeyDown:
 		h.off++
-	case tcell.KeyPgUp:
+	case tcell.KeyPgUp, tcell.KeyCtrlU:
 		h.off -= page
-	case tcell.KeyPgDn:
+	case tcell.KeyPgDn, tcell.KeyCtrlD:
 		h.off += page
 	case tcell.KeyHome:
 		h.off = 0

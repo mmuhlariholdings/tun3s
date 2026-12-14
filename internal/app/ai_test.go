@@ -1,0 +1,149 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"strings"
+	"testing"
+
+	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
+	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
+)
+
+type fakeExplainer struct{ got AIRequest }
+
+func (f *fakeExplainer) Explain(_ context.Context, r AIRequest) (AIAnswer, error) {
+	f.got = r
+	return AIAnswer{Text: "ok", Model: "m"}, nil
+}
+func (f *fakeExplainer) Test(context.Context) error { return nil }
+
+func TestAIExplainerReadiness(t *testing.T) {
+	built := 0
+	ai := func(cfg AIConfig, key string) AI {
+		return AI{
+			Config: func() (AIConfig, error) { return cfg, nil },
+			Key:    func(string) (string, string, error) { return key, "env", nil },
+			New: func(c AIConfig, k string) (Explainer, error) {
+				built++
+				if c.Model != DefaultAIModel || c.Provider != DefaultAIProvider || k != "sk" {
+					t.Errorf("New(%+v, %q)", c, k)
+				}
+				return &fakeExplainer{}, nil
+			},
+		}
+	}
+	if _, _, err := ai(AIConfig{}, "sk").Explainer(); !errors.Is(err, ErrAIOff) {
+		t.Errorf("disabled: %v", err)
+	}
+	if _, _, err := ai(AIConfig{Enabled: true}, "").Explainer(); !errors.Is(err, ErrNoAIKey) {
+		t.Errorf("no key: %v", err)
+	}
+	if built != 0 {
+		t.Fatal("an explainer was built without config and key")
+	}
+	if e, _, err := ai(AIConfig{Enabled: true}, "sk").Explainer(); err != nil || e == nil || built != 1 {
+		t.Errorf("ready: %v, %v", e, err)
+	}
+	if _, _, err := (AI{}).Explainer(); !errors.Is(err, ErrNoAI) {
+		t.Errorf("no ports: %v", err)
+	}
+	cfg, src, err := ai(AIConfig{}, "").Settings()
+	if err != nil || src != "" || cfg.Model != DefaultAIModel {
+		t.Errorf("settings: %+v %q %v", cfg, src, err)
+	}
+	if _, src, _ := ai(AIConfig{}, "sk").Settings(); src != "env" {
+		t.Errorf("source = %q", src)
+	}
+}
+
+// noLeaks checks a prompt holds no file paths, addresses or raw bytes.
+func noLeaks(t *testing.T, s *Session, text string) {
+	t.Helper()
+	for _, bad := range []string{s.DefPath, s.BinPath, "0x", "test.bin", "test.xdf"} {
+		if strings.Contains(text, bad) {
+			t.Errorf("prompt contains %q:\n%s", bad, text)
+		}
+	}
+}
+
+func TestPromptChange(t *testing.T) {
+	s := open(t)
+	p, _ := s.Find("Boost limit")
+	r, err := PromptChange(s, "Golf", p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"Vehicle: Golf", "Definition: Test", "Parameter: Boost limit", "Unit: hPa", "Category: Boost", "Stock: 300 hPa", "Now: 300 hPa", "unchanged from stock"} {
+		if !strings.Contains(r.Prompt, want) {
+			t.Errorf("missing %q in\n%s", want, r.Prompt)
+		}
+	}
+	if _, err := s.Edit(p, edit.Single(0, 0), edit.Set(500), false); err != nil {
+		t.Fatal(err)
+	}
+	r, _ = PromptChange(s, "", p)
+	if !strings.Contains(r.Prompt, "Now: 500 hPa") || !strings.Contains(r.Prompt, "Explain what this change") || strings.Contains(r.Prompt, "Vehicle") {
+		t.Errorf("changed:\n%s", r.Prompt)
+	}
+	noLeaks(t, s, r.Preview())
+	if !strings.Contains(r.Preview(), r.System) || !strings.Contains(r.Preview(), r.Prompt) || !strings.Contains(r.Clipboard(), r.Prompt) {
+		t.Error("preview or clipboard misses the text sent")
+	}
+
+	tab, _ := s.Find("Fuel map")
+	if _, err := s.Edit(tab, edit.Single(0, 1), edit.Set(9), false); err != nil {
+		t.Fatal(err)
+	}
+	r, _ = PromptChange(s, "", tab)
+	for _, want := range []string{"table, 1 rows × 2 columns", "Stock values:\na\tb\n5.0\t6.0", "Values now:\na\tb\n5.0\t9.0", "1 of 2 cells changed", "at b: 6.0 → 9.0"} {
+		if !strings.Contains(r.Prompt, want) {
+			t.Errorf("table: missing %q in\n%s", want, r.Prompt)
+		}
+	}
+	flag, _ := s.Find("Launch control")
+	r, _ = PromptChange(s, "", flag)
+	if !strings.Contains(r.Prompt, "Stock: on\nNow: on") {
+		t.Errorf("flag:\n%s", r.Prompt)
+	}
+}
+
+func TestPromptWhat(t *testing.T) {
+	s := open(t)
+	p, _ := s.Find("Boost limit")
+	r, err := PromptWhat(s, "", p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"Parameter: Boost limit", "offline guess", "Current values:\n300 hPa", "What is this parameter?"} {
+		if !strings.Contains(r.Prompt, want) {
+			t.Errorf("missing %q in\n%s", want, r.Prompt)
+		}
+	}
+	if r.Title != "What is Boost limit?" {
+		t.Errorf("title = %q", r.Title)
+	}
+	noLeaks(t, s, r.Preview())
+}
+
+func TestPromptChanges(t *testing.T) {
+	s := open(t)
+	p, _ := s.Find("Boost limit")
+	tab, _ := s.Find("Fuel map")
+	_, _ = s.Edit(p, edit.Single(0, 0), edit.Set(500), false)
+	_, _ = s.Edit(tab, edit.All(1, 2), edit.Set(9), false)
+	ch, err := diff.Images(s.Def, s.Baseline().Bytes(), s.Image.Bytes())
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := PromptChanges(s, "Golf", "this ROM against stock", ch)
+	for _, want := range []string{"Changes in this ROM against stock: 2 parameters", "- Boost limit [Boost]: 300 → 500 hPa", "- Fuel map: 2 of 2 cells", "    at b: 6.0 → 9.0", "what kind of tune"} {
+		if !strings.Contains(r.Prompt, want) {
+			t.Errorf("missing %q in\n%s", want, r.Prompt)
+		}
+	}
+	noLeaks(t, s, r.Preview())
+	if a := (AIAnswer{Model: "m"}); !strings.Contains(a.Label(), "AI-generated by m") {
+		t.Error(a.Label())
+	}
+}

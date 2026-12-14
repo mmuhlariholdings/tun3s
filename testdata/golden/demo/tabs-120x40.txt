@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ───────────── 1 ╮╭‹  ▦ Boost limit by gear ─ ▦ Torque request map ────────╮╭ Inspector ───────────────────╮
 │ / torque req               ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      0.0                  100.0 % ││ rpm       1000               │
@@ -32,7 +32,7 @@
 │                            ││                                                        ││ with rpm and load or pedal   │
 │                            ││                                                        ││ (%). Its values are in %.    │
 │                            ││                                                        ││ Read: Torque-based engine    │
-│                            ││                                                        ││ management (Space a)         │
+│                            ││                                                        ││ management (Space l a)       │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯

@@ -23,3 +23,4 @@
 | [0019](0019-menu-bar.md) | A menu bar drawn from the action registry | Accepted |
 | [0020](0020-limited-keyboards.md) | Limited keyboards are served by remapping every key | Accepted |
 | [0021](0021-file-state-in-the-status-line.md) | The menu bar never collapses; file state moves to the status line | Accepted |
+| [0022](0022-keymap-v2.md) | Keymap v2: no function keys, one menu on Space | Accepted |

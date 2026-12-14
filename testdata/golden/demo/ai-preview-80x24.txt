@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+╭ # u8 raw ─ ? AI: Explain u8 raw ─────────────────────────────────────────────╮
+│                                                                              │
+│ Explain u8 raw                                                               │
+│ This exact text goes to claude-opus-5-5. Enter sends it, y copies it.   53%  │
+│                                                                              │
+│ ── message ──                                                                │
+│ Definition: tun3s synthetic fixture                                          │
+│                                                                              │
+│ Parameter: u8 raw                                                            │
+│ Kind: scalar                                                                 │
+│ Category: Scalars                                                            │
+│                                                                              │
+│ Stock: 200                                                                   │
+│ Now: 200                                                                     │
+│                                                                              │
+│ This parameter is unchanged from stock. Explain what it does and what        │
+│ changing it would mean.                                                      │
+│                                                                              │
+│ ── instructions, the same for every request ──                               │
+│ You explain ECU calibration parameters and changes to people tuning their    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ AI  Learn › AI: Explain u8 raw                    tune.bin ● 3 changed · saved
+ Enter send   y copy prompt   j k scroll   x close   z zoom   Space menu

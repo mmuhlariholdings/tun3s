@@ -66,11 +66,11 @@ func newWorkspaceHarnessIn(t *testing.T, env app.Env, w, h int) (*harness, *app.
 func TestWorkspaceSaveRevision(t *testing.T) {
 	hs, ws := newWorkspaceHarness(t, 120, 40)
 	hs.wantScreen("tun3s synthetic fixture", "import:", "delegated (MHD)")
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	hs.wantToast("Nothing to save")
 
 	hs.press("/u8 raw<Enter>=201<Enter>")
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	if hs.s.input != inputMessage || hs.s.line != "edit: u8 raw" {
 		t.Fatalf("message prompt: %v %q", hs.s.input, hs.s.line)
 	}
@@ -89,7 +89,7 @@ func TestWorkspaceSaveRevision(t *testing.T) {
 	}
 
 	// Esc cancels the prompt and saves nothing.
-	hs.press("=202<Enter><Space>w<Esc>")
+	hs.press("=202<Enter><C-s><Esc>")
 	if h2, _ := ws.Head(); h2.ID != head.ID || hs.s.input != inputNone {
 		t.Error("Esc should cancel the revision")
 	}
@@ -108,7 +108,7 @@ func TestWorkspaceLocks(t *testing.T) {
 		t.Fatalf("locks: %v", ws.Config.Locked)
 	}
 	// A lock alone is worth a revision: workspace.yaml changed.
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	if hs.s.input != inputMessage || hs.s.line != "edit: settings" {
 		t.Fatalf("lock revision: %v %q", hs.s.input, hs.s.line)
 	}
@@ -138,9 +138,9 @@ func findParam(ds *Dataset, name string) *Param {
 
 func TestWorkspaceHistoryAndDiff(t *testing.T) {
 	hs, _ := newWorkspaceHarness(t, 120, 40)
-	hs.press("/embedded<Enter>vjl+1<Enter><Space>w<Enter>")
-	hs.press("<Esc>/<C-u>u16 be<Enter>=1300<Enter><Space>wboost<Enter>")
-	hs.press("<Space>r")
+	hs.press("/embedded<Enter>vjl+1<Enter><C-s><Enter>")
+	hs.press("<Esc>/<C-u>u16 be<Enter>=1300<Enter><C-s>boost<Enter>")
+	hs.press("<Space>fr")
 	tb := hs.s.activeTab()
 	if tb == nil || tb.rv == nil || len(tb.rv.revs) != 5 {
 		t.Fatalf("history tab: %+v", tb)
@@ -156,8 +156,8 @@ func TestWorkspaceHistoryAndDiff(t *testing.T) {
 	hs.press("<Enter>")
 	hs.wantToast("1234.5 → 1300.0")
 	// Mark the stock import, compare with the newest: both edits.
-	hs.press("<Space>r")
-	hs.press("jjjm")
+	hs.press("<Space>fr")
+	hs.press("jjjv")
 	hs.wantToast("Marked")
 	hs.press("ggk<Enter>")
 	df = hs.s.activeTab().df
@@ -177,14 +177,14 @@ func TestWorkspaceHistoryAndDiff(t *testing.T) {
 		t.Error("a comparison opened the edit prompt")
 	}
 	// s compares with stock; the first revision has nothing before it.
-	hs.press("<Space>rs")
+	hs.press("<Space>frs")
 	if df := hs.s.activeTab().df; df == nil || df.labelA != "stock" {
 		t.Error("s should compare with stock")
 	}
 	// The mark is still on the stock import; init, before it, has no ROM.
-	hs.press("<Space>rG<Enter>")
+	hs.press("<Space>frG<Enter>")
 	hs.wantToast("no ROM yet")
-	hs.press("km")
+	hs.press("kv")
 	hs.wantToast("Mark cleared")
 	hs.press("G<Enter>")
 	hs.wantToast("first revision")
@@ -194,9 +194,9 @@ func TestWorkspaceExport(t *testing.T) {
 	hs, ws := newWorkspaceHarness(t, 120, 40)
 	out := t.TempDir()
 	t.Chdir(out)
-	hs.press("/u8 raw<Enter>=210<Enter><Space>e")
+	hs.press("/u8 raw<Enter>=210<Enter><Space>fe")
 	hs.wantToast("Save a revision first")
-	hs.press("<Space>w<Enter><Space>e")
+	hs.press("<C-s><Enter><Space>fe")
 	if hs.s.input != inputExport || !strings.HasPrefix(hs.s.line, filepath.Join(out, "golf-")) {
 		t.Fatalf("export prompt: %v %q", hs.s.input, hs.s.line)
 	}
@@ -212,7 +212,7 @@ func TestWorkspaceExport(t *testing.T) {
 	if _, err := os.Stat(path); err == nil {
 		t.Fatal("Esc wrote the file")
 	}
-	hs.press("<Space>e" + path + "<Enter>f")
+	hs.press("<Space>fe" + path + "<Enter>f")
 	hs.wantToast("Tagged flashed-2026-12-13")
 	b, err := os.ReadFile(path)
 	if err != nil || len(b) != 4096 {
@@ -246,7 +246,7 @@ func TestWorkspaceSwitch(t *testing.T) {
 
 func TestAdHocHasNoWorkspace(t *testing.T) {
 	hs := newFixtureHarness(t, 120, 40, true)
-	for _, k := range []string{"<Space>r", "<Space>e"} {
+	for _, k := range []string{"<Space>fr", "<Space>fe"} {
 		hs.press(k)
 		hs.wantToast("needs a workspace")
 	}
@@ -262,14 +262,14 @@ var (
 // TestGoldenWorkspace snapshots the workspace views; revision hashes and
 // times differ per run and are masked.
 func TestGoldenWorkspace(t *testing.T) {
-	edits := "/embedded<Enter>vjl+1<Enter><Space>w<Enter><Esc>/<C-u>u16 be<Enter>=1300<Enter><Space>wboost<Enter>"
+	edits := "/embedded<Enter>vjl+1<Enter><C-s><Enter><Esc>/<C-u>u16 be<Enter>=1300<Enter><C-s>boost<Enter>"
 	views := []struct{ name, keys string }{
 		{"ws-welcome", ""},
-		{"ws-message", "/u8 raw<Enter>=201<Enter><Space>w"},
-		{"ws-history", edits + "<Space>r"},
-		{"ws-diff", edits + "<Space>rjjjmgg<Enter>"},
-		{"ws-celldiff", edits + "<Space>rjjjmgg<Enter>G<Enter>"},
-		{"ws-export", edits + "<Space>e/tmp/out.bin<Enter>"},
+		{"ws-message", "/u8 raw<Enter>=201<Enter><C-s>"},
+		{"ws-history", edits + "<Space>fr"},
+		{"ws-diff", edits + "<Space>frjjjmgg<Enter>"},
+		{"ws-celldiff", edits + "<Space>frjjjmgg<Enter>G<Enter>"},
+		{"ws-export", edits + "<Space>fe/tmp/out.bin<Enter>"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range views {
@@ -288,8 +288,8 @@ func TestGoldenWorkspace(t *testing.T) {
 // revisions → the list.
 func TestEscapeReturnsToOpener(t *testing.T) {
 	hs, _ := newWorkspaceHarness(t, 120, 40)
-	hs.press("/embedded<Enter>vjl+1<Enter><Space>w<Enter><Esc><Esc>")
-	hs.press("<Space>r")
+	hs.press("/embedded<Enter>vjl+1<Enter><C-s><Enter><Esc><Esc>")
+	hs.press("<Space>fr")
 	revs := hs.s.activeTab()
 	hs.press("<Enter>")
 	diffTab := hs.s.activeTab()

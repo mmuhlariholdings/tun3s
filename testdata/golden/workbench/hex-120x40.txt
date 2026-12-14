@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭‹  ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Table                        │
 │  Category   Type   Changed ││ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock   ││ Size      8×8                │
@@ -24,7 +24,7 @@
 │                            ││ 0x000468  5C 02 5D 02 5E 02 5F 02  \.].^._.            ││ that controls it. It varies  │
 │                            ││ 0x000470  BC 02 BD 02 BE 02 BF 02  ........            ││ with rpm and load or pedal   │
 │                            ││ 0x000478  C0 02 C1 02 C2 02 C3 02  ........            ││ (%). Its values are in hPa.  │
-│                            ││ 0x000480  E8 03 D0 07 B8 0B A0 0F  ........            ││ Read: Boost (Space a)        │
+│                            ││ 0x000480  E8 03 D0 07 B8 0B A0 0F  ........            ││ Read: Boost (Space l a)      │
 │                            ││ 0x000488  88 13 70 17 58 1B 40 1F  ..p.X.@.            ││                              │
 │                            ││ 0x000490  E8 03 DC 05 D0 07 C4 09  ........            ││                              │
 │                            ││ 0x000498  B8 0B AC 0D A0 0F 94 11  ........            ││                              │

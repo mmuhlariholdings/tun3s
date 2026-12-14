@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ ? Missions ────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Training car                 │
 │  Category   Type   Changed ││ Missions                                               ││ A synthetic car that ships   │

@@ -155,7 +155,7 @@ func (s *Shell) createWorkspace() {
 	}
 	s.nw = nil
 	s.input = inputNone
-	s.reloadWorkspace(w, "Created the workspace "+w.Config.Name+": Space w saves a revision.")
+	s.reloadWorkspace(w, "Created the workspace "+w.Config.Name+": Ctrl+S saves a revision.")
 	if h.AddRecent != nil {
 		_ = h.AddRecent(app.RecentSession{Workspace: w.Config.Name})
 	}

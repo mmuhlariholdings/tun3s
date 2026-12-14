@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │

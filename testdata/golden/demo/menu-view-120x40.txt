@@ -1,23 +1,23 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
-╭ Parameters ─────╭ View ────────────────────────────────────────────────╮─────────────╮╭ Inspector ───────────────────╮
-│ / filter        │ Filter the parameter list                          / │             ││ Boost target                 │
-│  Category   Type│ Show changed parameters only                 Space c │             ││ table · Boost · 8×8          │
-│ ▾ Boost         │ Group by category                            Space g │age 1 boost  ││                              │
-│   ▦ Boost target│ Group by type                                Space k │             ││                              │
-│   ▦ Boost limit │ Start screen                                 Space s │             ││                              │
-│   ▦ Wastegate du│ Close tab                                          x │ +71 hPa     ││                              │
-│   ▦ Wastegate P │ Next tab                                           } │x +0.020 λ   ││         • • • •              │
-│ ▾ Fuel          │ Previous tab                                       { │x +1.0 °     ││         • • • •              │
-│   ▦ Lambda targe│ Toggle the parameter list                    Space n │             ││         • • • •              │
-│   ▦ Injector dea│ Toggle the inspector                         Space i │             ││         • • • •              │
-│   ▦ Fuel pressur│ Zoom the focused pane                              z │             ││                              │
-│   # Injector flo│ Hex view                                     Space h │             ││                              │
-│ ▾ Ignition      │ Show raw values                                      │             ││ Table                        │
-│   ▦ Ignition tim│ Split the main pane: two tabs side by side           │             ││ Size      8×8                │
-│   ▦ Ignition tim│ Change theme                                 Space t │             ││ Range     1028 – 2434 hPa    │
-│   ▦ Knock retard╰──────────────────────────────────────────────────────╯             ││ Changed   16 of 64 cells     │
-│   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
-│   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+╭ Parameters ─────╭ View ─────────────────────────────────────────────╮────────────────╮╭ Inspector ───────────────────╮
+│ / filter        │ /  Filter the parameter list                    / │                ││ Boost target                 │
+│  Category   Type│ c  Show changed parameters only                   │                ││ table · Boost · 8×8          │
+│ ▾ Boost         │ g  Group by category                              │ Stage 1 boost  ││                              │
+│   ▦ Boost target│ t  Group by type                                  │                ││                              │
+│   ▦ Boost limit │ s  Start screen                                   │                ││                              │
+│   ▦ Wastegate du│ }  Next tab                                     } │max +71 hPa     ││                              │
+│   ▦ Wastegate P │ {  Previous tab                                 { │ max +0.020 λ   ││         • • • •              │
+│ ▾ Fuel          │ x  Close tab                                    x │ max +1.0 °     ││         • • • •              │
+│   ▦ Lambda targe│ n  Toggle the parameter list                      │m               ││         • • • •              │
+│   ▦ Injector dea│ i  Toggle the inspector                           │a               ││         • • • •              │
+│   ▦ Fuel pressur│ z  Zoom the focused pane                        z │                ││                              │
+│   # Injector flo│ h  Hex view                                       │                ││                              │
+│ ▾ Ignition      │ w  Show raw values                                │                ││ Table                        │
+│   ▦ Ignition tim│ p  Split the main pane: two tabs side by side     │                ││ Size      8×8                │
+│   ▦ Ignition tim│ m  Change theme                                   │                ││ Range     1028 – 2434 hPa    │
+│   ▦ Knock retard╰───────────────────────────────────────────────────╯                ││ Changed   16 of 64 cells     │
+│   # Knock sensitivity      ││  Space f lopen the sample datalog                      ││ Max Δ     +71 hPa            │
+│   ⚑ Knock adaptation       ││  Space   the menus                                     ││ Limits    514 – 3545 hPa     │
 │ ▾ Torque               1/4 ││  /       filter the parameter list                     ││                              │
 │   ▦ Torque limit (drive…   ││  Tab     switch between panes                          ││ Definition                   │
 │   ▦ Torque request map     ││  ?       every key                                     ││ Address   0x040000           │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
 │   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
- ↑↓ choose   ←→ menus   Enter run   Esc close
+ MENU  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
+ letter run   ↑↓ choose   ←→ menus   Enter run   Esc back

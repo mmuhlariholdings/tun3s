@@ -86,7 +86,7 @@ func inspectExplain(pn *pen, p *Param) {
 	}
 	pn.wrapped(e.Summary, fg(colDim))
 	if t := articleTitle(e.Article); t != "" {
-		pn.wrapped("Read: "+t+" (Space a)", fg(colInfo))
+		pn.wrapped("Read: "+t+" (Space l a)", fg(colInfo))
 	}
 	pn.gap()
 }

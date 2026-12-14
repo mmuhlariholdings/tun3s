@@ -10,7 +10,7 @@ MHD flashes and logs, and its map editor changes values in a calibration. tun3s 
 | An XDF for that calibration | The same XDF |
 | Maps by category | The parameter list, grouped with `o` |
 | MHD logs | CSV logs; the starter profile `mhd` maps their channels |
-| Flashing | `Space e` exports a file; MHD flashes it |
+| Flashing | `Space f e` exports a file; MHD flashes it |
 
 ## Doing the same things
 
@@ -20,7 +20,7 @@ MHD flashes and logs, and its map editor changes values in a calibration. tun3s 
 | Select and change cells | `v`, then `=` `+` `*` `%` |
 | See the change from stock | `2` (Δ) or `3` (Δ%) |
 | Lay a log over a table | `o` |
-| Export to flash | `Space e` |
+| Export to flash | `Space f e` |
 
 ## Bringing your files across
 

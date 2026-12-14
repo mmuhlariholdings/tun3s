@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ───────────── 1 ╮╭ ▦ Lambda target ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / lambda                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    0.800                  1.000 λ ││ rpm       6800               │
@@ -33,7 +33,7 @@
 │                            ││                                                        ││ pedal (%). Its values are in │
 │                            ││                                                        ││ λ.                           │
 │                            ││                                                        ││ Read: Fuelling and lambda    │
-│                            ││                                                        ││ (Space a)                    │
+│                            ││                                                        ││ (Space l a)                  │
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  TABLE  Fuel › Lambda target › rpm 6800 · load 180   0.800 λ   Δ -0.020 λ  -2.4%  tune.bin ● 7 changed · read-only demo

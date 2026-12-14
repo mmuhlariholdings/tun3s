@@ -25,7 +25,7 @@ func TestThemePicker(t *testing.T) {
 	hs.s.Configure(Settings{SaveUI: func(ui app.UI) error { saved = append(saved, ui); return nil }})
 	dark := colText
 
-	hs.press("<Space>t")
+	hs.press("<Space>vm")
 	hs.wantScreen("THEME", "› dark   · thermal", "light  · viridis", "colour-blind-safe")
 	hs.press("j") // preview viridis
 	if heatName != "viridis" || saved != nil {
@@ -35,7 +35,7 @@ func TestThemePicker(t *testing.T) {
 	if heatName != "thermal" || hs.s.input != inputNone {
 		t.Errorf("Esc kept the preview: %s", heatName)
 	}
-	hs.press("<Space>tjjjj<Enter>") // light · viridis
+	hs.press("<Space>vmjjjj<Enter>") // light · viridis
 	if themeName != "light" || heatName != "viridis" || colText == dark {
 		t.Errorf("after Enter: %s %s", themeName, heatName)
 	}
@@ -45,10 +45,10 @@ func TestThemePicker(t *testing.T) {
 	hs.wantToast("saved in config.yaml")
 
 	hs.s.st.SaveUI = func(app.UI) error { return errors.New("disk full") }
-	hs.press("<Space>tk<Enter>")
+	hs.press("<Space>vmk<Enter>")
 	hs.wantToast("not saved: disk full")
 	hs.s.st.SaveUI = nil
-	hs.press("<Space>t<Up><Enter>")
+	hs.press("<Space>vm<Up><Enter>")
 	hs.wantToast("for this session")
 }
 

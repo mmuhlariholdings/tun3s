@@ -41,6 +41,33 @@ func TestRulesCatchViolations(t *testing.T) {
 	}
 }
 
+// TestNetworkOnlyInAI is ADR-0018: only infra/ai may reach the network.
+func TestNetworkOnlyInAI(t *testing.T) {
+	pkgs := []Package{
+		{ImportPath: m + "infra/ai", Imports: []string{"net/http", "github.com/anthropics/anthropic-sdk-go/v2", m + "app"}},
+		{ImportPath: m + "infra/ai/fake", Imports: []string{"net/http"}},
+		{ImportPath: m + "infra/config", Imports: []string{"net/http"}},
+		{ImportPath: m + "app", Imports: []string{"net"}},
+		{ImportPath: Module + "/cmd/tun3s", Imports: []string{"github.com/anthropics/anthropic-sdk-go/v2/option", m + "infra/ai"}},
+		{ImportPath: m + "core/values", Imports: []string{"net/url"}},
+	}
+	got := Violations(pkgs)
+	want := []string{
+		"infra/config imports net/http",
+		"app imports net:",
+		"cmd/tun3s imports github.com/anthropics/anthropic-sdk-go/v2/option",
+		"core/values imports net/url",
+	}
+	if len(got) != len(want) {
+		t.Fatalf("got %d violations, want %d:\n%s", len(got), len(want), strings.Join(got, "\n"))
+	}
+	for i := range want {
+		if !strings.Contains(got[i], want[i]) {
+			t.Errorf("violation %d = %q, want it to mention %q", i, got[i], want[i])
+		}
+	}
+}
+
 func TestRulesAllowValidImports(t *testing.T) {
 	pkgs := []Package{
 		{ImportPath: m + "core/codec", Imports: []string{"encoding/binary", "math", m + "core/expr"}},

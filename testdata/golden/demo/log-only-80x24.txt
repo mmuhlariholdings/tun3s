@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help             3rd-gear-pull.csv
+ tun3s  File  Edit  View  Table  Learn  Help                  3rd-gear-pull.csv
 ╭ ∿ 3rd-gear-pull.csv ─────────────────────────────────────────────────────────╮
 │                                                                              │
 │  Stacked  Overlay                                           whole log · 1:15 │

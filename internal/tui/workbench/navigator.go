@@ -236,7 +236,7 @@ func (n *navigator) handleKey(ev *tcell.EventKey) (open *Param, used bool) {
 			return n.activate(it, ok, false)
 		case 'h':
 			n.collapse(it, ok)
-		case 'o':
+		case 'c':
 			n.setGroup((n.group + 1) % groupCount)
 		default:
 			return nil, false

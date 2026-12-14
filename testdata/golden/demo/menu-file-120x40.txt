@@ -1,14 +1,14 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
-╭ Para╭ File ─────────────────────────────────────────────────╮────────────────────────╮╭ Inspector ───────────────────╮
-│ / fi│ Open a file                                    Ctrl+O │                        ││ Boost target                 │
-│  Cat│ Save a revision, or the working ROM           Space w │                        ││ table · Boost · 8×8          │
-│ ▾ Bo│ Revision history                              Space r │n · r3 · Stage 1 boost  ││                              │
-│   ▦ │ Export ROM for flashing                       Space e │                        ││                              │
-│   ▦ │ Workspaces: switch to another                     :ws │                        ││                              │
-│   ▦ │ New workspace: name it and choose its files           │cells · max +71 hPa     ││                              │
-│   ▦ │ Quit                                                q │ cells · max +0.020 λ   ││         • • • •              │
-│ ▾ Fu╰───────────────────────────────────────────────────────╯ cells · max +1.0 °     ││         • • • •              │
-│   ▦ Lambda target        ● ││  # Rev limiter           6800 → 7000 rpm               ││         • • • •              │
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
+╭ Para╭ File ───────────────────────────────────────────────────╮──────────────────────╮╭ Inspector ───────────────────╮
+│ / fi│ o  Open a file                                   Ctrl+O │                      ││ Boost target                 │
+│  Cat│ n  New workspace: name it and choose its files          │                      ││ table · Boost · 8×8          │
+│ ▾ Bo│ w  Workspaces: switch to another                    :ws │· r3 · Stage 1 boost  ││                              │
+│   ▦ │ s  Save a revision, or the working ROM           Ctrl+S │                      ││                              │
+│   ▦ │ r  Revision history                                     │                      ││                              │
+│   ▦ │ e  Export ROM for flashing                              │lls · max +71 hPa     ││                              │
+│   ▦ │ l  Open a log                                           │ells · max +0.020 λ   ││         • • • •              │
+│ ▾ Fu│ q  Quit                                               q │ells · max +1.0 °     ││         • • • •              │
+│   ▦ ╰─────────────────────────────────────────────────────────╯000 rpm               ││         • • • •              │
 │   ▦ Injector dead time     ││  # Boost cut threshold   2600 → 2700 hPa               ││         • • • •              │
 │   ▦ Fuel pressure target   ││  # Throttle response     0.35 → 0.25                   ││                              │
 │   # Injector flow rate     ││  ⚑ Launch control        off → on                      ││                              │
@@ -16,8 +16,8 @@
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
-│   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
-│   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
+│   # Knock sensitivity      ││  Space f lopen the sample datalog                      ││ Max Δ     +71 hPa            │
+│   ⚑ Knock adaptation       ││  Space   the menus                                     ││ Limits    514 – 3545 hPa     │
 │ ▾ Torque               1/4 ││  /       filter the parameter list                     ││                              │
 │   ▦ Torque limit (drive…   ││  Tab     switch between panes                          ││ Definition                   │
 │   ▦ Torque request map     ││  ?       every key                                     ││ Address   0x040000           │
@@ -36,5 +36,5 @@
 │   # Max intake air temp    ││                                                        ││ that controls it. It varies  │
 │   ⚑ Launch control       ● ││                                                        ││ with rpm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
- LIST  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
- ↑↓ choose   ←→ menus   Enter run   Esc close
+ MENU  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo
+ letter run   ↑↓ choose   ←→ menus   Enter run   Esc back

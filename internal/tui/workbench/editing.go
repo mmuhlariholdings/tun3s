@@ -68,7 +68,7 @@ func opTitle(op rune) string {
 // selection: the table's, or the one value of a scalar or flag.
 func (s *Shell) editTarget() (*tab, edit.Selection, bool) {
 	t := s.activeTab()
-	if t == nil || s.focus != focusMain || t.lv != nil || t.hx != nil || t.rv != nil || t.df != nil || t.lc != nil || t.mv != nil {
+	if t == nil || s.focus != focusMain || t.lv != nil || t.hx != nil || t.rv != nil || t.df != nil || t.lc != nil || t.mv != nil || t.ai != nil {
 		return nil, edit.Selection{}, false
 	}
 	if t.ed != nil {
@@ -467,7 +467,7 @@ func (s *Shell) save() {
 func (s *Shell) quit() {
 	if s.be != nil && s.be.dirty && !s.quitArmed {
 		s.quitArmed = true
-		s.toastWarn("You have unsaved changes. Space w saves them; press q again to quit without saving.")
+		s.toastWarn("You have unsaved changes. Ctrl+S saves them; press q again to quit without saving.")
 		return
 	}
 	s.Quit()

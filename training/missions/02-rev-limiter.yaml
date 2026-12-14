@@ -3,7 +3,7 @@ title: Raise the rev limiter by 200 rpm
 briefing: |
   The training car cuts fuel at its **rev limiter**. The engine is built for a little more, and the owner asks for **200 rpm** more.
 
-  Open *Rev limiter* and raise it by exactly 200 rpm. Then press `Space m` to check.
+  Open *Rev limiter* and raise it by exactly 200 rpm. Then press `Space l k` to check.
 hints:
   - "Find it with `Ctrl+P` and *rev*, then `Enter`."
   - "On a scalar card, `+` asks how much to add. Type 200 and press `Enter`."

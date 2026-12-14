@@ -217,8 +217,8 @@ func TestGoldenSession(t *testing.T) {
 		{"read-only", "/non-mono<Enter>", true},
 		{"flag", "/mask 0x80<Enter>", true},
 		{"changed", "oo", true},
-		{"hex", "/embedded<Enter><Space>h", true},
-		{"hex-scalar", "/u16 be<Esc><Space>h", true},
+		{"hex", "/embedded<Enter><Space>vh", true},
+		{"hex-scalar", "/u16 be<Esc><Space>vh", true},
 		{"raw", "/embedded<Enter>:raw<Enter>", true},
 		{"select", "/embedded<Enter>jjlvjjll", true},
 		{"prompt", "/embedded<Enter>vjl*1.05", true},
@@ -263,7 +263,7 @@ func golden(t *testing.T, path, got string) {
 
 func TestHexView(t *testing.T) {
 	hs := newFixtureHarness(t, 120, 40, true)
-	hs.press("/embedded<Enter><Space>h")
+	hs.press("/embedded<Enter><Space>vh")
 	if len(hs.s.tabs) != 2 || hs.s.activeTab().hx == nil || hs.s.statusMode() != "HEX" {
 		t.Fatalf("tabs = %d, mode %s", len(hs.s.tabs), hs.s.statusMode())
 	}
@@ -274,7 +274,7 @@ func TestHexView(t *testing.T) {
 	}
 	hs.wantScreen("⌗ Embedded axes 8x8 hex", "0x000400–0x0004A0 · 160 bytes · 2 changed from stock", "offset", "j k scroll")
 	// Opening again switches to the same tab; the table tab stays separate.
-	hs.press("<Space>h")
+	hs.press("<Space>vh")
 	if len(hs.s.tabs) != 2 {
 		t.Errorf("reopening made %d tabs", len(hs.s.tabs))
 	}
@@ -290,7 +290,7 @@ func TestHexView(t *testing.T) {
 		t.Error("q handled by the hex view")
 	}
 	// Narrow panes show 8 bytes a row.
-	small := newFixtureHarness(t, 80, 24, true).press("/embedded<Enter><Space>h")
+	small := newFixtureHarness(t, 80, 24, true).press("/embedded<Enter><Space>vh")
 	small.screen()
 	if small.s.activeTab().hx.perRow != 16 {
 		t.Errorf("80 columns: %d bytes a row", small.s.activeTab().hx.perRow)
@@ -299,13 +299,13 @@ func TestHexView(t *testing.T) {
 
 func TestHexViewUnavailable(t *testing.T) {
 	hs := newHarness(t, 120, 40) // the demo has no ROM bytes
-	hs.press("<Space>h")
+	hs.press("<Space>vh")
 	if len(hs.s.tabs) != 0 || !strings.Contains(hs.s.toast, "needs a ROM") {
 		t.Errorf("demo hex: tabs %d, toast %q", len(hs.s.tabs), hs.s.toast)
 	}
 	fx := newFixtureHarness(t, 120, 40, false)
 	fx.s.nav.sel = 0 // a group header
-	fx.press("<Space>h")
+	fx.press("<Space>vh")
 	if !strings.Contains(fx.s.toast, "Select a parameter") {
 		t.Errorf("group hex: toast %q", fx.s.toast)
 	}

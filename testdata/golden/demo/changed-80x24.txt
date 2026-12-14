@@ -1,24 +1,24 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
-╭ Parameters ─────────── 7 ╮╭ Start ───────────────────────────────────────────╮
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
-│ ▾ Boost              1/1 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│ ▾ Boost              1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
 │   ▦ Boost target       ● ││                                                  │
-│ ▾ Fuel               1/1 ││ 7 changes from stock                             │
-│   ▦ Lambda target      ● ││  ▦ Boost target    16/64 cells · max +71 hPa     │
-│ ▾ Ignition           1/1 ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
-│   ▦ Ignition timing m… ● ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
-│ ▾ Limits             3/3 ││  # Rev limiter     6800 → 7000 rpm               │
-│   # Rev limiter        ● ││  # Boost cut thre… 2600 → 2700 hPa               │
-│   # Boost cut thresho… ● ││  # Throttle respo… 0.35 → 0.25                   │
-│   ⚑ Launch control     ● ││  ⚑ Launch control  off → on                      │
-│ ▾ Torque             1/1 ││                                                  │
-│   # Throttle response  ● ││                                                  │
-│                          ││                                                  │
-│                          ││                                                  │
-│                          ││                                                  │
-│                          ││                                                  │
-│                          ││                                                  │
+│   ▦ Boost limit by ge…   ││ 7 changes from stock                             │
+│   ▦ Wastegate duty ba…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
+│   ▦ Wastegate P gain     ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
+│ ▾ Fuel               1/4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
+│   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
+│   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
+│   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
+│ ▾ Ignition           1/5 ││                                                  │
+│   ▦ Ignition timing m… ● ││                                                  │
+│   ▦ Ignition timing c…   ││                                                  │
+│   ▦ Knock retard limit   ││                                                  │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  LIST  Boost › Boost target               tune.bin ● 7 changed · read-only demo
- ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor
+ ↑↓ move   Enter open   h l fold   / filter   c group   Tab editor

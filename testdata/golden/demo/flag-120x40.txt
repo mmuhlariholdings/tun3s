@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Launch control ● ────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / launch control           ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x01               │
@@ -19,7 +19,7 @@
 │                            ││                                                        ││ definition for the same ECU, │
 │                            ││                                                        ││ or compare it with stock in  │
 │                            ││                                                        ││ a log.                       │
-│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ Read: Reading a map (Space l │
 │                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

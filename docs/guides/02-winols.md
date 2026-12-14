@@ -9,8 +9,8 @@ WinOLS is built around finding maps in a raw image and describing them in a proj
 | Project with an original and versions | Workspace with a stock ROM and revisions |
 | A map you have marked in the hex | A table in the definition (XDF) |
 | Original vs. modified view | Stock beside the value everywhere; `2` shows Δ |
-| Versions of a project | `Space r`: every revision, and the difference between any two |
-| Hex view | `Space h` on a parameter shows its bytes and its neighbours |
+| Versions of a project | `Space f r`: every revision, and the difference between any two |
+| Hex view | `Space v h` on a parameter shows its bytes and its neighbours |
 | Checksum module | tun3s doesn't correct checksums: your flash tool does |
 
 ## Doing the same things
@@ -20,8 +20,8 @@ WinOLS is built around finding maps in a raw image and describing them in a proj
 | Find a map by name | `Ctrl+P` |
 | Select and change cells | `v`, then `=` `+` `*` `%` |
 | See the change from the original | `2` (Δ) or `3` (Δ%) |
-| Compare two versions | `Space r`, `m` on one, `Enter` on the other |
-| Export the file to flash | `Space e` |
+| Compare two versions | `Space f r`, `v` on one, `Enter` on the other |
+| Export the file to flash | `Space f e` |
 
 ## Bringing your files across
 

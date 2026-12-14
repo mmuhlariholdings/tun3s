@@ -128,13 +128,17 @@ tun3s/
       queries.go
       ports.go      # what infra provides: Repo (revisions), Files, Registry, Codec
       workspace.go  # init, import, revisions, diff, export plan (M4)
+      ai.go         # Explainer port, AI settings, prompt builders, notes (M9)
     infra/
       xdf/          # XDF → definition
       logcsv/
       gitstore/     # app.Repo on go-git: commit, log, read, tag; never checks out
       fsx/          # read-only file loads, AtomicWrite, read-only imports
       config/       # XDG paths, config.yaml registry, state.yaml, YAML codec;
-                    # mission YAML, progress.yaml, the training car's copy (M8)
+                    # mission YAML, progress.yaml, the training car's copy (M8);
+                    # the ai: section and the 0600 key file (M9)
+      ai/           # app.Explainer for Claude (M9, ADR-0018): the only package
+                    # allowed to reach the network, built only when AI is on
     tui/
       workbench/    # the shell: navigator, table editor, cards, hex view, inspector,
                     # palette, Space menu, help, toasts; Dataset view model built
@@ -366,3 +370,4 @@ type Pane interface {
 | Log formats | `logcsv.Dialect` + mapping profile | generic CSV; MHD and DS1 profiles marked unverified |
 | Overlay value functions | `overlay.Reducer` | mean, max, min, count |
 | Themes | YAML | default, high-contrast, colour-blind-safe |
+| AI explanations | `app.Explainer` (ADR-0018) | Claude through the official Go SDK (`infra/ai`); off until configured |

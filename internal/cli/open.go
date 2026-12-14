@@ -84,12 +84,12 @@ parameters are marked, the start screen lists every change, and tables can show
 the difference (keys 1-4).
 
 Edits change the ROM in memory: = + - * % set or change the selected values,
-u undoes and U redoes. Space w saves to a working copy next to the ROM
+u undoes and U redoes. Ctrl+S saves to a working copy next to the ROM
 (tune.bin → tune.working.bin); the files you open are never written.
 Revisions and workspaces arrive in M4.
 
-In the workbench: Ctrl+P finds anything, Space shows every action, / filters
-the list, Enter opens, Tab moves between panes, v selects cells, Space h shows
+In the workbench: Space opens the menus, Ctrl+P finds anything, / filters
+the list, Enter opens, Tab moves between panes, v selects cells, Space v h shows
 a parameter's bytes, Esc steps back, ? lists every key and q quits.`,
 		Example: `  tun3s open --xdf car.xdf --bin tune.bin --stock stock.bin`,
 		Args:    cobra.NoArgs,

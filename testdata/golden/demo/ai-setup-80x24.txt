@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
+│ / filter                 ││                                                  │
+│ ╭ AI explanations ─────────────────────────────────────────────────────────╮ │
+│ │ Off until you turn them on. tun3s connects only when you ask, shows the  │ │
+│ │ exact text first, and never sends the ROM, file paths or revisions.      │ │
+│ │                                                                          │ │
+│ │  Explanations  on · Enter turns them off                                 │ │
+│ │  Model         claude-opus-5-5                                           │ │
+│ │  Key           from /home/me/.config/tun3s/claude.key · type to replace  │ │
+│ │                                                                          │ │
+│ │  Save    Test connection                                                 │ │
+│ │                                                                          │ │
+│ │ The key is kept in a file only you can read; ANTHROPIC_API_KEY, when     │ │
+│ │ set, wins.                                                               │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ │                                                                          │ │
+│ ╰──────────────────────────────────────────────────────────────────────────╯ │
+│   ▦ Gear labels 1x8      ││                                                  │
+│   ▦ Embedded axes 8x8  ● ││                                                  │
+╰──────────────────────────╯╰──────────────────────────────────────────────────╯
+ LIST  Scalars › u8 raw    tune.bin ● 3 changed · checksum: not checked · saved
+ ↑↓ field   Enter choose   type model, key   Esc cancel

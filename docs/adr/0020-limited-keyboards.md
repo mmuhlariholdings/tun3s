@@ -1,6 +1,6 @@
 # ADR-0020: Limited keyboards are served by remapping every key
 
-- Status: Accepted
+- Status: Accepted (amended by ADR-0022: no default key needs a function key or Alt)
 - Date: 2026-12-13
 - Relates to: ADR-0016 point 5, ADR-0017 point 8
 

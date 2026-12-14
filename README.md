@@ -4,7 +4,7 @@
 
 **🤖 AI-friendly project.** tun3s is built mostly by AI coding agents working from a written spec and architecture decisions, with humans reviewing and owning every change. AI-assisted contributions are welcome, under a strict policy: **open an issue first**, disclose AI use, and stay accountable for what you submit. See [AI_POLICY.md](AI_POLICY.md).
 
-Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M6 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, and has themes, key remapping, split view and plots. M7 is under review: opening files and starting workspaces from the workbench, a menu bar, and remapping every key. Next: a learning centre with training missions (M8) and opt-in AI explanations (M9); see `docs/SPEC.md` §10.
+Website: <https://mmuhlariholdings.github.io/tun3s/> · Status: **release candidate**: [v0.1.0-rc.1](https://github.com/mmuhlariholdings/tun3s/releases/tag/v0.1.0-rc.1) is out for testing on macOS and Linux. Milestones M1–M8 are in place: tun3s reads XDF definitions and ROMs, edits them in the workbench with undo and redo, keeps git-backed revisions in a workspace, diffs and exports them, overlays datalogs on tables, has themes, key remapping, split view and plots, opens files from the workbench, and teaches with a help centre and missions. M9, opt-in AI explanations, is under review; see `docs/SPEC.md` §10.
 
 ![tun3s on the synthetic fixtures: finding a table, editing cells, the plot, split view and the theme picker](docs/demo.gif)
 
@@ -32,14 +32,14 @@ tun3s runs in macOS and Linux terminals (ADR-0016). To build it from source you 
 
 | Tool | Version | Needed for |
 |---|---|---|
-| [Go](https://go.dev/dl/) | 1.24.5 or later | building and testing (`make build`, `make test`) |
+| [Go](https://go.dev/dl/) | 1.25 or later | building and testing (`make build`, `make test`) |
 | `git` | any recent | cloning; the build stamps the commit into `tun3s version` |
 | `make` | GNU Make or the macOS one | the build targets |
 | [golangci-lint](https://golangci-lint.run/) | v2.5.0 | `make lint` only (contributors) |
 
 You don't need a C compiler, a database or anything else: tun3s is a single static binary. Any terminal with 256 colours works; one with true colour (iTerm2, WezTerm, Kitty, Ghostty, Alacritty, GNOME Terminal, Windows Terminal) looks best.
 
-If your Go is 1.21 or later but older than 1.24.5, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
+If your Go is 1.21 or later but older than 1.25, Go downloads the right toolchain by itself on the first build (`GOTOOLCHAIN=auto`, the default). Go older than 1.21 can't do that: install a current one.
 
 ### macOS
 
@@ -62,11 +62,11 @@ sudo apt install -y git make
 The `golang-go` package is often too old (Debian 12 ships Go 1.19), so install Go from go.dev. Use `arm64` instead of `amd64` on an ARM machine:
 
 ```bash
-curl -LO https://go.dev/dl/go1.24.7.linux-amd64.tar.gz
+curl -LO https://go.dev/dl/go1.25.14.linux-amd64.tar.gz
 ```
 
 ```bash
-sudo tar -C /usr/local -xzf go1.24.7.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.25.14.linux-amd64.tar.gz
 ```
 
 ```bash
@@ -149,9 +149,9 @@ Or do it from the command line, which suits scripts:
 
 Then `./bin/tun3s` with no arguments opens the workbench on the last workspace used, and `-w NAME` picks another. In the workbench:
 
-- `Space w` saves a revision; the message is filled in for you (typing replaces it)
-- `Space r` lists revisions: Enter shows what one changed, `m` marks one to compare with another, `s` compares with stock, and Enter on a changed table shows its cells as Δ
-- `Space e` exports a ROM for flashing: it shows the changes from stock and the checksum status and waits for `y` (`f` also tags the revision as flashed)
+- `Ctrl+S` saves a revision; the message is filled in for you (typing replaces it)
+- `Space f r` lists revisions: Enter shows what one changed, `v` marks one to compare with another, `s` compares with stock, and Enter on a changed table shows its cells as Δ
+- `Space f e` exports a ROM for flashing: it shows the changes from stock and the checksum status and waits for `y` (`f` also tags the revision as flashed)
 - `Ctrl+P` then *lock* locks a parameter; the lock is kept in `workspace.yaml`
 - `:ws` switches workspace
 
@@ -228,15 +228,47 @@ With no workspace yet, run `tun3s` on its own:
 
 It opens a launcher: start a new workspace (a short form: a name, then the definition, stock ROM, ROM to tune and any logs, chosen with the picker), open files, try the demo, or reopen a recent session. The palette's *new workspace* and the File menu start a workspace from anywhere.
 
-The menus at the top (`F10`, `Alt`+letter, or click) list every action with its key. See [docs/KEYMAP.md](docs/KEYMAP.md).
+`Space` opens the menus at the top: a menu's letter (`f` File, `e` Edit, `v` View, `t` Table, `l` Learn, `h` Help), then the item's letter, so export is `Space f e`. Every item shows its letter and its direct key, and you can click them too. No default key needs a function key or `Alt`, so they work in any terminal. See [docs/KEYMAP.md](docs/KEYMAP.md).
 
 ### Learning: help centre, guides and missions
 
 New to tuning, or to tun3s? Everything here works offline.
 
-- `F1` opens the **help centre**: from what an ECU calibration is, through boost, fuelling, ignition and knock, limiters and logging, to making a change safely. The *Coming from …* guides map what you know from TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 onto tun3s. The articles are also in [docs/learn/](docs/learn/) and [docs/guides/](docs/guides/).
-- The inspector's **What is this?** guesses what the selected parameter controls from its name, unit, category and axes, says it is a guess and why, and warns about custom or template entries. `Space a` opens the matching article.
-- **Missions** (Learn menu, or the launcher) are short assignments on a synthetic training car that ships with tun3s: find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table. `Space m` checks your work and says what is off. Progress is kept in `progress.yaml` in the config directory; your own missions (YAML, like those in [training/missions/](training/missions/)) go in `missions/` there.
+- `Space l c` opens the **help centre**: from what an ECU calibration is, through boost, fuelling, ignition and knock, limiters and logging, to making a change safely. The *Coming from …* guides map what you know from TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 onto tun3s. The articles are also in [docs/learn/](docs/learn/) and [docs/guides/](docs/guides/).
+- The inspector's **What is this?** guesses what the selected parameter controls from its name, unit, category and axes, says it is a guess and why, and warns about custom or template entries. `Space l a` opens the matching article.
+- **Missions** (Learn menu, or the launcher) are short assignments on a synthetic training car that ships with tun3s: find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table. `Space l k` checks your work, and `Space l t` gives a tip and says what is off. Progress is kept in `progress.yaml` in the config directory; your own missions (YAML, like those in [training/missions/](training/missions/)) go in `missions/` there.
+
+### AI explanations (opt-in)
+
+tun3s can ask an AI model what a change means, what a whole set of changes adds up to, or what a parameter is (ADR-0018). It is off until you turn it on, connects only when you ask, and always shows the exact text first: parameter names, descriptions, units, axes and values, never the ROM, file paths or your revisions. You use your own key and pay your provider directly; answers are labelled AI-generated and can be wrong.
+
+```bash
+tun3s ai enable
+```
+
+```bash
+tun3s ai key < ~/claude.key
+```
+
+```bash
+tun3s ai test
+```
+
+The key can also come from `ANTHROPIC_API_KEY`; the key file is kept in the config directory with mode 0600, never in `config.yaml` or a workspace. `--model` on `tun3s ai enable` picks another model (default `claude-opus-5-5`). In the workbench, `Space l s` sets all this up in a form that masks the key.
+
+```bash
+tun3s explain "Boost limit"
+```
+
+```bash
+tun3s explain --from flashed-2026-12-12 --to HEAD --note
+```
+
+```bash
+tun3s explain --what "Custom map 3"
+```
+
+`tun3s explain` prints the text and asks before sending (`--yes` skips the question); `--note` keeps the answer in the workspace's `notes/`. With no parameter it explains every change, stock against the working ROM. `--prompt` prints the text and sends nothing, for pasting into any chat app; it works with AI off. In the workbench, `Space l x` explains the selected parameter's change, `Space l X` all changes (or the open diff), and `Space l w` what a parameter is; each opens a tab on the text first, where `Enter` sends it and `y` copies it.
 
 ### Files outside a workspace
 
@@ -252,7 +284,7 @@ To try it on the synthetic files in the repository:
 ./bin/tun3s open --xdf testdata/fixtures/synthetic.xdf --bin testdata/fixtures/synthetic.bin
 ```
 
-`Space h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
+`Space v h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
 
 To edit, open a table and:
 
@@ -261,7 +293,7 @@ To edit, open a table and:
 - `]` / `[` step by one display unit, `i` interpolates, `S` smooths, `y` / `p` copy and paste, and `r` reverts to stock
 - on a scalar card the same edit keys work; on a flag, Enter toggles it
 - `u` undoes and `U` (or `Ctrl+R`) redoes, one step per edit
-- `Space w` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
+- `Ctrl+S` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
 - `Ctrl+P` then *lock* locks the parameter against edits for the session
 - `P` shows a line plot of the cursor's row below the table (one-row tables show it already)
 - `Ctrl+P` then *split* shows two open tabs side by side; `Tab` moves between the halves
@@ -277,16 +309,16 @@ In the workbench, try:
 - `↑ ↓` and Enter to open a parameter from the list, then `hjkl` to move around the table and `1`–`4` (or `m`) for Value, Δ, Δ% and Stock
 - `Ctrl+P` (or `:`) to find anything: type part of a name, such as `lambda`, and press Enter
 - `Space` for a menu of every action, and `?` for every key
-- `/boost` to filter the list, `o` to group by category, type or changed, and `h` / `l` to fold groups
+- `/boost` to filter the list, `c` to group by category, type or changed, and `h` / `l` to fold groups
 - `Tab` to move between panes, `{` `}` to switch tabs, `x` to close one, `z` to zoom, Esc to step back and `q` to quit
-- `Space l` to open the sample datalog in the log viewer
+- `Space f l` to open the sample datalog in the log viewer
 - the mouse: click parameters, tabs, modes and cells, and scroll with the wheel
 
 The terminal must be at least 80×24; 140×40 or larger shows every pane at full width.
 
 ### Themes, keys and steps
 
-`Space t` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. Each theme paints its own background, so either works in any terminal; the heatmap colours tables only. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
+`Space v m` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. Each theme paints its own background, so either works in any terminal; the heatmap colours tables only. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
 
 ```yaml
 theme: dark
@@ -303,7 +335,7 @@ To list every action you can remap, with its key:
 ./bin/tun3s keys
 ```
 
-Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. Every key can be remapped, `Esc`, `Tab`, the arrows and `F10` included, so tun3s works on keyboards without them: *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md) has a ready-made keymap.
+Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. Every key can be remapped, `Esc`, `Tab` and the arrows included, so tun3s works on keyboards without them: *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md) has a ready-made keymap.
 
 ### Log viewer
 

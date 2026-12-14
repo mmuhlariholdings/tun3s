@@ -41,7 +41,7 @@ func newHarness(t *testing.T, w, h int) *harness {
 
 // press sends keys. Plain characters are typed as runes; <Enter>, <Esc>,
 // <Tab>, <BTab>, <BS>, <Space>, <Up>, <Down>, <Left>, <Right>, <Home>, <End>,
-// <PgUp>, <PgDn>, <C-c>, <C-n>, <C-p>, <C-r>, <C-u>, <C-v> and <S-Left>, <S-Right>,
+// <PgUp>, <PgDn>, <C-c>, <C-n>, <C-p>, <C-r>, <C-s>, <C-u>, <C-v> and <S-Left>, <S-Right>,
 // <S-Up>, <S-Down> are special keys.
 func (hs *harness) press(keys string) *harness {
 	special := map[string]tcell.Key{
@@ -50,7 +50,7 @@ func (hs *harness) press(keys string) *harness {
 		"Right": tcell.KeyRight, "Home": tcell.KeyHome, "End": tcell.KeyEnd, "C-c": tcell.KeyCtrlC,
 		"C-p": tcell.KeyCtrlP, "C-n": tcell.KeyCtrlN, "PgDn": tcell.KeyPgDn, "PgUp": tcell.KeyPgUp,
 		"C-r": tcell.KeyCtrlR, "C-u": tcell.KeyCtrlU, "C-v": tcell.KeyCtrlV, "C-k": tcell.KeyCtrlK,
-		"C-o": tcell.KeyCtrlO, "C-a": tcell.KeyCtrlA, "C-g": tcell.KeyCtrlG, "C-w": tcell.KeyCtrlW, "C-b": tcell.KeyCtrlB, "C-d": tcell.KeyCtrlD, "F10": tcell.KeyF10, "F1": tcell.KeyF1,
+		"C-o": tcell.KeyCtrlO, "C-a": tcell.KeyCtrlA, "C-g": tcell.KeyCtrlG, "C-w": tcell.KeyCtrlW, "C-b": tcell.KeyCtrlB, "C-d": tcell.KeyCtrlD, "C-s": tcell.KeyCtrlS, "F10": tcell.KeyF10, "F1": tcell.KeyF1,
 		"S-Left": tcell.KeyLeft, "S-Right": tcell.KeyRight, "S-Up": tcell.KeyUp, "S-Down": tcell.KeyDown,
 	}
 	for len(keys) > 0 {
@@ -314,20 +314,20 @@ func TestFilterPrefixes(t *testing.T) {
 
 func TestGrouping(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("o")
+	hs.press("c")
 	if hs.s.nav.group != groupKind {
-		t.Fatalf("o should group by type, got %d", hs.s.nav.group)
+		t.Fatalf("c should group by type, got %d", hs.s.nav.group)
 	}
 	hs.wantScreen("Tables", "Scalars", "Flags")
-	hs.press("o")
+	hs.press("c")
 	for _, n := range hs.navNames() {
 		if !param(hs.s.ds, n).Modified() {
 			t.Fatalf("Changed grouping listed unchanged %s", n)
 		}
 	}
-	hs.press("o")
+	hs.press("c")
 	if hs.s.nav.group != groupCategory {
-		t.Fatal("o should cycle back to category")
+		t.Fatal("c should cycle back to category")
 	}
 }
 
@@ -371,19 +371,19 @@ func TestPaletteLaterMilestone(t *testing.T) {
 	hs.wantScreen("needs a workspace")
 }
 
-func TestLeaderMenu(t *testing.T) {
+func TestSpaceMenu(t *testing.T) {
 	hs := newHarness(t, 120, 40)
 	hs.press("<Space>")
-	hs.wantScreen("SPACE", "Find", "Filter")
-	hs.press("c")
+	hs.wantScreen("MENU", "f e v t l h")
+	hs.press("vc")
 	if hs.s.nav.group != groupChanged {
-		t.Fatal("Space c should show changed parameters")
+		t.Fatal("Space v c should show changed parameters")
 	}
-	hs.press("<Space>n")
+	hs.press("<Space>vn")
 	if hs.s.showNav {
-		t.Fatal("Space n should hide the list")
+		t.Fatal("Space v n should hide the list")
 	}
-	hs.press("<Space>n<Space>?")
+	hs.press("<Space>vn<Space>h?")
 	hs.wantScreen("HELP")
 	hs.press("<Esc><Space><Esc>")
 	if hs.s.input != inputNone {
@@ -462,7 +462,7 @@ func TestZoomAndPanes(t *testing.T) {
 	if hs.s.zoom {
 		t.Fatal("Esc should leave zoom first")
 	}
-	hs.press("<Space>i")
+	hs.press("<Space>vi")
 	hs.screen()
 	if !hs.s.inspRect.empty() {
 		t.Fatal("Space i should hide the inspector")
@@ -580,23 +580,23 @@ func TestGolden(t *testing.T) {
 		{"by-type", "o"},
 		{"changed", "oo"},
 		{"palette", ":ign"},
-		{"leader", "<Space>"},
-		{"theme", "<Space>tjjj"},
+		{"menu-bar", "<Space>"},
+		{"theme", "<Space>vmjjj"},
 		{"help", "?"},
 		{"zoom", "<Enter>z"},
-		{"log", "<Space>l"},
-		{"log-overlay", "<Space>l2lllllll"},
-		{"log-picker", "<Space>lc"},
-		{"log-zoom", "<Space>lzLLL++"},
+		{"log", "<Space>fl"},
+		{"log-overlay", "<Space>fl2lllllll"},
+		{"log-picker", "<Space>flc"},
+		{"log-zoom", "<Space>flzLLL++"},
 		{"log-only", ""},
 		{"files", "<C-o>"},
 		{"files-role", "<C-o>synthetic.bin<Enter>"},
 		{"launcher", ""},
-		{"menu-file", "<F10>"},
-		{"menu-edit", "<Enter><A-e>"},
-		{"menu-view", "<A-v>"},
-		{"learn", "<F1>"},
-		{"learn-article", "<F1>jjj<Enter>"},
+		{"menu-file", "<Space>f"},
+		{"menu-edit", "<Enter><Space>e"},
+		{"menu-view", "<Space>v"},
+		{"learn", "<Space>lc"},
+		{"learn-article", "<Space>lcjjj<Enter>"},
 		{"new-workspace", "<Enter>golf<Enter>"},
 	}
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
@@ -616,23 +616,7 @@ func TestGolden(t *testing.T) {
 					hs.s.Configure(Settings{Host: &Host{ReadDir: fsx.ReadDir, Dir: fixtures, Env: &app.Env{}}})
 				}
 				got := hs.press(v.keys).screen()
-				path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")
-				if *update {
-					if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-						t.Fatal(err)
-					}
-					if err := os.WriteFile(path, []byte(got), 0o600); err != nil {
-						t.Fatal(err)
-					}
-					return
-				}
-				want, err := os.ReadFile(path)
-				if err != nil {
-					t.Fatalf("missing golden file (run make golden-update): %v", err)
-				}
-				if got != string(want) {
-					t.Errorf("snapshot %s differs (run make golden-update if intended)\n--- got\n%s--- want\n%s", name, got, want)
-				}
+				checkGolden(t, name, got)
 			})
 		}
 	}
@@ -649,7 +633,7 @@ func param(ds *Dataset, name string) *Param {
 
 func TestLogViewer(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Space>l")
+	hs.press("<Space>fl")
 	hs.wantTab("3rd gear pull")
 	hs.wantScreen("LOG", "Stacked", "Overlay", "Engine speed", "Cursor", "Window · Engine speed", "20 Hz")
 	lv := hs.s.activeTab().lv
@@ -671,7 +655,7 @@ func TestLogViewer(t *testing.T) {
 
 func TestLogPickerCapturesKeys(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Space>lc")
+	hs.press("<Space>flc")
 	hs.wantScreen("CHANNELS", "search channels")
 	hs.press("qx/?")
 	if hs.quits != 0 || len(hs.s.tabs) != 1 || hs.s.input != inputNone {
@@ -699,7 +683,7 @@ func TestLogFindAndFilter(t *testing.T) {
 
 func TestLogMouse(t *testing.T) {
 	hs := newHarness(t, 120, 40)
-	hs.press("<Space>l")
+	hs.press("<Space>fl")
 	hs.screen()
 	lv := hs.s.activeTab().lv
 	x, y := hs.find("Overlay")
@@ -726,6 +710,29 @@ func TestLogOnlySession(t *testing.T) {
 	hs.wantScreen("Log viewer", "Open logs")
 	hs.press("<Tab><Enter>")
 	hs.wantTab("3rd-gear-pull.csv")
-	hs.press("<Space>l")
+	hs.press("<Space>fl")
 	hs.wantTab("3rd-gear-pull.csv")
+}
+
+// checkGolden compares a screen with testdata/golden/demo/NAME.txt, or
+// writes it with -update.
+func checkGolden(t *testing.T, name, got string) {
+	t.Helper()
+	path := filepath.Join("..", "..", "..", "testdata", "golden", "demo", name+".txt")
+	if *update {
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(got), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("missing golden file (run make golden-update): %v", err)
+	}
+	if got != string(want) {
+		t.Errorf("snapshot %s differs (run make golden-update if intended)\n--- got\n%s--- want\n%s", name, got, want)
+	}
 }

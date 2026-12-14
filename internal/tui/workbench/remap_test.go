@@ -37,11 +37,11 @@ func TestKeymapOverrides(t *testing.T) {
 	hs.press("z<Esc>")
 	g := hs.s.nav.group
 	hs.press("<Space>")
-	if hs.s.nav.group == g || hs.s.input == inputLeader {
+	if hs.s.nav.group == g || hs.s.input == inputMenu {
 		t.Errorf("Space in the list should group: %v %v", hs.s.nav.group, hs.s.input)
 	}
 	hs.press("<Tab><Space>")
-	if hs.s.input != inputLeader {
+	if hs.s.input != inputMenu {
 		t.Errorf("Space in a table still opens the menu: %v", hs.s.input)
 	}
 }
@@ -139,10 +139,16 @@ func TestLimitedKeyboard(t *testing.T) {
 	}
 
 	// Step back out of every dialog.
-	for _, open := range []string{":", "<Space>", "?", "s", "/", "<A-m>", "<A-f>"} {
+	for _, open := range []string{":", "<Space>", "?", "s", "/", "<A-m>", "<Space>f"} {
 		press(open)
 		if hs.s.input == inputNone {
 			t.Fatalf("%s opened nothing", open)
+		}
+		if open == "<Space>f" { // an open menu steps back to the titles first
+			press("<C-g>")
+			if hs.s.input != inputMenu || hs.s.mb.open {
+				t.Fatalf("ctrl+g should step back from File to the titles: %v", hs.s.input)
+			}
 		}
 		press("<C-g>")
 		if hs.s.input != inputNone {
@@ -175,16 +181,17 @@ func TestLimitedKeyboard(t *testing.T) {
 	}
 
 	// The menu bar, and the hints show the user's keys.
-	press("<A-m>")
+	press("<A-m>") // menubar, the name from before ADR-0022, still works
 	if hs.s.input != inputMenu {
 		t.Fatal("alt+m should open the menu bar")
 	}
 	press("<C-g>")
 	hs.wantScreen("Ctrl+G")
-	press("<A-e>")
+	press("<Space>e")
 	hs.wantScreen("Set the selected values", "Step up")
-	if !strings.Contains(hs.screen(), "Step up") || strings.Contains(menuLine(hs.screen(), "Step up"), "]") {
-		t.Errorf("the Edit menu should show ) for Step up:\n%s", menuLine(hs.screen(), "Step up"))
+	// The item keeps its letter on the left; its key on the right is the user's.
+	if line := menuLine(hs.screen(), "Step up"); !strings.Contains(line, ") │") {
+		t.Errorf("the Edit menu should show ) for Step up:\n%s", line)
 	}
 }
 
@@ -195,4 +202,32 @@ func menuLine(screen, item string) string {
 		}
 	}
 	return ""
+}
+
+// TestKeymapV2 is ADR-0022: no default uses an F-key, the help centre can
+// still be given a key, and paging never takes Space.
+func TestKeymapV2(t *testing.T) {
+	hs := newHarness(t, 120, 40)
+	hs.press("<F10><F1>")
+	if hs.s.input != inputNone || hs.s.activeTab() != nil && hs.s.activeTab().lc != nil {
+		t.Fatal("F10 and F1 do nothing by default")
+	}
+	hs.s.Configure(Settings{UI: app.UI{Keymap: map[string]string{"help.centre": "f1"}}})
+	hs.press("<F1>")
+	if tb := hs.s.activeTab(); tb == nil || tb.lc == nil {
+		t.Fatal("help.centre: f1 should open the help centre")
+	}
+	hs.press("<Enter>") // read the first article
+	before := hs.s.activeTab().lc.scroll
+	hs.press("<C-d>")
+	if hs.s.activeTab().lc.scroll <= before {
+		t.Error("Ctrl+D should page down an article")
+	}
+	hs.press("<Space>")
+	if hs.s.input != inputMenu {
+		t.Error("Space opens the menu in an article too")
+	}
+	if lines := KeymapLines(map[string]string{"menubar": "alt+m"}); !strings.Contains(strings.Join(lines, "\n"), "alt+m (default space)") {
+		t.Errorf("menubar should read as menu:\n%s", strings.Join(lines, "\n"))
+	}
 }

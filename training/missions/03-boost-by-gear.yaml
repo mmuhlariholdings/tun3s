@@ -3,7 +3,7 @@ title: 4th gear and up
 briefing: |
   The training car's *Boost target* is a table of rpm across and gear down. Low gears get less boost to keep traction.
 
-  Add **10 % boost in 4th gear and up, from 3000 rpm**, and leave everything else exactly as it is. Press `Space m` to check.
+  Add **10 % boost in 4th gear and up, from 3000 rpm**, and leave everything else exactly as it is. Press `Space l k` to check.
 hints:
   - "Open *Boost target*. Move with `h j k l` to 4th gear at 3000 rpm."
   - "`v` starts a selection: move to the bottom-right corner to cover 4th to 6th gear and 3000 rpm up. `G` goes to the last row and `L` to the end of a row."

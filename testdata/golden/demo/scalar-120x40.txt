@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ───────────── 2 ╮╭ # Rev limiter ● ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / rev limiter              ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 14000 rpm      │
@@ -18,7 +18,7 @@
 │                            ││                                                        ││ engine or car. Know what it  │
 │                            ││                                                        ││ protects before changing it. │
 │                            ││                                                        ││ Its values are in rpm.       │
-│                            ││                                                        ││ Read: Limiters (Space a)     │
+│                            ││                                                        ││ Read: Limiters (Space l a)   │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

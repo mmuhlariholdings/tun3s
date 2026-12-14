@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ──────────── 18 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ u8 raw                       │
 │  Category   Type   Changed ││ tun3s synthetic fixture                                ││ scalar · Scalars             │
@@ -9,7 +9,7 @@
 │   # u16 LE offset          ││ Getting around                                         ││ Limits                       │
 │   # s16 LE percent         ││  Enter   open the selected parameter                   ││ Range     0 – 255            │
 │   # u32 LE raw             ││  Ctrl+P  find any parameter or command                 ││                              │
-│   # float32 LE             ││  Space   actions menu                                  ││ Definition                   │
+│   # float32 LE             ││  Space   the menus                                     ││ Definition                   │
 │ ▾ Read-only              1 ││  /       filter the parameter list                     ││ ID        xdf:0x1001         │
 │   # Non-monotonic          ││  Tab     switch between panes                          ││ Address   0x000100           │
 │ ▾ Flags                  3 ││  ?       every key                                     ││ Layout    u8                 │
@@ -24,7 +24,7 @@
 │   ▦ RPM breakpoints        ││                                                        ││ definition for the same ECU, │
 │   ▦ Linked axis 4x6        ││                                                        ││ or compare it with stock in  │
 │ ▾ Custom                 1 ││                                                        ││ a log.                       │
-│   ▦ Custom map 1           ││                                                        ││ Read: Reading a map (Space   │
+│   ▦ Custom map 1           ││                                                        ││ Read: Reading a map (Space l │
 │                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
@@ -37,4 +37,4 @@
 │                            ││                                                        ││                              │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  LIST  Scalars › u8 raw                             tune.bin ● 0 changed · no stock ROM · checksum: not checked · saved
- ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor   Space menu   ^P find   ? keys   q quit
+ ↑↓ move   Enter open   h l fold   / filter   c group   Tab editor   Space menu   ^P find   ? keys   q quit

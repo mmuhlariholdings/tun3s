@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
 ╭ Parameters ────────── 18 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ tun3s synthetic fixture                          │
@@ -9,7 +9,7 @@
 │   # u16 LE offset        ││ Getting around                                   │
 │   # s16 LE percent       ││  Enter   open the selected parameter             │
 │   # u32 LE raw           ││  Ctrl+P  find any parameter or command           │
-│   # float32 LE           ││  Space   actions menu                            │
+│   # float32 LE           ││  Space   the menus                               │
 │ ▾ Read-only            1 ││  /       filter the parameter list               │
 │   # Non-monotonic        ││  Tab     switch between panes                    │
 │ ▾ Flags                3 ││  ?       every key                               │
@@ -21,4 +21,4 @@
 │   ▦ Embedded axes 8x8    ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
  LIST  Scalars › u8 raw                         working.bin ● 0 changed · saved
- ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor
+ ↑↓ move   Enter open   h l fold   / filter   c group   Tab editor

@@ -11,7 +11,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/tui/markdown"
 )
 
-// learnView is the help centre (F1): an index of articles, and the open
+// learnView is the help centre (Space l c): an index of articles, and the open
 // article, rendered from the Markdown embedded in the binary.
 type learnView struct {
 	articles []docs.Article
@@ -93,9 +93,9 @@ func (s *Shell) learnKey(v *learnView, ev *tcell.EventKey) bool {
 			v.scroll++
 		case ev.Key() == tcell.KeyUp || r == 'k':
 			v.scroll--
-		case ev.Key() == tcell.KeyPgDn || r == ' ':
+		case ev.Key() == tcell.KeyPgDn || ev.Key() == tcell.KeyCtrlD:
 			v.scroll += page
-		case ev.Key() == tcell.KeyPgUp:
+		case ev.Key() == tcell.KeyPgUp || ev.Key() == tcell.KeyCtrlU:
 			v.scroll -= page
 		case ev.Key() == tcell.KeyHome || r == 'g':
 			v.scroll = 0
@@ -119,9 +119,9 @@ func (s *Shell) learnKey(v *learnView, ev *tcell.EventKey) bool {
 		v.sel = min(n-1, v.sel+1)
 	case ev.Key() == tcell.KeyUp || r == 'k':
 		v.sel = max(0, v.sel-1)
-	case ev.Key() == tcell.KeyPgDn:
+	case ev.Key() == tcell.KeyPgDn || ev.Key() == tcell.KeyCtrlD:
 		v.sel = min(n-1, v.sel+page)
-	case ev.Key() == tcell.KeyPgUp:
+	case ev.Key() == tcell.KeyPgUp || ev.Key() == tcell.KeyCtrlU:
 		v.sel = max(0, v.sel-page)
 	case ev.Key() == tcell.KeyHome || r == 'g':
 		v.sel = 0

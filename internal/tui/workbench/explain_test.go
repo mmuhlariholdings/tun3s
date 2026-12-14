@@ -13,9 +13,9 @@ func TestInspectorExplains(t *testing.T) {
 
 	hs = newFixtureHarness(t, 120, 50, true)
 	hs.press("/u16 be<Enter>")
-	hs.wantScreen("What is this?", "Boost (a guess)", "Read: Boost (Space a)")
+	hs.wantScreen("What is this?", "Boost (a guess)", "Read: Boost (Space l a)")
 	hs.noScreen("custom or template")
-	hs.press("<Space>a")
+	hs.press("<Space>la")
 	hs.wantTab("Help centre")
 	hs.wantScreen("Absolute and relative pressure")
 
@@ -24,7 +24,7 @@ func TestInspectorExplains(t *testing.T) {
 	if p := hs.s.target(); p == nil || p.explanation() == nil {
 		t.Fatal("the demo's first parameter should have an explanation")
 	}
-	hs.press("<Space>a")
+	hs.press("<Space>la")
 	if lc := hs.s.activeTab().lc; lc == nil || lc.open < 0 {
 		t.Fatal("Space a should open an article")
 	}

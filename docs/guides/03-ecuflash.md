@@ -10,7 +10,7 @@ ECUFlash reads, edits and writes ROMs over a cable, using XML definitions. tun3s
 | XML definition | A TunerPro XDF: tun3s reads only XDF |
 | Tables grouped by category | The parameter list, grouped with `o` |
 | Comparing with another ROM | Stock beside the value everywhere; `2` shows Δ |
-| Writing the ROM to the car | `Space e` exports a file; flash it with your usual tool |
+| Writing the ROM to the car | `Space f e` exports a file; flash it with your usual tool |
 
 ## Doing the same things
 
@@ -20,7 +20,7 @@ ECUFlash reads, edits and writes ROMs over a cable, using XML definitions. tun3s
 | Select and change cells | `v`, then `=` `+` `*` `%` |
 | Step a value up or down | `]` `[` |
 | Undo | `u` |
-| Export | `Space e` |
+| Export | `Space f e` |
 
 ## Bringing your files across
 

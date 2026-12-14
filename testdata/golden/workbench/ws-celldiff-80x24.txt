@@ -1,24 +1,24 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
-╭‹  ◷ ####### → ####### ─ ▦ Embedded axes 8x8 #######→####### ─────────────────╮
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
+╭‹  # u16 BE scaled ● ─ ◷ Revisions ─ ◷ ####### → ####### ─────────────────────╮
 │                                                                              │
-│  Value  Δ  Δ%  Stock                          −1.0                  +1.0 hPa │
+│ ####### → #######: 1 parameter, 2 bytes                                      │
 │                                                                              │
-│        % →                                                                   │
-│ rpm ↓       10      20      30      40      50      60      70      80       │
-│  1000     +1.0    +1.0       ·       ·       ·       ·       ·       ·       │
-│  1500     +1.0    +1.0       ·       ·       ·       ·       ·       ·       │
-│  2000        ·       ·       ·       ·       ·       ·       ·       ·       │
-│  2500        ·       ·       ·       ·       ·       ·       ·       ·       │
-│  3000        ·       ·       ·       ·       ·       ·       ·       ·       │
-│  3500        ·       ·       ·       ·       ·       ·       ·       ·       │
-│  4000        ·       ·       ·       ·       ·       ·       ·       ·       │
-│  4500        ·       ·       ·       ·       ·       ·       ·       ·       │
+│ # u16 BE scaled  1234.5 → 1300.0 hPa                                         │
 │                                                                              │
 │                                                                              │
 │                                                                              │
-│                                ╭────────────────────────────────────────────╮│
-│                                │ Δ shows ####### minus #######; Stock shows ││
-│                                │ #######.                                   ││
-╰────────────────────────────────╰────────────────────────────────────────────╯╯
- COMPARE  Embedded axes 8x8 #######→####### › rpm 1000… working.bin ● 2 · saved
- hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                       ╭─────────────────────────────────────╮│
+│                                       │ u16 BE scaled: 1234.5 → 1300.0 hPa. ││
+╰───────────────────────────────────────╰─────────────────────────────────────╯╯
+ DIFF  Diff › ####### → #######                 working.bin ● 2 changed · saved
+ ↑↓ move   Enter cells   Esc back   x close   z zoom   Space menu   ^P find

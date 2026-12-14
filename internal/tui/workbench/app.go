@@ -36,18 +36,18 @@ const (
 	inputNone inputMode = iota
 	inputFilter
 	inputPalette
-	inputLeader
 	inputHelp
 	inputPrompt     // the value prompt of an edit
-	inputMessage    // a revision's message (Space w in a workspace)
+	inputMessage    // a revision's message (Ctrl+S in a workspace)
 	inputExport     // the export path, then its confirmation
 	inputWorkspaces // the workspace list (:ws)
 	inputOverlay    // the overlay settings (O)
-	inputTheme      // the theme picker (Space t)
+	inputTheme      // the theme picker (View menu)
 	inputFiles      // the file picker (Ctrl+O)
 	inputConfirm    // unsaved changes: save, discard or cancel
 	inputNewWS      // the new-workspace form
-	inputMenu       // the menu bar, open (F10, Alt+letter)
+	inputMenu       // the menu bar has focus (Space)
+	inputAI         // the Configure AI form
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -55,11 +55,12 @@ type tab struct {
 	p  *Param
 	ed *tableEditor
 	lv *logview.View // for logs
-	hx *hexView      // the parameter's bytes (Space h)
-	rv *revView      // the revision history (Space r)
-	lc *learnView    // the help centre (F1)
+	hx *hexView      // the parameter's bytes (Space v h)
+	rv *revView      // the revision history (Space f r)
+	lc *learnView    // the help centre (Space l c)
 	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
+	ai *aiView       // an AI explanation (Space l x, X, w)
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
 	// from is the tab this one was opened from (Enter in a revisions or
@@ -126,7 +127,7 @@ type Shell struct {
 	st             Settings
 	keys           map[string]string // keymap overrides: pressed key → default key
 	keysBack       map[string]string // context|default key → the override that sends it
-	themeWas       themeChoice       // the theme before Space t, for Esc
+	themeWas       themeChoice       // the theme before Space v m, for Esc
 	themeSel       int
 	coloursChecked bool
 
@@ -145,6 +146,12 @@ type Shell struct {
 	mb          *menuState    // the open menu
 	ms          *missionState // the training mode, once started (missions.go)
 	menuHits    []rect        // menu titles on the top bar, for clicks
+	ais         *aiSetup      // the Configure AI form, while open (aisetup.go)
+
+	// post runs f on the UI goroutine and redraws; nil in tests, where
+	// AI answers arrive before sendAI returns.
+	post   func(f func())
+	copied string // the text last put on the clipboard
 
 	root tview.Primitive
 
@@ -262,6 +269,9 @@ func (s *Shell) closeTab() {
 		s.toastInfo("No tab is open.")
 		return
 	}
+	if t := s.activeTab(); t.ai != nil {
+		t.ai.stop()
+	}
 	s.tabs = append(s.tabs[:s.active], s.tabs[s.active+1:]...)
 	s.active = min(s.active, len(s.tabs)-1)
 }
@@ -293,7 +303,7 @@ func (s *Shell) toggleNav() {
 func (s *Shell) setGroup(g groupMode) {
 	s.nav.setGroup(g)
 	s.focusNavPane()
-	s.toastInfo("Grouped by " + groupNames[g] + ". Press o in the list to change.")
+	s.toastInfo("Grouped by " + groupNames[g] + ". Press c in the list to change.")
 }
 
 func (s *Shell) startFilter() {
@@ -318,9 +328,6 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		return
 	case inputPalette:
 		s.paletteKey(ev)
-		return
-	case inputLeader:
-		s.leaderKey(ev)
 		return
 	case inputFilter:
 		s.filterKey(ev)
@@ -358,6 +365,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.toast = ""
 		s.newWSKey(ev)
 		return
+	case inputAI:
+		s.toast = ""
+		s.aiSetupKey(ev)
+		return
 	case inputMenu:
 		s.toast = ""
 		s.menuKey(ev)
@@ -368,10 +379,8 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		lv.HandleKey(ev)
 		return
 	}
-	ev = s.remap(ev)
-	if s.menuKeyGlobal(ev) {
-		s.toast = ""
-		return
+	if ev = s.remap(ev); ev == nil {
+		return // the override ran an action with no default key
 	}
 	s.dispatch(ev)
 }
@@ -395,8 +404,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 	case tcell.KeyCtrlO:
 		s.openFiles()
 		return
-	case tcell.KeyF1:
-		s.openLearn()
+	case tcell.KeyCtrlS:
+		s.save()
 		return
 	case tcell.KeyTab, tcell.KeyBacktab:
 		s.tabKey(ev.Key() == tcell.KeyBacktab)
@@ -410,7 +419,7 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			s.openPalette()
 			return
 		case ' ':
-			s.input = inputLeader
+			s.openBar()
 			return
 		case '/':
 			s.startFilter()
@@ -464,6 +473,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.revKey(t.rv, ev)
 		case t.lc != nil:
 			used = s.learnKey(t.lc, ev)
+		case t.ai != nil:
+			used = s.aiKey(t.ai, ev)
 		case t.mv != nil:
 			used = s.missionKey(t.mv, ev)
 		case t.df != nil:
@@ -499,6 +510,7 @@ func (s *Shell) escape() {
 	case s.zoom:
 		s.zoom = false
 	case s.focus == focusMain && t != nil && t.lc != nil && t.lc.back():
+	case s.focus == focusMain && t != nil && t.ai != nil && t.ai.escape():
 	case s.focus == focusMain && t != nil && t.mv != nil && t.mv.back(s.ms):
 	case s.focus == focusMain && s.opener(t) >= 0:
 		s.active = s.opener(t)
@@ -586,7 +598,7 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 			s.input = inputNone
 		}
 		return
-	case inputLeader, inputFilter, inputPrompt, inputWorkspaces:
+	case inputFilter, inputPrompt, inputWorkspaces:
 		s.input = inputNone
 	case inputMessage, inputExport, inputOverlay, inputTheme:
 		return // finish or cancel these with the keyboard
@@ -622,6 +634,8 @@ func (s *Shell) HandleMouse(action tview.MouseAction, x, y int) {
 				t.lc.sel = clamp(t.lc.sel+wheel/3, 0, len(t.lc.articles)-1)
 			case t.mv != nil:
 				t.mv.scroll = max(0, t.mv.scroll+wheel)
+			case t.ai != nil:
+				t.ai.scroll = max(0, t.ai.scroll+wheel)
 			}
 		}
 		return
@@ -701,8 +715,6 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 
 	s.drawToast(screen, body)
 	switch s.input {
-	case inputLeader:
-		s.drawLeader(screen, body)
 	case inputPalette:
 		s.drawPalette(screen, body)
 	case inputHelp:
@@ -725,6 +737,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawConfirm(screen, body)
 	case inputNewWS:
 		s.drawNewWS(screen, body)
+	case inputAI:
+		s.drawAISetup(screen, body)
 	case inputMenu:
 		s.drawMenu(screen, body)
 	case inputNone, inputFilter:
@@ -992,6 +1006,8 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.drawRevisions(screen, in, t.rv)
 	case t.lc != nil:
 		s.drawLearn(screen, in, t.lc)
+	case t.ai != nil:
+		s.drawAI(screen, in, t.ai)
 	case t.mv != nil:
 		s.drawMissions(screen, in, t.mv)
 	case t.df != nil:
@@ -1014,8 +1030,6 @@ func (s *Shell) statusMode() string {
 		return "FILTER"
 	case inputPalette:
 		return "FIND"
-	case inputLeader:
-		return "SPACE"
 	case inputHelp:
 		return "HELP"
 	case inputPrompt:
@@ -1030,6 +1044,8 @@ func (s *Shell) statusMode() string {
 		return "OVERLAY"
 	case inputTheme:
 		return "THEME"
+	case inputMenu:
+		return "MENU"
 	case inputNone:
 	}
 	if s.focus == focusNav {
@@ -1046,6 +1062,8 @@ func (s *Shell) statusMode() string {
 			return "HISTORY"
 		case t.lc != nil:
 			return "LEARN"
+		case t.ai != nil:
+			return "AI"
 		case t.mv != nil:
 			return "MISSION"
 		case t.df != nil:
@@ -1140,8 +1158,6 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"type", "to filter"}, {"↑↓", "move"}, {"Enter", "open"}, {"Esc", "clear"}, {"c: u: k: m: h:", "prefixes"}}
 	case inputPalette:
 		return [][2]string{{"type", "to search"}, {"↑↓", "choose"}, {"Enter", "go"}, {"Esc", "close"}}
-	case inputLeader:
-		return [][2]string{{"key", "run the action"}, {"Esc", "cancel"}}
 	case inputHelp:
 		return [][2]string{{"j k", "scroll"}, {"Esc", "close"}}
 	case inputPrompt:
@@ -1171,12 +1187,17 @@ func (s *Shell) keyHints() [][2]string {
 		return [][2]string{{"w", "save first"}, {"d", "discard"}, {"Esc", "cancel"}}
 	case inputNewWS:
 		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"BS", "clear"}, {"Esc", "cancel"}}
+	case inputAI:
+		return [][2]string{{"↑↓", "field"}, {"Enter", "choose"}, {"type", "model, key"}, {"Esc", "cancel"}}
 	case inputMenu:
-		return [][2]string{{"↑↓", "choose"}, {"←→", "menus"}, {"Enter", "run"}, {"Esc", "close"}}
+		if s.mb != nil && !s.mb.open {
+			return [][2]string{{"f e v t l h", "open a menu"}, {"←→", "choose"}, {"Enter", "open"}, {"Esc", "close"}}
+		}
+		return [][2]string{{"letter", "run"}, {"↑↓", "choose"}, {"←→", "menus"}, {"Enter", "run"}, {"Esc", "back"}}
 	case inputNone:
 	}
 	if s.focus == focusNav {
-		return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"h l", "fold"}, {"/", "filter"}, {"o", "group"}, {"Tab", "editor"}}, common...)
+		return append([][2]string{{"↑↓", "move"}, {"Enter", "open"}, {"h l", "fold"}, {"/", "filter"}, {"c", "group"}, {"Tab", "editor"}}, common...)
 	}
 	if t := s.activeTab(); t != nil {
 		if t.lv != nil {
@@ -1188,13 +1209,15 @@ func (s *Shell) keyHints() [][2]string {
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
 		switch {
 		case t.rv != nil:
-			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"m", "mark"}, {"s", "vs stock"}, {"x", "close"}}
+			hints = [][2]string{{"↑↓", "move"}, {"Enter", "changes"}, {"v", "mark"}, {"s", "vs stock"}, {"x", "close"}}
 		case t.lc != nil && t.lc.open >= 0:
 			hints = [][2]string{{"j k", "scroll"}, {"PgDn", "page"}, {"n p", "next / previous"}, {"Esc", "contents"}, {"x", "close"}}
 		case t.lc != nil:
 			hints = [][2]string{{"↑↓", "choose"}, {"Enter", "read"}, {"Esc", "list"}, {"x", "close"}}
 		case t.mv != nil:
 			hints = s.missionHints(t.mv)
+		case t.ai != nil:
+			hints = s.aiHints(t.ai)
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.cmp:
