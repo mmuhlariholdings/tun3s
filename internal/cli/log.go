@@ -46,6 +46,7 @@ type config struct {
 	// tun3s init with no NAME. nil: only when stdout is a terminal.
 	viewNewWorkspace func(cmd *cobra.Command) error
 	training         Training
+	ai               app.AI // AI explanations (WithAI)
 }
 
 // WithLogLoader sets how `tun3s log` reads files.

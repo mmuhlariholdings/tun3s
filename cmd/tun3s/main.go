@@ -10,6 +10,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	"github.com/mmuhlariholdings/tun3s/internal/cli"
 	"github.com/mmuhlariholdings/tun3s/internal/core/mission"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/ai"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/config"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/fsx"
 	"github.com/mmuhlariholdings/tun3s/internal/infra/gitstore"
@@ -49,7 +50,7 @@ func options() []cli.Option {
 	if paths, err := config.Default(); err == nil {
 		reg := config.Registry{P: paths}
 		opts = append(opts, cli.WithWorkspaces(workspaceEnv(paths)), cli.WithUI(reg.UI, reg.SaveUI), cli.WithRecent(reg.Recent, reg.AddRecent),
-			cli.WithTraining(trainingCar(reg)))
+			cli.WithTraining(trainingCar(reg)), cli.WithAI(aiPorts(reg)))
 	}
 	return opts
 }
@@ -76,6 +77,18 @@ func trainingCar(reg config.Registry) cli.Training {
 		},
 		Progress:     reg.Progress,
 		SaveProgress: reg.SaveProgress,
+	}
+}
+
+// aiPorts reaches AI explanations (ADR-0018): infra/ai is built only when
+// ai: enabled is true and a key is found, so nothing connects otherwise.
+func aiPorts(reg config.Registry) app.AI {
+	return app.AI{
+		Config:     reg.AI,
+		SaveConfig: reg.SaveAI,
+		Key:        func(p string) (string, string, error) { return reg.AIKey(p, os.Getenv) },
+		SaveKey:    reg.SaveAIKey,
+		New:        ai.NewFor,
 	}
 }
 
