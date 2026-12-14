@@ -1,6 +1,6 @@
 # ADR-0019: A menu bar drawn from the action registry
 
-- Status: Accepted
+- Status: Accepted (amended by ADR-0022: the menus open with Space, and F10, Alt+letter and F1 have no default)
 - Date: 2026-12-13
 - Amends: ADR-0017 point 4
 - Amended by: ADR-0021 (point 3: the titles never collapse; the file state moves to the status line)

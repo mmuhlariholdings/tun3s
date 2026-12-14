@@ -156,8 +156,8 @@ func (w *welcome) draw(screen tcell.Screen, r rect, focused bool) {
 	tips := [][2]string{
 		{"Enter", "open the selected change"},
 		{"Ctrl+P", "find any parameter or command"},
-		{"Space l", "open the sample datalog"},
-		{"Space", "actions menu"},
+		{"Space f l", "open the sample datalog"},
+		{"Space", "the menus"},
 		{"/", "filter the parameter list"},
 		{"Tab", "switch between panes"},
 		{"?", "every key"},

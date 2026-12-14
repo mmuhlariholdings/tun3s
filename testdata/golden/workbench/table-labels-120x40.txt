@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Gear labels 1x8 ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / gear labels              ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      10.0                  80.0 % ││ x         1                  │
@@ -28,7 +28,7 @@
 │                            ││                                                        ││ definition for the same ECU, │
 │                            ││                                                        ││ or compare it with stock in  │
 │                            ││                                                        ││ a log.                       │
-│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ Read: Reading a map (Space l │
 │                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

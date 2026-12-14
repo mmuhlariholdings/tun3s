@@ -3,7 +3,7 @@ title: Smooth a stepped table
 briefing: |
   The training car's *Torque limit* jumps by 100 Nm between 3500 and 4000 rpm. A step like that makes the car surge.
 
-  Smooth it so that **no step is bigger than 25 Nm**, keeping the first and last values where they are. Press `Space m` to check.
+  Smooth it so that **no step is bigger than 25 Nm**, keeping the first and last values where they are. Press `Space l k` to check.
 hints:
   - "Open *Torque limit* and press `P` to see it as a line."
   - "`V` selects the whole row."

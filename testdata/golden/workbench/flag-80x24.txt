@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
 ╭ ⚑ Mask 0x80 ● ───────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ State                                                                        │

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter            ╭ Find anything ───────────────────────────────────────────────────────────╮rget                 │
 │  Category   Type   C│ › ign▏                                                                   │Boost · 8×8          │
@@ -16,8 +16,8 @@
 │   ▦ Ignition timing main ● ││ Getting around                                         ││ Size      8×8                │
 │   ▦ Ignition timing cold   ││  Enter   open the selected change                      ││ Range     1028 – 2434 hPa    │
 │   ▦ Knock retard limit     ││  Ctrl+P  find any parameter or command                 ││ Changed   16 of 64 cells     │
-│   # Knock sensitivity      ││  Space l open the sample datalog                       ││ Max Δ     +71 hPa            │
-│   ⚑ Knock adaptation       ││  Space   actions menu                                  ││ Limits    514 – 3545 hPa     │
+│   # Knock sensitivity      ││  Space f lopen the sample datalog                      ││ Max Δ     +71 hPa            │
+│   ⚑ Knock adaptation       ││  Space   the menus                                     ││ Limits    514 – 3545 hPa     │
 │ ▾ Torque               1/4 ││  /       filter the parameter list                     ││                              │
 │   ▦ Torque limit (drive…   ││  Tab     switch between panes                          ││ Definition                   │
 │   ▦ Torque request map     ││  ?       every key                                     ││ Address   0x040000           │

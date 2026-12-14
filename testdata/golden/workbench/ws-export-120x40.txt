@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─ # u16 BE scaled ● ─────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
@@ -19,7 +19,7 @@
 │                     │ Changes from stock: 2 parameters, 6 bytes                                │ts, or the wastegate │
 │                     │   u16 BE scaled: 1234.5 → 1300.0 hPa                                     │trols it. Its values │
 │                     │   Embedded axes 8x8: 4 of 64 cells, max Δ 1.0 hPa                        │Pa.                  │
-│                     │                                                                          │ost (Space a)        │
+│                     │                                                                          │ost (Space l a)      │
 │                     │ tun3s doesn't check whether a tune is safe for your engine.              │                     │
 │                     │                                                                          │                     │
 │                     │ y export   f export and tag flashed-2026-12-13   Esc cancel              │                     │

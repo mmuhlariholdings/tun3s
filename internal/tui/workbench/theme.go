@@ -59,7 +59,7 @@ var (
 	heat                [][3]float64
 )
 
-// themeNames and heatNames list the choices, in the order Space t shows them.
+// themeNames and heatNames list the choices, in the order Space v m shows them.
 var (
 	themeNames = []string{"dark", "light"}
 	heatNames  = []string{"thermal", "viridis", "mono"}

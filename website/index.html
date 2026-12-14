@@ -62,7 +62,7 @@
 <!-- Key strip -->
 <div class="keystrip" aria-label="Some keys">
   <span><kbd>Ctrl+P</kbd> find anything</span>
-  <span><kbd>Space</kbd> every action</span>
+  <span><kbd>Space</kbd> the menus</span>
   <span><kbd>1</kbd>–<kbd>4</kbd> value · Δ · Δ% · stock</span>
   <span><kbd>hjkl</kbd> move</span>
   <span><kbd>?</kbd> every key</span>
@@ -111,7 +111,7 @@
     </figure>
     <div class="split-copy">
       <h3>Every action is a few keys away</h3>
-      <p><code>Ctrl+P</code> finds any parameter or command by a fragment of its name. <code>Space</code> opens a menu of every action, and <code>?</code> lists every key. The mouse works too: click tabs, modes and cells, and scroll with the wheel.</p>
+      <p><code>Ctrl+P</code> finds any parameter or command by a fragment of its name. <code>Space</code> opens the menus, each item with its letter, and <code>?</code> lists every key. The mouse works too: click tabs, modes and cells, and scroll with the wheel.</p>
       <ul class="ticks">
         <li>Fuzzy search across names, categories and commands</li>
         <li>Works over SSH and in tmux</li>
@@ -127,11 +127,11 @@
     </div>
     <div class="pane card">
       <span class="pane-title">Menus that teach the keys</span>
-      <p>A menu bar (<code>F10</code>, <code>Alt</code>+letter, or click) lists every action with its key. Run <code>tun3s</code> with nothing open for a launcher: a new workspace, your files, recent sessions or the demo.</p>
+      <p>The menus open with <code>Space</code>: a menu's letter, then the item's letter, so export is <code>Space f e</code>. No default key needs a function key or <code>Alt</code>, so they work in any terminal, and you can click them. Run <code>tun3s</code> with nothing open for a launcher: a new workspace, your files, recent sessions or the demo.</p>
     </div>
     <div class="pane card">
       <span class="pane-title">Any keyboard</span>
-      <p>Every key is a named action you can remap, <code>Esc</code>, <code>Tab</code>, the arrows and <code>F10</code> included, so tun3s works on compact keyboards without them.</p>
+      <p>Every key is a named action you can remap, <code>Esc</code>, <code>Tab</code> and the arrows included, so tun3s works on compact keyboards without them.</p>
     </div>
   </div>
 </section>
@@ -189,11 +189,11 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
   <div class="grid3 features">
     <div class="pane card">
       <span class="pane-title">Help centre</span>
-      <p><code>F1</code> opens articles from first principles: what a calibration is, reading a map, torque-based management, boost, fuelling and lambda, ignition and knock, limiters, logging, and changing things safely.</p>
+      <p>The Learn menu (<code>Space l c</code>) opens articles from first principles: what a calibration is, reading a map, torque-based management, boost, fuelling and lambda, ignition and knock, limiters, logging, and changing things safely.</p>
     </div>
     <div class="pane card">
       <span class="pane-title">What is this?</span>
-      <p>The inspector guesses what the selected parameter controls from its name, unit, category and axes, says it's a guess and why, and warns about custom or template entries. <code>Space a</code> opens the matching article.</p>
+      <p>The inspector guesses what the selected parameter controls from its name, unit, category and axes, says it's a guess and why, and warns about custom or template entries. <code>Space l a</code> opens the matching article.</p>
     </div>
     <div class="pane card">
       <span class="pane-title">Coming from …</span>
@@ -213,7 +213,7 @@ keep traction.
 
 Add <span class="k">10 % boost in 4th gear and up, from 3000 rpm</span>,
 and leave everything else exactly as it is. Press
-<span class="pr">Space m</span> to check.
+<span class="pr">Space l k</span> to check.
 
 <span class="c">Hints</span>
 • Open Boost target. Move with <span class="pr">h j k l</span> to 4th
@@ -308,7 +308,7 @@ revert them to stock.</span></pre>
 <span class="pr">$</span> tun3s import bin tune.bin
 <span class="pr">$</span> tun3s import xdf car.xdf
 <span class="pr">$</span> tun3s                                                    <span class="c"># opens the workspace</span></pre>
-    <p class="dim-p">Inside, <kbd>Ctrl+P</kbd> finds anything, <kbd>Space</kbd> lists every action and <kbd>?</kbd> every key. When you're happy, <kbd>Space</kbd> <kbd>e</kbd> exports a .bin to flash with your usual tool.</p>
+    <p class="dim-p">Inside, <kbd>Ctrl+P</kbd> finds anything, <kbd>Space</kbd> opens the menus and <kbd>?</kbd> lists every key. When you're happy, <kbd>Space</kbd> <kbd>f</kbd> <kbd>e</kbd> exports a .bin to flash with your usual tool.</p>
   </div>
 </section>
 
@@ -402,7 +402,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <li class="done"><span class="m">M6</span><span class="what">Polish: split view, plots, themes, remappable keys, CSV table import and export</span><span class="st">done</span></li>
     <li class="next"><span class="m">v0.1</span><span class="what">First release: archives for macOS and Linux with checksums. Release candidate 1 is out for testing</span><span class="st">rc.1 out</span></li>
     <li class="done"><span class="m">M7</span><span class="what">Files from the workbench: open and switch ROMs, stock, definitions and logs from disk (<code>Ctrl+O</code>); a launcher and new-workspace form; a menu bar; every key remappable, for keyboards without Esc, Tab or arrows</span><span class="st">done</span></li>
-    <li class="next"><span class="m">M8</span><span class="what">Learn: a help centre from first principles (<code>F1</code>), an offline <em>What is this?</em> for every parameter, guides for people coming from other tuning tools, and missions on a training car</span><span class="st">in review</span></li>
+    <li class="done"><span class="m">M8</span><span class="what">Learn: a help centre from first principles, an offline <em>What is this?</em> for every parameter, guides for people coming from other tuning tools, and missions on a training car</span><span class="st">done</span></li>
     <li><span class="m">M9</span><span class="what">Opt-in AI explanations of a change or a whole tune, with your own key and model</span><span class="st">planned</span></li>
   </ol>
 </section>

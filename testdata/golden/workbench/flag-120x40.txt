@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ⚑ Mask 0x80 ● ─────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / mask 0x80                ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ State                                                  ││ Mask      0x80               │
@@ -18,7 +18,7 @@
 │                            ││                                                        ││ definition for the same ECU, │
 │                            ││                                                        ││ or compare it with stock in  │
 │                            ││                                                        ││ a log.                       │
-│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ Read: Reading a map (Space l │
 │                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

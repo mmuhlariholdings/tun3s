@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                     3rd-gear-pull.csv
+ tun3s  File  Edit  View  Table  Learn  Help                                                          3rd-gear-pull.csv
 ╭ Logs ─────────────────── 1 ╮╭ ∿ 3rd-gear-pull.csv ───────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cursor  0:00.0               │
 │  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed       825 rpm │

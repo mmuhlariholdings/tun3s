@@ -149,9 +149,9 @@ Or do it from the command line, which suits scripts:
 
 Then `./bin/tun3s` with no arguments opens the workbench on the last workspace used, and `-w NAME` picks another. In the workbench:
 
-- `Space w` saves a revision; the message is filled in for you (typing replaces it)
-- `Space r` lists revisions: Enter shows what one changed, `m` marks one to compare with another, `s` compares with stock, and Enter on a changed table shows its cells as Δ
-- `Space e` exports a ROM for flashing: it shows the changes from stock and the checksum status and waits for `y` (`f` also tags the revision as flashed)
+- `Ctrl+S` saves a revision; the message is filled in for you (typing replaces it)
+- `Space f r` lists revisions: Enter shows what one changed, `v` marks one to compare with another, `s` compares with stock, and Enter on a changed table shows its cells as Δ
+- `Space f e` exports a ROM for flashing: it shows the changes from stock and the checksum status and waits for `y` (`f` also tags the revision as flashed)
 - `Ctrl+P` then *lock* locks a parameter; the lock is kept in `workspace.yaml`
 - `:ws` switches workspace
 
@@ -228,14 +228,14 @@ With no workspace yet, run `tun3s` on its own:
 
 It opens a launcher: start a new workspace (a short form: a name, then the definition, stock ROM, ROM to tune and any logs, chosen with the picker), open files, try the demo, or reopen a recent session. The palette's *new workspace* and the File menu start a workspace from anywhere.
 
-The menus at the top (`F10`, `Alt`+letter, or click) list every action with its key. See [docs/KEYMAP.md](docs/KEYMAP.md).
+`Space` opens the menus at the top: a menu's letter (`f` File, `e` Edit, `v` View, `t` Table, `l` Learn, `h` Help), then the item's letter, so export is `Space f e`. Every item shows its letter and its direct key, and you can click them too. No default key needs a function key or `Alt`, so they work in any terminal. See [docs/KEYMAP.md](docs/KEYMAP.md).
 
 ### Learning: help centre, guides and missions
 
 New to tuning, or to tun3s? Everything here works offline.
 
-- `F1` opens the **help centre**: from what an ECU calibration is, through boost, fuelling, ignition and knock, limiters and logging, to making a change safely. The *Coming from …* guides map what you know from TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 onto tun3s. The articles are also in [docs/learn/](docs/learn/) and [docs/guides/](docs/guides/).
-- The inspector's **What is this?** guesses what the selected parameter controls from its name, unit, category and axes, says it is a guess and why, and warns about custom or template entries. `Space a` opens the matching article.
+- `Space l c` opens the **help centre**: from what an ECU calibration is, through boost, fuelling, ignition and knock, limiters and logging, to making a change safely. The *Coming from …* guides map what you know from TunerPro, WinOLS, ECUFlash, HP Tuners, EcuTek, COBB Accesstuner, MHD and bootmod3 onto tun3s. The articles are also in [docs/learn/](docs/learn/) and [docs/guides/](docs/guides/).
+- The inspector's **What is this?** guesses what the selected parameter controls from its name, unit, category and axes, says it is a guess and why, and warns about custom or template entries. `Space l a` opens the matching article.
 - **Missions** (Learn menu, or the launcher) are short assignments on a synthetic training car that ships with tun3s: find a value, raise the rev limiter, add boost in 4th gear and up, pull timing where a log shows knock, smooth a stepped table. `Space m` checks your work and says what is off. Progress is kept in `progress.yaml` in the config directory; your own missions (YAML, like those in [training/missions/](training/missions/)) go in `missions/` there.
 
 ### Files outside a workspace
@@ -252,7 +252,7 @@ To try it on the synthetic files in the repository:
 ./bin/tun3s open --xdf testdata/fixtures/synthetic.xdf --bin testdata/fixtures/synthetic.bin
 ```
 
-`Space h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
+`Space v h` shows the bytes of the selected parameter, and `Ctrl+P` then *raw* shows a table's stored values instead of engineering units.
 
 To edit, open a table and:
 
@@ -261,7 +261,7 @@ To edit, open a table and:
 - `]` / `[` step by one display unit, `i` interpolates, `S` smooths, `y` / `p` copy and paste, and `r` reverts to stock
 - on a scalar card the same edit keys work; on a flag, Enter toggles it
 - `u` undoes and `U` (or `Ctrl+R`) redoes, one step per edit
-- `Space w` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
+- `Ctrl+S` saves the ROM to `tune.working.bin` next to `tune.bin` (in a workspace it saves a revision); `q` warns once if there are unsaved changes
 - `Ctrl+P` then *lock* locks the parameter against edits for the session
 - `P` shows a line plot of the cursor's row below the table (one-row tables show it already)
 - `Ctrl+P` then *split* shows two open tabs side by side; `Tab` moves between the halves
@@ -277,16 +277,16 @@ In the workbench, try:
 - `↑ ↓` and Enter to open a parameter from the list, then `hjkl` to move around the table and `1`–`4` (or `m`) for Value, Δ, Δ% and Stock
 - `Ctrl+P` (or `:`) to find anything: type part of a name, such as `lambda`, and press Enter
 - `Space` for a menu of every action, and `?` for every key
-- `/boost` to filter the list, `o` to group by category, type or changed, and `h` / `l` to fold groups
+- `/boost` to filter the list, `c` to group by category, type or changed, and `h` / `l` to fold groups
 - `Tab` to move between panes, `{` `}` to switch tabs, `x` to close one, `z` to zoom, Esc to step back and `q` to quit
-- `Space l` to open the sample datalog in the log viewer
+- `Space f l` to open the sample datalog in the log viewer
 - the mouse: click parameters, tabs, modes and cells, and scroll with the wheel
 
 The terminal must be at least 80×24; 140×40 or larger shows every pane at full width.
 
 ### Themes, keys and steps
 
-`Space t` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. Each theme paints its own background, so either works in any terminal; the heatmap colours tables only. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
+`Space v m` picks a theme: dark or light, with a thermal, viridis (colour-blind-safe) or mono heatmap. Each theme paints its own background, so either works in any terminal; the heatmap colours tables only. `↑ ↓` previews, Enter keeps it in `config.yaml` (in `~/.config/tun3s/`, or `$TUN3S_HOME`), and Esc puts the old one back. The same file remaps keys and sets the `]` / `[` step per unit:
 
 ```yaml
 theme: dark
@@ -303,7 +303,7 @@ To list every action you can remap, with its key:
 ./bin/tun3s keys
 ```
 
-Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. Every key can be remapped, `Esc`, `Tab`, the arrows and `F10` included, so tun3s works on keyboards without them: *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md) has a ready-made keymap.
+Mistakes in `config.yaml` (an unknown action, two actions on one key) are printed when tun3s starts. Every key can be remapped, `Esc`, `Tab` and the arrows included, so tun3s works on keyboards without them: *Remapping keys* in [docs/KEYMAP.md](docs/KEYMAP.md) has a ready-made keymap.
 
 ### Log viewer
 

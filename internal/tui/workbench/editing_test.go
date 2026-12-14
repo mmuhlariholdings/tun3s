@@ -192,7 +192,7 @@ func TestEditRefusals(t *testing.T) {
 	demo.wantToast("nothing to undo")
 	demo.press(":lock<Enter>")
 	demo.wantToast("nothing to lock")
-	demo.press("<Space>w")
+	demo.press("<C-s>")
 	demo.wantToast("nothing to save")
 	demo.press("y")
 	demo.wantToast("Copied 1 cell")
@@ -242,7 +242,7 @@ func TestEditScalarAndFlag(t *testing.T) {
 
 func TestEditRefreshesHexAndList(t *testing.T) {
 	hs, tb := embedded(t)
-	hs.press("<Space>h")
+	hs.press("<Space>vh")
 	hx := hs.s.activeTab().hx
 	before := hx.rom[tb.p.Start]
 	hs.press("{=100<Enter>")
@@ -251,7 +251,7 @@ func TestEditRefreshesHexAndList(t *testing.T) {
 	}
 	// Undo every change of the tune: the list and start screen follow.
 	hs.press("u<Esc><Esc>/u16 be<Enter>r<Esc><Esc>/mask 0x80<Enter>r<Esc><Esc>/embedded<Enter>gar")
-	hs.press("<Esc><Esc><Space>s")
+	hs.press("<Esc><Esc><Space>vs")
 	hs.wantScreen("0 changes from stock")
 }
 
@@ -271,7 +271,7 @@ func TestSaveAndQuit(t *testing.T) {
 	if hs.quits != 1 {
 		t.Fatal("q after another key should ask again")
 	}
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	hs.wantToast("Saved to tune.working.bin")
 	if len(hs.saved["tune.working.bin"]) == 0 {
 		t.Fatalf("Space w should write tune.working.bin, wrote %v", hs.saved)
@@ -288,7 +288,7 @@ func TestSaveAndQuit(t *testing.T) {
 
 	// Without a saver, saving explains instead.
 	hs.s.be.save = nil
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	hs.wantToast("Not saved")
 }
 

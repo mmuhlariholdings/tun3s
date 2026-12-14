@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help       tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help            tun3s synthetic fixture
 ╭ ▦ Embedded axes 8x8 ● ─ ⌗ Embedded axes 8x8 hex ● ───────────────────────────╮
 │                                                                              │
 │ 0x000400–0x0004A0 · 160 bytes · 2 changed from stock                         │

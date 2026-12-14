@@ -16,13 +16,13 @@ Every change follows the same loop: **read, change a little, check, record**. tu
 
 ## 3. Check
 
-- Review before saving: the start screen and `Space r` (revisions) show what changed.
-- Export (`Space e`) shows a diff summary and the checksum status, and refuses a ROM of the wrong size.
+- Review before saving: the start screen and `Space f r` (revisions) show what changed.
+- Export (`Space f e`) shows a diff summary and the checksum status, and refuses a ROM of the wrong size.
 - Flash with your usual tool, which corrects the checksum, then **log the same pull** as before and compare: did actual follow target, is there knock, did a limiter step in?
 
 ## 4. Record
 
-Save a revision (`Space w`) with a message that says what and why. In a workspace every revision is kept, so any earlier state is one step away, and `flashed-DATE` tags (from `f` in the export dialog) mark what was actually in the car.
+Save a revision (`Ctrl+S`) with a message that says what and why. In a workspace every revision is kept, so any earlier state is one step away, and `flashed-DATE` tags (from `f` in the export dialog) mark what was actually in the car.
 
 ## Things tun3s will never do
 

@@ -1,40 +1,40 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
-╭ Parameters ───────────── 1 ╮╭‹  ▦ Embedded axes 8x8 #######→####### ─────────────────╮╭ Inspector ───────────────────╮
-│ / u16 be                   ││                                                        ││ Cell                         │
-│  Category   Type   Changed ││  Value  Δ  Δ%  Stock    −1.0                  +1.0 hPa ││ rpm       1000               │
-│ ▾ Scalars              1/1 ││                                                        ││ %         10                 │
-│   # u16 BE scaled        ● ││        % →                                             ││ Value     1.0 hPa            │
-│                            ││ rpm ↓       10      20      30      40      50       › ││ Stock     0.0 hPa            │
-│                            ││  1000     +1.0    +1.0       ·       ·       ·         ││ Raw       10 (stock 0)       │
-│                            ││  1500     +1.0    +1.0       ·       ·       ·         ││ Change    +1.0 hPa           │
-│                            ││  2000        ·       ·       ·       ·       ·         ││                              │
-│                            ││  2500        ·       ·       ·       ·       ·         ││ Table                        │
-│                            ││  3000        ·       ·       ·       ·       ·         ││ Size      8×8                │
-│                            ││  3500        ·       ·       ·       ·       ·         ││ Range     0.2 – 70.7 hPa     │
-│                            ││  4000        ·       ·       ·       ·       ·         ││ Changed   4 of 64 cells      │
-│                            ││  4500        ·       ·       ·       ·       ·         ││ Max Δ     +1.0 hPa           │
-│                            ││                                                        ││ Limits    0.0 – 6553.5 hPa   │
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
+╭ Parameters ───────────── 1 ╮╭‹  ◷ Revisions ─ ◷ ####### → ####### ───────────────────╮╭ Inspector ───────────────────╮
+│ / u16 be                   ││                                                        ││ Limits                       │
+│  Category   Type   Changed ││ ####### → #######: 1 parameter, 2 bytes                ││ Range     none               │
+│ ▾ Scalars              1/1 ││                                                        ││                              │
+│   # u16 BE scaled        ● ││ # u16 BE scaled  1234.5 → 1300.0 hPa                   ││ Definition                   │
+│                            ││                                                        ││ Address   0x000000           │
+│                            ││                                                        ││ Layout                       │
+│                            ││                                                        ││ Equation                     │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││ Definition                   │
-│                            ││                                                        ││ ID        xdf:0x3002         │
-│                            ││                                                        ││ Address   0x000400           │
-│                            ││                                                        ││ Layout    u16 LE, row-major  │
-│                            ││                                                        ││ Equation  X*0.1              │
-│                            ││                                                        ││ Writable  no                 │
-│                            ││                                                        ││ it compares two revisions    │
 │                            ││                                                        ││                              │
-│                            ││                                                        ││ What is this?                │
-│                            ││                                                        ││ Family    Boost (a guess)    │
-│                            ││                                                        ││ Because the unit is a        │
-│                            ││                                                        ││ pressure (hPa).              │
-│                            ││                                                        ││ It is probably part of boost │
-│                            ││                                                        ││ control: the pressure the    │
-│                            ││                                                        ││ turbo builds, its targets    │
-│                            ││                                                        ││ and limits, or the wastegate │
-│                            ││                                                        ││ that controls it. It varies  │
-│                            ││                                          ╭────────────────────────────────────────────╮│
-│                            ││                                          │ Δ shows ####### minus #######; Stock shows ││
-│                            ││                                          │ #######.                                   ││
-╰────────────────────────────╯╰──────────────────────────────────────────╰────────────────────────────────────────────╯╯
- COMPARE  Tables › Embedded axes 8x8 #######→####### › rpm 1000 · % 10   1.0 hPa   Δ +1.0 hPa   working.bin ● 2 · saved
- hjkl move   1-4 mode   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                 ╭─────────────────────────────────────╮│
+│                            ││                                                 │ u16 BE scaled: 1234.5 → 1300.0 hPa. ││
+╰────────────────────────────╯╰─────────────────────────────────────────────────╰─────────────────────────────────────╯╯
+ DIFF  Diff › ####### → #######             working.bin ● 2 changed · ####### boost · checksum: delegated (MHD) · saved
+ ↑↓ move   Enter cells   Esc back   x close   z zoom   Space menu   ^P find   ? keys   q quit

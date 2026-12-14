@@ -1,24 +1,24 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help            tun3s training car
+ tun3s  File  Edit  View  Table  Learn  Help                 tun3s training car
 ╭ ? Missions ──────────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ 4th gear and up                                                              │
-│ Mission 3 of 5 · 1 of 4 hints                                                │
+│ Mission 3 of 5 · 0 of 4 tips                                                 │
 │                                                                              │
 │ The training car's Boost target is a table of rpm across and gear down. Low  │
 │ gears get less boost to keep traction.                                       │
 │                                                                              │
 │ Add 10 % boost in 4th gear and up, from 3000 rpm, and leave everything else  │
-│ exactly as it is. Press Space m to check.                                    │
+│ exactly as it is. Press Space l k to check.                                  │
 │                                                                              │
-│ Stuck? Press h here for a hint, or Space M from any tab.                     │
+│ Stuck? Press t here for a tip, or Space l t from any tab.                    │
 │                                                                              │
-│ Hints                                                                        │
 │                                                                              │
-│ • Open Boost target. Move with h j k l to 4th gear at 3000 rpm.              │
 │                                                                              │
-│                         ╭───────────────────────────────────────────────────╮│
-│                         │ Hint 1 of 4: Open Boost target. Move with h j k l ││
-│                         │ to 4th gear at 3000 rpm.                          ││
-╰─────────────────────────╰───────────────────────────────────────────────────╯╯
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
  MISSION  Learn › Missions                     training.bin ● 0 changed · saved
- { } tabs   c check   h hint   r restart   Esc missions
+ { } tabs   c check   t tip   R restart   Esc missions

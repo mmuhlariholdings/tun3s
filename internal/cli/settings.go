@@ -10,7 +10,7 @@ import (
 )
 
 // WithUI sets how the workbench reads its settings from config.yaml (theme,
-// heatmap, steps, keymap) and keeps a theme chosen with Space t.
+// heatmap, steps, keymap) and keeps a theme chosen with Space v m.
 func WithUI(load func() (app.UI, error), save func(app.UI) error) Option {
 	return func(c *config) { c.loadUI, c.saveUI = load, save }
 }

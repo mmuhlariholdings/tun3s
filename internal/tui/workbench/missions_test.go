@@ -53,7 +53,7 @@ func newTrainingHarness(t *testing.T, w, h int) (*harness, *mission.Progress) {
 // attempt first, which must give a hint, then the right one.
 func TestEveryMission(t *testing.T) {
 	hs, saved := newTrainingHarness(t, 120, 40)
-	hs.press("<A-l><Down><Down><Enter>")
+	hs.press("<Space>l<Down><Down><Enter>")
 	hs.wantTab("Missions")
 	hs.wantScreen("Missions", "0 of 5 done", "1  Find the speed limiter", "4th gear and up")
 	hs.press("<Enter>")
@@ -75,12 +75,12 @@ func TestEveryMission(t *testing.T) {
 		if hs.s.ms.active != i || hs.s.ms.tr.Missions[i].Title != st.title {
 			t.Fatalf("mission %d: active %d %q", i, hs.s.ms.active, hs.s.ms.tr.Missions[hs.s.ms.active].Title)
 		}
-		hs.press(st.wrong + "<Space>m")
+		hs.press(st.wrong + "<Space>lk")
 		hs.wantToast(st.hint)
 		if hs.s.ms.done {
 			t.Fatalf("%s: the wrong attempt passed", st.title)
 		}
-		hs.press(st.right + "<Space>m")
+		hs.press(st.right + "<Space>lk")
 		if !hs.s.ms.done {
 			t.Fatalf("%s: not done; toast %q", st.title, hs.s.toast)
 		}
@@ -103,24 +103,24 @@ func TestEveryMission(t *testing.T) {
 
 func TestMissionHintsAndRestart(t *testing.T) {
 	hs, _ := newTrainingHarness(t, 120, 40)
-	hs.press("<A-l><Down><Down><Enter>j<Enter>")
-	hs.wantScreen("Raise the rev limiter", "Stuck? Press h here for a hint")
-	// From the parameter's own tab, a failing check points at Space M,
-	// and Space M shows the next hint there.
+	hs.press("<Space>l<Down><Down><Enter>j<Enter>")
+	hs.wantScreen("Raise the rev limiter", "Stuck? Press t here for a tip")
+	// From the parameter's own tab, a failing check points at Space l t,
+	// and Space l t shows the next tip there.
 	hs.press("<C-p>rev limiter<Enter>")
-	hs.press("<Space>m")
-	hs.wantToast("Stuck? Space M shows a hint.")
-	hs.press("<Space>M")
-	hs.wantToast("Hint 1 of")
+	hs.press("<Space>lk")
+	hs.wantToast("Stuck? Space l t shows a tip.")
+	hs.press("<Space>lt")
+	hs.wantToast("Tip 1 of")
 	hs.press("{")
 	for hs.s.activeTab().mv == nil {
 		hs.press("{")
 	}
-	hs.wantScreen("Hints")
-	hs.press("h")
-	hs.wantScreen("Hints", "rev")
-	hs.press("hhh")
-	hs.wantToast("every hint")
+	hs.wantScreen("Tips")
+	hs.press("t")
+	hs.wantScreen("Tips", "rev")
+	hs.press("ttt")
+	hs.wantToast("every tip")
 	hs.press("c")
 	hs.wantToast("hasn't changed yet")
 	hs.wantScreen("Last check")
@@ -134,7 +134,7 @@ func TestMissionHintsAndRestart(t *testing.T) {
 	for hs.s.activeTab().mv == nil {
 		hs.press("{")
 	}
-	hs.press("r")
+	hs.press("R")
 	if cur, stock, _ := (&missionReader{s: hs.s}).Scalar("Rev limiter"); cur != stock {
 		t.Errorf("restart should reset the car: %v vs %v", cur, stock)
 	}
@@ -148,15 +148,15 @@ func TestMissionHintsAndRestart(t *testing.T) {
 
 	// Space m without a mission, and Missions in the demo.
 	hs = newHarness(t, 80, 24)
-	hs.press("<Space>m")
+	hs.press("<Space>lk")
 	hs.wantToast("No mission is running")
 }
 
 func TestGoldenMissions(t *testing.T) {
 	for _, size := range [][2]int{{80, 24}, {120, 40}} {
 		for _, v := range []struct{ name, keys string }{
-			{"missions", "<A-l><Down><Down><Enter>"},
-			{"mission", "<A-l><Down><Down><Enter>jj<Enter>h"},
+			{"missions", "<Space>l<Down><Down><Enter>"},
+			{"mission", "<Space>l<Down><Down><Enter>jj<Enter>h"},
 		} {
 			name := fmt.Sprintf("%s-%dx%d", v.name, size[0], size[1])
 			t.Run(name, func(t *testing.T) {

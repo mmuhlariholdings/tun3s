@@ -128,7 +128,7 @@ func (s *Shell) startMission(i int) {
 		s.ms = ms
 		s.openMissions()
 		s.activeTab().mv.list = false
-		s.toastInfo("Mission: " + ms.tr.Missions[i].Title + ". Space m checks it.")
+		s.toastInfo("Mission: " + ms.tr.Missions[i].Title + ". Space l k checks it.")
 	}
 	if s.onTrainingCar() {
 		run() // a fresh car: the last mission's edits go
@@ -141,9 +141,9 @@ func (s *Shell) onTrainingCar() bool {
 	return s.ms != nil && s.paths.def == s.ms.tr.Def && s.paths.rom == s.ms.tr.ROM
 }
 
-// checkMission checks the active mission against the workbench (Space m).
+// checkMission checks the active mission against the workbench (Space l k).
 // missionHint reveals the running mission's next hint and shows it, so it
-// can be read from the parameter's own tab: Space M, or h on the mission.
+// can be read from the parameter's own tab: Space l t, or t on the mission.
 func (s *Shell) missionHint() {
 	ms := s.ms
 	if ms == nil || ms.active < 0 || !s.onTrainingCar() {
@@ -153,14 +153,14 @@ func (s *Shell) missionHint() {
 	m := ms.tr.Missions[ms.active]
 	switch {
 	case ms.done:
-		s.toastInfo("This mission is done: Space m shows the debrief.")
+		s.toastInfo("This mission is done: Space l k shows the debrief.")
 	case len(m.Hints) == 0:
-		s.toastInfo("This mission has no hints.")
+		s.toastInfo("This mission has no tips.")
 	case ms.hints < len(m.Hints):
 		ms.hints++
-		s.toastInfo(fmt.Sprintf("Hint %d of %d: %s", ms.hints, len(m.Hints), plainHint(m.Hints[ms.hints-1])))
+		s.toastInfo(fmt.Sprintf("Tip %d of %d: %s", ms.hints, len(m.Hints), plainHint(m.Hints[ms.hints-1])))
 	default:
-		s.toastInfo(fmt.Sprintf("That's every hint. The last: %s", plainHint(m.Hints[len(m.Hints)-1])))
+		s.toastInfo(fmt.Sprintf("That's every tip. The last: %s", plainHint(m.Hints[len(m.Hints)-1])))
 	}
 }
 
@@ -183,7 +183,7 @@ func (s *Shell) checkMission() {
 		ms.last = r.Hint
 		msg := "Not yet: " + r.Hint
 		if ms.hints < len(m.Hints) {
-			msg += " Stuck? Space M shows a hint."
+			msg += " Stuck? Space l t shows a tip."
 		}
 		s.toastWarn(msg)
 		return
@@ -304,19 +304,19 @@ func (s *Shell) missionKey(v *missionView, ev *tcell.EventKey) bool {
 		v.scroll++
 	case ev.Key() == tcell.KeyUp || r == 'k':
 		v.scroll--
-	case ev.Key() == tcell.KeyPgDn || r == ' ':
+	case ev.Key() == tcell.KeyPgDn || ev.Key() == tcell.KeyCtrlD:
 		v.scroll += page
-	case ev.Key() == tcell.KeyPgUp:
+	case ev.Key() == tcell.KeyPgUp || ev.Key() == tcell.KeyCtrlU:
 		v.scroll -= page
 	case r == 'c':
 		s.checkMission()
-	case r == 'h' && !ms.done:
+	case r == 't' && !ms.done:
 		s.missionHint()
 		v.scroll = len(v.lines) // the new hint is at the end
 	case r == 'n' && ms.done && ms.active+1 < len(ms.tr.Missions):
 		v.sel = ms.active + 1
 		s.startMission(ms.active + 1)
-	case r == 'r':
+	case r == 'R':
 		s.startMission(ms.active)
 	default:
 		return false
@@ -410,10 +410,10 @@ func missionDoc(ms *missionState) string {
 	}
 	b.WriteString(m.Briefing)
 	if ms.hints < len(m.Hints) {
-		b.WriteString("\n\nStuck? Press `h` here for a hint, or `Space M` from any tab.")
+		b.WriteString("\n\nStuck? Press `t` here for a tip, or `Space l t` from any tab.")
 	}
 	if ms.hints > 0 {
-		b.WriteString("\n\n## Hints\n\n")
+		b.WriteString("\n\n## Tips\n\n")
 		for _, h := range m.Hints[:ms.hints] {
 			b.WriteString("- " + h + "\n")
 		}
@@ -437,7 +437,7 @@ func (s *Shell) drawMission(screen tcell.Screen, r rect, v *missionView, ms *mis
 	case ms.done:
 		status += " · complete"
 	case len(m.Hints) > 0:
-		status += fmt.Sprintf(" · %d of %d hints", ms.hints, len(m.Hints))
+		status += fmt.Sprintf(" · %d of %d tips", ms.hints, len(m.Hints))
 	}
 	putStr(screen, r.x, r.y+1, r.w, status, fg(colDim), tview.AlignLeft)
 	top := r.y + 3
@@ -458,9 +458,9 @@ func (s *Shell) missionHints(v *missionView) [][2]string {
 	case ms == nil || v.list || ms.active < 0:
 		return [][2]string{{"↑↓", "choose"}, {"Enter", "start"}, {"Esc", "list"}, {"x", "close"}}
 	case ms.done:
-		return [][2]string{{"n", "next mission"}, {"r", "play again"}, {"Esc", "missions"}, {"x", "close"}}
+		return [][2]string{{"n", "next mission"}, {"R", "play again"}, {"Esc", "missions"}, {"x", "close"}}
 	}
-	return [][2]string{{"{ }", "tabs"}, {"c", "check"}, {"h", "hint"}, {"r", "restart"}, {"Esc", "missions"}, {"Space m", "check from anywhere"}}
+	return [][2]string{{"{ }", "tabs"}, {"c", "check"}, {"t", "tip"}, {"R", "restart"}, {"Esc", "missions"}, {"Space l k", "check from anywhere"}}
 }
 
 func inspectMissions(pn *pen, ms *missionState, v *missionView) {
@@ -480,7 +480,7 @@ func inspectMissions(pn *pen, ms *missionState, v *missionView) {
 			pn.kv("Best", clock(time.Duration(rec.Best)*time.Second), fg(colText))
 		}
 		pn.gap()
-		pn.wrapped("Work in the parameter's own tab: { } switch tabs. Space m checks the mission from anywhere.", fg(colDim))
+		pn.wrapped("Work in the parameter's own tab: { } switch tabs. Space l k checks the mission from anywhere.", fg(colDim))
 		return
 	}
 	pn.kv("Done", fmt.Sprintf("%d", len(ms.prog.Missions)), fg(colText))

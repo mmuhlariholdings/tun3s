@@ -135,7 +135,7 @@ func TestOverlayCycleAndSettings(t *testing.T) {
 	}
 
 	// The axis map is committed with the next revision.
-	hs.press("<Space>w")
+	hs.press("<C-s>")
 	if hs.s.input != inputMessage {
 		t.Errorf("the axis map should count as a change to save: %q", hs.s.toast)
 	}

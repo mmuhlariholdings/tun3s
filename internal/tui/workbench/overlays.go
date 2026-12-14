@@ -9,75 +9,85 @@ import (
 	"github.com/sahilm/fuzzy"
 )
 
-// action is something the user can do. One registry feeds the Space menu, the
+// action is something the user can do. One registry feeds the menus, the
 // palette and help, so a feature is discoverable everywhere at once.
 type action struct {
 	title     string
-	leader    rune   // key in the Space menu, or 0
-	keys      string // direct shortcut, shown in the palette
+	letter    rune   // the key that runs it in its open menu (ADR-0022), or 0
+	keys      string // direct shortcut, shown in the menus and the palette
 	milestone string // set when the feature isn't built yet
-	menu      string // the menu bar menu it is listed under, or ""
+	menu      string // the menu it is listed under, or ""
 	run       func(s *Shell)
 }
+
+const findTitle = "Find a parameter or command"
 
 var actions []action
 
 func init() {
 	actions = []action{
-		{title: "Find a parameter or command", menu: "Help", leader: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},
-		{title: "Open a file", menu: "File", leader: 'o', keys: "Ctrl+O", run: func(s *Shell) { s.openFiles() }},
-		{title: "Filter the parameter list", menu: "View", leader: '/', keys: "/", run: func(s *Shell) { s.startFilter() }},
-		{title: "Show changed parameters only", menu: "View", leader: 'c', run: func(s *Shell) { s.setGroup(groupChanged) }},
-		{title: "Group by category", menu: "View", leader: 'g', run: func(s *Shell) { s.setGroup(groupCategory) }},
-		{title: "Group by type", menu: "View", leader: 'k', run: func(s *Shell) { s.setGroup(groupKind) }},
-		{title: "Start screen", menu: "View", leader: 's', run: func(s *Shell) { s.active, s.focus = -1, focusMain }},
-		{title: "Close tab", menu: "View", leader: 'x', keys: "x", run: func(s *Shell) { s.closeTab() }},
-		{title: "Next tab", menu: "View", keys: "}", run: func(s *Shell) { s.cycleTab(1) }},
-		{title: "Previous tab", menu: "View", keys: "{", run: func(s *Shell) { s.cycleTab(-1) }},
-		{title: "Toggle the parameter list", menu: "View", leader: 'n', run: func(s *Shell) { s.toggleNav() }},
-		{title: "Toggle the inspector", menu: "View", leader: 'i', run: func(s *Shell) { s.showInspector = !s.showInspector }},
-		{title: "Zoom the focused pane", menu: "View", leader: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
-		{title: "Hex view", menu: "View", leader: 'h', run: func(s *Shell) { s.openHex() }},
-		{title: "Show raw values", menu: "View", run: func(s *Shell) { s.toggleRaw() }},
-		{title: "Split the main pane: two tabs side by side", menu: "View", run: func(s *Shell) { s.toggleSplit() }},
-		{title: "Save a revision, or the working ROM", menu: "File", leader: 'w', run: func(s *Shell) { s.save() }},
-		{title: "Undo", menu: "Edit", keys: "u", run: func(s *Shell) { s.undo(false) }},
-		{title: "Redo", menu: "Edit", keys: "U  Ctrl+R", run: func(s *Shell) { s.undo(true) }},
-		{title: "Lock or unlock the parameter", menu: "Edit", run: func(s *Shell) { s.toggleLock() }},
-		{title: "Revision history", menu: "File", leader: 'r', run: func(s *Shell) { s.openRevisions() }},
-		{title: "Export ROM for flashing", menu: "File", leader: 'e', run: func(s *Shell) { s.export() }},
-		{title: "Workspaces: switch to another", menu: "File", keys: ":ws", run: func(s *Shell) { s.openWorkspaces() }},
-		{title: "New workspace: name it and choose its files", menu: "File", run: func(s *Shell) { s.newWorkspace() }},
-		{title: "Open a log", menu: "Log", leader: 'l', run: func(s *Shell) { s.openLog() }},
-		{title: "Overlay a log on the table: settings", menu: "Log", keys: "O", run: func(s *Shell) { s.openOverlaySettings() }},
-		{title: "Cycle the overlay: off, hits, dwell, value, deviation", menu: "Log", keys: "o", run: func(s *Shell) { s.cycleOverlay() }},
-		{title: "Set the selected values", menu: "Edit", keys: "=", run: func(s *Shell) { s.sendKey('=') }},
-		{title: "Add to the selected values", menu: "Edit", keys: "+", run: func(s *Shell) { s.sendKey('+') }},
-		{title: "Subtract from the selected values", menu: "Edit", keys: "-", run: func(s *Shell) { s.sendKey('-') }},
-		{title: "Multiply the selected values", menu: "Edit", keys: "*", run: func(s *Shell) { s.sendKey('*') }},
-		{title: "Change the selected values by a percentage", menu: "Edit", keys: "%", run: func(s *Shell) { s.sendKey('%') }},
-		{title: "Step up", menu: "Edit", keys: "]", run: func(s *Shell) { s.sendKey(']') }},
-		{title: "Step down", menu: "Edit", keys: "[", run: func(s *Shell) { s.sendKey('[') }},
-		{title: "Copy cells", menu: "Edit", keys: "y", run: func(s *Shell) { s.sendKey('y') }},
-		{title: "Paste cells", menu: "Edit", keys: "p", run: func(s *Shell) { s.sendKey('p') }},
-		{title: "Revert to stock", menu: "Edit", keys: "r", run: func(s *Shell) { s.sendKey('r') }},
-		{title: "Select cells", menu: "Table", keys: "v", run: func(s *Shell) { s.sendKey('v') }},
-		{title: "Select whole rows", menu: "Table", keys: "V", run: func(s *Shell) { s.sendKey('V') }},
-		{title: "Interpolate the selection", menu: "Table", keys: "i", run: func(s *Shell) { s.sendKey('i') }},
-		{title: "Smooth the selection", menu: "Table", keys: "S", run: func(s *Shell) { s.sendKey('S') }},
-		{title: "Show values", menu: "Table", keys: "1", run: func(s *Shell) { s.sendKey('1') }},
-		{title: "Show the change from stock", menu: "Table", keys: "2", run: func(s *Shell) { s.sendKey('2') }},
-		{title: "Next display mode", menu: "Table", keys: "m", run: func(s *Shell) { s.sendKey('m') }},
-		{title: "Plot the table", menu: "Table", keys: "P", run: func(s *Shell) { s.sendKey('P') }},
-		{title: "Help centre: tuning from the ground up", menu: "Learn", keys: "F1", run: func(s *Shell) { s.openLearn() }},
-		{title: "What is this parameter?", menu: "Learn", leader: 'a', run: func(s *Shell) { s.explainTarget() }},
-		{title: "Missions: guided first changes", menu: "Learn", run: func(s *Shell) { s.openMissions() }},
-		{title: "Check the mission", menu: "Learn", leader: 'm', run: func(s *Shell) { s.checkMission() }},
-		{title: "Show a mission hint", menu: "Learn", leader: 'M', run: func(s *Shell) { s.missionHint() }},
-		{title: "Coming from another editor", menu: "Learn", run: func(s *Shell) { s.openGuides() }},
-		{title: "Change theme", menu: "View", leader: 't', run: func(s *Shell) { s.openThemes() }},
-		{title: "Keys and help", menu: "Help", leader: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
-		{title: "Quit", menu: "File", leader: 'q', keys: "q", run: func(s *Shell) { s.quit() }},
+		// File
+		{title: "Open a file", menu: "File", letter: 'o', keys: "Ctrl+O", run: func(s *Shell) { s.openFiles() }},
+		{title: "New workspace: name it and choose its files", menu: "File", letter: 'n', run: func(s *Shell) { s.newWorkspace() }},
+		{title: "Workspaces: switch to another", menu: "File", letter: 'w', keys: ":ws", run: func(s *Shell) { s.openWorkspaces() }},
+		{title: "Save a revision, or the working ROM", menu: "File", letter: 's', keys: "Ctrl+S", run: func(s *Shell) { s.save() }},
+		{title: "Revision history", menu: "File", letter: 'r', run: func(s *Shell) { s.openRevisions() }},
+		{title: "Export ROM for flashing", menu: "File", letter: 'e', run: func(s *Shell) { s.export() }},
+		{title: "Open a log", menu: "File", letter: 'l', run: func(s *Shell) { s.openLog() }},
+		{title: "Quit", menu: "File", letter: 'q', keys: "q", run: func(s *Shell) { s.quit() }},
+		// Edit
+		{title: "Undo", menu: "Edit", letter: 'u', keys: "u", run: func(s *Shell) { s.undo(false) }},
+		{title: "Redo", menu: "Edit", letter: 'U', keys: "U  Ctrl+R", run: func(s *Shell) { s.undo(true) }},
+		{title: "Set the selected values", menu: "Edit", letter: '=', keys: "=", run: func(s *Shell) { s.sendKey('=') }},
+		{title: "Add to the selected values", menu: "Edit", letter: '+', keys: "+", run: func(s *Shell) { s.sendKey('+') }},
+		{title: "Subtract from the selected values", menu: "Edit", letter: '-', keys: "-", run: func(s *Shell) { s.sendKey('-') }},
+		{title: "Multiply the selected values", menu: "Edit", letter: '*', keys: "*", run: func(s *Shell) { s.sendKey('*') }},
+		{title: "Change the selected values by a percentage", menu: "Edit", letter: '%', keys: "%", run: func(s *Shell) { s.sendKey('%') }},
+		{title: "Step up", menu: "Edit", letter: ']', keys: "]", run: func(s *Shell) { s.sendKey(']') }},
+		{title: "Step down", menu: "Edit", letter: '[', keys: "[", run: func(s *Shell) { s.sendKey('[') }},
+		{title: "Copy cells", menu: "Edit", letter: 'y', keys: "y", run: func(s *Shell) { s.sendKey('y') }},
+		{title: "Paste cells", menu: "Edit", letter: 'p', keys: "p", run: func(s *Shell) { s.sendKey('p') }},
+		{title: "Revert to stock", menu: "Edit", letter: 'r', keys: "r", run: func(s *Shell) { s.sendKey('r') }},
+		{title: "Lock or unlock the parameter", menu: "Edit", letter: 'k', run: func(s *Shell) { s.toggleLock() }},
+		// View
+		{title: "Filter the parameter list", menu: "View", letter: '/', keys: "/", run: func(s *Shell) { s.startFilter() }},
+		{title: "Show changed parameters only", menu: "View", letter: 'c', run: func(s *Shell) { s.setGroup(groupChanged) }},
+		{title: "Group by category", menu: "View", letter: 'g', run: func(s *Shell) { s.setGroup(groupCategory) }},
+		{title: "Group by type", menu: "View", letter: 't', run: func(s *Shell) { s.setGroup(groupKind) }},
+		{title: "Start screen", menu: "View", letter: 's', run: func(s *Shell) { s.active, s.focus = -1, focusMain }},
+		{title: "Next tab", menu: "View", letter: '}', keys: "}", run: func(s *Shell) { s.cycleTab(1) }},
+		{title: "Previous tab", menu: "View", letter: '{', keys: "{", run: func(s *Shell) { s.cycleTab(-1) }},
+		{title: "Close tab", menu: "View", letter: 'x', keys: "x", run: func(s *Shell) { s.closeTab() }},
+		{title: "Toggle the parameter list", menu: "View", letter: 'n', run: func(s *Shell) { s.toggleNav() }},
+		{title: "Toggle the inspector", menu: "View", letter: 'i', run: func(s *Shell) { s.showInspector = !s.showInspector }},
+		{title: "Zoom the focused pane", menu: "View", letter: 'z', keys: "z", run: func(s *Shell) { s.zoom = !s.zoom }},
+		{title: "Hex view", menu: "View", letter: 'h', run: func(s *Shell) { s.openHex() }},
+		{title: "Show raw values", menu: "View", letter: 'w', run: func(s *Shell) { s.toggleRaw() }},
+		{title: "Split the main pane: two tabs side by side", menu: "View", letter: 'p', run: func(s *Shell) { s.toggleSplit() }},
+		{title: "Change theme", menu: "View", letter: 'm', run: func(s *Shell) { s.openThemes() }},
+		// Table
+		{title: "Select cells", menu: "Table", letter: 'v', keys: "v", run: func(s *Shell) { s.sendKey('v') }},
+		{title: "Select whole rows", menu: "Table", letter: 'V', keys: "V", run: func(s *Shell) { s.sendKey('V') }},
+		{title: "Interpolate the selection", menu: "Table", letter: 'i', keys: "i", run: func(s *Shell) { s.sendKey('i') }},
+		{title: "Smooth the selection", menu: "Table", letter: 'S', keys: "S", run: func(s *Shell) { s.sendKey('S') }},
+		{title: "Show values", menu: "Table", letter: '1', keys: "1", run: func(s *Shell) { s.sendKey('1') }},
+		{title: "Show the change from stock", menu: "Table", letter: '2', keys: "2", run: func(s *Shell) { s.sendKey('2') }},
+		{title: "Show the change in percent", menu: "Table", letter: '3', keys: "3", run: func(s *Shell) { s.sendKey('3') }},
+		{title: "Show stock", menu: "Table", letter: '4', keys: "4", run: func(s *Shell) { s.sendKey('4') }},
+		{title: "Next display mode", menu: "Table", letter: 'm', keys: "m", run: func(s *Shell) { s.sendKey('m') }},
+		{title: "Plot the table", menu: "Table", letter: 'P', keys: "P", run: func(s *Shell) { s.sendKey('P') }},
+		{title: "Cycle the overlay: off, hits, dwell, value, deviation", menu: "Table", letter: 'o', keys: "o", run: func(s *Shell) { s.cycleOverlay() }},
+		{title: "Overlay a log on the table: settings", menu: "Table", letter: 'O', keys: "O", run: func(s *Shell) { s.openOverlaySettings() }},
+		// Learn
+		{title: "Help centre: tuning from the ground up", menu: "Learn", letter: 'c', run: func(s *Shell) { s.openLearn() }},
+		{title: "What is this parameter?", menu: "Learn", letter: 'a', run: func(s *Shell) { s.explainTarget() }},
+		{title: "Missions: guided first changes", menu: "Learn", letter: 'm', run: func(s *Shell) { s.openMissions() }},
+		{title: "Check the mission", menu: "Learn", letter: 'k', run: func(s *Shell) { s.checkMission() }},
+		{title: "Mission tip", menu: "Learn", letter: 't', run: func(s *Shell) { s.missionHint() }},
+		{title: "Coming from another editor", menu: "Learn", letter: 'g', run: func(s *Shell) { s.openGuides() }},
+		// Help
+		{title: "Keys and help", menu: "Help", letter: '?', keys: "?", run: func(s *Shell) { s.openHelp() }},
+		{title: findTitle, menu: "Help", letter: 'f', keys: "Ctrl+P", run: func(s *Shell) { s.openPalette() }},
 	}
 }
 
@@ -115,14 +125,14 @@ func (s *Shell) paletteItems() []palItem {
 	var items []palItem
 	if q == "" {
 		for i := range actions {
-			if actions[i].leader != 'f' {
+			if actions[i].title != findTitle {
 				items = append(items, palItem{act: &actions[i]})
 			}
 		}
 		return items
 	}
 	for _, m := range fuzzy.FindFrom(q, actionTitles(actions)) {
-		if actions[m.Index].leader != 'f' && m.Score > 0 {
+		if actions[m.Index].title != findTitle && m.Score > 0 {
 			items = append(items, palItem{act: &actions[m.Index]})
 		}
 	}
@@ -224,59 +234,6 @@ func (s *Shell) drawPalette(screen tcell.Screen, area rect) {
 	}
 }
 
-// --- Space menu -------------------------------------------------------------
-
-func (s *Shell) leaderKey(ev *tcell.EventKey) {
-	s.input = inputNone
-	if ev.Key() != tcell.KeyRune {
-		return
-	}
-	for _, a := range actions {
-		if a.leader == ev.Rune() {
-			s.runAction(a)
-			return
-		}
-	}
-	s.toastWarn(fmt.Sprintf("Nothing on Space %c.", ev.Rune()))
-}
-
-func (s *Shell) drawLeader(screen tcell.Screen, area rect) {
-	var rows []action
-	for _, a := range actions {
-		if a.leader != 0 {
-			rows = append(rows, a)
-		}
-	}
-	// One column of 40 when it fits the body's height, else two side by
-	// side, so a short terminal shows every key.
-	cols, colW := 1, 40
-	if len(rows)+3 > area.h {
-		cols, colW = 2, min(36, (area.w-6)/2)
-	}
-	perCol := (len(rows) + cols - 1) / cols
-	w, h := cols*colW, perCol+2
-	// Float it inside the body, clear of the pane borders.
-	r := rect{area.x + area.w - w - 2, area.y + area.h - h - 1, w, h}
-	if r.y < area.y {
-		r.y = area.y
-	}
-	panel(screen, r, true, colPopupBG)
-	panelTitle(screen, r.x+1, r.y, "Space", fgbg(colText, colPopupBG).Bold(true))
-	for i, a := range rows {
-		cx, y := r.x+(i/perCol)*colW, r.y+1+i%perCol
-		if y >= r.y+r.h-1 {
-			continue
-		}
-		x := text(screen, cx+2, y, string(a.leader), fgbg(colAccent, colPopupBG).Bold(true))
-		st := fgbg(colText, colPopupBG)
-		if a.milestone != "" {
-			st = fgbg(colDim, colPopupBG)
-			putStr(screen, cx+colW-5, y, 3, a.milestone, fgbg(colQuiet, colPopupBG), tview.AlignRight)
-		}
-		putStr(screen, x+2, y, colW-8, a.title, st, tview.AlignLeft)
-	}
-}
-
 // --- help -------------------------------------------------------------------
 
 var helpSections = []struct {
@@ -284,10 +241,9 @@ var helpSections = []struct {
 	keys  [][2]string
 }{
 	{"Anywhere", [][2]string{
+		{"Space", "the menus: then f e v t l h, then the item's letter"},
 		{"Ctrl+P  :", "find a parameter or command"},
-		{"Space", "actions menu"},
-		{"F10  Alt+letter", "menu bar: File, Edit, View …"},
-		{"Ctrl+O", "open a file"},
+		{"Ctrl+O  Ctrl+S", "open a file / save"},
 		{"/", "filter the parameter list"},
 		{"Tab  Shift+Tab", "next / previous pane"},
 		{"{  }", "previous / next open tab"},
@@ -301,7 +257,7 @@ var helpSections = []struct {
 		{"g  G", "top / bottom"},
 		{"Enter  l  →", "open, or unfold a group"},
 		{"h  ←", "fold the group"},
-		{"o", "group by category, type or changed"},
+		{"c", "group by category, type or changed"},
 	}},
 	{"Table", [][2]string{
 		{"h j k l  ←↓↑→", "move the cursor"},
@@ -322,15 +278,15 @@ var helpSections = []struct {
 		{"r", "revert to stock"},
 		{"Enter", "toggle a flag"},
 		{"u  U  Ctrl+R", "undo / redo"},
-		{"Space w", "save a revision (workspace) or the working ROM"},
 	}},
 	{"Workspace", [][2]string{
-		{"Space r", "revision history: Enter changes, m mark, s vs stock"},
-		{"Space e", "export a ROM for flashing"},
+		{"Ctrl+S", "save a revision (or the working ROM)"},
+		{"Space f r", "revision history: Enter changes, v mark, s vs stock"},
+		{"Space f e", "export a ROM for flashing"},
 		{":ws", "switch workspace"},
 	}},
 	{"Mouse", [][2]string{
-		{"click", "focus a pane, pick a row, cell, tab or mode"},
+		{"click", "open a menu, focus a pane, pick a row, cell, tab or mode"},
 		{"wheel", "scroll the list or the table"},
 	}},
 }

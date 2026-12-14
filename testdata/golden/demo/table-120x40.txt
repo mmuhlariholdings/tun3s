@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ ▦ Boost target ● ──────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock    1028                  2434 hPa ││ rpm       3000               │
@@ -31,7 +31,7 @@
 │   # Rev limiter          ● ││                                                        ││ that controls it. It varies  │
 │   # Rev limiter (launch)   ││                                                        ││ with rpm and load or pedal   │
 │   # Speed limiter          ││                                                        ││ (%). Its values are in hPa.  │
-│   # Boost cut threshold  ● ││                                                        ││ Read: Boost (Space a)        │
+│   # Boost cut threshold  ● ││                                                        ││ Read: Boost (Space l a)      │
 │   # Max coolant temp       ││                                                        ││                              │
 │   # Max intake air temp    ││                                                        ││                              │
 │   ⚑ Launch control       ● ││                                                        ││                              │

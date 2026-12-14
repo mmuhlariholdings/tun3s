@@ -9,7 +9,7 @@ bootmod3 flashes and logs, with maps edited in its own editor. tun3s can sit bes
 | A map in the editor | A table in the definition |
 | Comparing with stock | Stock beside the value everywhere; `2` shows Δ |
 | Logs | CSV logs, overlaid on tables with `o`; the `generic` profile is a starting point |
-| Flashing | `Space e` exports a file; flash it with your usual tool |
+| Flashing | `Space f e` exports a file; flash it with your usual tool |
 
 ## Doing the same things
 

@@ -36,7 +36,7 @@ func TestM2Keymap(t *testing.T) {
 		}{
 			{"Ctrl+P palette", "<C-p>", func(hs *harness) bool { return hs.s.input == inputPalette }},
 			{": palette", ":", func(hs *harness) bool { return hs.s.input == inputPalette }},
-			{"Space menu", "<Space>", func(hs *harness) bool { return hs.s.input == inputLeader }},
+			{"Space menu", "<Space>", func(hs *harness) bool { return hs.s.input == inputMenu && hs.s.mb != nil && !hs.s.mb.open }},
 			{"/ filter", "/", func(hs *harness) bool { return hs.s.input == inputFilter && hs.s.focus == focusNav }},
 			{"Tab next pane", "<Tab>", func(hs *harness) bool { return hs.s.focus == focusMain }},
 			{"Shift+Tab previous pane", "<Tab><BTab>", func(hs *harness) bool { return hs.s.focus == focusNav }},
@@ -66,19 +66,19 @@ func TestM2Keymap(t *testing.T) {
 			name, keys string
 			ok         func(hs *harness) bool
 		}{
-			{"f find", "<Space>f", func(hs *harness) bool { return hs.s.input == inputPalette }},
-			{"/ filter", "<Space>/", func(hs *harness) bool { return hs.s.input == inputFilter }},
-			{"c changed only", "<Space>c", func(hs *harness) bool { return hs.s.nav.group == groupChanged && len(hs.s.nav.rows) == 3 }},
-			{"g by category", "o<Space>g", func(hs *harness) bool { return hs.s.nav.group == groupCategory }},
-			{"k by type", "<Space>k", func(hs *harness) bool { return hs.s.nav.group == groupKind }},
-			{"s start screen", "/embedded<Enter><Space>s", func(hs *harness) bool { return hs.s.active == -1 && hs.s.focus == focusMain }},
-			{"x close tab", "/embedded<Enter><Space>x", func(hs *harness) bool { return len(hs.s.tabs) == 0 }},
-			{"n toggles the list", "<Space>n", func(hs *harness) bool { return !hs.s.showNav }},
-			{"i toggles the inspector", "<Space>i", func(hs *harness) bool { return !hs.s.showInspector }},
-			{"z zoom", "<Space>z", func(hs *harness) bool { return hs.s.zoom }},
-			{"h hex view", "/embedded<Enter><Space>h", func(hs *harness) bool { return hs.s.activeTab().hx != nil }},
-			{"? help", "<Space>?", func(hs *harness) bool { return hs.s.input == inputHelp }},
-			{"q quit", "<Space>q", func(hs *harness) bool { return hs.quits == 1 }},
+			{"f find", "<Space>hf", func(hs *harness) bool { return hs.s.input == inputPalette }},
+			{"/ filter", "<Space>v/", func(hs *harness) bool { return hs.s.input == inputFilter }},
+			{"c changed only", "<Space>vc", func(hs *harness) bool { return hs.s.nav.group == groupChanged && len(hs.s.nav.rows) == 3 }},
+			{"g by category", "o<Space>vg", func(hs *harness) bool { return hs.s.nav.group == groupCategory }},
+			{"k by type", "<Space>vt", func(hs *harness) bool { return hs.s.nav.group == groupKind }},
+			{"s start screen", "/embedded<Enter><Space>vs", func(hs *harness) bool { return hs.s.active == -1 && hs.s.focus == focusMain }},
+			{"x close tab", "/embedded<Enter><Space>vx", func(hs *harness) bool { return len(hs.s.tabs) == 0 }},
+			{"n toggles the list", "<Space>vn", func(hs *harness) bool { return !hs.s.showNav }},
+			{"i toggles the inspector", "<Space>vi", func(hs *harness) bool { return !hs.s.showInspector }},
+			{"z zoom", "<Space>vz", func(hs *harness) bool { return hs.s.zoom }},
+			{"h hex view", "/embedded<Enter><Space>vh", func(hs *harness) bool { return hs.s.activeTab().hx != nil }},
+			{"? help", "<Space>h?", func(hs *harness) bool { return hs.s.input == inputHelp }},
+			{"q quit", "<Space>fq", func(hs *harness) bool { return hs.quits == 1 }},
 			{"Esc cancels", "<Space><Esc>", func(hs *harness) bool { return hs.s.input == inputNone }},
 		}
 		for _, c := range cases {
@@ -137,12 +137,12 @@ func TestM2Keymap(t *testing.T) {
 		}
 
 		hs = fresh(t)
-		hs.press("o")
-		check(t, hs.s.nav.group == groupKind, "o groups by type", hs)
-		hs.press("o")
-		check(t, hs.s.nav.group == groupChanged, "o again groups by changed", hs)
-		hs.press("o")
-		check(t, hs.s.nav.group == groupCategory, "o cycles back to category", hs)
+		hs.press("c")
+		check(t, hs.s.nav.group == groupKind, "c groups by type", hs)
+		hs.press("c")
+		check(t, hs.s.nav.group == groupChanged, "c again groups by changed", hs)
+		hs.press("c")
+		check(t, hs.s.nav.group == groupCategory, "c cycles back to category", hs)
 	})
 
 	t.Run("filter", func(t *testing.T) {

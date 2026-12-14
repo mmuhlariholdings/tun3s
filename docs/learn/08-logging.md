@@ -11,7 +11,7 @@ A tune is a guess until a log confirms it. A **datalog** is a recording of chann
 
 ## Reading a log
 
-Open it with `tun3s log FILE.csv`, or `Space l` in a workspace. Move the cursor with `h` `l`; the inspector shows every channel's value at that moment.
+Open it with `tun3s log FILE.csv`, or `Space f l` in a workspace. Move the cursor with `h` `l`; the inspector shows every channel's value at that moment.
 
 Questions to ask of every pull:
 

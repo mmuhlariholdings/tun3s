@@ -13,7 +13,7 @@ import (
 )
 
 // Settings configure the workbench: the config.yaml settings, and how to
-// keep a theme chosen with Space t.
+// keep a theme chosen with Space v m.
 type Settings struct {
 	UI     app.UI
 	SaveUI func(app.UI) error // nil: the choice lasts for the session
@@ -87,7 +87,7 @@ func (s *Shell) checkColours(screen tcell.Screen) {
 	}
 }
 
-// --- theme picker (Space t) ------------------------------------------------
+// --- theme picker (Space v m) ------------------------------------------------
 
 type themeChoice struct{ theme, heat string }
 

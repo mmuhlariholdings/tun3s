@@ -16,8 +16,8 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 )
 
-// Workspace features (M4): revisions (Space w), history and diffs
-// (Space r), export (Space e) and switching workspaces (:ws).
+// Workspace features (M4): revisions (Ctrl+S), history and diffs
+// (Space f r), export (Space f e) and switching workspaces (:ws).
 
 // NewWorkspaceShell builds a workbench on a workspace's session: saving
 // makes a revision, and history, export and locks are kept in the workspace.
@@ -145,7 +145,7 @@ func (s *Shell) dialog(screen tcell.Screen, area rect, title string, h int) rect
 
 // --- revision history ---------------------------------------------------------
 
-// revView lists the workspace's revisions, newest first. m marks one; Enter
+// revView lists the workspace's revisions, newest first. v marks one; Enter
 // diffs the marked revision with the selected one, or the selected one
 // with the revision before it.
 type revView struct {
@@ -204,7 +204,7 @@ func (s *Shell) revKey(v *revView, ev *tcell.EventKey) bool {
 		v.sel = 0
 	case ev.Key() == tcell.KeyEnd, ev.Key() == tcell.KeyRune && ev.Rune() == 'G':
 		v.sel = n - 1
-	case ev.Key() == tcell.KeyRune && ev.Rune() == 'm':
+	case ev.Key() == tcell.KeyRune && ev.Rune() == 'v':
 		if v.mark == v.sel {
 			v.mark = -1
 			s.toastInfo("Mark cleared.")
@@ -443,7 +443,7 @@ func (s *Shell) export() {
 		s.toastWarn("Export" + needWorkspace)
 		return
 	case s.be.dirty:
-		s.toastWarn("Save a revision first (Space w): export writes only saved revisions.")
+		s.toastWarn("Save a revision first (Ctrl+S): export writes only saved revisions.")
 		return
 	}
 	dir, err := os.Getwd()
@@ -606,7 +606,7 @@ func (s *Shell) switchWorkspace(name string) {
 		s.toastInfo("Already in " + name + ".")
 		return
 	case s.be.dirty:
-		s.toastWarn("Save a revision first (Space w), or undo your edits, before switching.")
+		s.toastWarn("Save a revision first (Ctrl+S), or undo your edits, before switching.")
 		return
 	}
 	nw, err := w.Open(name)

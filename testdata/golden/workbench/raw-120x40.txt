@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ ▦ Embedded axes 8x8 ● ─────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / embedded                 ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock   raw     0                  707  ││ rpm       1000               │
@@ -32,7 +32,7 @@
 │                            ││                                                        ││ that controls it. It varies  │
 │                            ││                                                        ││ with rpm and load or pedal   │
 │                            ││                                                        ││ (%). Its values are in hPa.  │
-│                            ││                                                        ││ Read: Boost (Space a)        │
+│                            ││                                                        ││ Read: Boost (Space l a)      │
 │                            ││                                                        ││       ╭─────────────────────╮│
 │                            ││                                                        ││       │ Showing raw values. ││
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰───────╰─────────────────────╯╯

@@ -1,14 +1,14 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
-╭ Para╭ File ─────────────────────────────────────────────────╮────────────────╮
-│ / fi│ Open a file                                    Ctrl+O │                │
-│ Cate│ Save a revision, or the working ROM           Space w │                │
-│ ▾ Bo│ Revision history                              Space r │· r3 · Stage 1… │
-│   ▦ │ Export ROM for flashing                       Space e │                │
-│   ▦ │ Workspaces: switch to another                     :ws │                │
-│   ▦ │ New workspace: name it and choose its files           │max +71 hPa     │
-│   ▦ │ Quit                                                q │ max +0.020 λ   │
-│ ▾ Fu╰───────────────────────────────────────────────────────╯ max +1.0 °     │
-│   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+╭ Para╭ File ───────────────────────────────────────────────────╮──────────────╮
+│ / fi│ o  Open a file                                   Ctrl+O │              │
+│ Cate│ n  New workspace: name it and choose its files          │              │
+│ ▾ Bo│ w  Workspaces: switch to another                    :ws │r3 · Stage 1… │
+│   ▦ │ s  Save a revision, or the working ROM           Ctrl+S │              │
+│   ▦ │ r  Revision history                                     │              │
+│   ▦ │ e  Export ROM for flashing                              │x +71 hPa     │
+│   ▦ │ l  Open a log                                           │ax +0.020 λ   │
+│ ▾ Fu│ q  Quit                                               q │ax +1.0 °     │
+│   ▦ ╰─────────────────────────────────────────────────────────╯              │
 │   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
 │   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
 │   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
@@ -20,5 +20,5 @@
 │   ⚑ Knock adaptation     ││                                                  │
 │ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Boost › Boost target               tune.bin ● 7 changed · read-only demo
- ↑↓ choose   ←→ menus   Enter run   Esc close
+ MENU  Boost › Boost target               tune.bin ● 7 changed · read-only demo
+ letter run   ↑↓ choose   ←→ menus   Enter run   Esc back

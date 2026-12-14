@@ -1,39 +1,39 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ Start ─────────────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter              ╭ Keys ──────────────────────────────────────────────────── Esc closes ╮target                 │
 │  Category   Type   Cha│  Anywhere                                                            │· Boost · 8×8          │
-│ ▾ Boost               │    Ctrl+P  :       find a parameter or command                       │                       │
-│   ▦ Boost target      │    Space           actions menu                                      │                       │
-│   ▦ Boost limit by gea│    F10  Alt+letter menu bar: File, Edit, View …                      │                       │
-│   ▦ Wastegate duty bas│    Ctrl+O          open a file                                       │                       │
-│   ▦ Wastegate P gain  │    /               filter the parameter list                         │  • • • •              │
-│ ▾ Fuel                │    Tab  Shift+Tab  next / previous pane                              │  • • • •              │
-│   ▦ Lambda target     │    {  }            previous / next open tab                          │  • • • •              │
-│   ▦ Injector dead time│    x               close the tab                                     │  • • • •              │
-│   ▦ Fuel pressure targ│    z               zoom the focused pane                             │                       │
-│   # Injector flow rate│    Esc             back: opening tab, list, clear filter             │                       │
-│ ▾ Ignition            │    q  Ctrl+C       quit                                              │                       │
-│   ▦ Ignition timing ma│                                                                      │    8×8                │
-│   ▦ Ignition timing co│  Parameter list                                                      │    1028 – 2434 hPa    │
-│   ▦ Knock retard limit│    j k  ↑ ↓        move                                              │d   16 of 64 cells     │
-│   # Knock sensitivity │    g  G            top / bottom                                      │    +71 hPa            │
-│   ⚑ Knock adaptation  │    Enter  l  →     open, or unfold a group                           │    514 – 3545 hPa     │
-│ ▾ Torque              │    h  ←            fold the group                                    │                       │
-│   ▦ Torque limit (driv│    o               group by category, type or changed                │tion                   │
-│   ▦ Torque request map│                                                                      │s   0x040000           │
-│   # Throttle response │  Table                                                               │    u16 LE, row-major  │
-│   ⚑ Rev-matching on do│    h j k l  ←↓↑→   move the cursor                                   │on  X*0.1              │
-│ ▾ Idle                │    H L  Home End   start / end of the row                            │                       │
-│   ▦ Idle speed target │    gg  G           first / last row                                  │ted manifold pressure  │
-│   # Idle speed (warm) │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │ine speed and load.    │
-│   ⚑ Cold-start idle ra│    v  Shift+arrows select a range                                    │                       │
-│ ▾ Limits              │    V  Ctrl+V  ga   select the row / column / all                     │s this?                │
-│   # Rev limiter       │    o               overlay: off, hits, dwell, value, deviation       │    Boost              │
-│   # Rev limiter (launc│    O               overlay settings: log, channels, filters          │probably part of boost │
-│   # Speed limiter     │                                                                      │l: the pressure the    │
-│   # Boost cut threshol│  Editing                                                             │builds, its targets    │
-│   # Max coolant temp  │    = + - * %       set, add, subtract, multiply, change by %         │mits, or the wastegate │
-│   # Max intake air tem│    !               in the prompt: clamp to the limits                │ontrols it. It varies  │
+│ ▾ Boost               │    Space           the menus: then f e v t l h, then the item's lett │                       │
+│   ▦ Boost target      │    Ctrl+P  :       find a parameter or command                       │                       │
+│   ▦ Boost limit by gea│    Ctrl+O  Ctrl+S  open a file / save                                │                       │
+│   ▦ Wastegate duty bas│    /               filter the parameter list                         │                       │
+│   ▦ Wastegate P gain  │    Tab  Shift+Tab  next / previous pane                              │  • • • •              │
+│ ▾ Fuel                │    {  }            previous / next open tab                          │  • • • •              │
+│   ▦ Lambda target     │    x               close the tab                                     │  • • • •              │
+│   ▦ Injector dead time│    z               zoom the focused pane                             │  • • • •              │
+│   ▦ Fuel pressure targ│    Esc             back: opening tab, list, clear filter             │                       │
+│   # Injector flow rate│    q  Ctrl+C       quit                                              │                       │
+│ ▾ Ignition            │                                                                      │                       │
+│   ▦ Ignition timing ma│  Parameter list                                                      │    8×8                │
+│   ▦ Ignition timing co│    j k  ↑ ↓        move                                              │    1028 – 2434 hPa    │
+│   ▦ Knock retard limit│    g  G            top / bottom                                      │d   16 of 64 cells     │
+│   # Knock sensitivity │    Enter  l  →     open, or unfold a group                           │    +71 hPa            │
+│   ⚑ Knock adaptation  │    h  ←            fold the group                                    │    514 – 3545 hPa     │
+│ ▾ Torque              │    c               group by category, type or changed                │                       │
+│   ▦ Torque limit (driv│                                                                      │tion                   │
+│   ▦ Torque request map│  Table                                                               │s   0x040000           │
+│   # Throttle response │    h j k l  ←↓↑→   move the cursor                                   │    u16 LE, row-major  │
+│   ⚑ Rev-matching on do│    H L  Home End   start / end of the row                            │on  X*0.1              │
+│ ▾ Idle                │    gg  G           first / last row                                  │                       │
+│   ▦ Idle speed target │    1 2 3 4  m      show Value, Δ, Δ%, Stock (m cycles)               │ted manifold pressure  │
+│   # Idle speed (warm) │    v  Shift+arrows select a range                                    │ine speed and load.    │
+│   ⚑ Cold-start idle ra│    V  Ctrl+V  ga   select the row / column / all                     │                       │
+│ ▾ Limits              │    o               overlay: off, hits, dwell, value, deviation       │s this?                │
+│   # Rev limiter       │    O               overlay settings: log, channels, filters          │    Boost              │
+│   # Rev limiter (launc│                                                                      │probably part of boost │
+│   # Speed limiter     │  Editing                                                             │l: the pressure the    │
+│   # Boost cut threshol│    = + - * %       set, add, subtract, multiply, change by %         │builds, its targets    │
+│   # Max coolant temp  │    !               in the prompt: clamp to the limits                │mits, or the wastegate │
+│   # Max intake air tem│    ] [             step up / down one display unit                   │ontrols it. It varies  │
 │   ⚑ Launch control    ╰──────────────────────────────────────────────────────────────────────╯pm and load or pedal   │
 ╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
  HELP  Boost › Boost target  tune.bin ● 7 changed · r3 · Stage 1 boost · checksum: fixed by flash tool · read-only demo

@@ -1,24 +1,24 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
-╭ Parameters ─────╭ View ────────────────────────────────────────────────╮─────╮
-│ / filter        │ Filter the parameter list                          / │     │
-│ Category  Type  │ Show changed parameters only                 Space c │     │
-│ ▾ Boost         │ Group by category                            Space g │e 1… │
-│   ▦ Boost target│ Group by type                                Space k │     │
-│   ▦ Boost limit │ Start screen                                 Space s │     │
-│   ▦ Wastegate du│ Close tab                                          x │     │
-│   ▦ Wastegate P │ Next tab                                           } │ λ   │
-│ ▾ Fuel          │ Previous tab                                       { │     │
-│   ▦ Lambda targe│ Toggle the parameter list                    Space n │     │
-│   ▦ Injector dea│ Toggle the inspector                         Space i │     │
-│   ▦ Fuel pressur│ Zoom the focused pane                              z │     │
-│   # Injector flo│ Hex view                                     Space h │     │
-│ ▾ Ignition      │ Show raw values                                      │     │
-│   ▦ Ignition tim│ Split the main pane: two tabs side by side           │     │
-│   ▦ Ignition tim│ Change theme                                 Space t │     │
-│   ▦ Knock retard╰──────────────────────────────────────────────────────╯     │
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
+╭ Parameters ─────╭ View ─────────────────────────────────────────────╮────────╮
+│ / filter        │ /  Filter the parameter list                    / │        │
+│ Category  Type  │ c  Show changed parameters only                   │        │
+│ ▾ Boost         │ g  Group by category                              │tage 1… │
+│   ▦ Boost target│ t  Group by type                                  │        │
+│   ▦ Boost limit │ s  Start screen                                   │        │
+│   ▦ Wastegate du│ }  Next tab                                     } │hPa     │
+│   ▦ Wastegate P │ {  Previous tab                                 { │020 λ   │
+│ ▾ Fuel          │ x  Close tab                                    x │0 °     │
+│   ▦ Lambda targe│ n  Toggle the parameter list                      │        │
+│   ▦ Injector dea│ i  Toggle the inspector                           │        │
+│   ▦ Fuel pressur│ z  Zoom the focused pane                        z │        │
+│   # Injector flo│ h  Hex view                                       │        │
+│ ▾ Ignition      │ w  Show raw values                                │        │
+│   ▦ Ignition tim│ p  Split the main pane: two tabs side by side     │        │
+│   ▦ Ignition tim│ m  Change theme                                   │        │
+│   ▦ Knock retard╰───────────────────────────────────────────────────╯        │
 │   # Knock sensitivity    ││                                                  │
 │   ⚑ Knock adaptation     ││                                                  │
 │ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Boost › Boost target               tune.bin ● 7 changed · read-only demo
- ↑↓ choose   ←→ menus   Enter run   Esc close
+ MENU  Boost › Boost target               tune.bin ● 7 changed · read-only demo
+ letter run   ↑↓ choose   ←→ menus   Enter run   Esc back

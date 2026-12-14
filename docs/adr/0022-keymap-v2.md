@@ -1,6 +1,6 @@
 # ADR-0022: Keymap v2: no function keys, one menu on Space
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-14
 - Amends: ADR-0019 (menu bar: how it opens), ADR-0020 (the defaults it remaps); ADR-0017's key bar and `Esc` rules are unchanged
 
@@ -54,12 +54,12 @@ The mouse failed too, but that was a bug, fixed separately (clicks never reached
    |---|---|
    | `f` File | `o` open a file · `n` new workspace · `w` workspaces · `s` save · `r` revision history · `e` export · `l` open a log · `q` quit |
    | `e` Edit | `u` undo · `U` redo · `=` set · `+` add · `-` subtract · `*` multiply · `%` percentage · `]` `[` step · `y` copy · `p` paste · `r` revert · `k` lock |
-   | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `n` parameter list · `i` inspector · `z` zoom · `x` hex · `w` raw values · `p` split · `m` theme |
+   | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` / `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex · `w` raw values · `p` split · `m` theme |
    | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1`–`4` display · `m` next display · `P` plot · `o` cycle overlay · `O` overlay settings |
    | `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
    | `h` Help | `?` keys · `f` find |
 
-   So save is `Ctrl+S` or `Space f s`, export `Space f e`, the hex view `Space v x`, checking a mission `Space l k`.
+   So save is `Ctrl+S` or `Space f s`, export `Space f e`, the hex view `Space v h`, checking a mission `Space l k`.
 
 7. **Remapping keeps working.** ADR-0020's action names stay. `menubar` defaults to `space` (no longer `f10`) and `help.centre` has no default key (the Learn menu has it). Overrides already in a user's `config.yaml` keep working; `tun3s keys` lists the new defaults.
 

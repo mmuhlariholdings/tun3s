@@ -467,7 +467,7 @@ func (s *Shell) save() {
 func (s *Shell) quit() {
 	if s.be != nil && s.be.dirty && !s.quitArmed {
 		s.quitArmed = true
-		s.toastWarn("You have unsaved changes. Space w saves them; press q again to quit without saving.")
+		s.toastWarn("You have unsaved changes. Ctrl+S saves them; press q again to quit without saving.")
 		return
 	}
 	s.Quit()

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # Non-monotonic ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / non-mono                 ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0 – 16384          │
@@ -25,7 +25,7 @@
 │                            ││                                                        ││ definition for the same ECU, │
 │                            ││                                                        ││ or compare it with stock in  │
 │                            ││                                                        ││ a log.                       │
-│                            ││                                                        ││ Read: Reading a map (Space   │
+│                            ││                                                        ││ Read: Reading a map (Space l │
 │                            ││                                                        ││ a)                           │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

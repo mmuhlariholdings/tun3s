@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                               tun3s synthetic fixture
+ tun3s  File  Edit  View  Table  Learn  Help                                                    tun3s synthetic fixture
 ╭ Parameters ───────────── 1 ╮╭ # u16 BE scaled ● ─────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / u16 be                   ││                                                        ││ Limits                       │
 │  Category   Type   Changed ││ Value                                                  ││ Range     0.0 – 6553.5 hPa   │
@@ -19,7 +19,7 @@
 │                            ││                                                        ││ and limits, or the wastegate │
 │                            ││                                                        ││ that controls it. Its values │
 │                            ││                                                        ││ are in hPa.                  │
-│                            ││                                                        ││ Read: Boost (Space a)        │
+│                            ││                                                        ││ Read: Boost (Space l a)      │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││                              │

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                                                              Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                                                                   Demo car
 ╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                  ╭─ Channels ───────────────────────────────────────── 4 shown ─╮rsor  0:00.0               │
 │  Category   Type   Changed│ › search channels                                            │Engine speed       825 rpm │

@@ -1,4 +1,4 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
 ╭ ? Help centre ───────────────────────────────────────────────────────────────╮
 │                                                                              │
 │ Help centre                                                                  │

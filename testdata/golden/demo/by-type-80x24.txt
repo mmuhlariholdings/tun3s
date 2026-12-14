@@ -1,24 +1,24 @@
- tun3s  File  Edit  View  Table  Log  Learn  Help                      Demo car
+ tun3s  File  Edit  View  Table  Learn  Help                           Demo car
 ╭ Parameters ────────── 29 ╮╭ Start ───────────────────────────────────────────╮
 │ / filter                 ││                                                  │
 │ Category  Type  Changed  ││ Demo car                                         │
-│ ▾ Tables            3/13 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
+│ ▾ Boost              1/4 ││ tune.bin compared with stock.bin · r3 · Stage 1… │
 │   ▦ Boost target       ● ││                                                  │
 │   ▦ Boost limit by ge…   ││ 7 changes from stock                             │
 │   ▦ Wastegate duty ba…   ││  ▦ Boost target    16/64 cells · max +71 hPa     │
 │   ▦ Wastegate P gain     ││  ▦ Lambda target   18/192 cells · max +0.020 λ   │
-│   ▦ Lambda target      ● ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
-│   ▦ Injector dead time   ││  # Rev limiter     6800 → 7000 rpm               │
-│   ▦ Fuel pressure tar…   ││  # Boost cut thre… 2600 → 2700 hPa               │
-│   ▦ Ignition timing m… ● ││  # Throttle respo… 0.35 → 0.25                   │
-│   ▦ Ignition timing c…   ││  ⚑ Launch control  off → on                      │
+│ ▾ Fuel               1/4 ││  ▦ Ignition timin… 24/192 cells · max +1.0 °     │
+│   ▦ Lambda target      ● ││  # Rev limiter     6800 → 7000 rpm               │
+│   ▦ Injector dead time   ││  # Boost cut thre… 2600 → 2700 hPa               │
+│   ▦ Fuel pressure tar…   ││  # Throttle respo… 0.35 → 0.25                   │
+│   # Injector flow rate   ││  ⚑ Launch control  off → on                      │
+│ ▾ Ignition           1/5 ││                                                  │
+│   ▦ Ignition timing m… ● ││                                                  │
+│   ▦ Ignition timing c…   ││                                                  │
 │   ▦ Knock retard limit   ││                                                  │
-│   ▦ Torque limit (dri…   ││                                                  │
-│   ▦ Torque request map   ││                                                  │
-│   ▦ Idle speed target    ││                                                  │
-│ ▾ Scalars           3/10 ││                                                  │
-│   # Rev limiter        ● ││                                                  │
-│   # Rev limiter (laun…   ││                                                  │
+│   # Knock sensitivity    ││                                                  │
+│   ⚑ Knock adaptation     ││                                                  │
+│ ▾ Torque             1/4 ││                                                  │
 ╰──────────────────────────╯╰──────────────────────────────────────────────────╯
- LIST  Tables › Boost target              tune.bin ● 7 changed · read-only demo
- ↑↓ move   Enter open   h l fold   / filter   o group   Tab editor
+ LIST  Boost › Boost target               tune.bin ● 7 changed · read-only demo
+ ↑↓ move   Enter open   h l fold   / filter   c group   Tab editor
