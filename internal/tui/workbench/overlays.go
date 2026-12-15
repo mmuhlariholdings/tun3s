@@ -101,6 +101,7 @@ func init() {
 		{title: "Copy a prompt: propose fixes from the log", menu: "AI", letter: 'F', when: aiOff, run: func(s *Shell) { s.proposeAI() }},
 		{title: "Propose fixes from the log (AI)", menu: "AI", letter: 'F', when: aiOn, run: func(s *Shell) { s.proposeAI() }},
 		{title: "Review proposals", menu: "AI", letter: 'r', run: func(s *Shell) { s.openProposals("") }},
+		{title: "Tuning programmes", menu: "AI", letter: 'p', run: func(s *Shell) { s.openProgrammes() }},
 		{title: "Change the AI model…", menu: "AI", letter: 'm', when: aiOn, run: func(s *Shell) { s.openAISetup(asModel, false) }},
 		{title: "Replace the AI key…", menu: "AI", letter: 'k', when: aiOn, run: func(s *Shell) { s.openAISetup(asKey, false) }},
 		{title: "Test the AI connection", menu: "AI", letter: 't', when: aiOn, run: func(s *Shell) { s.openAITest() }},

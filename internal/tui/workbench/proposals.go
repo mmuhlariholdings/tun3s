@@ -178,6 +178,20 @@ func (s *Shell) proposeAI() {
 // saveAIProposals files an AI answer to a proposal request, then opens it
 // for review. It reports why it couldn't.
 func (s *Shell) saveAIProposals(v *aiView) error {
+	if v.programme {
+		run, set, err := s.be.ws.SaveProgrammeAI(s.be.s, v.propose, v.req, v.ans)
+		if err != nil {
+			return err
+		}
+		if pg := s.programmeView(); pg != nil {
+			s.refreshRun(pg)
+		}
+		s.reloadProposals()
+		s.openProposals(set.ID)
+		st := run.Steps[len(run.Steps)-1]
+		s.toastInfo(fmt.Sprintf("Programme step %d (%s): %s", st.N, st.Mode, st.Note))
+		return nil
+	}
 	set, err := s.be.ws.SaveAIProposals(s.be.s, v.propose, v.req, v.ans)
 	if err != nil {
 		return err
@@ -475,7 +489,7 @@ func (s *Shell) drawProposals(screen tcell.Screen, r rect, v *proposalView) {
 	if len(sets) > 1 {
 		pos = fmt.Sprintf("  set %d of %d  [ ]", v.set+1, len(sets))
 	}
-	putStr(screen, r.x, r.y, r.w-textWidth(pos), "From "+set.SourceText()+" · "+orDash(set.Log)+" · "+set.ID, fg(colAI).Bold(true), tview.AlignLeft)
+	putStr(screen, r.x, r.y, r.w-textWidth(pos), "From "+set.SourceText()+programmeOf(set)+" · "+orDash(set.Log)+" · "+set.ID, fg(colAI).Bold(true), tview.AlignLeft)
 	putStr(screen, r.x+r.w-textWidth(pos), r.y, textWidth(pos), pos, fg(colDim), tview.AlignLeft)
 	var foot []string
 	for _, d := range set.Dropped {
@@ -556,6 +570,14 @@ func (s *Shell) drawProposals(screen tcell.Screen, r rect, v *proposalView) {
 	for i := range footH {
 		putStr(screen, r.x, r.y+r.h-footH+i, r.w, foot[i], fg(colDim), tview.AlignLeft)
 	}
+}
+
+// programmeOf names a programme step's mode, for a set's heading.
+func programmeOf(set *app.ProposalSet) string {
+	if set.Run == "" {
+		return ""
+	}
+	return ", programme (" + set.Mode + ")"
 }
 
 // propNum shows a proposed value in full: the table's decimals can hide

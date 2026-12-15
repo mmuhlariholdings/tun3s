@@ -174,6 +174,9 @@ func Limits(e Env) guard.Limits {
 
 func (w *Workspace) limits() guard.Limits { return Limits(w.env) }
 
+// Limits are the guardrails in force for this workspace's proposals.
+func (w *Workspace) Limits() guard.Limits { return w.limits() }
+
 // paramContext is the guardrail context for p: locks, whether it can be
 // written, and its limits.
 func paramContext(s *Session, p def.Parameter) guard.Context {
