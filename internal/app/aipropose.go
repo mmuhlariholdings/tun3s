@@ -103,7 +103,9 @@ func writeCandidate(b *strings.Builder, c candidate, lim guard.Limits) {
 		fmt.Fprintf(b, "; the definition allows %s to %s", fnum(c.ctx.Lo, 3), fnum(c.ctx.Hi, 3))
 	}
 	b.WriteString(".\n")
-	fmt.Fprintf(b, "Findings here: %s.\n", strings.Join(c.findIDs, "; "))
+	if len(c.findIDs) > 0 {
+		fmt.Fprintf(b, "Findings here: %s.\n", strings.Join(c.findIDs, "; "))
+	}
 	r0, r1, c0, c1 := box(c)
 	t, _ := c.p.(*def.Table)
 	xs, ys := c.xs, c.ys
@@ -218,12 +220,21 @@ func (w *Workspace) SaveAIProposals(s *Session, l *Log, req AIRequest, ans AIAns
 		return nil, err
 	}
 	r := Findings(l)
-	cands := w.aiCandidates(s, l, r)
+	set := w.newSet(SourceAI, l, r)
+	lim := w.limits()
+	if err := w.saveAI(s, r, w.aiCandidates(s, l, r), lim, set, req, ans, a); err != nil {
+		return nil, err
+	}
+	return set, nil
+}
+
+// saveAI checks a parsed answer against the parameters offered and the
+// guardrails, and saves the set with the exchange.
+func (w *Workspace) saveAI(s *Session, r finding.Result, cands []candidate, lim guard.Limits, set *ProposalSet, req AIRequest, ans AIAnswer, a aiAnswer) error {
 	byTitle := map[string]candidate{}
 	for _, c := range cands {
 		byTitle[strings.ToLower(strings.TrimSpace(c.p.Base().Title))] = c
 	}
-	set := w.newSet(SourceAI, l, r)
 	set.Model, set.Notes, set.Prompt, set.Answer = ans.Model, strings.TrimSpace(a.Notes), req.Prompt, ans.Text
 	known := map[string]bool{}
 	for _, fd := range r.Findings {
@@ -266,6 +277,6 @@ func (w *Workspace) SaveAIProposals(s *Session, l *Log, req AIRequest, ans AIAns
 		}
 		props = append(props, built{cc, cells, strings.TrimSpace(pr.Reason)})
 	}
-	w.check(set, props, w.limits())
-	return set, w.saveSet(set, "proposals: "+set.ID+" from "+set.SourceText())
+	w.check(set, props, lim)
+	return w.saveSet(set, "proposals: "+set.ID+" from "+set.SourceText())
 }

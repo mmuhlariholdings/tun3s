@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -42,5 +43,51 @@ func TestGuardLimits(t *testing.T) {
 		if _, err := r.GuardLimits(); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%q: %v, want %q", yaml, err, want)
 		}
+	}
+}
+
+func TestExpertBounds(t *testing.T) {
+	dir := t.TempDir()
+	r := Registry{P: Paths{Config: dir}}
+	if l, err := r.ExpertBounds(); err != nil || l != nil {
+		t.Fatalf("no config: %v %v", l, err)
+	}
+	ign := guard.Limit{AbsStep: 3, AbsCap: 8}
+	if err := r.SaveExpertBound(explain.Ignition, ign, "widen it"); !errors.Is(err, ErrNotConfirmed) || !strings.Contains(err.Error(), "widen ignition timing to 3 a step and 8 in all") {
+		t.Errorf("unconfirmed: %v", err)
+	}
+	if err := r.SaveExpertBound(explain.Ignition, ign, "  Widen ignition timing to 3 a step  and 8 in all "); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.SaveExpertBound(explain.Fuel, guard.Limit{RelStep: 7, RelCap: 20}, "widen fuelling to 7% a step and 20% in all"); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.SaveExpertBound(explain.Knock, ign, ""); err == nil {
+		t.Error("knock control has no bounds to widen")
+	}
+	l, err := r.ExpertBounds()
+	if err != nil || l[explain.Ignition] != ign || l[explain.Fuel] != (guard.Limit{RelStep: 7, RelCap: 20}) {
+		t.Fatalf("bounds %+v %v", l, err)
+	}
+	// Editing the numbers without typing the phrase again widens nothing.
+	b, _ := os.ReadFile(filepath.Join(dir, "config.yaml"))
+	edited := strings.Replace(string(b), "cap: 8", "cap: 10", 1)
+	if err := os.WriteFile(filepath.Join(dir, "config.yaml"), []byte(edited), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.ExpertBounds(); err == nil || !strings.Contains(err.Error(), "nothing is widened") {
+		t.Errorf("edited: %v", err)
+	}
+	if err := r.SaveExpertBound(explain.Ignition, guard.Limit{}, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.SaveExpertBound(explain.Fuel, guard.Limit{}, ""); err != nil {
+		t.Fatal(err)
+	}
+	if l, err := r.ExpertBounds(); err != nil || l != nil {
+		t.Errorf("cleared: %+v %v", l, err)
+	}
+	if f, ok := GuardFamily(" Boost "); !ok || f != explain.Boost {
+		t.Errorf("family: %v %v", f, ok)
 	}
 }

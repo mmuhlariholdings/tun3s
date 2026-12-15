@@ -95,9 +95,12 @@ type ProposalSet struct {
 	Findings  []string   `json:"findings"`
 	Proposals []Proposal `json:"proposals"`
 	Dropped   []Dropped  `json:"dropped,omitempty"`
-	Notes     string     `json:"notes,omitempty"`  // what the model added
-	Prompt    string     `json:"prompt,omitempty"` // the exchange, AI only
-	Answer    string     `json:"answer,omitempty"`
+	// Programme sets: the run, and the step's mode (programme.go).
+	Run    string `json:"run,omitempty"`
+	Mode   string `json:"mode,omitempty"`
+	Notes  string `json:"notes,omitempty"`  // what the model added
+	Prompt string `json:"prompt,omitempty"` // the exchange, AI only
+	Answer string `json:"answer,omitempty"`
 }
 
 // Rel is the set's file in the workspace.
@@ -152,15 +155,24 @@ type candidate struct {
 	xs, ys  []string // axis labels as read
 }
 
-func (w *Workspace) limits() guard.Limits {
+// Limits are the guardrails in force: the defaults, widened by any expert
+// bounds the user confirmed, then lowered by the guardrails: section.
+func Limits(e Env) guard.Limits {
 	l := guard.Defaults()
-	if w.env.GuardLimits != nil {
-		if over, err := w.env.GuardLimits(); err == nil {
+	if e.ExpertBounds != nil {
+		if wide, err := e.ExpertBounds(); err == nil {
+			l, _ = l.Expert(wide)
+		}
+	}
+	if e.GuardLimits != nil {
+		if over, err := e.GuardLimits(); err == nil {
 			l, _ = l.With(over)
 		}
 	}
 	return l
 }
+
+func (w *Workspace) limits() guard.Limits { return Limits(w.env) }
 
 // paramContext is the guardrail context for p: locks, whether it can be
 // written, and its limits.
@@ -415,6 +427,19 @@ func (w *Workspace) ProposeRules(s *Session, l *Log) (*ProposalSet, error) {
 	}
 	lim := w.limits()
 	set := w.newSet(SourceRules, l, r)
+	props := w.ruleProposals(s, l, r, lim)
+	w.check(set, props, lim)
+	if len(set.Proposals) == 0 && len(set.Dropped) == 0 {
+		return nil, fmt.Errorf("%w: %s", ErrNoCandidates, rulesCover)
+	}
+	return set, w.saveSet(set, "proposals: "+set.ID+" from "+set.SourceText())
+}
+
+// rulesCover says what the rule-based baseline can fix.
+const rulesCover = "tun3s's rules only retard timing where knock was logged and richen lambda targets where the log ran lean, in tables whose axes map to the log"
+
+// ruleProposals are the baseline's fixes for a log's findings, cut to lim.
+func (w *Workspace) ruleProposals(s *Session, l *Log, r finding.Result, lim guard.Limits) []built {
 	var props []built
 	for _, fd := range r.Findings {
 		switch fd.Kind {
@@ -454,11 +479,7 @@ func (w *Workspace) ProposeRules(s *Session, l *Log) (*ProposalSet, error) {
 			}
 		}
 	}
-	w.check(set, props, lim)
-	if len(set.Proposals) == 0 && len(set.Dropped) == 0 {
-		return nil, fmt.Errorf("%w: tun3s's rules only retard timing where knock was logged and richen lambda targets where the log ran lean, in tables whose axes map to the log", ErrNoCandidates)
-	}
-	return set, w.saveSet(set, "proposals: "+set.ID+" from "+set.SourceText())
+	return props
 }
 
 // built is a proposal before the guardrails.
@@ -713,8 +734,11 @@ func (w *Workspace) Accept(s *Session, set *ProposalSet, id string, only []edit.
 	// The direction comes from the parameter's family, not the file, so an
 	// edited file can't loosen it; the file's wording is kept for messages.
 	ctx := paramContext(s, p)
-	ctx.Direction, ctx.Because = directionFor("", fam, p.Base().Unit)
-	if pr.Rule != "" {
+	lim, err := w.setRules(set, fam, p.Base().Unit, &ctx)
+	if err != nil {
+		return EditResult{}, err
+	}
+	if pr.Rule != "" && ctx.Direction != guard.Any {
 		ctx.Because = pr.Rule
 	}
 	allowed := map[edit.Cell]bool{}
@@ -745,7 +769,7 @@ func (w *Workspace) Accept(s *Session, set *ProposalSet, id string, only []edit.
 		}
 	}
 	ctx.Allowed = func(r, c int) bool { return allowed[edit.Cell{Row: r, Col: c}] }
-	gp, probs := guard.Clean(gp, ctx, w.limits())
+	gp, probs := guard.Clean(gp, ctx, lim)
 	if len(probs) > 0 {
 		return EditResult{}, &GuardError{Problems: probs}
 	}

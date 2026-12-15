@@ -66,6 +66,10 @@ type Env struct {
 	// GuardLimits lowers the guardrails' limits per family (config.yaml);
 	// nil keeps the defaults (ADR-0024 §2).
 	GuardLimits func() (map[explain.Family]guard.Limit, error)
+	// ExpertBounds widens limits per family, up to the hard ceilings, with
+	// the user's typed confirmation (config.yaml); nil widens nothing
+	// (ADR-0024 §4).
+	ExpertBounds func() (map[explain.Family]guard.Limit, error)
 }
 
 func (e Env) ready() error {
