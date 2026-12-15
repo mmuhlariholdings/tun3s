@@ -1,6 +1,6 @@
 # ADR-0024: AI log troubleshooting, proposed edits and tuning programmes
 
-- Status: Proposed
+- Status: Accepted (2026-12-15, by the owner; the step limits stay placeholders until real logs are available)
 - Date: 2026-12-15
 - Amends: ADR-0018 rule 7 ("an explanation never edits anything") becomes "AI never edits; it may propose, and only the user applies". Everything else in ADR-0018 holds, and so does SPEC §9.6.
 

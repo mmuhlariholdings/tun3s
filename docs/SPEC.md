@@ -240,20 +240,20 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - With AI off, the same actions offer *Copy prompt*, which puts the same context on the clipboard for use in any chat app.
 - **AC:** With no `ai:` section or no key, no connection is attempted (test with a failing transport). The text sent matches the preview exactly and contains no ROM bytes or file paths (test). Answers are marked as AI-generated. The provider is faked in CI.
 
-### M10 — Log findings and AI troubleshooting *(planned; needs ADR-0024 accepted)*
+### M10 — Log findings and AI troubleshooting *(planned; ADR-0024)*
 - `core/finding`: offline findings from a log and its profile: knock or timing pulled per cylinder, boost under- or overshoot, wastegate at its limit, lean under load, heat soak, wheelspin. Each has a severity, time windows, channels and the rpm/load cells involved.
 - A *Findings* panel in the log viewer and `tun3s log findings`: jump to the time window, or to the table cells through the overlay. Works with AI off.
 - *Troubleshoot this log* (AI menu, and `tun3s explain --log`): sends the findings, per-pull summaries and short windows around each event, never the whole log, after the preview. The answer can be kept as a note.
 - **AC:** Each finding kind is detected on a synthetic log made to show it, and not on a clean one (fixturegen). The prompt holds no file paths and no more than the summarised samples (test). Nothing connects with AI off.
 
-### M11 — AI-proposed edits *(planned; needs ADR-0024 accepted)*
+### M11 — AI-proposed edits *(planned; ADR-0024)*
 - *Propose fixes* from a log's findings: the model answers in a fixed JSON structure; code checks every proposal against the definition's limits, locks, step limits, cumulative caps against stock, direction rules and the families AI may never touch (limiters, knock control, component protection, emissions). Dropped proposals are listed with the reason.
 - Proposals appear as hints in their own colour over the table; review per proposal: accept, accept a selection, edit then accept, reject. Accepted proposals become ordinary undoable edits whose patches carry an *AI-proposed* source, shown with a badge and colour in the change list and diff, in an `AI-proposed:` trailer on the revision, and counted separately on export, which asks to confirm them.
 - Proposals and their exchange are kept in `proposals/` in the workspace, committed. Proposals need a workspace.
 - A rule-based baseline (retard where knock was logged, scale fuel by lambda error) offers the same kind of proposals with AI off.
 - **AC:** No proposal outside a guardrail can be accepted by any path: TUI, CLI or paste (tests per rule). Provenance survives undo, save, reload and diff. Goldens of the hint layer and the review dialog at 80×24 and 120×40. The provider is faked in CI.
 
-### M12 — Tuning programmes *(planned; needs ADR-0024 accepted)*
+### M12 — Tuning programmes *(planned; ADR-0024)*
 - Programmes, least risk first: *Fix log issues* (more conservative only), *Less wheelspin*, *Better launch*, *Throttle response*, *More power*. Each declares the families it may touch, direction rules, step limits, caps, required channels, what a clean log is, and when to stop.
 - A supervised loop: declare fuel, hardware, engine condition and use → log the pulls the programme asks for → check the log is usable and clean → one proposed step → review, save, flash with your own tool → compare the next log, and propose backing off on a regression.
 - *Expert bounds*: wider step limits and caps per family, set by the user with a typed confirmation, up to fixed hard ceilings. There is no mode that skips review, skips logs between steps, or lifts the never-touched families (ADR-0024 §4).
@@ -365,4 +365,4 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
     - The SDK adds about 7 MB to the binary (11 MB → 18 MB, stripped), mostly generated API types. ADR-0018's alternative, a small `net/http` client in `infra/ai`, would avoid that. Is the size acceptable?
     - Not verified against the live API from the build environment (no network access to it); tests use a fake transport. Try `tun3s ai test` with a real key.
 21. *(after M9, owner feedback)* AI got its own menu, `a` between Learn and Help (ADR-0023, amending ADR-0022). While AI is off it offers *Turn on AI explanations* first, then copy-a-prompt items; while on, the explain items, model, key, test, and *Turn off AI and delete the key*. Turning off, from the menu (after `y`) or `tun3s ai disable`, removes the `ai:` section and the key file; the setup form lost its on/off toggle. The M9 keys `Space l x X w s` became `Space a x X w e`, without aliases.
-22. *(planning, ADR-0024 proposed)* AI log troubleshooting, proposed edits and programmes (M10–M12). To settle before M11: the default step limits and caps per family, which need real logs from the owner's cars; the colour for AI-proposed changes in each theme; whether *Better launch* and *More power* ship in M12 or wait for the corrective programmes to be used first. The owner's "hardcore" mode is replaced by *expert bounds* (ADR-0024 §4); the owner decides.
+22. *(planning, ADR-0024 accepted 2026-12-15)* AI log troubleshooting, proposed edits and programmes (M10–M12). To settle before M11: the default step limits and caps per family, which need real logs from the owner's cars; the colour for AI-proposed changes in each theme; whether *Better launch* and *More power* ship in M12 or wait for the corrective programmes to be used first. The owner's "hardcore" mode is replaced by *expert bounds* (ADR-0024 §4), which the owner accepted with the ADR.

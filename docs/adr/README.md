@@ -25,4 +25,4 @@
 | [0021](0021-file-state-in-the-status-line.md) | The menu bar never collapses; file state moves to the status line | Accepted |
 | [0022](0022-keymap-v2.md) | Keymap v2: no function keys, one menu on Space | Accepted |
 | [0023](0023-ai-menu.md) | An AI menu, and turning AI off deletes the key | Accepted |
-| [0024](0024-ai-log-troubleshooting-and-proposed-edits.md) | AI log troubleshooting, proposed edits and tuning programmes | Proposed |
+| [0024](0024-ai-log-troubleshooting-and-proposed-edits.md) | AI log troubleshooting, proposed edits and tuning programmes | Accepted |
