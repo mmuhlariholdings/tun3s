@@ -17,3 +17,5 @@ channels:
   wgdc: [WGDC, Wastegate duty cycle, Wastegate]
   timing_cyl[n]: ["Timing cyl {n}", "Ignition timing cyl {n}"]
   knock_cyl[n]: ["Knock cyl {n}", "Knock retard cyl {n}"]
+  timing: [Timing, Ignition timing, Ignition]
+  knock: [Knock, Knock retard, Knock correction]

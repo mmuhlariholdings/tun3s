@@ -179,6 +179,27 @@ pull.csv: 1501 samples, 14 channels, 75.0 s at 20 Hz
       <p class="note">Logs are read-only and never leave your machine. Import a log into a workspace and lay it over a table to see which cells were hit, for how long, and how far actual was from target (<span class="tag">M5</span>).</p>
     </div>
   </div>
+
+  <div class="split">
+    <div class="split-copy">
+      <h3>What does the log show?</h3>
+      <p><code>tun3s log --findings</code> lists the problems a log shows, worst first: knock, timing pulled, lean at full throttle, boost over or under target, the wastegate at its limit, heat soak and wheelspin. The checks run offline. In the viewer, <code>f</code> jumps to each finding, and the overview bar marks them all.</p>
+      <p>With AI on, <code>Space a l</code> or <code>tun3s explain --log</code> asks what the findings mean together. It sends the pulls, the findings and the samples around each one after showing you the text, never the file. The AI explains; it doesn't edit your tune.</p>
+      <p class="note">Thresholds are general starting points, not limits for your engine, and a log with no findings isn't a safe tune.</p>
+    </div>
+<pre class="term small"><span class="pr">$</span> tun3s log pull.csv --findings
+pull.csv: 25.9 s, 2 full-throttle pulls
+
+SEVERE   Lean at full throttle
+         Lambda up to 0.95, leaner than 0.9.
+         at 23.0–23.9 s (5600 rpm, gear 4)
+WARNING  Knock on cylinder 3
+         Up to 2.5° of retard, once.
+         at 6.0–6.4 s (4400 rpm, gear 3)
+WARNING  Wastegate at its limit
+         Duty up to 98%, boost under target.
+  <span class="dim">…</span></pre>
+  </div>
 </section>
 
 <!-- Learn -->
@@ -404,6 +425,9 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <li class="done"><span class="m">M7</span><span class="what">Files from the workbench: open and switch ROMs, stock, definitions and logs from disk (<code>Ctrl+O</code>); a launcher and new-workspace form; a menu bar; every key remappable, for keyboards without Esc, Tab or arrows</span><span class="st">done</span></li>
     <li class="done"><span class="m">M8</span><span class="what">Learn: a help centre from first principles, an offline <em>What is this?</em> for every parameter, guides for people coming from other tuning tools, and missions on a training car</span><span class="st">done</span></li>
     <li class="done"><span class="m">M9</span><span class="what">Opt-in AI explanations of a change or a whole tune, with your own key and model: see exactly what is sent, keep answers as notes</span><span class="st">done</span></li>
+    <li class="done"><span class="m">M10</span><span class="what">Log findings: knock, timing pulled, lean, boost, wastegate, heat soak and wheelspin, checked offline; ask the AI what a log shows</span><span class="st">done</span></li>
+    <li class="next"><span class="m">M11</span><span class="what">AI-proposed edits from a log, in their own colour, checked against guardrails, applied only when you accept them</span><span class="st">planned</span></li>
+    <li class="next"><span class="m">M12</span><span class="what">Tuning programmes such as <em>Reduce wheelspin</em>: a supervised loop of log, propose, review and flash, with limits per step</span><span class="st">planned</span></li>
   </ol>
 </section>
 

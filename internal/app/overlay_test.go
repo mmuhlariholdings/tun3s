@@ -177,3 +177,30 @@ func TestNoLogs(t *testing.T) {
 		t.Errorf("no loader: %v", err)
 	}
 }
+
+func TestFindings(t *testing.T) {
+	w, _, _ := logWorkspace(t)
+	_, l, err := w.ImportLog(filepath.Join(fixtures, "synthetic-findings-log.csv"), "generic", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := app.Findings(l)
+	got := map[string]bool{}
+	for _, f := range r.Findings {
+		got[string(f.Kind)] = true
+		if f.Kind == "knock" && f.Cylinder != 3 {
+			t.Errorf("knock on cylinder %d", f.Cylinder)
+		}
+	}
+	for _, k := range []string{"knock", "timing-pull", "lean", "boost-over", "boost-under", "wastegate-limit", "heat-soak", "wheelspin"} {
+		if !got[k] {
+			t.Errorf("no %s finding in %+v", k, r.Findings)
+		}
+	}
+	if len(r.Findings) != 8 || len(r.Skipped) != 0 || r.Pulls != 2 {
+		t.Errorf("%d findings, skipped %+v, %d pulls", len(r.Findings), r.Skipped, r.Pulls)
+	}
+	if r := app.Findings(nil); len(r.Findings) != 0 {
+		t.Error("nil log")
+	}
+}

@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/logcsv"
 )
 
 type cliExplainer struct {
@@ -131,6 +132,42 @@ func TestExplainCommand(t *testing.T) {
 		"explain nonesuch -y":             "no parameter matches",
 		"explain --from nonesuch --yes":   "unknown revision",
 		"explain --from stock --to stock": "nothing to explain",
+	} {
+		if code, _, errOut := runWith(t, opts, strings.Fields(args)...); code == 0 || !strings.Contains(errOut, want) {
+			t.Errorf("%s: %d %q, want %q", args, code, errOut, want)
+		}
+	}
+}
+
+func TestExplainLog(t *testing.T) {
+	fake := &cliExplainer{}
+	cfg, key, ai := memAI(fake)
+	opts := wsOpts(t, WithAI(ai), WithLogLoader(logcsv.Load))
+	findLog := filepath.Join("..", "..", "testdata", "fixtures", "synthetic-findings-log.csv")
+
+	// No workspace: the prompt still works, with no file name in it.
+	code, out, errOut := runWith(t, opts, "explain", "--log", findLog, "--prompt")
+	if code != 0 || !strings.Contains(out, "Findings from tun3s's offline checks (8)") || strings.Contains(out, ".csv") || strings.Contains(out, "Vehicle:") {
+		t.Fatalf("no workspace: %d %q %q", code, out, errOut)
+	}
+	if code, _, errOut := runWith(t, opts, "explain", "--log", findLog, "--note", "--prompt"); code == 0 || !strings.Contains(errOut, "--note saves into a workspace") {
+		t.Errorf("note without workspace: %d %q", code, errOut)
+	}
+
+	newWS(t, opts)
+	code, out, _ = runWith(t, opts, "explain", "--log", findLog, "--prompt", "--profile", "generic")
+	if code != 0 || !strings.Contains(out, "Vehicle: Test car") || !strings.Contains(out, "Pull 2:") {
+		t.Errorf("workspace: %d %q", code, out)
+	}
+	cfg.Enabled, *key = true, "sk"
+	if code, _, errOut := runWith(t, opts, "explain", "--log", findLog, "-y"); code != 0 || len(fake.got) != 1 || !strings.Contains(fake.got[0].Prompt, "Samples around") {
+		t.Errorf("sent: %d %q", code, errOut)
+	}
+	for args, want := range map[string]string{
+		"explain u8 --log x.csv":                       "leave out PARAM",
+		"explain --profile generic":                    "--profile goes with --log",
+		"explain --log nonesuch.csv":                   "nonesuch",
+		"explain --log " + findLog + " --profile nope": "profile",
 	} {
 		if code, _, errOut := runWith(t, opts, strings.Fields(args)...); code == 0 || !strings.Contains(errOut, want) {
 			t.Errorf("%s: %d %q, want %q", args, code, errOut, want)

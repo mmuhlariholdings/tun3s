@@ -11,6 +11,8 @@ import (
 var Semantic = []string{
 	"rpm", "load", "throttle", "boost_actual", "boost_target", "iat", "afr", "lambda",
 	"gear", "speed", "wgdc", "timing_cyl[n]", "knock_cyl[n]",
+	// One channel for every cylinder, for loggers that record only that.
+	"timing", "knock",
 }
 
 // maxNumbered is the highest n tried for numbered channels.

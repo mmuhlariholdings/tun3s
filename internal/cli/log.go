@@ -57,7 +57,8 @@ func withLogView(v func(*cobra.Command, *datalog.Frame) error) Option {
 }
 
 func newLogCmd(cfg *config) *cobra.Command {
-	var info bool
+	var info, findings bool
+	var profile string
 	cmd := &cobra.Command{
 		Use:   "log FILE.csv",
 		Short: "View a datalog CSV from any logging tool as charts",
@@ -73,8 +74,17 @@ In the viewer: h l move the cursor, + - zoom, 0 shows the whole log, j k pick
 a channel, c chooses which channels to show, 1 and 2 switch between stacked
 and overlaid charts, ? lists every key and q quits.
 
-With --info, print what was imported instead of opening the viewer.`,
-		Args: cobra.ExactArgs(1),
+With --info, print what was imported instead of opening the viewer.
+
+With --findings, list what the log shows, worst first: knock, timing pulled
+on one cylinder, boost under or over its target, the wastegate at its
+limit, a lean mixture at full throttle, intake air heating up, and
+wheelspin. The checks run offline on the channels a mapping profile finds
+(--profile, else the best match); a check whose channels are missing is
+listed as skipped. The thresholds are starting points, not limits for your
+engine, and tun3s doesn't judge whether a tune is safe.`,
+		Example: "  tun3s log pulls.csv\n  tun3s log pulls.csv --findings --profile mhd",
+		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if cfg.loadLog == nil {
 				return errors.New("log import is not available in this build")
@@ -87,10 +97,15 @@ With --info, print what was imported instead of opening the viewer.`,
 				printLogInfo(cmd, f)
 				return nil
 			}
+			if findings {
+				return printFindings(cmd, cfg, f, profile)
+			}
 			return cfg.view(cmd, f)
 		},
 	}
 	cmd.Flags().BoolVar(&info, "info", false, "print the channels and import notes, then exit")
+	cmd.Flags().BoolVar(&findings, "findings", false, "list the problems the log shows, then exit")
+	cmd.Flags().StringVar(&profile, "profile", "", "mapping profile for --findings: generic, mhd, ds1 or your own")
 	return cmd
 }
 

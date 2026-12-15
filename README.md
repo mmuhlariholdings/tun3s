@@ -276,6 +276,12 @@ tun3s explain --what "Custom map 3"
 
 `tun3s explain` prints the text and asks before sending (`--yes` skips the question); `--note` keeps the answer in the workspace's `notes/`. With no parameter it explains every change, stock against the working ROM. `--prompt` prints the text and sends nothing, for pasting into any chat app; it works with AI off. In the workbench, `Space a x` explains the selected parameter's change, `Space a X` all changes (or the open diff), and `Space a w` what a parameter is; each opens a tab on the text first, where `Enter` sends it and `y` copies it.
 
+```bash
+tun3s explain --log pull.csv
+```
+
+`--log` asks what a datalog shows: tun3s runs its offline checks (below) and sends the full-throttle pulls, the findings, the samples around each and, in a workspace, the related parameters, never the file name. It works outside a workspace too; `--profile` picks the mapping profile. In the workbench, `Space a l` does the same for the open log tab. The AI explains; it doesn't edit your tune.
+
 ### Files outside a workspace
 
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:
@@ -356,6 +362,14 @@ tun3s works out the delimiter (comma, semicolon, tab or pipe), decimal commas, p
 ```bash
 ./bin/tun3s log --info pull.csv
 ```
+
+To list what the log shows, worst first: knock, timing pulled, lean at full throttle, boost over or under target, the wastegate at its limit, heat soak and wheelspin:
+
+```bash
+./bin/tun3s log pull.csv --findings
+```
+
+The checks run offline, on the channels a mapping profile finds (`--profile generic`, `mhd`, `ds1` or your own, else the best match); a check whose channels are missing is listed as not run. Thresholds are general starting points, not limits for your engine, and a log with no findings isn't a safe tune. In the viewer, `f` `F` jump between findings, which are marked on the overview bar and listed in the inspector.
 
 In the viewer, `h` `l` move the cursor, `+` `-` zoom and `0` fits the whole log, `j` `k` pick a channel and `J` `K` reorder, `1` `2` switch between stacked charts and one overlay, `c` chooses channels by name and `a` switches the y scale between the visible window and the whole log. The inspector shows every channel at the cursor, and the min, max and mean of the focused channel across the window. In `tun3s demo`, `Space l` opens a synthetic 3rd-gear pull. Logs are opened read-only and are never written.
 

@@ -26,7 +26,7 @@ doesn't judge whether a tune is safe.`
 
 func newExplainCmd(cfg *config) *cobra.Command {
 	var what, prompt, yes, note bool
-	var from, to string
+	var from, to, logFile, profile string
 	cmd := &cobra.Command{
 		Use:   "explain [PARAM]",
 		Short: "Ask an AI model what a change, or a whole set of changes, means",
@@ -36,6 +36,11 @@ all the changes add up to (stock against the working ROM, or --from and
 text it will send and asks before sending; --yes sends without asking.
 --note keeps the answer in the workspace's notes/, committed.
 
+--log FILE asks what a datalog shows: tun3s runs its offline checks (see
+tun3s log --findings) and sends the full-throttle pulls, the findings, the
+samples around each one and, in a workspace, the related parameters. It
+works outside a workspace too.
+
 --prompt prints the text and sends nothing, for pasting into any chat app;
 it works with AI off.
 
@@ -43,15 +48,33 @@ it works with AI off.
 		Example: `  tun3s explain "Boost limit"
   tun3s explain --what "Custom map 3"
   tun3s explain --from flashed-2026-12-12 --to HEAD
+  tun3s explain --log pulls.csv
   tun3s explain --prompt > stage1.txt`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if logFile != "" {
+				if len(args) > 0 || what || from != "" || to != "" {
+					return errors.New("--log explains a datalog: leave out PARAM, --what, --from and --to")
+				}
+			} else if profile != "" {
+				return errors.New("--profile goes with --log")
+			}
 			w, s, err := cfg.session(cmd)
 			if err != nil {
-				return err
+				if logFile == "" || cfg.wsRef != "" || !errors.Is(err, app.ErrNoWorkspace) {
+					return err
+				}
+				w, s = nil, nil // a log needs no workspace
+			}
+			if note && w == nil {
+				return errors.New("--note saves into a workspace: open one with -w, or leave out --note")
 			}
 			var req app.AIRequest
 			switch {
+			case logFile != "":
+				if req, err = cfg.logRequest(w, s, logFile, profile); err != nil {
+					return err
+				}
 			case len(args) == 1:
 				if from != "" || to != "" {
 					return errors.New("--from and --to compare revisions: leave out PARAM")
@@ -125,10 +148,33 @@ it works with AI off.
 	cmd.Flags().BoolVar(&what, "what", false, "ask what PARAM is")
 	cmd.Flags().StringVar(&from, "from", "", "explain the changes from this revision (default: stock)")
 	cmd.Flags().StringVar(&to, "to", "", "explain the changes up to this revision (default: working)")
+	cmd.Flags().StringVar(&logFile, "log", "", "explain what this datalog shows")
+	cmd.Flags().StringVar(&profile, "profile", "", "mapping profile for --log: generic, mhd, ds1 or your own")
 	cmd.Flags().BoolVar(&prompt, "prompt", false, "print the text and send nothing")
 	cmd.Flags().BoolVarP(&yes, "yes", "y", false, "send without asking")
 	cmd.Flags().BoolVar(&note, "note", false, "save the answer as a workspace note")
 	return cmd
+}
+
+// logRequest builds the troubleshooting prompt for a datalog; w and s may be
+// nil outside a workspace.
+func (c *config) logRequest(w *app.Workspace, s *app.Session, path, profile string) (app.AIRequest, error) {
+	if c.loadLog == nil {
+		return app.AIRequest{}, errors.New("no log loader configured")
+	}
+	f, err := c.loadLog(path)
+	if err != nil {
+		return app.AIRequest{}, err
+	}
+	l, err := c.mapLog(f, w, profile)
+	if err != nil {
+		return app.AIRequest{}, err
+	}
+	vehicle := ""
+	if w != nil {
+		vehicle = w.Config.Vehicle
+	}
+	return app.PromptLog(l, app.Findings(l), s, vehicle), nil
 }
 
 func withPromptHint(err error) error {

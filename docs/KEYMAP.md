@@ -53,7 +53,7 @@ Click a title to open it, an item to run it, anywhere else to close. Edit and Ta
 | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
 | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
 | `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
-| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023) |
+| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` `l` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `l` troubleshoot this log · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023) |
 | `h` Help | `?` keys · `f` find (`Ctrl+P`) |
 
 So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
@@ -81,6 +81,8 @@ Off until you turn them on, from the AI menu. While AI is off, its first item, *
 While AI is on, `Space a m` changes the model, `Space a k` replaces the key and `Space a t` tests the connection. `Space a d` turns AI off: it asks first (`y` turns off, `Esc` keeps it on), then deletes the AI settings from `config.yaml` and the key file. Notes saved in workspaces stay; a key in `ANTHROPIC_API_KEY` is your shell's, so unset it yourself.
 
 *Explain this change* (`Space a x`) explains the selected parameter's change from stock; *Explain all changes* (`Space a X`) explains the open diff tab's changes, or else the whole ROM against stock; *What is this parameter? (AI)* (`Space a w`) asks what a parameter is, adding the offline guess and its neighbours' names. Each opens the **AI tab** on the exact text that would be sent: parameter names, descriptions, units, axes and values, never the ROM, file paths or revisions.
+
+*Troubleshoot this log* (`Space a l`, M10, ADR-0024) needs a log tab: it sends the log's full-throttle pulls, the offline findings, the samples around each one and, in a workspace, the parameters related to them. The log's file name isn't sent.
 
 | Key | Action | M |
 |---|---|---|
@@ -190,6 +192,9 @@ Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FI
 | `a` | Y scale: the visible window or the whole log | early |
 | `c` | Channel picker: type to search, `Space` shows or hides, `Esc` done | early |
 | `d` | Hide the focused channel | early |
+| `f` / `F` | Next / previous finding: moves the cursor there and toasts what it is (ADR-0024) | M10 |
+
+The tab runs tun3s's offline checks (knock, timing pulled, lean, boost over or under target, wastegate at its limit, heat soak, wheelspin) on the channels the mapping profile finds. The overview bar marks each finding, red when severe; the inspector lists them, and the checks that couldn't run for want of a channel. Thresholds are general starting points, not limits for your engine.
 
 Mouse: click a chart to move the cursor, click the overview bar to jump, wheel to zoom.
 

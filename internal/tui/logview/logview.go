@@ -92,7 +92,8 @@ type View struct {
 	Cursor float64 // time under the cursor
 	T0, T1 float64 // visible window
 	Mode   Mode
-	Auto   bool // y scales follow the visible window instead of the whole log
+	Auto   bool   // y scales follow the visible window instead of the whole log
+	Marks  []Mark // stretches to highlight on the overview, e.g. findings
 
 	Picking bool // the channel picker is open
 	pickQ   string
@@ -113,6 +114,25 @@ type View struct {
 	strips       []strip
 	overview     box
 	modeBoxes    [2]box
+}
+
+// Mark is a stretch of the log highlighted on the overview bar.
+type Mark struct {
+	From, To float64
+	Color    tcell.Color
+}
+
+// Reveal puts the cursor at from and, unless the stretch from–to already
+// fills a fair part of the visible window, zooms to it with some room on
+// either side.
+func (v *View) Reveal(from, to float64) {
+	span := math.Max(to-from, v.step)
+	pad := math.Max(span, 2)
+	if from < v.T0 || to > v.T1 || v.T1-v.T0 > 8*(span+2*pad) {
+		v.T0, v.T1 = from-pad, to+pad
+		v.clampWindow()
+	}
+	v.setCursor(from)
 }
 
 // New opens a log, showing the channels a tuner usually looks at first.
@@ -946,6 +966,13 @@ func (v *View) drawAxis(screen tcell.Screen, a box) {
 		r, style := '─', st(colQuiet, colBG)
 		if x >= wx0 && x < max(wx1, wx0+1) {
 			r, style = '━', st(colInfo, colBG)
+		}
+		for _, m := range v.Marks {
+			mx0 := v.plotX + int((m.From-v.start)/total*float64(v.plotW))
+			mx1 := v.plotX + int(math.Ceil((m.To-v.start)/total*float64(v.plotW)))
+			if x >= mx0 && x < max(mx1, mx0+1) {
+				r, style = '▀', st(m.Color, colBG)
+			}
 		}
 		if x == cx {
 			r, style = '┃', st(colAccent, colBG)

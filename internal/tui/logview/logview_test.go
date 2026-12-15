@@ -392,3 +392,21 @@ func TestSingleSample(t *testing.T) {
 	draw(t, v, 60, 20)
 	press(v, "l+-0")
 }
+
+func TestRevealAndMarks(t *testing.T) {
+	v := New(testFrame()) // 0–10 s
+	v.Reveal(4, 4.5)      // fills a fair part of the whole log: no zoom
+	if v.Cursor != 4 || v.Zoomed() {
+		t.Errorf("cursor %v, window %v–%v", v.Cursor, v.T0, v.T1)
+	}
+	press(v, "+++")
+	v.Reveal(9, 9.5) // outside the zoomed window: zoom to it
+	if v.Cursor != 9 || v.T0 > 9 || v.T1 < 9.5 {
+		t.Errorf("cursor %v, window %v–%v", v.Cursor, v.T0, v.T1)
+	}
+	v.Fit()
+	v.Marks = []Mark{{From: 2, To: 3, Color: Color(1)}}
+	if scr := draw(t, v, 80, 24); !strings.Contains(scr, "▀") {
+		t.Errorf("no mark on the overview:\n%s", scr)
+	}
+}
