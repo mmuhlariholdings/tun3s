@@ -49,6 +49,7 @@ const (
 	inputMenu       // the menu bar has focus (Space)
 	inputAI         // the AI form, or the question before turning AI off
 	inputProposal   // a proposed cell's value, before accepting
+	inputDeclare    // an answer about the car, for a programme
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -64,6 +65,7 @@ type tab struct {
 	df *diffView     // what changed between two revisions
 	ai *aiView       // an AI explanation (Space a x, X, w)
 	pv *proposalView // proposals to review (Space a r)
+	pg *pgView       // tuning programmes (Space a p)
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
 	// from is the tab this one was opened from (Enter in a revisions or
@@ -358,6 +360,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.toast = ""
 		s.proposalValueKey(ev)
 		return
+	case inputDeclare:
+		s.toast = ""
+		s.declareKey(ev)
+		return
 	case inputWorkspaces:
 		s.workspacesKey(ev)
 		return
@@ -495,6 +501,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.diffKey(t.df, ev)
 		case t.pv != nil:
 			used = s.proposalKey(t.pv, ev)
+		case t.pg != nil:
+			used = s.programmeKey(t.pg, ev)
 		case t.ed != nil:
 			used, msg = t.ed.handleKey(ev)
 		case t.lv != nil && !t.lv.Picking && (isRune(ev, 'f') || isRune(ev, 'F')):
@@ -745,6 +753,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawExport(screen, body)
 	case inputProposal:
 		s.drawProposalValue(screen, body)
+	case inputDeclare:
+		s.drawDeclare(screen, body)
 	case inputWorkspaces:
 		s.drawWorkspaces(screen, body)
 	case inputOverlay:
@@ -1034,6 +1044,8 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.drawDiff(screen, in, t.df)
 	case t.pv != nil:
 		s.drawProposals(screen, in, t.pv)
+	case t.pg != nil:
+		s.drawProgrammes(screen, in, t.pg)
 	case t.ed != nil:
 		if !t.cmp {
 			t.ed.marks = s.cellMarks(t.p)
@@ -1063,7 +1075,7 @@ func (s *Shell) statusMode() string {
 		return "SAVE"
 	case inputExport:
 		return "EXPORT"
-	case inputProposal:
+	case inputProposal, inputDeclare:
 		return "EDIT"
 	case inputWorkspaces:
 		return "WORKSPACES"
@@ -1097,6 +1109,8 @@ func (s *Shell) statusMode() string {
 			return "DIFF"
 		case t.pv != nil:
 			return "PROPOSALS"
+		case t.pg != nil:
+			return "PROGRAMME"
 		case t.cmp:
 			return "COMPARE"
 		}
@@ -1258,6 +1272,8 @@ func (s *Shell) keyHints() [][2]string {
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
 		case t.pv != nil:
 			hints = proposalHints(t.pv)
+		case t.pg != nil:
+			hints = programmeHints(t.pg)
 		case t.cmp:
 			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"Esc", "back"}, {"x", "close"}}
 		case t.ed != nil && s.be != nil:

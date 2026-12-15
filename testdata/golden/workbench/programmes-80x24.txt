@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help             tun3s training car
+╭ ◷ Programmes ────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Tuning programmes: pick one, declare the car, Enter starts it.               │
+│                                                                              │
+│  Fix log issues      risk 1  Clear what the log shows: knock, timing pulled… │
+│  Less wheelspin      risk 2  Smoother torque delivery in the low gears, by…  │
+│  Throttle response   risk 3  Change how the pedal feels: sharper raises the… │
+│                                                                              │
+│ The car (unanswered questions halve the limits):                             │
+│  Fuel       — such as "98 RON" or E30                                        │
+│  Hardware   — turbo, intercooler, intake, exhaust, fuel pump, or stock       │
+│  Condition  — mileage, known faults                                          │
+│  Use        — road, track, towing                                            │
+│  Feel       — throttle response only: sharper or softer                      │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ tun3s doesn't check whether a tune is safe for your engine: you review every │
+│ change, and you're responsible for what you flash.                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ PROGRAMME  Proposals › Programmes              working.bin ● 0 changed · saved
+ ↑↓ move   Enter start / answer   x close   z zoom   Space menu   ^P find

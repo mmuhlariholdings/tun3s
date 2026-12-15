@@ -242,6 +242,10 @@ func GuessChannel(unit string) string {
 	switch u := strings.ToLower(strings.TrimSpace(unit)); {
 	case u == "rpm" || u == "1/min" || strings.Contains(u, "rpm"):
 		return "rpm"
+	case strings.Contains(u, "pedal") || strings.Contains(u, "throttle") || strings.Contains(u, "tps"):
+		return "throttle"
+	case u == "gear":
+		return "gear"
 	case u == "%" || strings.Contains(u, "load"):
 		return "load"
 	case u == "hpa" || u == "kpa" || u == "mbar" || u == "bar" || u == "psi":

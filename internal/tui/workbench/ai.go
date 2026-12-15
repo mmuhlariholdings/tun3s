@@ -47,6 +47,8 @@ type aiView struct {
 	// propose is the log of a proposal request: its answer is filed as
 	// proposals and opened for review (proposals.go).
 	propose *app.Log
+	// programme files the answer as the running programme's step.
+	programme bool
 
 	cancel context.CancelFunc
 	gen    int // the request in flight; older answers are dropped

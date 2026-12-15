@@ -1,5 +1,5 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help                                                     tun3s training car
-╭ Parameters ───────────── 8 ╮╭ ◷ Proposals ─ ▦ Ignition advance ● ────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ───────────── 9 ╮╭ ◷ Proposals ─ ▦ Ignition advance ● ────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ Cell                         │
 │  Category   Type   Changed ││  Value  Δ  Δ%  Stock      14.0                  37.5 ° ││ rpm       4000               │
 │ ▾ Limiters               2 ││                                                        ││ %         90                 │
@@ -14,10 +14,10 @@
 │   ▦ Ignition advance     ● ││  4500   34.5  32.0  29.5  27.0  24.5  22.0  19.5       ││                              │
 │ ▾ Torque                 1 ││  5000   35.0  32.5  30.0  27.5  25.0  22.5  20.0       ││ Table                        │
 │   ▦ Torque limit           ││                                                        ││ Size      8×9                │
-│ ▾ Logs                   1 ││                                                        ││ Range     14.0 – 37.5 °      │
-│   ∿ training-log.csv       ││                                                        ││ Changed   4 of 72 cells      │
-│                            ││                                                        ││ Max Δ     +2.0 °             │
-│                            ││                                                        ││ Limits    -10.0 – 117.5 °    │
+│ ▾ Pedal                  1 ││                                                        ││ Range     14.0 – 37.5 °      │
+│   ▦ Pedal map              ││                                                        ││ Changed   4 of 72 cells      │
+│ ▾ Logs                   1 ││                                                        ││ Max Δ     +2.0 °             │
+│   ∿ training-log.csv       ││                                                        ││ Limits    -10.0 – 117.5 °    │
 │                            ││                                                        ││                              │
 │                            ││                                                        ││ Definition                   │
 │                            ││                                                        ││ ID        xdf:0x3002         │

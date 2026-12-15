@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help             tun3s training car
+╭ ◷ Programmes ────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ Fix log issues · running · step 2 next                                       │
+│ Clear what the log shows: knock, timing pulled, lean, boost off target. Only │
+│ ever more conservative.                                                      │
+│ Not declared: fuel, hardware, condition, use, so the limits are halved.      │
+│ Log next: Log the conditions where the issue showed, the same way as before. │
+│ Done when the log shows nothing to fix.                                      │
+│                                                                              │
+│  1  step      training-log.csv  One conservative step toward clearing what…  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                               ╭─────────────────────────────────────────────╮│
+│                               │ Step 1 (step): One conservative step toward ││
+│ tun3s doesn't check whether a │ clearing what the log shows. r reviews 2    ││
+│ change, and you're responsible│ proposals.                                  ││
+╰───────────────────────────────╰─────────────────────────────────────────────╯╯
+ PROGRAMME  Proposals › Programmes              working.bin ● 0 changed · saved
+ n step from log   N step with AI   r review   X stop   x close   z zoom

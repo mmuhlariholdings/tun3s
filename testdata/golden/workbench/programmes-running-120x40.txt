@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                     tun3s training car
+╭ Parameters ───────────── 9 ╮╭ ◷ Programmes ──────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Fix log issues               │
+│  Category   Type   Changed ││ Fix log issues · running · step 2 next                 ││ Risk      1                  │
+│ ▾ Limiters               2 ││ Clear what the log shows: knock, timing pulled, lean,  ││ Needs     rpm                │
+│   # Rev limiter            ││ boost off target. Only ever more conservative.         ││                              │
+│   # Speed limiter          ││ Not declared: fuel, hardware, condition, use, so the   ││ Clear what the log shows:    │
+│ ▾ Fuelling               2 ││ limits are halved.                                     ││ knock, timing pulled, lean,  │
+│   # Injector flow          ││ Log next: Log the conditions where the issue showed,   ││ boost off target. Only ever  │
+│   ▦ Lambda target          ││ the same way as before.                                ││ more conservative.           │
+│ ▾ Boost                  1 ││ Done when the log shows nothing to fix.                ││                              │
+│   ▦ Boost target           ││                                                        ││ Done when the log shows      │
+│ ▾ Ignition               1 ││  1  step      training-log.csv  One conservative step… ││ nothing to fix.              │
+│   ▦ Ignition advance       ││                                                        ││                              │
+│ ▾ Torque                 1 ││                                                        ││ Limits                       │
+│   ▦ Torque limit           ││                                                        ││ ignition  1° a step and 3°…  │
+│ ▾ Pedal                  1 ││                                                        ││ fuel      2.5% of the curre… │
+│   ▦ Pedal map              ││                                                        ││ boost     25 hPa a step and… │
+│ ▾ Logs                   1 ││                                                        ││ torque    2.5% of the curre… │
+│   ∿ training-log.csv       ││                                                        ││ pedal     2.5% of the curre… │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ tun3s doesn't check whether  │
+│                            ││                                                        ││ a tune is safe for your      │
+│                            ││                                                        ││ engine: you review every     │
+│                            ││                                                        ││ change, and you're           │
+│                            ││                                                        ││ responsible for what you     │
+│                            ││                                                        ││ flash.                       │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                         ╭─────────────────────────────────────────────╮│
+│                            ││ tun3s doesn't check whether a tune is sa│ Step 1 (step): One conservative step toward ││
+│                            ││ engine: you review every change, and you│ clearing what the log shows. r reviews 2    ││
+│                            ││ responsible for what you flash.         │ proposals.                                  ││
+╰────────────────────────────╯╰─────────────────────────────────────────╰─────────────────────────────────────────────╯╯
+ PROGRAMME  Proposals › Programmes                working.bin ● 0 changed · ####### · checksum: delegated (MHD) · saved
+ n step from log   N step with AI   r review   X stop   x close   z zoom   Space menu   ^P find   ? keys   q quit

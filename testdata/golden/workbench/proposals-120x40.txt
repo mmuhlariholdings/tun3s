@@ -1,5 +1,5 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help                                                     tun3s training car
-╭ Parameters ───────────── 8 ╮╭ ◷ Proposals ───────────────────────────────────────────╮╭ Inspector ───────────────────╮
+╭ Parameters ───────────── 9 ╮╭ ◷ Proposals ───────────────────────────────────────────╮╭ Inspector ───────────────────╮
 │ / filter                   ││                                                        ││ ✧ p1 Lambda target           │
 │  Category   Type   Changed ││ From tun3s's rules · training-log.csv · 2026-12-13-09… ││ From      tun3s's rules      │
 │ ▾ Limiters               2 ││                                                        ││ Status    open               │
@@ -14,10 +14,10 @@
 │   ▦ Ignition advance       ││                                                        ││ Lean at full throttle        │
 │ ▾ Torque                 1 ││                                                        ││                              │
 │   ▦ Torque limit           ││                                                        ││ Proposals passed tun3s's     │
-│ ▾ Logs                   1 ││                                                        ││ guardrails, which are        │
-│   ∿ training-log.csv       ││                                                        ││ general starting points, not │
-│                            ││                                                        ││ limits for your engine.      │
-│                            ││                                                        ││ Passing them doesn't make a  │
+│ ▾ Pedal                  1 ││                                                        ││ guardrails, which are        │
+│   ▦ Pedal map              ││                                                        ││ general starting points, not │
+│ ▾ Logs                   1 ││                                                        ││ limits for your engine.      │
+│   ∿ training-log.csv       ││                                                        ││ Passing them doesn't make a  │
 │                            ││                                                        ││ change safe: tun3s doesn't   │
 │                            ││                                                        ││ judge that. Review every     │
 │                            ││                                                        ││ cell before accepting.       │

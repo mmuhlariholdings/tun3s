@@ -146,6 +146,94 @@ func (l Limits) With(over map[explain.Family]Limit) (Limits, []string) {
 	return out, notes
 }
 
+// hardCeilings are the most expert bounds may widen a limit to (ADR-0024
+// §4): the user may go past the defaults, never past these. Placeholders,
+// like the defaults (SPEC open question 22).
+var hardCeilings = Limits{
+	explain.Ignition: {AbsStep: 4, AbsCap: 10, RelStep: 10, RelCap: 25},
+	explain.Fuel:     {RelStep: 10, RelCap: 25},
+	explain.Boost:    {AbsStep: 100, AbsCap: 400, RelStep: 10, RelCap: 25},
+	explain.Torque:   {RelStep: 10, RelCap: 25},
+	explain.Pedal:    {RelStep: 10, RelCap: 25},
+}
+
+// HardCeilings returns a copy of the hard ceilings.
+func HardCeilings() Limits { return hardCeilings.copy() }
+
+func (l Limits) copy() Limits {
+	out := Limits{}
+	for f, v := range l {
+		out[f] = v
+	}
+	return out
+}
+
+// Expert widens limits per family, up to the hard ceilings (ADR-0024 §4,
+// expert bounds). A zero value keeps the current limit; a value below it
+// lowers it. Families no proposal may touch get no limits. The notes say
+// what was cut.
+func (l Limits) Expert(over map[explain.Family]Limit) (Limits, []string) {
+	out := l.copy()
+	var notes []string
+	fams := make([]string, 0, len(over))
+	for f := range over {
+		fams = append(fams, string(f))
+	}
+	sort.Strings(fams)
+	for _, name := range fams {
+		f := explain.Family(name)
+		o, h := over[f], hardCeilings[f]
+		cur, ok := out[f]
+		if !ok {
+			notes = append(notes, fmt.Sprintf("%s: proposals may never touch this family, so it has no limits to widen", nameOf(f)))
+			continue
+		}
+		cut := false
+		set := func(cur *float64, v, ceil float64) {
+			switch {
+			case v <= 0:
+			case v > ceil:
+				*cur, cut = ceil, true
+			default:
+				*cur = v
+			}
+		}
+		set(&cur.AbsStep, o.AbsStep, h.AbsStep)
+		set(&cur.AbsCap, o.AbsCap, h.AbsCap)
+		set(&cur.RelStep, o.RelStep, h.RelStep)
+		set(&cur.RelCap, o.RelCap, h.RelCap)
+		if cut {
+			notes = append(notes, fmt.Sprintf("%s: expert bounds stop at the hard ceiling", nameOf(f)))
+		}
+		out[f] = cur
+	}
+	return out, notes
+}
+
+// ExpertPhrase is what the user types to confirm expert bounds for a
+// family: "widen ignition timing to 3 a step and 8 in all". The absolute
+// limits are in the family's own unit; relative ones in percent.
+func ExpertPhrase(f explain.Family, l Limit) string {
+	name := strings.ToLower(nameOf(f))
+	if l.AbsStep > 0 || l.AbsCap > 0 {
+		return fmt.Sprintf("widen %s to %s a step and %s in all", name, fmtNum(l.AbsStep), fmtNum(l.AbsCap))
+	}
+	return fmt.Sprintf("widen %s to %s%% a step and %s%% in all", name, fmtNum(l.RelStep), fmtNum(l.RelCap))
+}
+
+func fmtNum(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
+
+// Scale multiplies every limit by k, up to 1: programmes use it for the
+// conservative limits of an incomplete declaration (ADR-0024 §3).
+func (l Limits) Scale(k float64) Limits {
+	k = math.Min(1, math.Max(0, k))
+	out := Limits{}
+	for f, v := range l {
+		out[f] = Limit{AbsStep: v.AbsStep * k, AbsCap: v.AbsCap * k, RelStep: v.RelStep * k, RelCap: v.RelCap * k}
+	}
+	return out
+}
+
 func nameOf(f explain.Family) string {
 	if f == explain.Unknown {
 		return "Unknown"

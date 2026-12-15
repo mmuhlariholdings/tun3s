@@ -83,6 +83,10 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				s.inspectProposal(pn, t.pv)
 				return
 			}
+			if t.pg != nil {
+				s.inspectProgramme(pn, t.pg)
+				return
+			}
 			if t.mv != nil {
 				inspectMissions(pn, s.ms, t.mv)
 				return

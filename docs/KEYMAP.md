@@ -53,7 +53,7 @@ Click a title to open it, an item to run it, anywhere else to close. Edit and Ta
 | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
 | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
 | `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
-| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` `l` `F` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `l` troubleshoot this log · `F` propose fixes from the log (AI) · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023). Always: `f` propose fixes from the log (tun3s's rules, offline) · `r` review proposals (M11, ADR-0024) |
+| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` `l` `F` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `l` troubleshoot this log · `F` propose fixes from the log (AI) · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023). Always: `f` propose fixes from the log (tun3s's rules, offline) · `r` review proposals (M11, ADR-0024) · `p` tuning programmes (M12) |
 | `h` Help | `?` keys · `f` find (`Ctrl+P`) |
 
 So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
@@ -108,6 +108,19 @@ Answers are labelled AI-generated: they can be wrong, and tun3s doesn't judge wh
 | `e` | Change the cell's proposed value before accepting | M11 |
 | `r` | Reject the proposal | M11 |
 | `Enter` | Open the table at the cell | M11 |
+
+## Tuning programmes (M12, ADR-0024)
+
+`Space a p` opens the **Programmes tab**. With no programme running, it lists *Fix log issues*, *Less wheelspin* and *Throttle response* and the questions about the car (fuel, hardware, condition, use, and feel for throttle response); any left unanswered halves the limits. With one running, it shows the declaration, what to log next and each step. Every screen states that tun3s doesn't check whether a tune is safe.
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓`, `g` | Move between programmes and questions (none running) | M12 |
+| `Enter` | Start the programme under the cursor, or answer the question | M12 |
+| `n` | Check the log (the open log tab's, or the latest) and take the next step with tun3s's rules | M12 |
+| `N` | The same, with the AI proposing (with AI off, it opens the prompt to copy). Back-offs, refused logs, the end and the caps never ask a model | M12 |
+| `r` | Review the latest step's proposals in the Proposals tab | M12 |
+| `X` | Stop the running programme; its proposals stay | M12 |
 | `[` / `]` | Previous / next proposal set | M11 |
 
 Accepting makes an ordinary edit: `u` undoes it and `Ctrl+S` saves it as a revision, whose message gains an `AI-proposed:` (or `Proposed-by-rules:`) trailer. Tables mark proposed cells `✧` and accepted ones `✦` in the AI colour, while the cell still holds the accepted value; the inspector says where the cell's value came from. The diff tab and the revision list carry the same badge. The guardrails are general starting points, not limits for your engine: tun3s never calls a proposal safe.

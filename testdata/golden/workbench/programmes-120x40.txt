@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                     tun3s training car
+╭ Parameters ───────────── 9 ╮╭ ◷ Programmes ──────────────────────────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Fix log issues               │
+│  Category   Type   Changed ││ Tuning programmes: pick one, declare the car, Enter    ││ Risk      1                  │
+│ ▾ Limiters               2 ││ starts it.                                             ││ Needs     rpm                │
+│   # Rev limiter            ││                                                        ││                              │
+│   # Speed limiter          ││  Fix log issues      risk 1  Clear what the log shows… ││ Clear what the log shows:    │
+│ ▾ Fuelling               2 ││  Less wheelspin      risk 2  Smoother torque delivery… ││ knock, timing pulled, lean,  │
+│   # Injector flow          ││  Throttle response   risk 3  Change how the pedal fee… ││ boost off target. Only ever  │
+│   ▦ Lambda target          ││                                                        ││ more conservative.           │
+│ ▾ Boost                  1 ││ The car (unanswered questions halve the limits):       ││                              │
+│   ▦ Boost target           ││  Fuel       — such as "98 RON" or E30                  ││ Done when the log shows      │
+│ ▾ Ignition               1 ││  Hardware   — turbo, intercooler, intake, exhaust, fu… ││ nothing to fix.              │
+│   ▦ Ignition advance       ││  Condition  — mileage, known faults                    ││                              │
+│ ▾ Torque                 1 ││  Use        — road, track, towing                      ││ Limits                       │
+│   ▦ Torque limit           ││  Feel       — throttle response only: sharper or soft… ││ ignition  1° a step and 3°…  │
+│ ▾ Pedal                  1 ││                                                        ││ fuel      2.5% of the curre… │
+│   ▦ Pedal map              ││                                                        ││ boost     25 hPa a step and… │
+│ ▾ Logs                   1 ││                                                        ││ torque    2.5% of the curre… │
+│   ∿ training-log.csv       ││                                                        ││ pedal     2.5% of the curre… │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ tun3s doesn't check whether  │
+│                            ││                                                        ││ a tune is safe for your      │
+│                            ││                                                        ││ engine: you review every     │
+│                            ││                                                        ││ change, and you're           │
+│                            ││                                                        ││ responsible for what you     │
+│                            ││                                                        ││ flash.                       │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││                              │
+│                            ││ tun3s doesn't check whether a tune is safe for your    ││                              │
+│                            ││ engine: you review every change, and you're            ││                              │
+│                            ││ responsible for what you flash.                        ││                              │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ PROGRAMME  Proposals › Programmes                working.bin ● 0 changed · ####### · checksum: delegated (MHD) · saved
+ ↑↓ move   Enter start / answer   x close   z zoom   Space menu   ^P find   ? keys   q quit
