@@ -168,3 +168,26 @@ func TestProblemText(t *testing.T) {
 }
 
 func nan() float64 { return math.NaN() }
+
+func TestMaxStep(t *testing.T) {
+	l := Defaults()
+	for _, c := range []struct {
+		name             string
+		f                explain.Family
+		unit             string
+		cur, stock, want float64
+		dir              Direction
+	}{
+		{"ignition step", explain.Ignition, "°", 30, 30, 2, Down},
+		{"ignition near cap", explain.Ignition, "°", 25, 30, 1, Down},
+		{"ignition past cap", explain.Ignition, "°", 20, 30, 0, Down},
+		{"fuel relative", explain.Fuel, "λ", 0.8, 0.8, 0.04, Down},
+		{"boost kPa", explain.Boost, "kPa", 200, 200, 5, Up},
+		{"either way", explain.Ignition, "°", 31, 30, 2, Any},
+		{"no limit", explain.Limiter, "rpm", 6500, 6500, 0, Down},
+	} {
+		if got := l.MaxStep(c.f, c.unit, c.cur, c.stock, c.dir); math.Abs(got-c.want) > 1e-9 {
+			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+}

@@ -9,6 +9,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
+	"github.com/mmuhlariholdings/tun3s/internal/core/guard"
+
 	"github.com/mmuhlariholdings/tun3s/internal/core/checksum"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
@@ -60,6 +63,9 @@ type Env struct {
 	Registry  Registry
 	Codec     Codec
 	Now       func() time.Time
+	// GuardLimits lowers the guardrails' limits per family (config.yaml);
+	// nil keeps the defaults (ADR-0024 §2).
+	GuardLimits func() (map[explain.Family]guard.Limit, error)
 }
 
 func (e Env) ready() error {

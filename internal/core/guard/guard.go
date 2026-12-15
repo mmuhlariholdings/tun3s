@@ -294,3 +294,31 @@ var pressure = map[string]float64{"hpa": 1, "mbar": 1, "kpa": 0.1, "bar": 0.001,
 func eps(v float64) float64 { return 1e-9 * math.Max(1, math.Abs(v)) }
 
 func num(v float64) string { return strconv.FormatFloat(v, 'g', 6, 64) }
+
+// MaxStep is the most one step may move a cell of a parameter in family f
+// and unit from current and stock values: the step limit, and no further
+// from stock than the cap allows. It is 0 when nothing may move.
+func (l Limits) MaxStep(f explain.Family, unit string, current, stock float64, dir Direction) float64 {
+	lim, ok := l[f]
+	if !ok {
+		return 0
+	}
+	abs, scale, _ := absolute(f, unit)
+	var step, capv float64
+	if abs {
+		step, capv = lim.AbsStep*scale, lim.AbsCap*scale
+	} else {
+		step, capv = math.Abs(current)*lim.RelStep/100, math.Abs(stock)*lim.RelCap/100
+	}
+	// Room left before the cap, in the direction asked.
+	var room float64
+	switch dir {
+	case Down:
+		room = current - (stock - capv)
+	case Up:
+		room = (stock + capv) - current
+	default:
+		room = capv - math.Abs(current-stock)
+	}
+	return math.Max(0, math.Min(step, room))
+}
