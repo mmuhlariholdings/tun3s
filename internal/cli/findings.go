@@ -12,15 +12,25 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/core/finding"
 )
 
-func printFindings(cmd *cobra.Command, cfg *config, f *datalog.Frame, profile string) error {
+// mapLog maps f's columns with the named profile, else the best match; in a
+// workspace with no --profile, the workspace's own profile and channel
+// overrides win.
+func (c *config) mapLog(f *datalog.Frame, w *app.Workspace, profile string) (*app.Log, error) {
+	if w != nil && profile == "" {
+		return w.MapFrame(f)
+	}
 	var ps []datalog.Profile
-	if cfg.env.Profiles != nil {
+	if c.env.Profiles != nil {
 		var err error
-		if ps, err = cfg.env.Profiles(); err != nil {
-			return err
+		if ps, err = c.env.Profiles(); err != nil {
+			return nil, err
 		}
 	}
-	l, err := app.MapLog(f, ps, profile)
+	return app.MapLog(f, ps, profile)
+}
+
+func printFindings(cmd *cobra.Command, cfg *config, f *datalog.Frame, profile string) error {
+	l, err := cfg.mapLog(f, nil, profile)
 	if err != nil {
 		return err
 	}

@@ -240,9 +240,9 @@ favourites: ["Boost target (WGDC)", "Ignition timing main"]
 - With AI off, the same actions offer *Copy prompt*, which puts the same context on the clipboard for use in any chat app.
 - **AC:** With no `ai:` section or no key, no connection is attempted (test with a failing transport). The text sent matches the preview exactly and contains no ROM bytes or file paths (test). Answers are marked as AI-generated. The provider is faked in CI.
 
-### M10 — Log findings and AI troubleshooting *(planned; ADR-0024)*
+### M10 — Log findings and AI troubleshooting *(done; ADR-0024)*
 - `core/finding`: offline findings from a log and its profile: knock or timing pulled per cylinder, boost under- or overshoot, wastegate at its limit, lean under load, heat soak, wheelspin. Each has a severity, time windows, channels and the rpm/load cells involved.
-- A *Findings* panel in the log viewer and `tun3s log findings`: jump to the time window, or to the table cells through the overlay. Works with AI off.
+- Findings in the log viewer (marks on the overview bar, a list in the inspector, `f` `F` jump to each time window) and `tun3s log FILE --findings`. Works with AI off. Jumping from a finding to the table cells through the overlay is left for M11, where proposals need the same cell lookup.
 - *Troubleshoot this log* (AI menu, and `tun3s explain --log`): sends the findings, per-pull summaries and short windows around each event, never the whole log, after the preview. The answer can be kept as a note.
 - **AC:** Each finding kind is detected on a synthetic log made to show it, and not on a clean one (fixturegen). The prompt holds no file paths and no more than the summarised samples (test). Nothing connects with AI off.
 
