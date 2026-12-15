@@ -208,3 +208,52 @@ func TestDescribe(t *testing.T) {
 		}
 	}
 }
+
+func TestExpertBounds(t *testing.T) {
+	d := Defaults()
+	got, notes := d.Expert(map[explain.Family]Limit{
+		explain.Ignition: {AbsStep: 3, AbsCap: 50}, // cap past the hard ceiling
+		explain.Fuel:     {RelStep: 1},             // lower than the default: kept lower
+		explain.Knock:    {AbsStep: 1},             // never touched
+	})
+	if got[explain.Ignition].AbsStep != 3 || got[explain.Ignition].AbsCap != HardCeilings()[explain.Ignition].AbsCap {
+		t.Errorf("ignition: %+v", got[explain.Ignition])
+	}
+	if got[explain.Fuel].RelStep != 1 || got[explain.Fuel].RelCap != d[explain.Fuel].RelCap {
+		t.Errorf("fuel: %+v", got[explain.Fuel])
+	}
+	if _, ok := got[explain.Knock]; ok {
+		t.Error("knock control can't get limits")
+	}
+	if len(notes) != 2 || !strings.Contains(notes[0], "hard ceiling") || !strings.Contains(notes[1], "never touch") {
+		t.Errorf("notes: %q", notes)
+	}
+	if d[explain.Ignition].AbsStep != 2 {
+		t.Error("Expert changed the receiver")
+	}
+	for f, h := range HardCeilings() {
+		c := d[f]
+		if h.AbsStep < c.AbsStep || h.AbsCap < c.AbsCap || h.RelStep < c.RelStep || h.RelCap < c.RelCap {
+			t.Errorf("%s: hard ceiling below the default", f)
+		}
+	}
+}
+
+func TestExpertPhrase(t *testing.T) {
+	if got := ExpertPhrase(explain.Ignition, Limit{AbsStep: 3, AbsCap: 8}); got != "widen ignition timing to 3 a step and 8 in all" {
+		t.Errorf("abs: %q", got)
+	}
+	if got := ExpertPhrase(explain.Fuel, Limit{RelStep: 7, RelCap: 20}); got != "widen fuelling to 7% a step and 20% in all" {
+		t.Errorf("rel: %q", got)
+	}
+}
+
+func TestScale(t *testing.T) {
+	half := Defaults().Scale(0.5)
+	if half[explain.Ignition] != (Limit{AbsStep: 1, AbsCap: 3, RelStep: 2.5, RelCap: 7.5}) {
+		t.Errorf("half: %+v", half[explain.Ignition])
+	}
+	if Defaults().Scale(2)[explain.Boost] != Defaults()[explain.Boost] {
+		t.Error("Scale never widens")
+	}
+}
