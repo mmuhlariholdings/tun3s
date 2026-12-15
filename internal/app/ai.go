@@ -55,17 +55,32 @@ type AIRequest struct {
 	Title  string // what is being explained, for the UI; not sent
 	System string
 	Prompt string
+	// Schema, when set, is the JSON schema the answer must follow
+	// (structured output), so a free-text answer can't be applied by
+	// mistake (ADR-0024 §2). It is sent too, and shown in the preview.
+	Schema string
 }
 
 // Preview is the text shown before sending: the message and the system
-// prompt, verbatim, under headings. The message comes first: the
-// instructions are the same for every request.
+// prompt, verbatim, under headings, and the answer's schema if any. The
+// message comes first: the instructions are the same for every request.
 func (r AIRequest) Preview() string {
-	return "── message ──\n" + r.Prompt + "\n\n── instructions, the same for every request ──\n" + r.System
+	s := "── message ──\n" + r.Prompt + "\n\n── instructions, the same for every request ──\n" + r.System
+	if r.Schema != "" {
+		s += "\n\n── answer format (JSON schema) ──\n" + r.Schema
+	}
+	return s
 }
 
-// Clipboard is the text for Copy prompt: both parts, for any chat app.
-func (r AIRequest) Clipboard() string { return r.System + "\n\n" + r.Prompt }
+// Clipboard is the text for Copy prompt: both parts, for any chat app,
+// and the schema to answer in if any.
+func (r AIRequest) Clipboard() string {
+	s := r.System + "\n\n" + r.Prompt
+	if r.Schema != "" {
+		s += "\n\nAnswer with JSON only, following this schema:\n" + r.Schema
+	}
+	return s
+}
 
 // AIAnswer is a model's answer.
 type AIAnswer struct {

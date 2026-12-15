@@ -322,3 +322,16 @@ func (l Limits) MaxStep(f explain.Family, unit string, current, stock float64, d
 	}
 	return math.Max(0, math.Min(step, room))
 }
+
+// Describe says, in words, how far a parameter in family f and unit may
+// move: "at most 2° a step and 6° from stock in all".
+func (l Limits) Describe(f explain.Family, unit string) string {
+	lim, ok := l[f]
+	if !ok {
+		return "no changes allowed"
+	}
+	if abs, scale, u := absolute(f, unit); abs {
+		return fmt.Sprintf("at most %s%s a step and %s%s from stock in all", num(lim.AbsStep*scale), u, num(lim.AbsCap*scale), u)
+	}
+	return fmt.Sprintf("at most %s%% of the current value a step and %s%% of stock in all", num(lim.RelStep), num(lim.RelCap))
+}

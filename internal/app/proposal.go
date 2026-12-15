@@ -15,6 +15,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/core/finding"
 	"github.com/mmuhlariholdings/tun3s/internal/core/guard"
 	"github.com/mmuhlariholdings/tun3s/internal/core/overlay"
+	"github.com/mmuhlariholdings/tun3s/internal/core/values"
 )
 
 // Errors about proposals.
@@ -147,6 +148,7 @@ type candidate struct {
 	hits    [][]float64 // samples per cell inside the findings' windows; nil for a scalar
 	mean    [][]float64 // the rule's channel averaged per cell, NaN where none
 	findIDs []string
+	xs, ys  []string // axis labels as read
 }
 
 func (w *Workspace) limits() guard.Limits {
@@ -239,16 +241,11 @@ func keepWindows(t []float64, ws []finding.Window) []bool {
 	return keep
 }
 
-// cover bins the samples inside the windows over a table's axes. It
+// coverTable bins the samples inside the windows over a table's axes. It
 // returns hits per cell and, with a value series, its mean per cell (NaN
 // where no sample had one). ok is false when the axes can't be mapped to
 // the log.
-func (w *Workspace) cover(s *Session, t *def.Table, l *Log, ws []finding.Window, value []float64) (hits, mean [][]float64, ok bool) {
-	rd, err := s.Read(t)
-	if err != nil {
-		return nil, nil, false
-	}
-	tb := rd.Table
+func (w *Workspace) coverTable(t *def.Table, tb *values.Table, l *Log, ws []finding.Window, value []float64) (hits, mean [][]float64, ok bool) {
 	oneD := tb.Rows == 1 && t.Y.Source == def.AxisIndex
 	refs, _ := w.AxisRefs(t)
 	xc := l.Channel(refs.X)
@@ -320,7 +317,11 @@ func (w *Workspace) candidates(s *Session, l *Log, fd finding.Finding, value []f
 		if !fams[fam] || guard.Never(c.Title, fam) {
 			continue
 		}
-		hits, mean, ok := w.cover(s, t, l, fd.Windows, value)
+		rd, err := s.Read(t)
+		if err != nil {
+			continue
+		}
+		hits, mean, ok := w.coverTable(t, rd.Table, l, fd.Windows, value)
 		if !ok {
 			continue
 		}
@@ -331,7 +332,10 @@ func (w *Workspace) candidates(s *Session, l *Log, fd finding.Finding, value []f
 		ctx := paramContext(s, p)
 		ctx.Direction, ctx.Because = directionFor(fd.Kind, fam, c.Unit)
 		ctx.Allowed = near(hits)
-		out = append(out, candidate{p: p, family: fam, unit: c.Unit, cur: cur, stock: stock, ctx: ctx, hits: hits, mean: mean, findIDs: []string{fd.Title}})
+		out = append(out, candidate{
+			p: p, family: fam, unit: c.Unit, cur: cur, stock: stock, ctx: ctx, hits: hits, mean: mean,
+			findIDs: []string{fd.Title}, xs: rd.Table.X.Labels, ys: rd.Table.Y.Labels,
+		})
 	}
 	return out
 }

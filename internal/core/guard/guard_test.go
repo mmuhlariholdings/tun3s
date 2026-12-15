@@ -191,3 +191,20 @@ func TestMaxStep(t *testing.T) {
 		}
 	}
 }
+
+func TestDescribe(t *testing.T) {
+	l := Defaults()
+	for _, c := range []struct {
+		f          explain.Family
+		unit, want string
+	}{
+		{explain.Ignition, "°", "at most 2° a step and 6° from stock in all"},
+		{explain.Boost, "kPa", "at most 5 kPa a step and 20 kPa from stock in all"},
+		{explain.Fuel, "λ", "at most 5% of the current value a step and 15% of stock in all"},
+		{explain.Limiter, "rpm", "no changes allowed"},
+	} {
+		if got := l.Describe(c.f, c.unit); got != c.want {
+			t.Errorf("%s: %q, want %q", c.f, got, c.want)
+		}
+	}
+}
