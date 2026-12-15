@@ -101,6 +101,34 @@ func TestExplainSendsExactlyThePreview(t *testing.T) {
 		t.Error("the preview differs from what was sent")
 	}
 
+	if strings.Contains(f.bodies[0], "output_config") {
+		t.Error("an output format was sent without a schema")
+	}
+	// A schema goes out as the output format.
+	fs := &fakeAPI{status: 200, body: okBody}
+	sreq := req
+	sreq.Schema = `{"type":"object","properties":{"a":{"type":"string"}},"required":["a"],"additionalProperties":false}`
+	if _, err := client(t, fs, "claude-opus-5-5").Explain(context.Background(), sreq); err != nil {
+		t.Fatal(err)
+	}
+	var withSchema struct {
+		OutputConfig struct {
+			Format struct {
+				Type   string          `json:"type"`
+				Schema json.RawMessage `json:"schema"`
+			} `json:"format"`
+		} `json:"output_config"`
+	}
+	if err := json.Unmarshal([]byte(fs.bodies[0]), &withSchema); err != nil {
+		t.Fatal(err)
+	}
+	if withSchema.OutputConfig.Format.Type != "json_schema" || !strings.Contains(string(withSchema.OutputConfig.Format.Schema), `"required":["a"]`) {
+		t.Errorf("output format: %s", fs.bodies[0])
+	}
+	if !strings.Contains(sreq.Preview(), "answer format (JSON schema)") || !strings.Contains(sreq.Clipboard(), "Answer with JSON only") {
+		t.Error("the schema isn't shown")
+	}
+
 	// Another model gets no fallback.
 	f2 := &fakeAPI{status: 200, body: okBody}
 	if _, err := client(t, f2, "claude-haiku-5-5").Explain(context.Background(), req); err != nil {

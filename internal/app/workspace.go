@@ -9,6 +9,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
+	"github.com/mmuhlariholdings/tun3s/internal/core/guard"
+
 	"github.com/mmuhlariholdings/tun3s/internal/core/checksum"
 	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
@@ -60,6 +63,9 @@ type Env struct {
 	Registry  Registry
 	Codec     Codec
 	Now       func() time.Time
+	// GuardLimits lowers the guardrails' limits per family (config.yaml);
+	// nil keeps the defaults (ADR-0024 §2).
+	GuardLimits func() (map[explain.Family]guard.Limit, error)
 }
 
 func (e Env) ready() error {
@@ -539,6 +545,11 @@ func (w *Workspace) SaveRevision(s *Session, message string) (Revision, diff.Res
 	if body := MessageBody(ch); body != "" {
 		message += "\n\n" + body
 	}
+	if marks, err := w.Provenance(s, nil); err == nil {
+		if t := CountAI(ch, marks).Trailer(); t != "" {
+			message += "\n\n" + t
+		}
+	}
 	if err := w.env.Files.WriteFile(w.Path(w.Config.Working), cur); err != nil {
 		return Revision{}, ch, err
 	}
@@ -638,6 +649,9 @@ type ExportPlan struct {
 	Checksum checksum.Status
 	Revision *Revision // the revision the ROM matches, if it is the latest
 	Warnings []string
+	// AI counts the changed cells that hold values accepted from proposals
+	// (ADR-0024 §2): export asks to confirm them separately.
+	AI AICount
 }
 
 // ErrUnsaved is returned when exporting a session with unsaved edits.
@@ -689,6 +703,9 @@ func (w *Workspace) PrepareExport(s *Session, path string) (*ExportPlan, error) 
 	}
 	if w.env.Files.Exists(abs) {
 		p.Warnings = append(p.Warnings, abs+" exists: exporting replaces it")
+	}
+	if marks, err := w.Provenance(s, img); err == nil {
+		p.AI = CountAI(p.Diff, marks)
 	}
 	return p, nil
 }

@@ -5,6 +5,7 @@ package ai
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -83,6 +84,9 @@ func (c *Claude) Explain(ctx context.Context, r app.AIRequest) (app.AIAnswer, er
 		MaxTokens: maxTokens,
 		System:    []anthropic.BetaTextBlockParam{{Text: r.System}},
 		Messages:  []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(r.Prompt))},
+	}
+	if r.Schema != "" {
+		params.OutputConfig.Format = anthropic.BetaJSONOutputFormatParam{Schema: json.RawMessage(r.Schema)}
 	}
 	if fallbackModels[c.model] {
 		params.Betas = []anthropic.AnthropicBeta{anthropic.AnthropicBetaServerSideFallback2026_07_01}

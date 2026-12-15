@@ -1,14 +1,14 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help                                                tun3s synthetic fixture
-╭ Parameters ──────────── 18 ╮╭ Start ╭ AI ──────────────────────────────────────────╮─╮╭ Inspector ───────────────────╮
-│ / filter                   ││       │ e  Turn on AI explanations…                  │ ││ u8 raw                       │
-│  Category   Type   Changed ││ tun3s │ x  Copy a prompt: explain this change        │ ││ scalar · Scalars             │
-│ ▾ Scalars              1/7 ││ tune.b│ X  Copy a prompt: explain all changes        │ ││                              │
-│   # u8 raw                 ││       │ w  Copy a prompt: what is this parameter?    │ ││ Value     200                │
-│   # s8 raw                 ││ 3 chan│ l  Copy a prompt: troubleshoot this log      │ ││ Stock     200                │
-│   # u16 BE scaled        ● ││  # u16╰──────────────────────────────────────────────╯ ││                              │
-│   # u16 LE offset          ││  ⚑ Mask 0x80               off → on                    ││ Limits                       │
-│   # s16 LE percent         ││  ▦ Embedded axes 8x8       2/64 cells · max +1.0 hPa   ││ Range     0 – 255            │
-│   # u32 LE raw             ││                                                        ││                              │
+╭ Parameters ──────────── 18 ╮╭ Start ╭ AI ───────────────────────────────────────────────────────╮ ───────────────────╮
+│ / filter                   ││       │ e  Turn on AI explanations…                               │                    │
+│  Category   Type   Changed ││ tun3s │ x  Copy a prompt: explain this change                     │Scalars             │
+│ ▾ Scalars              1/7 ││ tune.b│ X  Copy a prompt: explain all changes                     │                    │
+│   # u8 raw                 ││       │ w  Copy a prompt: what is this parameter?                 │ 200                │
+│   # s8 raw                 ││ 3 chan│ l  Copy a prompt: troubleshoot this log                   │ 200                │
+│   # u16 BE scaled        ● ││  # u16│ f  Propose fixes from the log (tun3s's rules, offline)    │                    │
+│   # u16 LE offset          ││  ⚑ Mas│ F  Copy a prompt: propose fixes from the log              │                    │
+│   # s16 LE percent         ││  ▦ Emb│ r  Review proposals                                       │ 0 – 255            │
+│   # u32 LE raw             ││       ╰───────────────────────────────────────────────────────────╯                    │
 │   # float32 LE             ││ Getting around                                         ││ Definition                   │
 │ ▾ Read-only              1 ││  Enter   open the selected change                      ││ ID        xdf:0x1001         │
 │   # Non-monotonic          ││  Ctrl+P  find any parameter or command                 ││ Address   0x000100           │

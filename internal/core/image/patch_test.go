@@ -191,3 +191,23 @@ func TestUndoRedoSequences(t *testing.T) {
 		}
 	}
 }
+
+func TestSourceSurvivesUndoAndRedo(t *testing.T) {
+	img := New([]byte{1, 2, 3})
+	tx := img.Begin("accept p1")
+	tx.Source = "proposal x/p1"
+	if err := tx.Write(1, u8, 9); err != nil {
+		t.Fatal(err)
+	}
+	var h History
+	if err := h.Do(img, tx.Commit()); err != nil {
+		t.Fatal(err)
+	}
+	ps, err := h.Undo(img)
+	if err != nil || ps.Source != "proposal x/p1" {
+		t.Errorf("undo: %+v %v", ps, err)
+	}
+	if ps, err = h.Redo(img); err != nil || ps.Source != "proposal x/p1" {
+		t.Errorf("redo: %+v %v", ps, err)
+	}
+}

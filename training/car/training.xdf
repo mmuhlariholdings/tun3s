@@ -89,6 +89,30 @@
       <MATH equation="X/2-10"><VAR id="X" /></MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x3004" flags="0x0">
+    <title>Lambda target</title>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x5A0" mmedelementsizebits="8" mmedtypeflags="0x00" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>%</units>
+      <decimalpl>0</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x5B0" mmedelementsizebits="16" mmedtypeflags="0x00" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>8</indexcount>
+      <units>rpm</units>
+      <decimalpl>0</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x500" mmedelementsizebits="16" mmedtypeflags="0x00" mmedrowcount="8" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>λ</units>
+      <decimalpl>1</decimalpl>
+      <MATH equation="X/1000"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x3003" flags="0x0">
     <title>Torque limit</title>
     <CATEGORYMEM index="0" category="5" />

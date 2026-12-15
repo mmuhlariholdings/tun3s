@@ -44,6 +44,10 @@ type aiView struct {
 	scroll int
 	page   int
 
+	// propose is the log of a proposal request: its answer is filed as
+	// proposals and opened for review (proposals.go).
+	propose *app.Log
+
 	cancel context.CancelFunc
 	gen    int // the request in flight; older answers are dropped
 }
@@ -206,9 +210,15 @@ func (s *Shell) sendAI(v *aiView) {
 		}
 		v.cancel = nil
 		cancel()
-		if err != nil {
+		switch {
+		case err != nil:
 			v.state, v.err = aiFailed, err.Error()
-		} else {
+		case v.propose != nil:
+			v.state, v.ans = aiAnswer, ans
+			if err := s.saveAIProposals(v); err != nil {
+				v.state, v.err = aiFailed, err.Error()
+			}
+		default:
 			v.state, v.ans = aiAnswer, ans
 		}
 		v.lines, v.scroll = nil, 0

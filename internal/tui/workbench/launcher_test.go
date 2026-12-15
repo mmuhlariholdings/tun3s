@@ -72,6 +72,15 @@ func TestLauncherNewWorkspace(t *testing.T) {
 	if logs := w.Logs(); len(logs) != 1 {
 		t.Fatalf("logs = %v", logs)
 	}
+	// The log chosen in the form is listed and opens from the File menu.
+	if hs.s.ds.logNamed("pull.csv") == nil {
+		t.Fatal("the imported log isn't listed under Logs")
+	}
+	hs.press("<Space>fl")
+	if tb := hs.s.activeTab(); tb == nil || tb.lv == nil || tb.p.Name != "pull.csv" {
+		t.Fatalf("Space f l didn't open the log: %+v", tb)
+	}
+	hs.press("<Esc>")
 	// The same workspace as tun3s init and import on the same files.
 	ref, err := app.Init(wsEnv(t), "golf", "", "")
 	if err != nil {
@@ -102,6 +111,37 @@ func TestLauncherNewWorkspace(t *testing.T) {
 	}
 	if !hs.s.showNav {
 		t.Fatal("the workbench should show the parameter list again")
+	}
+}
+
+// TestOpenLogWithoutLogs: with no log yet, File > Open a log opens the
+// file picker; the log chosen is imported into the workspace and opened.
+func TestOpenLogWithoutLogs(t *testing.T) {
+	dir := fileDir(t)
+	hs := launcherHarness(t, dir, &recents{})
+	hs.press("<Enter>golf<Enter><Enter>car<Enter><Enter>stock<Enter><Down><Down><Enter>")
+	hs.wantToast("Created the workspace golf")
+	hs.press("<Space>fl")
+	if hs.s.input != inputFiles || hs.s.pk == nil || hs.s.pk.title != "Open a log" {
+		t.Fatalf("no picker: input %v", hs.s.input)
+	}
+	hs.press("pull<Enter>")
+	if w := hs.s.workspace(); w == nil || len(w.Logs()) != 1 {
+		t.Fatal("the log wasn't imported")
+	}
+	if tb := hs.s.activeTab(); tb == nil || tb.lv == nil {
+		t.Fatal("the log didn't open")
+	}
+	// Reopened, the workspace lists it once.
+	hs.s.reloadWorkspace(hs.s.workspace(), "again")
+	n := 0
+	for _, p := range hs.s.ds.Params {
+		if p.Kind == KindLog {
+			n++
+		}
+	}
+	if n != 1 {
+		t.Errorf("%d logs listed, want 1", n)
 	}
 }
 

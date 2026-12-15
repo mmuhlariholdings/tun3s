@@ -319,3 +319,30 @@ func ParseTSV(s string) ([][]float64, error) {
 	}
 	return out, nil
 }
+
+type values struct {
+	desc    string
+	targets []Target
+}
+
+// Values gives cells the values listed, for those inside the selection: an
+// accepted proposal, say (ADR-0024). name describes it for the history.
+func Values(name string, targets []Target) Op { return values{name, targets} }
+
+func (o values) String() string { return o.desc }
+
+func (o values) Apply(g [][]float64, s Selection) ([]Target, error) {
+	if err := s.fits(g); err != nil {
+		return nil, err
+	}
+	var out []Target
+	for _, t := range o.targets {
+		if err := Single(t.Row, t.Col).fits(g); err != nil {
+			return nil, err
+		}
+		if s.Contains(t.Row, t.Col) {
+			out = append(out, t)
+		}
+	}
+	return out, nil
+}

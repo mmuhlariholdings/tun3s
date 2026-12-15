@@ -79,12 +79,17 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 				inspectAI(pn, t.ai)
 				return
 			}
+			if t.pv != nil {
+				s.inspectProposal(pn, t.pv)
+				return
+			}
 			if t.mv != nil {
 				inspectMissions(pn, s.ms, t.mv)
 				return
 			}
 			if t.ed != nil {
 				inspectCell(pn, t.ed)
+				inspectMark(pn, t.ed)
 				pn.gap()
 				if t.ed.ovCell(t.ed.row, t.ed.col) != nil {
 					inspectOverlay(pn, t.ed, s.ov.log)

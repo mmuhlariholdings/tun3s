@@ -45,37 +45,7 @@ var relatedFamilies = map[finding.Kind][]explain.Family{
 // s may be nil for a log opened on its own.
 func PromptLog(l *Log, r finding.Result, s *Session, vehicle string) AIRequest {
 	var b strings.Builder
-	if s != nil && s.Def != nil {
-		header(&b, s.Def, vehicle)
-	} else if vehicle != "" {
-		fmt.Fprintf(&b, "Vehicle: %s\n\n", vehicle)
-	}
-	f := l.Frame
-	fmt.Fprintf(&b, "Datalog: %s s, %d samples", fnum(f.Duration(), 1), f.Len())
-	if f.TimeSynthetic {
-		b.WriteString(" (no time column: times are sample numbers)")
-	}
-	if l.Profile.Name != "" {
-		fmt.Fprintf(&b, "; columns mapped with tun3s's %s profile", l.Profile.Name)
-	}
-	b.WriteString("\n")
-	writeChannels(&b, l)
-	if len(r.Skipped) > 0 {
-		b.WriteString("Checks not run, for lack of channels:\n")
-		for _, sk := range r.Skipped {
-			fmt.Fprintf(&b, "- %s: needs %s\n", sk.Kind, strings.Join(sk.Missing, ", "))
-		}
-	}
-	writePulls(&b, l, r)
-	if len(r.Findings) == 0 {
-		b.WriteString("\ntun3s's checks found nothing in this log.\n")
-	} else {
-		fmt.Fprintf(&b, "\nFindings from tun3s's offline checks (%d), worst first:\n", len(r.Findings))
-		for _, fd := range r.Findings {
-			fmt.Fprintf(&b, "- [%s] %s: %s\n  at %s\n", fd.Severity, fd.Title, fd.Detail, windowList(fd.Windows))
-		}
-		writeEventSamples(&b, l, r)
-	}
+	logSummary(&b, l, r, s, vehicle)
 	if s != nil && s.Def != nil {
 		writeRelated(&b, s.Def, r)
 	}
@@ -85,6 +55,42 @@ func PromptLog(l *Log, r finding.Result, s *Session, vehicle string) AIRequest {
 		b.WriteString("\nWhat does this log show? For each finding, explain what it most likely means, the usual causes and what to check or log next, and which related parameters a tuner would look at. Say what this log can't tell.")
 	}
 	return AIRequest{Title: "Troubleshoot this log", System: aiLogSystem, Prompt: b.String()}
+}
+
+// logSummary writes the vehicle, the log's channels, pulls and findings
+// with the samples around them: what every log request starts with.
+func logSummary(b *strings.Builder, l *Log, r finding.Result, s *Session, vehicle string) {
+	if s != nil && s.Def != nil {
+		header(b, s.Def, vehicle)
+	} else if vehicle != "" {
+		fmt.Fprintf(b, "Vehicle: %s\n\n", vehicle)
+	}
+	f := l.Frame
+	fmt.Fprintf(b, "Datalog: %s s, %d samples", fnum(f.Duration(), 1), f.Len())
+	if f.TimeSynthetic {
+		b.WriteString(" (no time column: times are sample numbers)")
+	}
+	if l.Profile.Name != "" {
+		fmt.Fprintf(b, "; columns mapped with tun3s's %s profile", l.Profile.Name)
+	}
+	b.WriteString("\n")
+	writeChannels(b, l)
+	if len(r.Skipped) > 0 {
+		b.WriteString("Checks not run, for lack of channels:\n")
+		for _, sk := range r.Skipped {
+			fmt.Fprintf(b, "- %s: needs %s\n", sk.Kind, strings.Join(sk.Missing, ", "))
+		}
+	}
+	writePulls(b, l, r)
+	if len(r.Findings) == 0 {
+		b.WriteString("\ntun3s's checks found nothing in this log.\n")
+	} else {
+		fmt.Fprintf(b, "\nFindings from tun3s's offline checks (%d), worst first:\n", len(r.Findings))
+		for _, fd := range r.Findings {
+			fmt.Fprintf(b, "- [%s] %s: %s\n  at %s\n", fd.Severity, fd.Title, fd.Detail, windowList(fd.Windows))
+		}
+		writeEventSamples(b, l, r)
+	}
 }
 
 // writeChannels lists the mapped semantic channels with their columns.

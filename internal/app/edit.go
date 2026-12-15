@@ -160,6 +160,11 @@ func grid(img *image.Image, rows, cols int, addr func(r, c int) int64, l codec.L
 // (ADR-0008); a value outside the parameter's limits is a *LimitError
 // unless force is set, which clamps it. Nothing changes on error.
 func (s *Session) Edit(p def.Parameter, sel edit.Selection, op edit.Op, force bool) (EditResult, error) {
+	return s.edit(p, sel, op, force, "")
+}
+
+// edit is Edit, with the change's source recorded on its patch set.
+func (s *Session) edit(p def.Parameter, sel edit.Selection, op edit.Op, force bool, source string) (EditResult, error) {
 	if err := s.editable(p); err != nil {
 		return EditResult{}, err
 	}
@@ -203,6 +208,7 @@ func (s *Session) Edit(p def.Parameter, sel edit.Selection, op edit.Op, force bo
 	}
 
 	tx := s.Image.Begin(res.Label)
+	tx.Source = source
 	for _, t := range targets {
 		raw, stored, err := inv.Invert(t.Value)
 		if err != nil {

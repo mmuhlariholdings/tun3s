@@ -53,12 +53,12 @@ Click a title to open it, an item to run it, anywhere else to close. Edit and Ta
 | `v` View | `/` filter · `c` changed only · `g` group by category · `t` group by type · `s` start screen · `}` `{` next / previous tab · `x` close tab · `n` parameter list · `i` inspector · `z` zoom · `h` hex view · `w` raw values · `p` split · `m` theme |
 | `t` Table | `v` select · `V` rows · `i` interpolate · `S` smooth · `1` `2` `3` `4` value, Δ, Δ%, stock · `m` next display · `P` plot · `o` cycle the overlay · `O` overlay settings |
 | `l` Learn | `c` help centre · `a` what is this parameter? · `m` missions · `k` check the mission · `t` mission tip · `g` coming from another editor |
-| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` `l` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `l` troubleshoot this log · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023) |
+| `a` AI | While off: `e` turn on AI explanations · `x` `X` `w` `l` `F` copy a prompt for any chat app. While on: `x` explain this change · `X` explain all changes · `w` what is this parameter? · `l` troubleshoot this log · `F` propose fixes from the log (AI) · `m` change the model · `k` replace the key · `t` test the connection · `d` turn off and delete the key (ADR-0023). Always: `f` propose fixes from the log (tun3s's rules, offline) · `r` review proposals (M11, ADR-0024) |
 | `h` Help | `?` keys · `f` find (`Ctrl+P`) |
 
 So export is `Space f e`, the hex view `Space v h`, the theme `Space v m` and checking a mission `Space l k`.
 
-*Export* asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. It is refused while there are unsaved edits. *Start screen*: `j`/`k`, `PgUp`/`PgDn`, `Home`/`End` move through the changes. *Theme*: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores. *Open a log* in the demo opens the sample log.
+*Export* asks for a path, then shows the diff summary, the checksum status and warnings; `y` exports, `f` exports and tags `flashed-DATE`, `Esc` cancels. When some changed cells came from accepted proposals, it counts them and asks again: `y` exports them too (M11). It is refused while there are unsaved edits. *Start screen*: `j`/`k`, `PgUp`/`PgDn`, `Home`/`End` move through the changes. *Theme*: `↑↓` / `j k` preview dark or light chrome with the thermal, viridis or mono heatmap, `Enter` keeps it (saved to `config.yaml`), `Esc` restores. *Open a log* in the demo opens the sample log.
 
 ## Help centre (M8)
 
@@ -95,6 +95,22 @@ While AI is on, `Space a m` changes the model, `Space a k` replaces the key and 
 | `x` | Close the tab | M2 |
 
 Answers are labelled AI-generated: they can be wrong, and tun3s doesn't judge whether a tune is safe.
+
+## Proposed edits (M11, ADR-0024)
+
+*Propose fixes from the log* proposes edits for what the open log tab shows, or else the workspace's latest log; it needs a workspace. `Space a f` uses tun3s's own rules, offline: take timing out where knock was logged, richen lambda targets where the log ran lean. `Space a F` asks the AI instead (with AI off, it opens the prompt to copy; paste the answer back with `tun3s propose --answer`). Either way, every proposal passes tun3s's guardrails (step limits, a cap against stock, the direction the finding calls for, only the cells the log covers, never limiters, knock control, component protection or emissions) and opens in the **Proposals tab**. Nothing changes until you accept it. `Space a r` opens the tab on the newest set.
+
+| Key | Action | M |
+|---|---|---|
+| `j k` / `↑ ↓`, `g` / `G` | Move between proposals and their cells | M11 |
+| `a` | Accept the proposal under the cursor: its cells not skipped, with any changed values, checked against the guardrails again | M11 |
+| `s` | Skip the cell, or put it back; on a proposal's heading, all of its cells | M11 |
+| `e` | Change the cell's proposed value before accepting | M11 |
+| `r` | Reject the proposal | M11 |
+| `Enter` | Open the table at the cell | M11 |
+| `[` / `]` | Previous / next proposal set | M11 |
+
+Accepting makes an ordinary edit: `u` undoes it and `Ctrl+S` saves it as a revision, whose message gains an `AI-proposed:` (or `Proposed-by-rules:`) trailer. Tables mark proposed cells `✧` and accepted ones `✦` in the AI colour, while the cell still holds the accepted value; the inspector says where the cell's value came from. The diff tab and the revision list carry the same badge. The guardrails are general starting points, not limits for your engine: tun3s never calls a proposal safe.
 
 ## Missions (M8)
 
@@ -177,7 +193,7 @@ You can combine them: `/c:boost m: target`.
 
 ## Log viewer
 
-Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FILE.csv`. Logs are read-only.
+Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FILE.csv`. In a workspace, the logs you imported (in the new-workspace form, from `Ctrl+O` or with `tun3s import log`) are listed under *Logs*; with none yet, `Space f l` opens the file picker and imports the log you choose. Logs are read-only.
 
 | Key | Action | M |
 |---|---|---|
@@ -229,7 +245,7 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 
 Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Split* shows two tabs side by side: the other half gets the tab you were on before, `{` `}` change the focused half's tab, and *split* again (or closing down to one tab) ends it. It needs two open tabs and a main pane of 60 columns; the inspector, then the list, give way to make room. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
 
-With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: `tun3s import log FILE.csv`.
+With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: add one with `Space f l`, or `tun3s import log FILE.csv`.
 
 Every edit is one undo step. An edit that would take any value outside the parameter's limits changes nothing: the prompt stays open with a warning, and adding `!` clamps instead.
 

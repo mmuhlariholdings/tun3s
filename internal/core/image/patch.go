@@ -24,6 +24,7 @@ type Patch struct {
 // PatchSet is the bytes one user action changed: one undo step.
 type PatchSet struct {
 	Label   string
+	Source  string // who made the change: "" for the user, or e.g. "proposal 2026-12-15-1030/p1" (ADR-0024)
 	Patches []Patch
 }
 
@@ -75,9 +76,10 @@ func (i *Image) patch(ps PatchSet, revert bool) error {
 // Tx collects element writes against an image without changing it. Reads
 // see the writes made so far. Commit turns them into a PatchSet.
 type Tx struct {
-	img   *Image
-	label string
-	over  map[int64]byte
+	img    *Image
+	label  string
+	over   map[int64]byte
+	Source string // copied to the PatchSet
 }
 
 // Begin starts a transaction labelled for the undo history.
@@ -136,7 +138,7 @@ func (t *Tx) Commit() PatchSet {
 		}
 	}
 	sort.Slice(addrs, func(i, j int) bool { return addrs[i] < addrs[j] })
-	ps := PatchSet{Label: t.label}
+	ps := PatchSet{Label: t.label, Source: t.Source}
 	for _, a := range addrs {
 		if n := len(ps.Patches); n > 0 {
 			last := &ps.Patches[n-1]

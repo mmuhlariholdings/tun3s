@@ -477,7 +477,7 @@ func newWsCmd(cfg *config) *cobra.Command {
 // --- export ----------------------------------------------------------------------
 
 func newExportCmd(cfg *config) *cobra.Command {
-	var yes, flashed bool
+	var yes, flashed, aiConfirmed bool
 	var tag string
 	cmd := &cobra.Command{
 		Use:   "export PATH",
@@ -488,6 +488,9 @@ what changed against stock and the checksum status, and asks you to confirm
 differs from stock (§9.3) and paths inside the workspace, and warns when
 the ROM matches no saved revision (§9.4). --flashed tags the revision
 flashed-YYYY-MM-DD, --tag NAME with a name of your own.
+
+When some changes came from accepted proposals (tun3s propose), it counts
+them and asks a second time; with --yes, add --proposed-confirmed.
 
 ` + safetyNote,
 		Example: "  tun3s export ~/flash/m140i-stage1.bin --flashed",
@@ -503,11 +506,24 @@ flashed-YYYY-MM-DD, --tag NAME with a name of your own.
 			}
 			out := cmd.OutOrStdout()
 			printPlan(out, s, w, plan)
+			in := bufio.NewReader(cmd.InOrStdin())
 			if !yes {
 				fmt.Fprint(out, "\nExport? [y/N] ")
-				line, _ := bufio.NewReader(cmd.InOrStdin()).ReadString('\n')
+				line, _ := in.ReadString('\n')
 				if a := strings.ToLower(strings.TrimSpace(line)); a != "y" && a != "yes" {
 					return app.ErrNotConfirmed
+				}
+			}
+			if plan.AI.Cells > 0 {
+				switch {
+				case yes && !aiConfirmed:
+					return errors.New("some changes came from proposals: add --proposed-confirmed to export them with --yes")
+				case !yes:
+					fmt.Fprintf(out, "%s came from proposals, not from you. Export them too? [y/N] ", plural(plan.AI.Cells, "1 cell", fmt.Sprintf("%d cells", plan.AI.Cells)))
+					line, _ := in.ReadString('\n')
+					if a := strings.ToLower(strings.TrimSpace(line)); a != "y" && a != "yes" {
+						return app.ErrNotConfirmed
+					}
 				}
 			}
 			if flashed && tag == "" {
@@ -525,6 +541,7 @@ flashed-YYYY-MM-DD, --tag NAME with a name of your own.
 		},
 	}
 	cmd.Flags().BoolVarP(&yes, "yes", "y", false, "confirm without asking")
+	cmd.Flags().BoolVar(&aiConfirmed, "proposed-confirmed", false, "with --yes, also confirm changes that came from proposals")
 	cmd.Flags().BoolVar(&flashed, "flashed", false, "tag the revision flashed-YYYY-MM-DD")
 	cmd.Flags().StringVar(&tag, "tag", "", "tag the revision with NAME")
 	return cmd
@@ -539,6 +556,9 @@ func printPlan(out io.Writer, s *app.Session, w *app.Workspace, p *app.ExportPla
 		w.Title(), p.Path, rev, len(p.Image), p.Checksum)
 	fmt.Fprintf(out, "\nChanges from stock: %s\n", p.Diff.Summary())
 	printDiff(out, s, p.Diff, false)
+	if p.AI.Cells > 0 {
+		fmt.Fprintf(out, "\nProposed, then accepted: %s (proposals %s)\n", p.AI.Summary(), strings.Join(p.AI.Sets, ", "))
+	}
 	for _, wn := range p.Warnings {
 		fmt.Fprintln(out, "warning:", wn)
 	}
