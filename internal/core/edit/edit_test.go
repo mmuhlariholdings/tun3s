@@ -204,3 +204,22 @@ func TestSelectionOutsideGrid(t *testing.T) {
 		t.Errorf("empty grid: %v", err)
 	}
 }
+
+func TestValues(t *testing.T) {
+	g := [][]float64{{1, 2, 3}, {4, 5, 6}}
+	op := Values("accept p1", []Target{{Cell{0, 1}, 20}, {Cell{1, 2}, 60}, {Cell{1, 0}, 40}})
+	if op.String() != "accept p1" {
+		t.Errorf("name %q", op.String())
+	}
+	// Only the targets inside the selection.
+	got, err := op.Apply(g, Rect(0, 1, 1, 2))
+	if err != nil || len(got) != 2 || got[0].Value != 20 || got[1].Value != 60 {
+		t.Errorf("apply: %v %v", got, err)
+	}
+	if _, err := Values("x", []Target{{Cell{5, 5}, 1}}).Apply(g, All(2, 3)); err == nil {
+		t.Error("a target outside the grid")
+	}
+	if _, err := op.Apply(g, Rect(0, 0, 4, 4)); err == nil {
+		t.Error("a selection outside the grid")
+	}
+}
