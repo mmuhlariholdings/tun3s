@@ -316,6 +316,36 @@ guardrails:
 
 Proposals are kept in the workspace's `proposals/`, committed, with what was asked and answered. tun3s never calls a proposal safe.
 
+### Tuning programmes
+
+A programme works toward one goal a step at a time, and you stay in the loop: declare the car, log it, let tun3s check the log, review one proposed step, save and flash it with your own tool, log again (ADR-0024). Three programmes ship: `fix` (*Fix log issues*: only ever more conservative), `wheelspin` (*Less wheelspin*: lowers torque, boost and pedal demand where the wheels spun) and `throttle` (*Throttle response*: sharper or softer part-pedal demand).
+
+```bash
+tun3s programme list
+```
+
+```bash
+tun3s programme start wheelspin --fuel "98 RON" --hardware stock --condition "60 000 km, no faults" --use road
+```
+
+```bash
+tun3s programme step pulls.csv
+```
+
+```bash
+tun3s programme status
+```
+
+Each step checks the log first. A log missing a channel the programme needs, or too short, is refused with the reason. A log with knock, timing pulled, lean running or severe intake heat makes the step fix that first, conservatively. A log worse than the last one proposes backing off the last step. Questions about the car left unanswered halve the limits. Proposals are reviewed with `tun3s accept` and `tun3s reject` as any others; `programme step --ai` lets the model propose the step (`--prompt` and `--answer` work as for `propose`). `tun3s programme stop` ends a run. In the workbench, `Space a p` opens the Programmes tab: `Enter` starts a programme or answers a question, `n` takes a step from the log, `N` with the AI, `r` reviews, `X` stops.
+
+`tun3s guardrails` shows the limits in force. There is no mode that turns them off, but you can widen a family's limits up to tun3s's hard ceilings, by typing the sentence it asks for:
+
+```bash
+tun3s guardrails expert ignition --step 3 --cap 8
+```
+
+The sentence is kept with the bounds in `config.yaml`; editing the numbers without it widens nothing, and `--clear` goes back to the defaults. tun3s doesn't check whether a tune is safe for your engine: you review every change, and you're responsible for what you flash.
+
 ### Files outside a workspace
 
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:
