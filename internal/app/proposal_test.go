@@ -99,6 +99,14 @@ func TestProposeRules(t *testing.T) {
 	if len(revs) == 0 || !strings.HasPrefix(revs[0].Message, "proposals: "+set.ID) {
 		t.Errorf("not committed: %+v", revs[:1])
 	}
+	// A second set in the same second gets its own ID.
+	again, err := w.ProposeRules(s, l)
+	if err != nil || again.ID != set.ID+"-2" {
+		t.Errorf("second set: %v %v", again, err)
+	}
+	if sets, _ := w.ProposalSets(); len(sets) != 2 {
+		t.Errorf("sets: %d", len(sets))
+	}
 }
 
 func TestAcceptRejectAndProvenance(t *testing.T) {

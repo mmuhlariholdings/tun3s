@@ -551,7 +551,17 @@ func problemsText(ps []guard.Problem) string {
 // newSet starts a proposal set named by the time and source.
 func (w *Workspace) newSet(source string, l *Log, r finding.Result) *ProposalSet {
 	now := w.env.now()
-	set := &ProposalSet{ID: now.Format("2006-01-02-150405") + "-" + source, Created: now.UTC().Truncate(time.Second), Source: source}
+	id := now.Format("2006-01-02-150405") + "-" + source
+	// Two sets in the same second get -2, -3, … rather than overwrite.
+	ids, _ := w.proposalIndex()
+	taken := map[string]bool{}
+	for _, x := range ids {
+		taken[x] = true
+	}
+	for n, base := 2, id; taken[id]; n++ {
+		id = fmt.Sprintf("%s-%d", base, n)
+	}
+	set := &ProposalSet{ID: id, Created: now.UTC().Truncate(time.Second), Source: source}
 	if l != nil {
 		set.Log = l.Name
 	}
