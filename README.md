@@ -282,6 +282,40 @@ tun3s explain --log pull.csv
 
 `--log` asks what a datalog shows: tun3s runs its offline checks (below) and sends the full-throttle pulls, the findings, the samples around each and, in a workspace, the related parameters, never the file name. It works outside a workspace too; `--profile` picks the mapping profile. In the workbench, `Space a l` does the same for the open log tab. The AI explains; it doesn't edit your tune.
 
+### Proposed edits from a log
+
+tun3s can propose edits for what a log shows (ADR-0024). Nothing changes by itself: each proposal passes tun3s's guardrails, then waits for you to accept or reject it.
+
+```bash
+tun3s propose
+```
+
+With no arguments it uses the workspace's latest log (or name one, or give a CSV to import first) and tun3s's own rules, offline: take timing out where knock was logged, richen lambda targets where the log ran lean. `--ai` asks the configured model instead, after showing the exact text; `--prompt` prints that text for any chat app, and `--answer reply.json` reads its answer back through the same guardrails.
+
+```bash
+tun3s proposals last
+```
+
+```bash
+tun3s accept last p2 --cells 7:9,8:9 --value 8:9=16
+```
+
+```bash
+tun3s reject last p1
+```
+
+`accept` applies a proposal, or some of its cells (rows and columns from 1), with any values you changed, checks the guardrails again and saves a revision whose message carries an `AI-proposed:` or `Proposed-by-rules:` trailer. `tun3s export` counts cells that came from proposals and asks a second time; with `--yes`, add `--proposed-confirmed`. In the workbench, `Space a f` proposes with the rules, `Space a F` with the AI, and `Space a r` opens the Proposals tab: `a` accepts, `s` skips a cell, `e` changes its value, `r` rejects. Tables mark proposed cells `✧` and accepted ones `✦`.
+
+The guardrails limit each step and the total change from stock per family (ignition 2° a step and 6° in all; fuel, torque and pedal 5% and 15%; boost 50 hPa and 200 hPa), keep to the direction the finding calls for and to the cells the log covers, and never touch limiters, knock control, component protection or emissions systems. They are general starting points, not limits for your engine, and you can only make them stricter, in `config.yaml`:
+
+```yaml
+guardrails:
+  ignition: {step: 1, cap: 4}
+  fuel: {step_pct: 3, cap_pct: 10}
+```
+
+Proposals are kept in the workspace's `proposals/`, committed, with what was asked and answered. tun3s never calls a proposal safe.
+
 ### Files outside a workspace
 
 Open a definition and ROM in the workbench. With `--stock`, tun3s compares the ROM with a stock ROM of the same size and marks every change; without it, changes are counted against the ROM as opened. The files you open are never written:

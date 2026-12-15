@@ -200,6 +200,26 @@ WARNING  Wastegate at its limit
          Duty up to 98%, boost under target.
   <span class="dim">…</span></pre>
   </div>
+
+  <div class="split">
+    <div class="split-copy">
+      <h3>Proposed fixes, reviewed by you</h3>
+      <p><code>tun3s propose</code> turns a log's findings into proposed edits: take timing out where knock was logged, richen lambda targets where it ran lean. tun3s's own rules work offline; <code>--ai</code> asks your model instead. Either way, every proposal passes guardrails in code: a step limit and a cap against stock per family, the direction the finding calls for, only the cells the log covers, and never limiters, knock control, component protection or emissions.</p>
+      <p>Nothing changes until you accept. In the workbench, <code>Space a r</code> lists the proposals: accept, skip cells, change a value, or reject. Proposed cells carry a <code>✧</code> badge, accepted ones <code>✦</code>; the revision records who proposed them, and export asks again before writing them.</p>
+      <p class="note">The guardrails are general starting points, not limits for your engine. tun3s never calls a proposal safe.</p>
+    </div>
+<pre class="term small"><span class="pr">$</span> tun3s propose
+Proposals 2026-12-15-110329-rules, from tun3s's rules
+
+p1  Lambda target (Fuelling, lower only)  open
+    8:9 (5000 × 100)       0.85 → 0.8075 λ
+
+p2  Ignition advance (Ignition timing, lower only)  open
+    6:8 (4000 × 90)        19 → 17 °
+    7:9 (4500 × 100)       17 → 15 °
+  <span class="dim">…</span>
+<span class="pr">$</span> tun3s accept last p2</pre>
+  </div>
 </section>
 
 <!-- Learn -->
@@ -426,7 +446,7 @@ Signed-off-by: A. Human &lt;you@example.com&gt;</pre>
     <li class="done"><span class="m">M8</span><span class="what">Learn: a help centre from first principles, an offline <em>What is this?</em> for every parameter, guides for people coming from other tuning tools, and missions on a training car</span><span class="st">done</span></li>
     <li class="done"><span class="m">M9</span><span class="what">Opt-in AI explanations of a change or a whole tune, with your own key and model: see exactly what is sent, keep answers as notes</span><span class="st">done</span></li>
     <li class="done"><span class="m">M10</span><span class="what">Log findings: knock, timing pulled, lean, boost, wastegate, heat soak and wheelspin, checked offline; ask the AI what a log shows</span><span class="st">done</span></li>
-    <li class="next"><span class="m">M11</span><span class="what">AI-proposed edits from a log, in their own colour, checked against guardrails, applied only when you accept them</span><span class="st">planned</span></li>
+    <li class="done"><span class="m">M11</span><span class="what">Proposed edits from a log, by tun3s's rules or the AI, checked against guardrails, marked in their own colour, applied only when you accept them</span><span class="st">done</span></li>
     <li class="next"><span class="m">M12</span><span class="what">Tuning programmes such as <em>Reduce wheelspin</em>: a supervised loop of log, propose, review and flash, with limits per step</span><span class="st">planned</span></li>
   </ol>
 </section>
