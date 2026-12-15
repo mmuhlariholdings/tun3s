@@ -36,6 +36,10 @@ type tableEditor struct {
 	ov    int
 	ovRes *app.OverlayResult
 
+	// marks are the cells proposals name, set by the shell before each
+	// draw (proposals.go).
+	marks map[edit.Cell]cellMark
+
 	plot  bool // the line plot below the grid (P; plot.go)
 	width int  // of the content area, from the last draw
 
@@ -444,6 +448,9 @@ func (e *tableEditor) drawGrid(screen tcell.Screen, x0, y0, w int, g gridLayout)
 				cs = fgbg(colCursorFG, colCursorBG).Bold(true)
 			}
 			putStr(screen, x, y, g.cellW, e.cellText(r, c)+" ", cs, tview.AlignRight)
+			if m, ok := e.marks[edit.Cell{Row: r, Col: c}]; ok {
+				drawMark(screen, x, y, m)
+			}
 		}
 	}
 	if e.colOff+g.visCols < cols {

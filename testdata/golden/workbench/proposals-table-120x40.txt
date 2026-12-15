@@ -1,0 +1,40 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help                                                     tun3s training car
+╭ Parameters ───────────── 8 ╮╭ ◷ Proposals ─ ▦ Ignition advance ● ────────────────────╮╭ Inspector ───────────────────╮
+│ / filter                   ││                                                        ││ Cell                         │
+│  Category   Type   Changed ││  Value  Δ  Δ%  Stock      14.0                  37.5 ° ││ rpm       4000               │
+│ ▾ Limiters               2 ││                                                        ││ %         90                 │
+│   # Rev limiter            ││        % →                                             ││ Value     17.0 °             │
+│   # Speed limiter          ││ rpm ↓ ‹   30    40    50    60    70    80    90     › ││ Stock     19.0 °             │
+│ ▾ Fuelling               2 ││  1500   31.5  29.0  26.5  24.0  21.5  19.0  16.5       ││ Raw       54 (stock 58)      │
+│   # Injector flow          ││  2000   32.0  29.5  27.0  24.5  22.0  19.5  17.0       ││ Change    -2.0 °  -10.5%     │
+│   ▦ Lambda target          ││  2500   32.5  30.0  27.5  25.0  22.5  20.0  17.5       ││                              │
+│ ▾ Boost                  1 ││  3000   33.0  30.5  28.0  25.5  23.0  20.5  18.0       ││ ✦ Accepted proposal          │
+│   ▦ Boost target           ││  3500   33.5  31.0  28.5  26.0  23.5  21.0  18.5       ││ From      tun3s's rules      │
+│ ▾ Ignition             1/1 ││  4000   34.0  31.5  29.0  26.5  24.0  21.5 ✦17.0       ││ Set       2026-12-13-090000… │
+│   ▦ Ignition advance     ● ││  4500   34.5  32.0  29.5  27.0  24.5  22.0  19.5       ││                              │
+│ ▾ Torque                 1 ││  5000   35.0  32.5  30.0  27.5  25.0  22.5  20.0       ││ Table                        │
+│   ▦ Torque limit           ││                                                        ││ Size      8×9                │
+│ ▾ Logs                   1 ││                                                        ││ Range     14.0 – 37.5 °      │
+│   ∿ training-log.csv       ││                                                        ││ Changed   4 of 72 cells      │
+│                            ││                                                        ││ Max Δ     +2.0 °             │
+│                            ││                                                        ││ Limits    -10.0 – 117.5 °    │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ Definition                   │
+│                            ││                                                        ││ ID        xdf:0x3002         │
+│                            ││                                                        ││ Address   0x000300           │
+│                            ││                                                        ││ Layout    u8, row-major      │
+│                            ││                                                        ││ Equation  X/2-10             │
+│                            ││                                                        ││                              │
+│                            ││                                                        ││ What is this?                │
+│                            ││                                                        ││ Family    Ignition timing (… │
+│                            ││                                                        ││ Because the name mentions    │
+│                            ││                                                        ││ ignition timing and the unit │
+│                            ││                                                        ││ is crank degrees (°).        │
+│                            ││                                                        ││ It probably sets ignition    │
+│                            ││                                                        ││ timing: how many crank       │
+│                            ││                                                        ││ degrees before top dead      │
+│                            ││                                                        ││ centre the spark fires. More │
+│                            ││                                                        ││ advance gives more torque    │
+╰────────────────────────────╯╰────────────────────────────────────────────────────────╯╰──────────────────────────────╯
+ TABLE  Ignition › Ignition advance › rpm 4000 · % 90   17.0 °   Δ -2.0 °  -10.5%   working.bin ● 1 changed · ● unsaved
+ hjkl move   v select   = + - * % edit   u undo   1-4 mode   Esc list   o O overlay   z zoom   Space menu   ^P find

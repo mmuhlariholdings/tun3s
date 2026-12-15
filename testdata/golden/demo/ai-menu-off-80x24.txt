@@ -1,14 +1,14 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
-╭ Parameters ────────── 18 ╮╭ St╭ AI ──────────────────────────────────────────╮
-│ / filter                 ││   │ e  Turn on AI explanations…                  │
-│ Category  Type  Changed  ││ tu│ x  Copy a prompt: explain this change        │
-│ ▾ Scalars            1/7 ││ tu│ X  Copy a prompt: explain all changes        │
-│   # u8 raw               ││   │ w  Copy a prompt: what is this parameter?    │
-│   # s8 raw               ││ 3 │ l  Copy a prompt: troubleshoot this log      │
-│   # u16 BE scaled      ● ││  #╰──────────────────────────────────────────────╯
-│   # u16 LE offset        ││  ⚑ Mask 0x80         off → on                    │
-│   # s16 LE percent       ││  ▦ Embedded axes 8x8 2/64 cells · max +1.0 hPa   │
-│   # u32 LE raw           ││                                                  │
+╭ Parameters ──────╭ AI ───────────────────────────────────────────────────────╮
+│ / filter         │ e  Turn on AI explanations…                               │
+│ Category  Type  C│ x  Copy a prompt: explain this change                     │
+│ ▾ Scalars        │ X  Copy a prompt: explain all changes                     │
+│   # u8 raw       │ w  Copy a prompt: what is this parameter?                 │
+│   # s8 raw       │ l  Copy a prompt: troubleshoot this log                   │
+│   # u16 BE scaled│ f  Propose fixes from the log (tun3s's rules, offline)    │
+│   # u16 LE offset│ F  Copy a prompt: propose fixes from the log              │
+│   # s16 LE percen│ r  Review proposals                                       │
+│   # u32 LE raw   ╰───────────────────────────────────────────────────────────╯
 │   # float32 LE           ││ Getting around                                   │
 │ ▾ Read-only            1 ││  Enter   open the selected change                │
 │   # Non-monotonic        ││  Ctrl+P  find any parameter or command           │

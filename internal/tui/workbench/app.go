@@ -48,6 +48,7 @@ const (
 	inputNewWS      // the new-workspace form
 	inputMenu       // the menu bar has focus (Space)
 	inputAI         // the AI form, or the question before turning AI off
+	inputProposal   // a proposed cell's value, before accepting
 )
 
 // tab is an open parameter. Tables keep their own cursor and display mode.
@@ -62,6 +63,7 @@ type tab struct {
 	mv *missionView  // the missions (training mode)
 	df *diffView     // what changed between two revisions
 	ai *aiView       // an AI explanation (Space a x, X, w)
+	pv *proposalView // proposals to review (Space a r)
 	// cmp marks a table comparing two revisions: read-only.
 	cmp bool
 	// from is the tab this one was opened from (Enter in a revisions or
@@ -119,6 +121,7 @@ type Shell struct {
 	lineFresh bool            // line is still the suggestion: typing replaces it
 	pending   diff.Result     // what the revision being saved records
 	plan      *app.ExportPlan // the export waiting for confirmation
+	planAI    *string         // the tag chosen, once y or f was pressed with proposed cells: asks again
 	wsNames   []string        // the workspace list
 	wsSel     int
 
@@ -146,8 +149,12 @@ type Shell struct {
 	nw          *newWS        // the new-workspace form, while open
 	mb          *menuState    // the open menu
 	ms          *missionState // the training mode, once started (missions.go)
-	menuHits    []rect        // menu titles on the top bar, for clicks
-	ais         *aiSetup      // the AI form, while open (aisetup.go)
+
+	// Proposals (proposals.go), loaded once and again after changes.
+	props       []*app.ProposalSet
+	propsLoaded bool
+	menuHits    []rect   // menu titles on the top bar, for clicks
+	ais         *aiSetup // the AI form, while open (aisetup.go)
 
 	// post runs f on the UI goroutine and redraws; nil in tests, where
 	// AI answers arrive before sendAI returns.
@@ -347,6 +354,10 @@ func (s *Shell) HandleKey(ev *tcell.EventKey) {
 		s.toast = ""
 		s.exportKey(ev)
 		return
+	case inputProposal:
+		s.toast = ""
+		s.proposalValueKey(ev)
+		return
 	case inputWorkspaces:
 		s.workspacesKey(ev)
 		return
@@ -482,6 +493,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.missionKey(t.mv, ev)
 		case t.df != nil:
 			used = s.diffKey(t.df, ev)
+		case t.pv != nil:
+			used = s.proposalKey(t.pv, ev)
 		case t.ed != nil:
 			used, msg = t.ed.handleKey(ev)
 		case t.lv != nil && !t.lv.Picking && (isRune(ev, 'f') || isRune(ev, 'F')):
@@ -730,6 +743,8 @@ func (s *Shell) draw(screen tcell.Screen, r rect) {
 		s.drawMessage(screen, body)
 	case inputExport:
 		s.drawExport(screen, body)
+	case inputProposal:
+		s.drawProposalValue(screen, body)
 	case inputWorkspaces:
 		s.drawWorkspaces(screen, body)
 	case inputOverlay:
@@ -1017,7 +1032,12 @@ func (s *Shell) drawTab(screen tcell.Screen, in rect, t *tab, focused bool) {
 		s.drawMissions(screen, in, t.mv)
 	case t.df != nil:
 		s.drawDiff(screen, in, t.df)
+	case t.pv != nil:
+		s.drawProposals(screen, in, t.pv)
 	case t.ed != nil:
+		if !t.cmp {
+			t.ed.marks = s.cellMarks(t.p)
+		}
 		t.ed.draw(screen, in)
 	case t.lv != nil:
 		t.lv.Draw(screen, in.x, in.y, in.w, in.h)
@@ -1043,6 +1063,8 @@ func (s *Shell) statusMode() string {
 		return "SAVE"
 	case inputExport:
 		return "EXPORT"
+	case inputProposal:
+		return "EDIT"
 	case inputWorkspaces:
 		return "WORKSPACES"
 	case inputOverlay:
@@ -1073,6 +1095,8 @@ func (s *Shell) statusMode() string {
 			return "MISSION"
 		case t.df != nil:
 			return "DIFF"
+		case t.pv != nil:
+			return "PROPOSALS"
 		case t.cmp:
 			return "COMPARE"
 		}
@@ -1232,6 +1256,8 @@ func (s *Shell) keyHints() [][2]string {
 			hints = s.aiHints(t.ai)
 		case t.df != nil:
 			hints = [][2]string{{"↑↓", "move"}, {"Enter", "cells"}, {"Esc", "back"}, {"x", "close"}}
+		case t.pv != nil:
+			hints = proposalHints(t.pv)
 		case t.cmp:
 			hints = [][2]string{{"hjkl", "move"}, {"1-4", "mode"}, {"Esc", "back"}, {"x", "close"}}
 		case t.ed != nil && s.be != nil:

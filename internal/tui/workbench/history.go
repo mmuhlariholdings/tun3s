@@ -14,6 +14,7 @@ import (
 	"github.com/mmuhlariholdings/tun3s/internal/app"
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
+	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
 )
 
 // Workspace features (M4): revisions (Ctrl+S), history and diffs
@@ -293,6 +294,12 @@ func (s *Shell) drawRevisions(screen tcell.Screen, r rect, v *revView) {
 		}
 		x := text(screen, list.x, y, marker, fgbg(colAccent, bg))
 		x = text(screen, x, y, rv.Short(), fgbg(colInfo, bg)) + 2
+		switch {
+		case strings.Contains(rv.Body, "AI-proposed:"):
+			x = text(screen, x, y, string(glyphAccepted)+" AI", fgbg(colAI, bg).Bold(true)) + 2
+		case strings.Contains(rv.Body, "Proposed-by-rules:"):
+			x = text(screen, x, y, string(glyphAccepted)+" rules", fgbg(colAI, bg).Bold(true)) + 2
+		}
 		x = text(screen, x, y, rv.Time.Local().Format("2006-01-02 15:04"), fgbg(colDim, bg)) + 2
 		msg := rv.Message
 		if len(rv.Tags) > 0 {
@@ -317,6 +324,7 @@ type diffView struct {
 	res        diff.Result
 	romA, romB []byte
 	sel, off   int
+	marks      map[def.ID]map[edit.Cell]app.AIMark // B's cells from proposals
 }
 
 // compare opens a diff tab between two revisions.
@@ -329,6 +337,7 @@ func (s *Shell) compare(a, b, labelA, labelB string) {
 			var res diff.Result
 			if res, err = diff.Images(s.be.s.Def, romA, romB); err == nil {
 				v := &diffView{a: a, b: b, labelA: labelA, labelB: labelB, res: res, romA: romA, romB: romB}
+				v.marks, _ = w.Provenance(s.be.s, romB)
 				s.tabs = append(s.tabs, &tab{p: &Param{Name: labelA + " → " + labelB, Category: "Diff", Kind: kindHistory}, df: v, from: s.activeTab()})
 				s.active, s.focus = len(s.tabs)-1, focusMain
 				return
@@ -433,6 +442,9 @@ func (s *Shell) drawDiff(screen tcell.Screen, r rect, v *diffView) {
 		}
 		putStr(screen, x, y, nameW, c.Title, st, tview.AlignLeft)
 		x += nameW + 2
+		if n := proposedIn(c, v.marks[c.ID]); n > 0 {
+			x = text(screen, x, y, fmt.Sprintf("%c %d proposed", glyphAccepted, n), fgbg(colAI, bg).Bold(true)) + 2
+		}
 		putStr(screen, x, y, list.x+list.w-x, app.DescribeChange(s.be.s.Def, c), fgbg(colAccent, bg), tview.AlignLeft)
 		y++
 	}
@@ -443,6 +455,26 @@ func (s *Shell) drawDiff(screen tcell.Screen, r rect, v *diffView) {
 		putStr(screen, list.x, y, list.w, fmt.Sprintf("  0x%X–0x%X  %d bytes outside any parameter", u.Start, u.End-1, u.End-u.Start), fg(colDim), tview.AlignLeft)
 		y++
 	}
+}
+
+// proposedIn counts c's changed cells that came from proposals.
+func proposedIn(c diff.Change, m map[edit.Cell]app.AIMark) int {
+	if len(m) == 0 {
+		return 0
+	}
+	if len(c.CellDiffs) == 0 {
+		if _, ok := m[edit.Cell{}]; ok {
+			return 1
+		}
+		return 0
+	}
+	n := 0
+	for _, cd := range c.CellDiffs {
+		if _, ok := m[edit.Cell{Row: cd.Row, Col: cd.Col}]; ok {
+			n++
+		}
+	}
+	return n
 }
 
 func fromKind(k def.Kind) Kind {
@@ -475,7 +507,7 @@ func (s *Shell) export() {
 		dir = filepath.Dir(w.Dir)
 	}
 	s.line, s.lineFresh = w.DefaultExportPath(dir), true
-	s.plan = nil
+	s.plan, s.planAI = nil, nil
 	s.input = inputExport
 }
 
@@ -496,19 +528,30 @@ func (s *Shell) exportKey(ev *tcell.EventKey) {
 		return
 	}
 	if ev.Key() == tcell.KeyEscape || ev.Key() == tcell.KeyRune && ev.Rune() == 'n' {
-		s.input, s.plan = inputNone, nil
+		s.input, s.plan, s.planAI = inputNone, nil, nil
 		s.toastInfo("Not exported.")
 		return
 	}
-	if ev.Key() != tcell.KeyRune || ev.Rune() != 'y' && ev.Rune() != 'f' {
+	var tag string
+	switch {
+	case s.planAI != nil && isRune(ev, 'y'):
+		tag = *s.planAI
+	case s.planAI != nil:
 		return
-	}
-	tag := ""
-	if ev.Rune() == 'f' {
-		tag = s.be.ws.FlashedTag()
+	case ev.Key() != tcell.KeyRune || ev.Rune() != 'y' && ev.Rune() != 'f':
+		return
+	default:
+		if ev.Rune() == 'f' {
+			tag = s.be.ws.FlashedTag()
+		}
+		// Cells from proposals are confirmed a second time (ADR-0024 §2).
+		if s.plan.AI.Cells > 0 {
+			s.planAI = &tag
+			return
+		}
 	}
 	p := s.plan
-	s.input, s.plan = inputNone, nil
+	s.input, s.plan, s.planAI = inputNone, nil, nil
 	if err := s.be.ws.Export(p, tag); err != nil {
 		s.toastWarn("Export failed: " + err.Error() + ".")
 		return
@@ -560,6 +603,9 @@ func (s *Shell) drawExport(screen tcell.Screen, area rect) {
 		}
 		lines = append(lines, line{"  " + c.Title + ": " + app.DescribeChange(s.be.s.Def, c), dim})
 	}
+	if p.AI.Cells > 0 {
+		lines = append(lines, line{string(glyphAccepted) + " From proposals: " + p.AI.Summary(), fgbg(colAI, colPopupBG).Bold(true)})
+	}
 	for _, wn := range p.Warnings {
 		lines = append(lines, line{"! " + wn, warn})
 	}
@@ -572,7 +618,11 @@ func (s *Shell) drawExport(screen tcell.Screen, area rect) {
 		putStr(screen, r.x+2, r.y+1+i, r.w-4, l.s, l.st, tview.AlignLeft)
 	}
 	x := r.x + 2
-	for _, k := range [][2]string{{"y", "export"}, {"f", "export and tag " + s.be.ws.FlashedTag()}, {"Esc", "cancel"}} {
+	keys := [][2]string{{"y", "export"}, {"f", "export and tag " + s.be.ws.FlashedTag()}, {"Esc", "cancel"}}
+	if s.planAI != nil {
+		keys = [][2]string{{"y", plural(p.AI.Cells, "cell") + " came from proposals, not from you: export them too"}, {"Esc", "cancel"}}
+	}
+	for _, k := range keys {
 		x = text(screen, x, r.y+r.h-2, k[0], fgbg(colAccent, colPopupBG).Bold(true))
 		x = text(screen, x+1, r.y+r.h-2, k[1], txt) + 3
 	}

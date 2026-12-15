@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help             tun3s training car
+╭ ◷ Proposals ─────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│ From tun3s's rules · training-log.csv · 2026-12-13-090000-rules              │
+│                                                                              │
+│ ✧ p1 Lambda target Fuelling, lower only  open  Lambda ran up to 0.95, leane… │
+│   [x] 8:9 (5000 × 100)      0.85 → 0.8075 λ                                  │
+│ ✧ p2 Ignition advance Ignition timing, lower only  open  Knock retard up to… │
+│   [x] 6:8 (4000 × 90)       19 → 17 °                                        │
+│   [x] 6:9 (4000 × 100)      16.5 → 14.5 °                                    │
+│   [x] 7:9 (4500 × 100)      17 → 15 °                                        │
+│   [x] 8:9 (5000 × 100)      17.5 → 15.5 °                                    │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│ Proposals passed tun3s's guardrails, which are general starting points, not  │
+│ limits for your engine. Passing them doesn't make a change safe: tun3s       │
+│ doesn't judge that. Review every cell before accepting.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+ PROPOSALS  Proposals › Proposals               working.bin ● 0 changed · saved
+ ↑↓ move   s skip cell   e change   a accept   r reject   Enter table

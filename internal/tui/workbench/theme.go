@@ -18,14 +18,15 @@ var (
 	colBorder, colSelectBG, colHeaderBG, colBarBG        tcell.Color
 	colPopupBG, colQuiet, colSelectLo, colTabFG          tcell.Color
 	colCursorFG, colCursorBG, colDeltaZero               tcell.Color
+	colAI                                                tcell.Color // proposed cells (ADR-0024)
 )
 
 // Colour-tag strings for tview text, set with the theme.
 var tagText, tagDim, tagAccent, tagInfo string
 
 type theme struct {
-	channels                                                                                                                                []int32 // log channel colours
-	bg, text, dim, accent, info, ok, err, border, selectBG, headerBG, barBG, popupBG, quiet, selectLo, tabFG, cursorFG, cursorBG, deltaZero int32
+	channels                                                                                                                                    []int32 // log channel colours
+	bg, text, dim, accent, info, ok, err, border, selectBG, headerBG, barBG, popupBG, quiet, selectLo, tabFG, cursorFG, cursorBG, deltaZero, ai int32
 }
 
 // themes are the workbench colours. Dark is the default.
@@ -34,13 +35,13 @@ var themes = map[string]theme{
 		channels: []int32{0xf2a93b, 0x6cb6ff, 0x7fcf8f, 0xe58ac9, 0x56d4dd, 0xf0776a, 0xb392f0, 0xe3d26f},
 		bg:       0x0d1117, text: 0xd9dde3, dim: 0x7d8693, accent: 0xf2a93b, info: 0x9dbcf0, ok: 0x7fcf8f, err: 0xf07a7a,
 		border: 0x4a7fb5, selectBG: 0x2d4a6e, headerBG: 0x1e242c, barBG: 0x161b22, popupBG: 0x1b2129,
-		quiet: 0x3a424e, selectLo: 0x232b36, tabFG: 0x111111, cursorFG: 0x000000, cursorBG: 0xffffff, deltaZero: 0x262b33,
+		quiet: 0x3a424e, selectLo: 0x232b36, tabFG: 0x111111, cursorFG: 0x000000, cursorBG: 0xffffff, deltaZero: 0x262b33, ai: 0xc792ea,
 	},
 	"light": {
 		channels: []int32{0xa04f00, 0x0b5cad, 0x1a7f37, 0xa8327a, 0x0a7480, 0xc22a2a, 0x6639ba, 0x7d6608},
 		bg:       0xffffff, text: 0x1f2328, dim: 0x5f6873, accent: 0xa04f00, info: 0x0b5cad, ok: 0x1a7f37, err: 0xc22a2a,
 		border: 0x3b6ea8, selectBG: 0xc8dcf3, headerBG: 0xe6eaef, barBG: 0xeef1f4, popupBG: 0xf6f8fa,
-		quiet: 0xc3c9d1, selectLo: 0xdde3ea, tabFG: 0xffffff, cursorFG: 0xffffff, cursorBG: 0x111111, deltaZero: 0xe3e7ec,
+		quiet: 0xc3c9d1, selectLo: 0xdde3ea, tabFG: 0xffffff, cursorFG: 0xffffff, cursorBG: 0x111111, deltaZero: 0xe3e7ec, ai: 0x8250df,
 	},
 }
 
@@ -84,6 +85,7 @@ func applyTheme(name, heatmap string) {
 	colBorder, colSelectBG, colHeaderBG, colBarBG = c(th.border), c(th.selectBG), c(th.headerBG), c(th.barBG)
 	colPopupBG, colQuiet, colSelectLo, colTabFG = c(th.popupBG), c(th.quiet), c(th.selectLo), c(th.tabFG)
 	colCursorFG, colCursorBG, colDeltaZero = c(th.cursorFG), c(th.cursorBG), c(th.deltaZero)
+	colAI = c(th.ai)
 	chans := make([]tcell.Color, len(th.channels))
 	for i, v := range th.channels {
 		chans[i] = c(v)
