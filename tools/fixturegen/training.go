@@ -9,7 +9,7 @@ import (
 // The training car is the synthetic car the missions are played on (SPEC
 // M8). It ships inside the binary (package training), so it has to look
 // like a car: a rev and speed limiter, boost by gear, ignition and lambda by
-// rpm and load, a stepped torque limit, and a log that knocks and runs lean
+// rpm and load, a stepped torque limit, a pedal map, and a log that knocks and runs lean
 // in known places.
 const (
 	TrainingXDF = "training.xdf"
@@ -46,6 +46,7 @@ func generateTraining() map[string][]byte {
     <CATEGORY index="0x2" name="Boost" />
     <CATEGORY index="0x3" name="Ignition" />
     <CATEGORY index="0x4" name="Torque" />
+    <CATEGORY index="0x5" name="Pedal" />
   </XDFHEADER>
 `, trainingSize)
 
@@ -111,6 +112,14 @@ func generateTraining() map[string][]byte {
 			x: axis{count: 10, unit: "rpm", emb: &axisEmb{addr: 0x420, l: u16, eq: "X", raw: func(i int) float64 { return float64(1500 + 500*i) }}},
 			y: axis{count: 1},
 		},
+		{
+			id: 0x3005, category: 6, title: "Pedal map", rows: 6, cols: 9, addr: 0x600,
+			l: u16, eq: "X/100", unit: "%",
+			raw:   func(r, c int) float64 { return pedalDemand(r, c) * 100 },
+			value: func(raw float64) float64 { return raw / 100 },
+			x:     axis{count: 9, unit: "pedal %", emb: &axisEmb{addr: 0x680, l: layout{bits: 8}, eq: "X", raw: func(i int) float64 { return pedalAxis[i] }}},
+			y:     axis{count: 6, unit: "rpm", emb: &axisEmb{addr: 0x690, l: u16, eq: "X", raw: func(i int) float64 { return float64(1000 + 1000*i) }}},
+		},
 	} {
 		g.table(t)
 	}
@@ -126,6 +135,17 @@ func generateTraining() map[string][]byte {
 // more at light load, a little more with rpm, in half degrees.
 func ignition(r, c int) float64 {
 	return math.Round((34-2.5*float64(c)+0.5*float64(r))*2) / 2
+}
+
+// pedalAxis is the pedal position, in percent, of each pedal map column.
+var pedalAxis = []float64{0, 10, 20, 30, 40, 60, 80, 90, 100}
+
+// pedalDemand is the stock torque demand, in percent, for rpm row r and
+// pedal column c: progressive, a little softer low down, full at full
+// pedal, in half percent.
+func pedalDemand(r, c int) float64 {
+	p := pedalAxis[c] / 100
+	return math.Round(100*math.Pow(p, 1.4-0.04*float64(r))*2) / 2
 }
 
 // lambdaTarget is the stock target lambda for rpm row r and load column c:

@@ -13,6 +13,7 @@
     <CATEGORY index="0x2" name="Boost" />
     <CATEGORY index="0x3" name="Ignition" />
     <CATEGORY index="0x4" name="Torque" />
+    <CATEGORY index="0x5" name="Pedal" />
   </XDFHEADER>
   <XDFCONSTANT uniqueid="0x1001" flags="0x0">
     <title>Rev limiter</title>
@@ -133,6 +134,30 @@
       <units>Nm</units>
       <decimalpl>1</decimalpl>
       <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x3005" flags="0x0">
+    <title>Pedal map</title>
+    <CATEGORYMEM index="0" category="6" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x680" mmedelementsizebits="8" mmedtypeflags="0x00" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>9</indexcount>
+      <units>pedal %</units>
+      <decimalpl>0</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedaddress="0x690" mmedelementsizebits="16" mmedtypeflags="0x00" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>6</indexcount>
+      <units>rpm</units>
+      <decimalpl>0</decimalpl>
+      <MATH equation="X"><VAR id="X" /></MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedaddress="0x600" mmedelementsizebits="16" mmedtypeflags="0x00" mmedrowcount="6" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>%</units>
+      <decimalpl>1</decimalpl>
+      <MATH equation="X/100"><VAR id="X" /></MATH>
     </XDFAXIS>
   </XDFTABLE>
 </XDFFORMAT>
