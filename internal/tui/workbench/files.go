@@ -459,13 +459,25 @@ func (s *Shell) replaceWith(n *Shell) {
 	s.nav.hits = s.hasHits // bound to s, not the discarded n
 }
 
+// hasLog reports whether the dataset already lists p, or a log of the same
+// name (a workspace's own copy of it).
 func (d *Dataset) hasLog(p *Param) bool {
 	for _, q := range d.Params {
-		if q == p {
+		if q == p || q.Kind == KindLog && q.Name == p.Name {
 			return true
 		}
 	}
 	return false
+}
+
+// logNamed is the dataset's log called name, or nil.
+func (d *Dataset) logNamed(name string) *Param {
+	for _, q := range d.Params {
+		if q.Kind == KindLog && q.Name == name {
+			return q
+		}
+	}
+	return nil
 }
 
 // openLogFile opens a datalog in the log viewer; in a workspace it is
@@ -493,12 +505,15 @@ func (s *Shell) openLogFile(path string) {
 		s.toastInfo("Opened " + filepath.Base(path) + ".")
 		return
 	}
-	p := &Param{
-		Name: f.Name, Category: "Logs", Kind: KindLog, Log: f,
-		Desc: "Imported datalog. tun3s only reads the file; it never changes it.",
+	p := s.ds.logNamed(f.Name)
+	if p == nil {
+		p = &Param{
+			Name: f.Name, Category: "Logs", Kind: KindLog, Log: f,
+			Desc: "Imported datalog. tun3s only reads the file; it never changes it.",
+		}
+		s.ds.Params = append(s.ds.Params, p)
+		s.nav.refresh()
 	}
-	s.ds.Params = append(s.ds.Params, p)
-	s.nav.refresh()
 	s.open(p)
 	s.toastInfo("Opened " + filepath.Base(path) + ".")
 }

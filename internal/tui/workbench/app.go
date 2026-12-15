@@ -1292,7 +1292,11 @@ func (s *Shell) openLog() {
 	}
 	switch len(logs) {
 	case 0:
-		s.toastInfo("No log is loaded. Run tun3s log FILE.csv to open one.")
+		if s.host().ReadDir == nil {
+			s.toastInfo("No log is loaded. Run tun3s log FILE.csv to open one.")
+			return
+		}
+		s.openPicker("Open a log", s.openLogFile)
 	case 1:
 		s.open(logs[0])
 	default:

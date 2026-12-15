@@ -29,8 +29,32 @@ func NewWorkspaceShell(w *app.Workspace, s *app.Session, save app.Saver) *Shell 
 	sh.be.ws = w
 	sh.ds.Vehicle = w.Title()
 	sh.ds.Checksum = w.Checksum().String()
+	sh.addWorkspaceLogs()
 	sh.updateRevision()
 	return sh
+}
+
+// addWorkspaceLogs lists the workspace's imported logs under Logs, so they
+// open like any other log. A log that can't be read is left out.
+func (s *Shell) addWorkspaceLogs() {
+	w := s.workspace()
+	if w == nil {
+		return
+	}
+	for _, name := range w.Logs() {
+		if s.ds.logNamed(name) != nil {
+			continue
+		}
+		l, err := w.OpenLog(name)
+		if err != nil || l.Frame == nil {
+			continue
+		}
+		s.ds.Params = append(s.ds.Params, &Param{
+			Name: name, Category: "Logs", Kind: KindLog, Log: l.Frame,
+			Desc: "Imported datalog. tun3s only reads the file; it never changes it.",
+		})
+	}
+	s.nav.refresh()
 }
 
 const needWorkspace = " needs a workspace: run tun3s init NAME and import your files."

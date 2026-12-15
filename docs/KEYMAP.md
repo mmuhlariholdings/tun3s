@@ -177,7 +177,7 @@ You can combine them: `/c:boost m: target`.
 
 ## Log viewer
 
-Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FILE.csv`. Logs are read-only.
+Opened with `Space f l`, from a log in the parameter list, or with `tun3s log FILE.csv`. In a workspace, the logs you imported (in the new-workspace form, from `Ctrl+O` or with `tun3s import log`) are listed under *Logs*; with none yet, `Space f l` opens the file picker and imports the log you choose. Logs are read-only.
 
 | Key | Action | M |
 |---|---|---|
@@ -229,7 +229,7 @@ Mouse: click a chart to move the cursor, click the overview bar to jump, wheel t
 
 Locking a table, the raw-value display and split view are palette actions (`Ctrl+P` then type *lock*, *raw* or *split*): M3, M2 and M6. *Split* shows two tabs side by side: the other half gets the tab you were on before, `{` `}` change the focused half's tab, and *split* again (or closing down to one tab) ends it. It needs two open tabs and a main pane of 60 columns; the inspector, then the list, give way to make room. *Show raw values* switches the open table between engineering and stored values; scalar and flag cards always show their raw value. Edits use engineering values, so they are refused while a table shows raw values. In a workspace, locks are stored in `workspace.yaml` and the next revision records them; in `tun3s open` they last for the session.
 
-With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: `tun3s import log FILE.csv`.
+With an overlay on, each cell shows the overlay figure (hits, seconds, the channel's mean or the mean of value − target) and `·` where no sample fell; the colour stays the table's own heatmap, and an underline marks cells with samples, bold where they hold at least half the busiest cell's count (ADR-0009). The status line and the inspector show the focused cell's hits, dwell, mean ± standard deviation and deviation. Overlays need a workspace with a log: add one with `Space f l`, or `tun3s import log FILE.csv`.
 
 Every edit is one undo step. An edit that would take any value outside the parameter's limits changes nothing: the prompt stays open with a warning, and adding `!` clamps instead.
 

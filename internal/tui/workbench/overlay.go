@@ -46,7 +46,7 @@ type ovState struct {
 	form *ovForm         // the settings dialog, while open
 }
 
-const noLogMsg = "No log in this workspace: import one with tun3s import log FILE.csv."
+const noLogMsg = "No log in this workspace: Space f l adds one."
 
 // defTable is the definition table behind a tab, or nil.
 func (s *Shell) defTable(p *Param) *def.Table {
