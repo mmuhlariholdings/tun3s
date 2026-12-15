@@ -10,6 +10,7 @@ import (
 	"time"
 
 	def "github.com/mmuhlariholdings/tun3s/internal/core/definition"
+	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
 	"github.com/mmuhlariholdings/tun3s/internal/core/explain"
 	"github.com/mmuhlariholdings/tun3s/internal/core/finding"
@@ -745,7 +746,7 @@ func (w *Workspace) Accept(s *Session, set *ProposalSet, id string, only []edit.
 		sel.R0, sel.C0 = min(sel.R0, x.Row), min(sel.C0, x.Col)
 		sel.R1, sel.C1 = max(sel.R1, x.Row), max(sel.C1, x.Col)
 	}
-	label := fmt.Sprintf("%s: accept proposal %s", p.Base().Title, pr.ID)
+	label := "accept proposal " + pr.ID
 	res, err := s.edit(p, sel, edit.Values(label, targets), false, "proposal "+set.ID+"/"+pr.ID)
 	if err != nil {
 		return EditResult{}, err
@@ -847,3 +848,65 @@ func (w *Workspace) Provenance(s *Session, img []byte) (map[def.ID]map[edit.Cell
 }
 
 func sameValue(a, b float64) bool { return math.Abs(a-b) <= 1e-6*math.Max(1, math.Abs(b)) }
+
+// AICount is how many changed cells hold accepted proposal values, where,
+// and from whom.
+type AICount struct {
+	Cells   int
+	Params  []string // titles, in definition order
+	Sources []string // e.g. "AI (model)", "tun3s's rules"
+	Sets    []string
+}
+
+// CountAI counts the cells in d's changes that are marked.
+func CountAI(d diff.Result, marks map[def.ID]map[edit.Cell]AIMark) AICount {
+	var c AICount
+	for _, ch := range d.Changes {
+		m := marks[ch.ID]
+		if len(m) == 0 {
+			continue
+		}
+		n := 0
+		if len(ch.CellDiffs) == 0 {
+			if mk, ok := m[edit.Cell{}]; ok {
+				n = 1
+				c.Sources, c.Sets = appendNew(c.Sources, mk.Source), appendNew(c.Sets, mk.Set)
+			}
+		}
+		for _, cd := range ch.CellDiffs {
+			if mk, ok := m[edit.Cell{Row: cd.Row, Col: cd.Col}]; ok {
+				n++
+				c.Sources, c.Sets = appendNew(c.Sources, mk.Source), appendNew(c.Sets, mk.Set)
+			}
+		}
+		if n > 0 {
+			c.Cells += n
+			c.Params = append(c.Params, ch.Title)
+		}
+	}
+	return c
+}
+
+// Summary is "3 cells in Ignition advance, from AI (model)", or "".
+func (c AICount) Summary() string {
+	if c.Cells == 0 {
+		return ""
+	}
+	return fmt.Sprintf("%s in %s, from %s", plural(c.Cells, "cell"), strings.Join(c.Params, ", "), strings.Join(c.Sources, " and "))
+}
+
+// Trailer is the revision trailer naming proposed changes (ADR-0024 §2):
+// AI-proposed when an AI made any of them, Proposed-by-rules when only
+// tun3s's rules did; "" when there are none.
+func (c AICount) Trailer() string {
+	if c.Cells == 0 {
+		return ""
+	}
+	name := "Proposed-by-rules"
+	for _, src := range c.Sources {
+		if strings.HasPrefix(src, "AI") {
+			name = "AI-proposed"
+		}
+	}
+	return name + ": " + c.Summary() + " (proposals " + strings.Join(c.Sets, ", ") + ")"
+}

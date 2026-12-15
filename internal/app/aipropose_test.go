@@ -104,3 +104,32 @@ func TestSaveAIProposals(t *testing.T) {
 		t.Errorf("%d sets saved", len(sets))
 	}
 }
+
+func TestTrailerAndExportCount(t *testing.T) {
+	w, s, l := trainingWorkspace(t, nil)
+	req, _ := w.PromptProposals(s, l)
+	set, err := w.SaveAIProposals(s, l, req, app.AIAnswer{Model: "fake-model", Text: `{"proposals":[{"parameter":"Ignition advance","cells":[{"row":7,"col":8,"value":18.5}],"reason":"1° less.","findings":["Knock"]}],"notes":""}`})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.Accept(s, set, "p1", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	rev, _, err := w.SaveRevision(s, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(rev.Body, "AI-proposed: 1 cell in Ignition advance, from AI (fake-model) (proposals "+set.ID+")") {
+		t.Errorf("message:\n%s\n%s", rev.Message, rev.Body)
+	}
+	plan, err := w.PrepareExport(s, t.TempDir()+"/out.bin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if plan.AI.Cells != 1 || plan.AI.Summary() != "1 cell in Ignition advance, from AI (fake-model)" {
+		t.Errorf("export count: %+v", plan.AI)
+	}
+	if (app.AICount{}).Trailer() != "" || (app.AICount{Cells: 2, Params: []string{"X"}, Sources: []string{"tun3s's rules"}, Sets: []string{"s"}}).Trailer() != "Proposed-by-rules: 2 cells in X, from tun3s's rules (proposals s)" {
+		t.Error("trailer forms")
+	}
+}
