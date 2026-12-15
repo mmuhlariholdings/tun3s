@@ -79,7 +79,8 @@ type Skip struct {
 type Result struct {
 	Findings []Finding
 	Skipped  []Skip
-	Pulls    int // full-throttle pulls found
+	Pulls    int      // full-throttle pulls found
+	PullSpan []Window // each pull, with the conditions at its highest rpm
 }
 
 // Input is a log as semantic channels (datalog.Semantic): "rpm", "load",
@@ -146,7 +147,13 @@ func Scan(in Input, th Thresholds) Result {
 		return Result{}
 	}
 	wot := s.fullThrottle()
-	s.res.Pulls = len(s.runs(wot, th.PullSecs))
+	pulls := s.runs(wot, th.PullSecs)
+	s.res.Pulls = len(pulls)
+	if rpm := s.ch("rpm"); rpm != nil {
+		s.res.PullSpan, _ = s.windows(pulls, func(i int) float64 { return nan0(rpm[i]) })
+	} else {
+		s.res.PullSpan, _ = s.windows(pulls, func(int) float64 { return 0 })
+	}
 	s.knock()
 	s.timing()
 	s.lean(wot)
@@ -576,6 +583,13 @@ func sev(severe bool) Severity {
 		return Severe
 	}
 	return Warn
+}
+
+func nan0(x float64) float64 {
+	if math.IsNaN(x) {
+		return 0
+	}
+	return x
 }
 
 func abs(x float64) float64 {

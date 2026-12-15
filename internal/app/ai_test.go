@@ -3,11 +3,14 @@ package app
 import (
 	"context"
 	"errors"
+	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 	"github.com/mmuhlariholdings/tun3s/internal/core/diff"
 	"github.com/mmuhlariholdings/tun3s/internal/core/edit"
+	"github.com/mmuhlariholdings/tun3s/internal/infra/logcsv"
 )
 
 type fakeExplainer struct{ got AIRequest }
@@ -180,5 +183,74 @@ func TestAIDisable(t *testing.T) {
 	}
 	if _, err := (AI{}).Disable(); !errors.Is(err, ErrNoAI) {
 		t.Errorf("no ports: %v", err)
+	}
+}
+
+func findingsLog(t *testing.T) *Log {
+	t.Helper()
+	f, err := logcsv.Load(filepath.Join("..", "..", "testdata", "fixtures", "synthetic-findings-log.csv"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := datalog.Profile{Name: "generic", Channels: map[string][]string{
+		"rpm": {"RPM"}, "load": {"Load"}, "throttle": {"Throttle"}, "boost_actual": {"Boost"},
+		"boost_target": {"Boost target"}, "wgdc": {"WGDC"}, "lambda": {"Lambda"}, "iat": {"IAT"},
+		"gear": {"Gear"}, "speed": {"Speed"}, "timing_cyl[n]": {"Timing cyl {n}"}, "knock_cyl[n]": {"Knock cyl {n}"},
+	}}
+	l, err := MapLog(f, []datalog.Profile{p}, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return l
+}
+
+func TestPromptLog(t *testing.T) {
+	l := findingsLog(t)
+	r := Findings(l)
+	s := open(t)
+	req := PromptLog(l, r, s, "Golf R")
+	p := req.Prompt
+	for _, want := range []string{
+		"Vehicle: Golf R", "Definition: Test", "Datalog: 25.9 s, 260 samples", "generic profile",
+		"rpm (RPM)", "lambda 0.8,", "wgdc max 60 %, lambda 0.8–0.95", "Pull 1: 0–11.9 s, gear 3, 2000–6760 rpm", "boost_target max 2000 hPa",
+		"most knock 2.5 ° on cylinder 3", "least timing 9.5 ° on cylinder 3",
+		"[severe] Lean at full throttle", "at 23–23.9 s (5600 rpm, load 100, gear 4)",
+		"Samples around \"Knock on cylinder 3\"", "time\trpm\tload\tthrottle\tgear\tknock_cyl[3]\tiat",
+		"- Fuelling: Fuel map\n- Boost: Boost limit\n", "What does this log show?",
+	} {
+		if !strings.Contains(p, want) {
+			t.Errorf("prompt lacks %q:\n%s", want, p)
+		}
+	}
+	if req.Title != "Troubleshoot this log" || req.System != aiLogSystem {
+		t.Errorf("title %q", req.Title)
+	}
+	if strings.Contains(p, "synthetic-findings-log") || strings.Contains(p, ".csv") || strings.Contains(p, "testdata") {
+		t.Errorf("the prompt names the file:\n%s", p)
+	}
+	// Bounded: no window sends more than maxWindowRows samples.
+	for _, block := range strings.Split(p, "Samples around")[1:] {
+		rows := 0
+		for _, line := range strings.Split(block, "\n")[2:] {
+			if line == "" {
+				break
+			}
+			rows++
+		}
+		if rows == 0 || rows > maxWindowRows {
+			t.Errorf("%d rows in a window", rows)
+		}
+	}
+
+	// A log on its own, with nothing found and nothing mapped.
+	l.Mapping = datalog.Mapping{}
+	req = PromptLog(l, Findings(l), nil, "")
+	for _, want := range []string{"No columns could be mapped", "Checks not run", "No full-throttle pulls", "found nothing"} {
+		if !strings.Contains(req.Prompt, want) {
+			t.Errorf("lacks %q:\n%s", want, req.Prompt)
+		}
+	}
+	if strings.Contains(req.Prompt, "Vehicle:") || strings.Contains(req.Prompt, "Definition:") {
+		t.Errorf("no session, no vehicle:\n%s", req.Prompt)
 	}
 }

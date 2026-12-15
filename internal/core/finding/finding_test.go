@@ -64,8 +64,8 @@ func TestCleanLogHasNoFindings(t *testing.T) {
 	if len(r.Skipped) != 0 {
 		t.Errorf("every check should run: %+v", r.Skipped)
 	}
-	if r.Pulls != 1 {
-		t.Errorf("pulls = %d", r.Pulls)
+	if r.Pulls != 1 || len(r.PullSpan) != 1 || r.PullSpan[0].From != 0 || r.PullSpan[0].To != 9.9 || r.PullSpan[0].RPM != 5960 {
+		t.Errorf("pulls = %d %+v", r.Pulls, r.PullSpan)
 	}
 }
 

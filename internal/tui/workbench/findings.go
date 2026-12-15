@@ -15,6 +15,7 @@ import (
 // viewer's overview bar, listed in the inspector, and stepped through with
 // f and F.
 type logFindings struct {
+	l       *app.Log
 	r       finding.Result
 	profile string // the mapping profile, or "" when none mapped the log
 	sel     int    // the finding f last jumped to; -1 before the first
@@ -38,7 +39,7 @@ func (s *Shell) findLog(f *datalog.Frame) *logFindings {
 	if l == nil {
 		l = &app.Log{Frame: f}
 	}
-	fd.r, fd.profile = app.Findings(l), l.Profile.Name
+	fd.l, fd.r, fd.profile = l, app.Findings(l), l.Profile.Name
 	if len(l.Mapping) == 0 {
 		fd.profile = ""
 	}
@@ -124,4 +125,19 @@ func inspectFindings(pn *pen, fd *logFindings) {
 		pn.line(plural(k, "check")+" not run: channels missing", fg(colDim))
 	}
 	pn.gap()
+}
+
+// troubleshootLogAI is AI → Troubleshoot this log: the open log's
+// summary, findings and samples around them, previewed in the AI tab.
+func (s *Shell) troubleshootLogAI() {
+	t := s.activeTab()
+	if t == nil || t.lv == nil || t.fd == nil || t.fd.l == nil {
+		s.toastInfo("Open a log first: Space f l opens one, then Space a l troubleshoots it.")
+		return
+	}
+	var sess *app.Session
+	if s.be != nil {
+		sess = s.be.s
+	}
+	s.openAI(app.PromptLog(t.fd.l, t.fd.r, sess, s.aiVehicle()))
 }

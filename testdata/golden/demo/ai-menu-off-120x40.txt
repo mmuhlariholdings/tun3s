@@ -4,8 +4,8 @@
 │  Category   Type   Changed ││ tun3s │ x  Copy a prompt: explain this change        │ ││ scalar · Scalars             │
 │ ▾ Scalars              1/7 ││ tune.b│ X  Copy a prompt: explain all changes        │ ││                              │
 │   # u8 raw                 ││       │ w  Copy a prompt: what is this parameter?    │ ││ Value     200                │
-│   # s8 raw                 ││ 3 chan╰──────────────────────────────────────────────╯ ││ Stock     200                │
-│   # u16 BE scaled        ● ││  # u16 BE scaled           1234.5 → 1300.0 hPa         ││                              │
+│   # s8 raw                 ││ 3 chan│ l  Copy a prompt: troubleshoot this log      │ ││ Stock     200                │
+│   # u16 BE scaled        ● ││  # u16╰──────────────────────────────────────────────╯ ││                              │
 │   # u16 LE offset          ││  ⚑ Mask 0x80               off → on                    ││ Limits                       │
 │   # s16 LE percent         ││  ▦ Embedded axes 8x8       2/64 cells · max +1.0 hPa   ││ Range     0 – 255            │
 │   # u32 LE raw             ││                                                        ││                              │

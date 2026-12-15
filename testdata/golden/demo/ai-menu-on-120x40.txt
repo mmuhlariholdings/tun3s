@@ -3,12 +3,12 @@
 │ / filter                   ││       │ x  Explain this change (AI)           │        ││ u8 raw                       │
 │  Category   Type   Changed ││ tun3s │ X  Explain all changes (AI)           │        ││ scalar · Scalars             │
 │ ▾ Scalars              1/7 ││ tune.b│ w  What is this parameter? (AI)       │        ││                              │
-│   # u8 raw                 ││       │ m  Change the AI model…               │        ││ Value     200                │
-│   # s8 raw                 ││ 3 chan│ k  Replace the AI key…                │        ││ Stock     200                │
-│   # u16 BE scaled        ● ││  # u16│ t  Test the AI connection             │        ││                              │
-│   # u16 LE offset          ││  ⚑ Mas│ d  Turn off AI and delete the key…    │        ││ Limits                       │
-│   # s16 LE percent         ││  ▦ Emb╰───────────────────────────────────────╯0 hPa   ││ Range     0 – 255            │
-│   # u32 LE raw             ││                                                        ││                              │
+│   # u8 raw                 ││       │ l  Troubleshoot this log (AI)         │        ││ Value     200                │
+│   # s8 raw                 ││ 3 chan│ m  Change the AI model…               │        ││ Stock     200                │
+│   # u16 BE scaled        ● ││  # u16│ k  Replace the AI key…                │        ││                              │
+│   # u16 LE offset          ││  ⚑ Mas│ t  Test the AI connection             │        ││ Limits                       │
+│   # s16 LE percent         ││  ▦ Emb│ d  Turn off AI and delete the key…    │0 hPa   ││ Range     0 – 255            │
+│   # u32 LE raw             ││       ╰───────────────────────────────────────╯        ││                              │
 │   # float32 LE             ││ Getting around                                         ││ Definition                   │
 │ ▾ Read-only              1 ││  Enter   open the selected change                      ││ ID        xdf:0x1001         │
 │   # Non-monotonic          ││  Ctrl+P  find any parameter or command                 ││ Address   0x000100           │

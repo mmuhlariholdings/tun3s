@@ -4,8 +4,8 @@
 │ Category  Type  Changed  ││ tu│ x  Copy a prompt: explain this change        │
 │ ▾ Scalars            1/7 ││ tu│ X  Copy a prompt: explain all changes        │
 │   # u8 raw               ││   │ w  Copy a prompt: what is this parameter?    │
-│   # s8 raw               ││ 3 ╰──────────────────────────────────────────────╯
-│   # u16 BE scaled      ● ││  # u16 BE scaled     1234.5 → 1300.0 hPa         │
+│   # s8 raw               ││ 3 │ l  Copy a prompt: troubleshoot this log      │
+│   # u16 BE scaled      ● ││  #╰──────────────────────────────────────────────╯
 │   # u16 LE offset        ││  ⚑ Mask 0x80         off → on                    │
 │   # s16 LE percent       ││  ▦ Embedded axes 8x8 2/64 cells · max +1.0 hPa   │
 │   # u32 LE raw           ││                                                  │

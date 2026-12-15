@@ -3,12 +3,12 @@
 │ / filter                 ││         │ x  Explain this change (AI)           ││
 │ Category  Type  Changed  ││ tun3s sy│ X  Explain all changes (AI)           ││
 │ ▾ Scalars            1/7 ││ tune.bin│ w  What is this parameter? (AI)       ││
-│   # u8 raw               ││         │ m  Change the AI model…               ││
-│   # s8 raw               ││ 3 change│ k  Replace the AI key…                ││
-│   # u16 BE scaled      ● ││  # u16 B│ t  Test the AI connection             ││
-│   # u16 LE offset        ││  ⚑ Mask │ d  Turn off AI and delete the key…    ││
-│   # s16 LE percent       ││  ▦ Embed╰───────────────────────────────────────╯│
-│   # u32 LE raw           ││                                                  │
+│   # u8 raw               ││         │ l  Troubleshoot this log (AI)         ││
+│   # s8 raw               ││ 3 change│ m  Change the AI model…               ││
+│   # u16 BE scaled      ● ││  # u16 B│ k  Replace the AI key…                ││
+│   # u16 LE offset        ││  ⚑ Mask │ t  Test the AI connection             ││
+│   # s16 LE percent       ││  ▦ Embed│ d  Turn off AI and delete the key…    ││
+│   # u32 LE raw           ││         ╰───────────────────────────────────────╯│
 │   # float32 LE           ││ Getting around                                   │
 │ ▾ Read-only            1 ││  Enter   open the selected change                │
 │   # Non-monotonic        ││  Ctrl+P  find any parameter or command           │
