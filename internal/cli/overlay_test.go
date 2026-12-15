@@ -80,3 +80,28 @@ func TestImportLogAndOverlay(t *testing.T) {
 		t.Errorf("dwell: %d\n%s", code, out)
 	}
 }
+
+func TestLogFindings(t *testing.T) {
+	opts := wsOpts(t, WithLogLoader(logcsv.Load))
+	findLog := filepath.Join("..", "..", "testdata", "fixtures", "synthetic-findings-log.csv")
+	code, out, errOut := runWith(t, opts, "log", findLog, "--findings")
+	if code != 0 {
+		t.Fatalf("%d %s", code, errOut)
+	}
+	for _, want := range []string{"2 full-throttle pulls", "generic profile", "Knock on cylinder 3", "Boost under target", "Wheelspin", "Lean at full throttle", "doesn't judge whether a tune is safe"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("lacks %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "Not checked") {
+		t.Errorf("every check should run:\n%s", out)
+	}
+	// The plain overlay log has few channels: most checks are skipped.
+	code, out, _ = runWith(t, opts, "log", fixLog, "--findings")
+	if code != 0 || !strings.Contains(out, "No findings") || !strings.Contains(out, "Not checked:") || !strings.Contains(out, "knock: needs") {
+		t.Errorf("sparse log: %d\n%s", code, out)
+	}
+	if code, _, errOut := runWith(t, opts, "log", findLog, "--findings", "--profile", "nope"); code == 0 || !strings.Contains(errOut, "nope") {
+		t.Errorf("unknown profile: %d %q", code, errOut)
+	}
+}

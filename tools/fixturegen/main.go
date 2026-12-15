@@ -46,6 +46,7 @@ const (
 	BinFile      = "synthetic.bin"
 	ExpectedFile = "synthetic.expected.json"
 	LogFile      = "synthetic-log.csv"
+	FindingsFile = "synthetic-findings-log.csv"
 )
 
 const binSize = 0x1000
@@ -118,6 +119,7 @@ func generate() (map[string][]byte, error) {
 		BinFile:      g.bin,
 		ExpectedFile: append(exp, '\n'),
 		LogFile:      logCSV(),
+		FindingsFile: findingsCSV(),
 	}, nil
 }
 
@@ -451,6 +453,69 @@ func logCSV() []byte {
 		boost := 1000 + 12*i
 		gear := 3
 		fmt.Fprintf(&b, "%.1f,%d,%d,%d,%d\n", t, rpm, load, boost, gear)
+	}
+	return []byte(b.String())
+}
+
+// findingsCSV is a 10 Hz log of two full-throttle pulls, in 3rd and 4th
+// gear with a lift between, that shows every kind of log finding once
+// (core/finding, M10): wheelspin, knock and timing pulled on cylinder 3,
+// boost under target with the wastegate at its limit, boost over target,
+// a lean mixture, and intake air heating up across the pulls. Column names
+// follow the generic profile.
+func findingsCSV() []byte {
+	var b strings.Builder
+	b.WriteString("Time (s),RPM,Load (%),Throttle (%),Boost (hPa),Boost target (hPa),WGDC (%),Lambda,IAT (°C),Gear,Speed (km/h)")
+	for c := 1; c <= 4; c++ {
+		fmt.Fprintf(&b, ",Timing cyl %d (°)", c)
+	}
+	for c := 1; c <= 4; c++ {
+		fmt.Fprintf(&b, ",Knock cyl %d (°)", c)
+	}
+	b.WriteString("\n")
+	const pullLen, liftLen = 120, 20
+	in := func(k, lo, hi int) bool { return k >= lo && k <= hi }
+	i := 0
+	row := func(rpm, load, thr, boost, target, wgdc, lambda float64, gear int, ratio float64, timing [4]float64, knock [4]float64) {
+		iat := 30 + 0.12*float64(i)
+		fmt.Fprintf(&b, "%.1f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f,%.2f,%.1f,%d,%.1f", float64(i)/10, rpm, load, thr, boost, target, wgdc, lambda, iat, gear, rpm/ratio)
+		for _, t := range timing {
+			fmt.Fprintf(&b, ",%.1f", t)
+		}
+		for _, k := range knock {
+			fmt.Fprintf(&b, ",%.1f", k)
+		}
+		b.WriteString("\n")
+		i++
+	}
+	even := [4]float64{12, 12, 12, 12}
+	for pull, gear := range []int{3, 4} {
+		ratio := 50.0 - 10*float64(pull)
+		for k := range pullLen {
+			rpm := 2000 + 40*float64(k)
+			boost, wgdc, lambda := 2000.0, 60.0, 0.80
+			timing, knock := even, [4]float64{}
+			speedRPM := rpm // road speed follows the rpm before any flare
+			switch {
+			case pull == 0 && in(k, 10, 14): // wheelspin: rpm flares, speed doesn't
+				rpm += 900
+			case pull == 0 && in(k, 60, 64): // knock on cylinder 3
+				timing[2], knock[2] = 9.5, -2.5
+			case pull == 0 && in(k, 80, 99): // boost under, wastegate maxed
+				boost, wgdc = 1700, 98
+			case pull == 1 && in(k, 20, 24): // boost over
+				boost = 2240
+			case pull == 1 && in(k, 90, 99): // lean
+				lambda = 0.95
+			}
+			load := math.Min(100, 40+float64(k))
+			row(rpm, load, 100, boost, 2000, wgdc, lambda, gear, ratio*rpm/speedRPM, timing, knock)
+		}
+		if pull == 0 {
+			for range liftLen {
+				row(2500, 20, 5, 1000, 1000, 10, 1.0, 4, 40, even, [4]float64{})
+			}
+		}
 	}
 	return []byte(b.String())
 }
