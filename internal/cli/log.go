@@ -84,7 +84,7 @@ wheelspin. The checks run offline on the channels a mapping profile finds
 listed as skipped. The thresholds are starting points, not limits for your
 engine, and tun3s doesn't judge whether a tune is safe.`,
 		Example: "  tun3s log pulls.csv\n  tun3s log pulls.csv --findings --profile mhd",
-		Args: cobra.ExactArgs(1),
+		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if cfg.loadLog == nil {
 				return errors.New("log import is not available in this build")

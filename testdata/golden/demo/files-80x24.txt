@@ -5,10 +5,10 @@
 │ │ › ▏type to filter, or a path                                 known types │ │
 │ │──────────────────────────────────────────────────────────────────────────│ │
 │ │ ↰ ..                                                                     │ │
+│ │ · synthetic-findings-log.csv                                       21 KB │ │
 │ │ · synthetic-log.csv                                                 1 KB │ │
 │ │ · synthetic.bin                                                     4 KB │ │
 │ │ · synthetic.xdf                                                    11 KB │ │
-│ │                                                                          │ │
 │ │                                                                          │ │
 │ │                                                                          │ │
 │ │                                                                          │ │

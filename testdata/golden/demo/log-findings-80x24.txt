@@ -1,0 +1,24 @@
+ tun3s  File  Edit  View  Table  Learn  AI  Help        tun3s synthetic fixture
+╭ ∿ synthetic-findings-log.csv ────────────────────────────────────────────────╮
+│                                                                              │
+│  Stacked  Overlay                                            whole log · 26s │
+│                                                                              │
+│ ● RPM  5600                                                                  │
+│    6950                ⢀⣀⣀⣀⣀⡤⠤⠤⠤⠤⠖⠒⠒⠒⠒⠋⢹                    ⢀⣀⣀⣀⣀⡤⠤⠤⠤⠤⠖⠒⠒⠒⠚⠉ │
+│    1810 ⣀⡤⠴⠲⠤⠤⠖⠒⠒⠒⠒⠋⠉⠉⠉⠉               ⠸⠤⠤⠤⠤⢤⣀⡤⠤⠤⠤⠴⠒⠒⠒⠒⠚⠉⠉⠉⠉⠉       │        │
+│ ● Boost  2000 hPa                                                            │
+│    2290 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⣄⣀⣀⣀⣀⡤⠤⠤⠤⠤⢤    ⢠⠤⠤⠤⠤⠤⠏⠧⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ │
+│     950                                ⢸⣀⣀⣀⣀⣸                       │        │
+│ ● Load  100 %                                                                │
+│     103      ⣀⣀⣀⣠⠤⠤⠴⠒⠒⠒⠋⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⢹          ⣀⣀⣀⡤⠤⠤⠴⠒⠒⠚⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉ │
+│      17 ⠒⠒⠋⠉⠉⠁                         ⢸⣀⣀⣀⣀⣰⠒⠚⠉⠉⠉⠁                 │        │
+│ ● Lambda  0.95                                                               │
+│    1.01                                ⢰⠒⠒⠒⠒⢲                       │        │
+│                                        ⢸    ⢸                       ⡏⠉⠉⡇     │
+│                                        ⢸    ⢸                       ⡇  ⡇     │
+│    0.79 ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤╭───────────────────────────────────────────────────╮│
+│         ╵0s          ╵5s│ 1 of 8 · Lean at full throttle: Lambda up to 0.95 ││
+│ log     ━━▀▀━━━━━━━━━━━▀│ at full throttle, leaner than 0.9, once.          ││
+╰─────────────────────────╰───────────────────────────────────────────────────╯╯
+ LOG  synthetic-findings-log.csv › 23.0s   RPM 5600        tune.bin ● 3 · saved
+ h l cursor   + - zoom   f F findings   0 fit   j k channel   c channels

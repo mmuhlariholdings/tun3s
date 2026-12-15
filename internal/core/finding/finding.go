@@ -121,13 +121,13 @@ func Defaults() Thresholds {
 		BoostOverPct: 8, BoostOverSev: 15,
 		BoostUnderSecs: 0.5, BoostOverSecs: 0.3,
 		BoostActive: 0.5,
-		WGDCMax: 95, WGDCSecs: 0.5,
+		WGDCMax:     95, WGDCSecs: 0.5,
 		LeanLambda: 0.90, LeanSevere: 0.95, LeanSecs: 0.3,
 		WOT: 80, WOTLoad: 0.8, PullSecs: 1,
 		IATHigh: 60, IATSevere: 70, IATRise: 10,
 		SpinRatio: 1.15, SpinSecs: 0.2, SpinSpeed: 5,
 		MergeSecs: 0.3,
-		Stoich: 14.7,
+		Stoich:    14.7,
 	}
 }
 

@@ -1,28 +1,28 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
-│ / filter                   ││                                                        ││ Cursor  0:08.8               │
-│  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ ● Engine speed      1478 rpm │
-│   ▦ Wastegate duty base    ││                                                        ││ ● Boost actual      1018 hPa │
-│   ▦ Wastegate P gain       ││ ● Engine speed 1478 rpm  ● Boost actual 1018 hPa  …    ││ ● Accelerator pedal     25 % │
-│ ▾ Fuel                 1/4 ││    7148      │                                         ││ ● Lambda actual      1.002 λ │
-│   ▦ Lambda target        ● ││              │            ⣿⠉⢩⠟⢻⣹        ⢸⠉⠉⠉⠉⢹         ││                              │
-│   ▦ Injector dead time     ││              │            ⣿ ⢸ ⠘⣿        ⢸    ⢸         ││ Window · Engine speed        │
-│   ▦ Fuel pressure target   ││              │            ⣿ ⢸  ⣿        ⢸    ⢸         ││ Min       808 rpm            │
-│   # Injector flow rate     ││              │            ⣿ ⡏ ⢸⣿        ⢸    ⢸         ││ Max       6904 rpm           │
-│ ▾ Ignition             1/5 ││              │            ⣿ ⡇ ⢸⣿        ⢸    ⢸         ││ Mean      2122 rpm           │
-│   ▦ Ignition timing main ● ││              │            ⣿ ⡇ ⡼⢹        ⢸    ⢸         ││ Span      1:15.0             │
-│   ▦ Ignition timing cold   ││              │            ⣿ ⡇ ⡇⢸        ⢸    ⢸         ││                              │
-│   ▦ Knock retard limit     ││              │            ⣿ ⡇⢀⡇⢸        ⢸    ⢸         ││ Log                          │
-│   # Knock sensitivity      ││              │            ⣿ ⡇⢸ ⢸⣆       ⢸    ⢸         ││ File      3rd-gear-pull.csv  │
-│   ⚑ Knock adaptation       ││              │            ⣿ ⡇⢸ ⢸⢸       ⢸    ⢸         ││ Samples   1501               │
-│ ▾ Torque               1/4 ││              │            ⣿ ⡇⡏ ⢸⣘⡆      ⢸    ⢸         ││ Length    75.0 s             │
-│   ▦ Torque limit (drive…   ││              │            ⣿ ⡇⡇ ⢸⢸⢧      ⢸    ⢸         ││ Rate      20 Hz              │
-│   ▦ Torque request map     ││              │            ⣿ ⣿⠁ ⢸⢸⢸⡀     ⢸    ⢸         ││ Channels  14                 │
-│   # Throttle response    ● ││              │            ⣿⢀⣿  ⢸⢸ ⡇     ⢸    ⢸         ││                              │
-│   ⚑ Rev-matching on dow…   ││              │            ⣿⢸⡏  ⢸⢸ ⢹     ⢸    ⢸         ││                              │
-│ ▾ Idle                   3 ││              │            ⣿⢸⡇  ⢸⢸ ⠘⡆    ⢸    ⢸         ││                              │
-│   ▦ Idle speed target      ││              │            ⣿⢸⠁  ⢸⢸  ⢹    ⢸    ⢸         ││                              │
-│   # Idle speed (warm)      ││              │            ⣿⣸   ⢸⢸  ⠈⡇   ⢸    ⢸         ││                              │
+│ / filter                   ││                                                        ││ Findings                     │
+│  Category   Type   Changed ││  Stacked  Overlay                     whole log · 1:15 ││ None: no mapping profile     │
+│   ▦ Wastegate duty base    ││                                                        ││ matched this log's columns.  │
+│   ▦ Wastegate P gain       ││ ● Engine speed 1478 rpm  ● Boost actual 1018 hPa  …    ││ 8 checks not run: channels…  │
+│ ▾ Fuel                 1/4 ││    7148      │                                         ││                              │
+│   ▦ Lambda target        ● ││              │            ⣿⠉⢩⠟⢻⣹        ⢸⠉⠉⠉⠉⢹         ││ Cursor  0:08.8               │
+│   ▦ Injector dead time     ││              │            ⣿ ⢸ ⠘⣿        ⢸    ⢸         ││ ● Engine speed      1478 rpm │
+│   ▦ Fuel pressure target   ││              │            ⣿ ⢸  ⣿        ⢸    ⢸         ││ ● Boost actual      1018 hPa │
+│   # Injector flow rate     ││              │            ⣿ ⡏ ⢸⣿        ⢸    ⢸         ││ ● Accelerator pedal     25 % │
+│ ▾ Ignition             1/5 ││              │            ⣿ ⡇ ⢸⣿        ⢸    ⢸         ││ ● Lambda actual      1.002 λ │
+│   ▦ Ignition timing main ● ││              │            ⣿ ⡇ ⡼⢹        ⢸    ⢸         ││                              │
+│   ▦ Ignition timing cold   ││              │            ⣿ ⡇ ⡇⢸        ⢸    ⢸         ││ Window · Engine speed        │
+│   ▦ Knock retard limit     ││              │            ⣿ ⡇⢀⡇⢸        ⢸    ⢸         ││ Min       808 rpm            │
+│   # Knock sensitivity      ││              │            ⣿ ⡇⢸ ⢸⣆       ⢸    ⢸         ││ Max       6904 rpm           │
+│   ⚑ Knock adaptation       ││              │            ⣿ ⡇⢸ ⢸⢸       ⢸    ⢸         ││ Mean      2122 rpm           │
+│ ▾ Torque               1/4 ││              │            ⣿ ⡇⡏ ⢸⣘⡆      ⢸    ⢸         ││ Span      1:15.0             │
+│   ▦ Torque limit (drive…   ││              │            ⣿ ⡇⡇ ⢸⢸⢧      ⢸    ⢸         ││                              │
+│   ▦ Torque request map     ││              │            ⣿ ⣿⠁ ⢸⢸⢸⡀     ⢸    ⢸         ││ Log                          │
+│   # Throttle response    ● ││              │            ⣿⢀⣿  ⢸⢸ ⡇     ⢸    ⢸         ││ File      3rd-gear-pull.csv  │
+│   ⚑ Rev-matching on dow…   ││              │            ⣿⢸⡏  ⢸⢸ ⢹     ⢸    ⢸         ││ Samples   1501               │
+│ ▾ Idle                   3 ││              │            ⣿⢸⡇  ⢸⢸ ⠘⡆    ⢸    ⢸         ││ Length    75.0 s             │
+│   ▦ Idle speed target      ││              │            ⣿⢸⠁  ⢸⢸  ⢹    ⢸    ⢸         ││ Rate      20 Hz              │
+│   # Idle speed (warm)      ││              │            ⣿⣸   ⢸⢸  ⠈⡇   ⢸    ⢸         ││ Channels  14                 │
 │   ⚑ Cold-start idle rai…   ││              │  ⣠   ⡄     ⡟⣿   ⢸⢸   ⢹⡀  ⢸    ⢸         ││                              │
 │ ▾ Limits               3/8 ││              ⣰⢦⢠⢿ ⡴⣾⡇  ⡖⡆ ⣷⢻   ⢸⢸    ⢳  ⢸    ⢸         ││                              │
 │   # Rev limiter          ● ││         ⡿⢿⠿⠿⢿⣿⠿⣿⢿⢿⢿⠿⡿⢿⢿⡿⣿⣿⡿⢿   ⢸⣿⠿⡿⠿⠿⠿⢿⢿⠿    ⠸⠿⢿⠿⡿⡿⠿⠿⠿ ││                              │

@@ -47,3 +47,13 @@ func MapLog(f *datalog.Frame, ps []datalog.Profile, name string) (*Log, error) {
 	}
 	return &Log{Name: f.Name, Frame: f, Profile: p, Mapping: p.Map(f, nil)}, nil
 }
+
+// MapFrame maps a log with the workspace's profile and channel overrides,
+// as OpenLog does for an imported log.
+func (w *Workspace) MapFrame(f *datalog.Frame) (*Log, error) {
+	p, err := w.profileFor(f, "")
+	if err != nil {
+		return nil, err
+	}
+	return &Log{Name: f.Name, Frame: f, Profile: p, Mapping: p.Map(f, w.Config.Channels)}, nil
+}

@@ -10,6 +10,7 @@ import (
 	"github.com/rivo/tview"
 
 	"github.com/mmuhlariholdings/tun3s/internal/app"
+	"github.com/mmuhlariholdings/tun3s/internal/core/datalog"
 )
 
 // Settings configure the workbench: the config.yaml settings, and how to
@@ -19,6 +20,9 @@ type Settings struct {
 	SaveUI func(app.UI) error // nil: the choice lasts for the session
 	Host   *Host              // opens files from disk; nil turns that off
 	AI     app.AI             // AI explanations (ADR-0018); empty: not available
+	// Profiles maps log columns for findings outside a workspace; nil
+	// leaves such logs without findings.
+	Profiles func() ([]datalog.Profile, error)
 }
 
 // CheckSettings lists problems in the settings. The workbench ignores the

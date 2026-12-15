@@ -67,6 +67,7 @@ func (s *Shell) drawInspector(screen tcell.Screen, r rect) {
 	if s.focus == focusMain {
 		if t := s.activeTab(); t != nil {
 			if t.lv != nil {
+				inspectFindings(pn, t.fd)
 				inspectLogView(pn, t.lv)
 				return
 			}

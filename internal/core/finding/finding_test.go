@@ -235,9 +235,9 @@ func TestNaNAndShortChannels(t *testing.T) {
 
 func TestOrderAndSummary(t *testing.T) {
 	in := pull(100)
-	set(in, "lambda", 80, 89, 0.93)          // warn
-	set(in, cyl("knock", 1), 50, 54, -4)      // severe
-	set(in, "boost_actual", 20, 24, 2400)    // severe
+	set(in, "lambda", 80, 89, 0.93)       // warn
+	set(in, cyl("knock", 1), 50, 54, -4)  // severe
+	set(in, "boost_actual", 20, 24, 2400) // severe
 	r := Scan(in, Defaults())
 	if len(r.Findings) != 3 || r.Findings[0].Severity != Severe || r.Findings[2].Severity != Warn {
 		t.Fatalf("order: %+v", r.Findings)

@@ -55,6 +55,7 @@ type tab struct {
 	p  *Param
 	ed *tableEditor
 	lv *logview.View // for logs
+	fd *logFindings  // the log's findings (findings.go)
 	hx *hexView      // the parameter's bytes (Space v h)
 	rv *revView      // the revision history (Space f r)
 	lc *learnView    // the help centre (Space l c)
@@ -204,6 +205,8 @@ func (s *Shell) open(p *Param) {
 		t.ed = newTableEditor(p)
 	case KindLog:
 		t.lv = logview.New(p.Log)
+		t.fd = s.findLog(p.Log)
+		t.lv.Marks = t.fd.marks()
 	default:
 	}
 	s.tabs = append(s.tabs, t)
@@ -481,6 +484,8 @@ func (s *Shell) dispatch(ev *tcell.EventKey) {
 			used = s.diffKey(t.df, ev)
 		case t.ed != nil:
 			used, msg = t.ed.handleKey(ev)
+		case t.lv != nil && !t.lv.Picking && (isRune(ev, 'f') || isRune(ev, 'F')):
+			used, msg = true, t.fd.jump(t.lv, ev.Rune() == 'f')
 		case t.lv != nil:
 			used, msg = t.lv.HandleKey(ev)
 		case t.hx != nil:
@@ -1207,7 +1212,11 @@ func (s *Shell) keyHints() [][2]string {
 			if t.lv.Picking {
 				return t.lv.Hints()
 			}
-			return append(t.lv.Hints(), [][2]string{{"z", "zoom"}, {"Esc", "list"}, {"Space", "menu"}, {"?", "keys"}}...)
+			hints := t.lv.Hints()
+			if t.fd != nil && len(t.fd.r.Findings) > 0 {
+				hints = append(hints[:2:2], append([][2]string{{"f F", "findings"}}, hints[2:]...)...)
+			}
+			return append(hints, [][2]string{{"z", "zoom"}, {"Esc", "list"}, {"Space", "menu"}, {"?", "keys"}}...)
 		}
 		hints := [][2]string{{"Esc", "list"}, {"{ }", "tabs"}, {"x", "close"}}
 		switch {

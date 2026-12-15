@@ -1,28 +1,28 @@
  tun3s  File  Edit  View  Table  Learn  AI  Help                                                               Demo car
 ╭ Parameters ──────────── 29 ╮╭ ∿ 3rd gear pull ───────────────────────────────────────╮╭ Inspector ───────────────────╮
-│ / filter                  ╭─ Channels ───────────────────────────────────────── 4 shown ─╮rsor  0:00.0               │
-│  Category   Type   Changed│ › search channels                                            │Engine speed       825 rpm │
-│   ▦ Wastegate duty base   │──────────────────────────────────────────────────────────────│Boost actual      1010 hPa │
-│   ▦ Wastegate P gain      │ ● Engine speed                                808 – 6904 rpm │Accelerator pedal      0 % │
-│ ▾ Fuel                 1/4│ ○ Vehicle speed                                 0 – 128 km/h │Lambda actual      0.996 λ │
-│   ▦ Lambda target        ●│ ○ Gear                                                 0 – 4 │                           │
-│   ▦ Injector dead time    │ ● Accelerator pedal                                0 – 100 % │ndow · Engine speed        │
-│   ▦ Fuel pressure target  │ ○ Throttle angle                                4.0 – 96.0 % │n       808 rpm            │
-│   # Injector flow rate    │ ○ Boost target                               1013 – 2263 hPa │x       6904 rpm           │
-│ ▾ Ignition             1/5│ ● Boost actual                               1007 – 2268 hPa │an      2122 rpm           │
-│   ▦ Ignition timing main ●│ ○ Wastegate duty                               12.0 – 92.0 % │an      1:15.0             │
-│   ▦ Ignition timing cold  │ ○ Lambda target                              0.820 – 1.000 λ │                           │
-│   ▦ Knock retard limit    │ ● Lambda actual                              0.810 – 1.600 λ │g                          │
-│   # Knock sensitivity     │ ○ Ignition timing cyl 1                        11.7 – 32.4 ° │le      3rd-gear-pull.csv  │
-│   ⚑ Knock adaptation      │ ○ Knock retard cyl 1                            -2.2 – 0.0 ° │mples   1501               │
-│ ▾ Torque               1/4│ ○ Intake air temp                             31.0 – 37.0 °C │ngth    75.0 s             │
-│   ▦ Torque limit (drive…  │ ○ Coolant temp                                88.0 – 92.0 °C │te      20 Hz              │
-│   ▦ Torque request map    ╰─ Space shows or hides · Esc done ────────────────────────────╯annels  14                 │
-│   # Throttle response    ● ││     104 │                 ⢰⠒⠒⠒⠒⢲                       ││                              │
-│   ⚑ Rev-matching on dow…   ││         │                 ⢸    ⢸                       ││                              │
-│ ▾ Idle                   3 ││         │                 ⢸    ⠘⢲                      ││                              │
-│   ▦ Idle speed target      ││         │                 ⣸     ⢸                      ││                              │
-│   # Idle speed (warm)      ││         │   ⢰⠚⠙⠦⣄⡴⠋⠓⢦⣠⠴⠋⠳⢤⡇     ⢸                      ││                              │
+│ / filter                  ╭─ Channels ───────────────────────────────────────── 4 shown ─╮ndings                     │
+│  Category   Type   Changed│ › search channels                                            │ne: no mapping profile     │
+│   ▦ Wastegate duty base   │──────────────────────────────────────────────────────────────│tched this log's columns.  │
+│   ▦ Wastegate P gain      │ ● Engine speed                                808 – 6904 rpm │checks not run: channels…  │
+│ ▾ Fuel                 1/4│ ○ Vehicle speed                                 0 – 128 km/h │                           │
+│   ▦ Lambda target        ●│ ○ Gear                                                 0 – 4 │rsor  0:00.0               │
+│   ▦ Injector dead time    │ ● Accelerator pedal                                0 – 100 % │Engine speed       825 rpm │
+│   ▦ Fuel pressure target  │ ○ Throttle angle                                4.0 – 96.0 % │Boost actual      1010 hPa │
+│   # Injector flow rate    │ ○ Boost target                               1013 – 2263 hPa │Accelerator pedal      0 % │
+│ ▾ Ignition             1/5│ ● Boost actual                               1007 – 2268 hPa │Lambda actual      0.996 λ │
+│   ▦ Ignition timing main ●│ ○ Wastegate duty                               12.0 – 92.0 % │                           │
+│   ▦ Ignition timing cold  │ ○ Lambda target                              0.820 – 1.000 λ │ndow · Engine speed        │
+│   ▦ Knock retard limit    │ ● Lambda actual                              0.810 – 1.600 λ │n       808 rpm            │
+│   # Knock sensitivity     │ ○ Ignition timing cyl 1                        11.7 – 32.4 ° │x       6904 rpm           │
+│   ⚑ Knock adaptation      │ ○ Knock retard cyl 1                            -2.2 – 0.0 ° │an      2122 rpm           │
+│ ▾ Torque               1/4│ ○ Intake air temp                             31.0 – 37.0 °C │an      1:15.0             │
+│   ▦ Torque limit (drive…  │ ○ Coolant temp                                88.0 – 92.0 °C │                           │
+│   ▦ Torque request map    ╰─ Space shows or hides · Esc done ────────────────────────────╯g                          │
+│   # Throttle response    ● ││     104 │                 ⢰⠒⠒⠒⠒⢲                       ││ File      3rd-gear-pull.csv  │
+│   ⚑ Rev-matching on dow…   ││         │                 ⢸    ⢸                       ││ Samples   1501               │
+│ ▾ Idle                   3 ││         │                 ⢸    ⠘⢲                      ││ Length    75.0 s             │
+│   ▦ Idle speed target      ││         │                 ⣸     ⢸                      ││ Rate      20 Hz              │
+│   # Idle speed (warm)      ││         │   ⢰⠚⠙⠦⣄⡴⠋⠓⢦⣠⠴⠋⠳⢤⡇     ⢸                      ││ Channels  14                 │
 │   ⚑ Cold-start idle rai…   ││      -4 ⠤⠤⠤⠤⠼             ⠇     ⠈⠙⠒⠒⠒⠒⠒⠲⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ ││                              │
 │ ▾ Limits               3/8 ││ ● Lambda actual  0.996 λ                               ││                              │
 │   # Rev limiter          ● ││   1.632 │                 ⡆             ⢰⠒⠒⠒⠒⢲         ││                              │

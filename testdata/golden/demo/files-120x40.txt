@@ -11,10 +11,10 @@
 │   ▦ Lambda target   │ › ▏type to filter, or a path                                 known types │• • • •              │
 │   ▦ Injector dead ti│──────────────────────────────────────────────────────────────────────────│• • • •              │
 │   ▦ Fuel pressure ta│ ↰ ..                                                                     │                     │
-│   # Injector flow ra│ · synthetic-log.csv                                                 1 KB │                     │
-│ ▾ Ignition          │ · synthetic.bin                                                     4 KB │                     │
-│   ▦ Ignition timing │ · synthetic.xdf                                                    11 KB │  8×8                │
-│   ▦ Ignition timing │                                                                          │  1028 – 2434 hPa    │
+│   # Injector flow ra│ · synthetic-findings-log.csv                                       21 KB │                     │
+│ ▾ Ignition          │ · synthetic-log.csv                                                 1 KB │                     │
+│   ▦ Ignition timing │ · synthetic.bin                                                     4 KB │  8×8                │
+│   ▦ Ignition timing │ · synthetic.xdf                                                    11 KB │  1028 – 2434 hPa    │
 │   ▦ Knock retard lim│                                                                          │  16 of 64 cells     │
 │   # Knock sensitivit│                                                                          │  +71 hPa            │
 │   ⚑ Knock adaptation│                                                                          │  514 – 3545 hPa     │
