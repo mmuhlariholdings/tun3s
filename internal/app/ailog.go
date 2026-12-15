@@ -118,9 +118,14 @@ func unitIn(u string) string {
 
 // pullStats are the channels summarised per pull, with how.
 var pullStats = []struct{ sem, how string }{
-	{"boost_target", "max"}, {"boost_actual", "max"}, {"wgdc", "max"},
-	{"lambda", "range"}, {"afr", "range"}, {"iat", "range"},
-	{"timing", "range"}, {"knock", "absmax"},
+	{"boost_target", "max"},
+	{"boost_actual", "max"},
+	{"wgdc", "max"},
+	{"lambda", "range"},
+	{"afr", "range"},
+	{"iat", "range"},
+	{"timing", "range"},
+	{"knock", "absmax"},
 }
 
 // writePulls summarises each full-throttle pull.
