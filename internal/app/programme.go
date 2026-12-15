@@ -704,3 +704,40 @@ func (w *Workspace) saveRun(r *Run, message string) error {
 	}
 	return nil
 }
+
+// GuardFamily is a family the guardrails cover: its name in config.yaml
+// and on the command line, and the unit its limits are shown in.
+type GuardFamily struct {
+	Name   string
+	Family explain.Family
+	Unit   string
+}
+
+// GuardFamilies are the families proposals may touch, in display order.
+var GuardFamilies = []GuardFamily{
+	{"ignition", explain.Ignition, "°"},
+	{"fuel", explain.Fuel, ""},
+	{"boost", explain.Boost, "hPa"},
+	{"torque", explain.Torque, ""},
+	{"pedal", explain.Pedal, ""},
+}
+
+// LookupGuardFamily finds a family by its name.
+func LookupGuardFamily(name string) (GuardFamily, bool) {
+	for _, g := range GuardFamilies {
+		if strings.EqualFold(strings.TrimSpace(name), g.Name) {
+			return g, true
+		}
+	}
+	return GuardFamily{}, false
+}
+
+// ExpertWarnings explains why expert bounds widen nothing: they don't
+// match their typed confirmation, or can't be read.
+func ExpertWarnings(e Env) error {
+	if e.ExpertBounds == nil {
+		return nil
+	}
+	_, err := e.ExpertBounds()
+	return err
+}

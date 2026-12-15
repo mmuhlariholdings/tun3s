@@ -36,6 +36,10 @@ func wsOpts(t *testing.T, extra ...Option) []Option {
 		Registry: reg,
 		Codec:    infracfg.Codec,
 		Profiles: reg.Profiles,
+
+		GuardLimits:     reg.GuardLimits,
+		ExpertBounds:    reg.ExpertBounds,
+		SaveExpertBound: reg.SaveExpertBound,
 	}
 	return append([]Option{WithDefinitionLoader(xdf.Load), WithBinLoader(fsx.ReadBin), WithWorkspaces(env)}, extra...)
 }

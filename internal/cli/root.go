@@ -53,6 +53,7 @@ func newRoot(info BuildInfo, stdout, stderr io.Writer, opts ...Option) *cobra.Co
 	root.AddCommand(newInitCmd(cfg), newImportCmd(cfg), newSetCmd(cfg), newDiffCmd(cfg), newExportCmd(cfg), newRevisionsCmd(cfg), newWsCmd(cfg), newOverlayCmd(cfg), newTableCmd(cfg), newKeysCmd(cfg))
 	root.AddCommand(newExplainCmd(cfg), newAICmd(cfg))
 	root.AddCommand(newProposeCmd(cfg), newProposalsCmd(cfg), newAcceptCmd(cfg), newRejectCmd(cfg))
+	root.AddCommand(newProgrammeCmd(cfg), newGuardrailsCmd(cfg))
 	return root
 }
 

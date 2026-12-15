@@ -95,13 +95,14 @@ func aiPorts(reg config.Registry) app.AI {
 
 func workspaceEnv(paths config.Paths) app.Env {
 	return app.Env{
-		Files:        fsx.Files{},
-		Repos:        app.Repos{Init: gitstore.Init, Open: gitstore.Open},
-		Registry:     config.Registry{P: paths},
-		Codec:        config.Codec,
-		Profiles:     config.Registry{P: paths}.Profiles,
-		GuardLimits:  config.Registry{P: paths}.GuardLimits,
-		ExpertBounds: config.Registry{P: paths}.ExpertBounds,
+		Files:           fsx.Files{},
+		Repos:           app.Repos{Init: gitstore.Init, Open: gitstore.Open},
+		Registry:        config.Registry{P: paths},
+		Codec:           config.Codec,
+		Profiles:        config.Registry{P: paths}.Profiles,
+		GuardLimits:     config.Registry{P: paths}.GuardLimits,
+		ExpertBounds:    config.Registry{P: paths}.ExpertBounds,
+		SaveExpertBound: config.Registry{P: paths}.SaveExpertBound,
 	}
 }
 
