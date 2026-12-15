@@ -8,8 +8,9 @@ import (
 
 // The training car is the synthetic car the missions are played on (SPEC
 // M8). It ships inside the binary (package training), so it has to look
-// like a car: a rev and speed limiter, boost by gear, ignition by rpm and
-// load, a stepped torque limit, and a log that knocks in a known place.
+// like a car: a rev and speed limiter, boost by gear, ignition and lambda by
+// rpm and load, a stepped torque limit, and a log that knocks and runs lean
+// in known places.
 const (
 	TrainingXDF = "training.xdf"
 	TrainingBin = "training.bin"
@@ -22,6 +23,7 @@ const (
 const (
 	knockRPMLo, knockRPMHi = 4000, 5000
 	knockLoad              = 80
+	leanRPM                = 5400 // and above, at 90 % load and more, in 4th
 )
 
 func generateTraining() map[string][]byte {
@@ -95,6 +97,14 @@ func generateTraining() map[string][]byte {
 			y:     axis{count: 8, unit: "rpm", emb: &axisEmb{addr: 0x360, l: u16, eq: "X", raw: func(i int) float64 { return float64(1500 + 500*i) }}},
 		},
 		{
+			id: 0x3004, category: 2, title: "Lambda target", rows: 8, cols: 9, addr: 0x500,
+			l: u16, eq: "X/1000", unit: "λ",
+			raw:   func(r, c int) float64 { return lambdaTarget(r, c) * 1000 },
+			value: func(raw float64) float64 { return raw / 1000 },
+			x:     axis{count: 9, unit: "%", emb: &axisEmb{addr: 0x5A0, l: layout{bits: 8}, eq: "X", raw: func(i int) float64 { return float64(20 + 10*i) }}},
+			y:     axis{count: 8, unit: "rpm", emb: &axisEmb{addr: 0x5B0, l: u16, eq: "X", raw: func(i int) float64 { return float64(1500 + 500*i) }}},
+		},
+		{
 			id: 0x3003, category: 5, title: "Torque limit", rows: 1, cols: 10, addr: 0x400,
 			l: u16, eq: "X", unit: "Nm",
 			raw: func(_, c int) float64 { return torque[c] }, value: ident,
@@ -118,11 +128,24 @@ func ignition(r, c int) float64 {
 	return math.Round((34-2.5*float64(c)+0.5*float64(r))*2) / 2
 }
 
+// lambdaTarget is the stock target lambda for rpm row r and load column c:
+// stoichiometric at part load, richer from 70 % load.
+func lambdaTarget(_, c int) float64 {
+	switch {
+	case c >= 7: // 90 % and up
+		return 0.85
+	case c >= 5:
+		return 0.9
+	}
+	return 1
+}
+
 // trainingLog is two pulls, in 3rd and 4th gear, at 10 Hz. Knock retard
-// shows only between knockRPMLo and knockRPMHi at knockLoad % and above.
+// shows only between knockRPMLo and knockRPMHi at knockLoad % and above;
+// lambda follows the target except above leanRPM in 4th, where it's lean.
 func trainingLog() []byte {
 	var b strings.Builder
-	b.WriteString("Time (s),Engine speed (rpm),Load (%),Gear,Boost (hPa),Ignition (°),Knock retard (°)\n")
+	b.WriteString("Time (s),Engine speed (rpm),Load (%),Gear,Boost (hPa),Ignition (°),Knock retard (°),Lambda (λ)\n")
 	i := 0
 	for _, gear := range []int{3, 4} {
 		for k := range 100 {
@@ -134,8 +157,12 @@ func trainingLog() []byte {
 			}
 			row := min(7, max(0, (rpm-1500+250)/500))
 			col := min(8, max(0, (load-20+5)/10))
-			fmt.Fprintf(&b, "%.1f,%d,%d,%d,%d,%.1f,%.1f\n", float64(i)/10, rpm, load, gear,
-				1000+load*8, ignition(row, col)-knock, knock)
+			lambda := lambdaTarget(row, col) - 0.01
+			if gear == 4 && rpm >= leanRPM && load >= 90 {
+				lambda = 0.95
+			}
+			fmt.Fprintf(&b, "%.1f,%d,%d,%d,%d,%.1f,%.1f,%.2f\n", float64(i)/10, rpm, load, gear,
+				1000+load*8, ignition(row, col)-knock, knock, lambda)
 			i++
 		}
 	}
